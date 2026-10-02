@@ -1244,7 +1244,8 @@
                                 sotto la barra (pagina di prova)
        fieldset[data-indirizzo] indirizzo: ricerca + campi (GOV.UK «Addresses»); la scelta compila Via e civico, CAP,
                                 Comune, Provincia; «Inseriscilo a mano» apre i campi vuoti
-       [data-filtri]            filtri a chip: conteggio dei risultati, filtri applicati rimovibili, «Azzera filtri»
+       [data-filtri]            filtri a chip: conteggio dei risultati e «Azzera filtri»; con .filtri-applicati (prova B) anche le
+                                chip applicate rimovibili e il comando [data-filtri-apri] che apre il pannello dei filtri
      Ogni blocco si accende una volta sola (data-ricerca-pronto).
      ======================================================================== */
   var Ricerca = (function () {
@@ -1433,6 +1434,9 @@
       var quanti = sez.querySelector('[data-filtri-quanti]'), azzera = sez.querySelector('.filtri-azzera');
       var conteggio = sez.querySelector('[data-filtri-conteggio]'), annuncio = sez.querySelector('[data-filtri-annuncio]');
       var risultati = sez.querySelector('.filtri-risultati');
+      // B (prova): i filtri dietro «Filtri (n)», che apre la sezione con le chip (disclosure)
+      var apri = sez.querySelector('[data-filtri-apri]'), quantiBottone = sez.querySelector('[data-filtri-quanti-bottone]');
+      var pannello = apri ? document.getElementById(apri.getAttribute('aria-controls')) : null;
       var timer;
       function etichettaDi(i) { var l = i.closest('label'); return l ? l.querySelector('.lever').textContent.trim() : i.value; }
 
@@ -1464,8 +1468,12 @@
           risultati.appendChild(li);
         });
         conteggio.textContent = testoConteggio(lista.length);
-        // filtri applicati: una chip per filtro, la × lo toglie
         var a = attivi();
+        if (quantiBottone) quantiBottone.textContent = a.length ? '(' + a.length + ')' : '';
+        // A (default): niente riga di chip applicate, le chip in pagina dicono già che cosa è scelto; «Azzera filtri»
+        // compare quando c'è almeno un filtro
+        if (!elenco) { if (azzera) azzera.hidden = !a.length; return lista.length; }
+        // B: filtri applicati fuori dal pannello, una chip per filtro, la × lo toglie
         elenco.innerHTML = '';
         a.forEach(function (i) {
           var li = document.createElement('li'), b = document.createElement('button');
@@ -1488,7 +1496,11 @@
         if (!e.target.matches('input[type=checkbox], input[type=radio]')) return;
         disegna(); annunciaDopo('');
       });
-      elenco.addEventListener('click', function (e) {
+      if (apri && pannello) apri.addEventListener('click', function () {
+        var aperto = apri.getAttribute('aria-expanded') === 'true';
+        apri.setAttribute('aria-expanded', String(!aperto)); pannello.hidden = aperto;
+      });
+      if (elenco) elenco.addEventListener('click', function (e) {
         var b = e.target.closest('.filtro-applicato'); if (!b) return;
         var i = document.getElementById(b.getAttribute('data-per')); if (!i) return;
         var chips = $$('.filtro-applicato', elenco), pos = chips.indexOf(b), nome = etichettaDi(i);
@@ -1496,14 +1508,14 @@
         disegna();
         // il focus va sulla chip che ha preso il posto di quella tolta, o sulla precedente; se non ne restano, sul primo filtro
         var resto = $$('.filtro-applicato', elenco);
-        (resto[Math.min(pos, resto.length - 1)] || tipi[0]).focus();
+        (resto[Math.min(pos, resto.length - 1)] || (pannello && pannello.hidden ? apri : tipi[0])).focus();
         annunciaDopo('Filtro ' + nome + ' tolto');
       });
       azzera.addEventListener('click', function () {
         tipi.forEach(function (t) { t.checked = false; });
         if (partenza) partenza.checked = true;
         disegna();
-        tipi[0].focus();   // «Azzera filtri» sparisce: il focus va all'inizio dei filtri
+        (pannello && pannello.hidden ? apri : tipi[0]).focus();   // «Azzera filtri» sparisce: il focus va all'inizio dei filtri (in B, chiusi, sul comando «Filtri»)
         annunciaDopo('Filtri azzerati');
       });
       disegna();

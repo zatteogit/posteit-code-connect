@@ -110,7 +110,13 @@ const PEZZI = [
   /* 14 Prova icona dell’errore */ [
     ['Campo in errore, attenzione e valido: le pillole d’esito nell’etichetta', ui, '.form-group-abs:has(#\\30 01b)', { riga: true }],
   ],
-  /* 15 Stati dei campi */ [
+  /* 15 Prova barra di ricerca */ [
+    ['Barra di ricerca', 'cerca-mappa', '.form-searchbar'],
+  ],
+  /* 16 Prova filtri in pagina o in un pannello */ [
+    ['Filtri dei movimenti, pannello aperto', 'conti', '#collapseFilter', { prep: apri('collapseFilter') }],
+  ],
+  /* 17 Stati dei campi */ [
     ['Campo di testo: vuoto, errore, attenzione, valido, sola lettura', ui, '.form-group-abs:has(#\\30 01b)', { riga: true }],
     ['Disabilitato', ui, '.form-group-abs:has(#\\30 07)'],
     ['Tendina: vuota, disabilitata, errore', ui, '.form-group-abs:has(#select-010)', { riga: true }],
@@ -120,7 +126,7 @@ const PEZZI = [
     ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
     ['Codice usa e getta: vuoto, valido', ui, '.form-otp', { riga: true }],
   ],
-  /* 16 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
+  /* 18 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
 ]
 
 const slug = new Set(PEZZI.flat().map(p => p[1]))

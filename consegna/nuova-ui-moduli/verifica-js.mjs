@@ -288,15 +288,34 @@ try {
     ok('nuovi indirizzo: la scelta compila Via, CAP, Comune, Provincia; il focus resta nella ricerca', await ev(p, () => [!document.getElementById('residenza-campi').hidden, ...['via', 'cap', 'comune', 'provincia'].map(k => document.getElementById('residenza-' + k).value), document.activeElement.id]), [true, 'Via Garibaldi 12', '02100', 'Rieti', 'RI', 'residenza-cerca'])
     await p.locator('#spedizione-provincia').fill('Rieti'); await p.locator('#spedizione-provincia').press('Tab')
     ok('nuovi indirizzo: la provincia scritta per intero diventa la sigla', await ev(p, () => document.getElementById('spedizione-provincia').value), 'RI')
-    // --- filtri a chip
-    const conta = () => ev(p, () => [document.querySelector('[data-filtri-conteggio]').textContent, document.querySelector('[data-filtri-quanti]').textContent])
-    const c0 = await conta()
-    await p.click('label[for=filtro-carta]'); const c1 = await conta()
-    ok('nuovi filtri: scegliere una chip aggiorna conteggio e filtri applicati', [c0[1], c1[1], c0[0] !== c1[0]], ['2', '3', true])
-    await p.locator('.filtro-applicato[data-per=filtro-bonifici]').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(700)
-    ok('nuovi filtri: la × toglie il filtro, il focus va alla chip che ne prende il posto, l’annuncio dice il conteggio', await ev(p, () => [document.getElementById('filtro-bonifici').checked, document.activeElement.getAttribute('aria-label'), document.querySelector('[data-filtri-annuncio]').textContent]).then(v => [v[0], /^Togli il filtro /.test(v[1]), /^Filtro Bonifici tolto\. /.test(v[2])]), [false, true, true])
-    await p.click('.filtri-azzera')
-    ok('nuovi filtri: «Azzera filtri» toglie tutto e il focus torna al primo filtro', await ev(p, () => [document.querySelector('.filtri-applicati').hidden, document.activeElement.id]), [true, 'filtro-bonifici'])
+    // --- filtri a chip, A (default): una strada sola — le chip sono il filtro e il suo stato, sotto conteggio e «Azzera filtri»
+    const A_ = 'section.filtri:not(.filtri-a-pannello)', B_ = 'section.filtri-a-pannello'
+    const contaA = () => ev(p, A_ => { const z = document.querySelector(A_); return [z.querySelector('[data-filtri-conteggio]').textContent, !!z.querySelector('.filtri-applicati'), z.querySelector('.filtri-azzera').hidden] }, A_)
+    const a0 = await contaA()
+    await p.click('label[for=filtro-carta]'); const a1 = await contaA()
+    ok('nuovi filtri A: niente riga di chip applicate; scegliere una chip aggiorna il conteggio, «Azzera filtri» in vista', [a0[1], a0[2], a0[0] !== a1[0], a1[2]], [false, false, true, false])
+    ok('nuovi filtri A: la legenda dice quante se ne scelgono (spunta solo sulla scelta multipla)', await ev(p, A_ => [...document.querySelectorAll(A_ + ' legend')].map(l => l.textContent.trim()), A_), ['Tipo di movimento · anche più di uno', 'Periodo · uno solo'])
+    await p.click(A_ + ' .filtri-azzera')
+    ok('nuovi filtri A: «Azzera filtri» toglie tutto, sparisce e il focus va al primo filtro', await ev(p, A_ => [document.querySelector(A_ + ' .filtri-azzera').hidden, document.activeElement.id, document.querySelectorAll(A_ + ' input:checked').length], A_), [true, 'filtro-bonifici', 1])
+    // --- filtri B (prova): «Filtri (n)» apre il pannello, fuori le chip applicate rimovibili
+    ok('nuovi filtri B: «Filtri (2)» chiuso, il pannello nascosto, fuori le 2 chip applicate', await ev(p, B_ => { const z = document.querySelector(B_), b = z.querySelector('[data-filtri-apri]'); return [b.textContent.replace(/\s+/g, ' ').trim(), b.getAttribute('aria-expanded'), document.getElementById(b.getAttribute('aria-controls')).hidden, z.querySelectorAll('.filtro-applicato').length] }, B_), ['Filtri (2)', 'false', true, 2])
+    await p.click(B_ + ' [data-filtri-apri]'); await p.click('label[for=pfb-tipo-carta]')
+    ok('nuovi filtri B: il comando apre il pannello; scegliere una chip aggiorna conteggio, chip applicate e comando', await ev(p, B_ => { const z = document.querySelector(B_); return [z.querySelector('[data-filtri-apri]').getAttribute('aria-expanded'), z.querySelector('[data-filtri-quanti]').textContent, z.querySelector('[data-filtri-quanti-bottone]').textContent] }, B_), ['true', '3', '(3)'])
+    await p.locator(B_ + ' .filtro-applicato[data-per=pfb-tipo-bonifico]').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(700)
+    ok('nuovi filtri B: la × toglie il filtro, il focus va alla chip che ne prende il posto, l’annuncio dice il conteggio', await ev(p, B_ => [document.getElementById('pfb-tipo-bonifico').checked, document.activeElement.getAttribute('aria-label'), document.querySelector(B_ + ' [data-filtri-annuncio]').textContent], B_).then(v => [v[0], /^Togli il filtro/.test(v[1]), /movimenti?$/.test(v[2])]), [false, true, true])
+    await p.click(B_ + ' [data-filtri-apri]'); await p.click(B_ + ' .filtri-azzera')
+    ok('nuovi filtri B: «Azzera filtri» a pannello chiuso: tutto via e il focus torna a «Filtri»', await ev(p, B_ => [document.querySelector(B_ + ' .filtri-applicati').hidden, document.activeElement.hasAttribute('data-filtri-apri')], B_), [true, true])
+    // --- prova della barra di ricerca: quattro forme, tutte cercano con Invio e col comando, la × svuota
+    for (const k of ['a', 'b', 'c', 'd']) {
+      await p.locator('#prb-' + k).fill('pacco'); await p.locator('#prb-' + k).press('Escape')
+      await p.click(`.ricerca-pagina:has(#prb-${k}) [data-ricerca-avvia]`); await p.waitForTimeout(80)
+      const col = await ev(p, k => document.querySelector(`.ricerca-pagina:has(#prb-${k}) .ricerca-esito`).textContent, k)
+      await p.locator('#prb-' + k).fill('bollettino'); await p.locator('#prb-' + k).press('Escape'); await p.locator('#prb-' + k).press('Enter'); await p.waitForTimeout(80)
+      const inv = await ev(p, k => document.querySelector(`.ricerca-pagina:has(#prb-${k}) .ricerca-esito`).textContent, k)
+      await p.click(`.ricerca-pagina:has(#prb-${k}) [data-cancella]`)
+      ok('nuovi prova ricerca ' + k.toUpperCase() + ': il comando e Invio cercano, la × svuota e torna al campo, il comando ha un nome', [/pacco/.test(col), /bollettino/.test(inv), await ev(p, k => [document.getElementById('prb-' + k).value, document.activeElement.id, (b => (b.getAttribute('aria-label') || b.textContent).trim())(document.querySelector(`.ricerca-pagina:has(#prb-${k}) [data-ricerca-avvia]`))], k)], [true, true, ['', 'prb-' + k, 'Cerca']])
+    }
+    ok('nuovi prova ricerca: la lente in testa solo in A e C; in C il bottone è alto come il box', await ev(p, () => [...'abcd'].map(k => !!document.querySelector(`.form-group:has(#prb-${k}) .input-group-addon[aria-hidden] svg`)).concat([Math.round(document.querySelector('.ricerca-bottone').getBoundingClientRect().height) === Math.round(document.querySelector('.form-group:has(#prb-c) .input-group').getBoundingClientRect().height)])), [true, false, true, false, true])
     // --- stepper (APG spinbutton)
     const st = () => ev(p, () => { const c = document.getElementById('quantita-buste'), g = c.closest('.form-group'); return [c.value, c.getAttribute('aria-valuenow'), g.querySelector('[data-stepper-meno]').getAttribute('aria-disabled'), g.querySelector('[data-stepper-piu]').getAttribute('aria-disabled')] })
     ok('nuovi stepper: role=spinbutton, al minimo il − è spento', await st(), ['0', '0', 'true', 'false'])
@@ -443,10 +462,13 @@ try {
         const c = e => e ? getComputedStyle(e).color : null, g = document.getElementById('telefono-fisso').closest('.form-group')
         return [c(g.querySelector('label.control-label')), c(g.querySelector('.help-block')), c(document.querySelector('.form-otp-boxed .form-group.has-warning legend'))]
       }), Array(3).fill(scuro ? 'rgb(255, 185, 92)' : 'rgb(168, 87, 0)'))
-      const chip = p.locator('label[for=filtro-bonifici] .lever'); await chip.hover(); await p.waitForTimeout(250)
-      ok('nuovi hover ' + tema + ': chip scelta', await chip.evaluate(e => getComputedStyle(e).backgroundColor), scuro ? 'rgb(218, 201, 0)' : 'rgb(20, 86, 192)')
+      const scelta = scuro ? 'rgb(238, 220, 0)' : 'rgb(0, 71, 187)'
+      const fondoChip = e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).textDecorationLine]
+      const chip = p.locator('label[for=filtro-bonifici] .lever'), chip2 = p.locator('label[for=filtri-periodo-90] .lever')
+      const riposo = await chip2.evaluate(fondoChip); await chip.hover(); await p.waitForTimeout(250)
+      ok('nuovi hover ' + tema + ': chip scelta, il fondo resta quello della scelta a riposo e il testo si sottolinea', [await chip.evaluate(fondoChip), riposo], [[scelta, 'underline'], [scelta, 'none']])
       const seg = p.locator('label[for=cliente-privato] .lever'); await seg.hover(); await p.waitForTimeout(250)
-      ok('nuovi hover ' + tema + ': segmento scelto come la chip', await seg.evaluate(e => getComputedStyle(e).backgroundColor), scuro ? 'rgb(218, 201, 0)' : 'rgb(20, 86, 192)')
+      ok('nuovi hover ' + tema + ': segmento scelto come la chip', await seg.evaluate(fondoChip), [scelta, 'underline'])
       await p.click('#movimenti .form-group:first-child .input-group'); await p.waitForTimeout(200)   // si apre su luglio: il 1° è l'inizio
       const gs = p.locator('#movimenti td[aria-selected=true] .calendario-giorno').first(); await gs.hover(); await p.waitForTimeout(200)
       const scelto = await gs.evaluate(e => getComputedStyle(e).backgroundColor)

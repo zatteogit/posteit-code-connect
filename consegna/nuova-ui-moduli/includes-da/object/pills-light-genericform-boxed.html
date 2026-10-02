@@ -614,14 +614,17 @@
         </div>
 
         <!-- 3. Filtri di ricerca a chip (nel kit: #collapseFilter di conti e carte, chip radio con un name diverso per
-             ciascuna in cerca-mappa). Tipo: checkbox (scelta multipla); periodo: radio (una scelta, «Ultimi 3 mesi» di
-             partenza). Sotto: il conteggio dei risultati annunciato, i filtri applicati rimovibili con la ×, «Azzera filtri». -->
+             ciascuna in cerca-mappa). Tipo: checkbox (scelta multipla, con la spunta); periodo: radio (una scelta, «Ultimi 3
+             mesi» di partenza, senza spunta come le chip a scelta singola di Material): la legenda lo dice. UNA strada
+             (richiesta del 02/10): le chip in pagina sono il filtro e il suo stato; sotto solo il conteggio dei risultati,
+             annunciato, e «Azzera filtri» quando c'è almeno un filtro. L'alternativa (filtri dietro «Filtri (n)» e fuori le
+             chip applicate) è in «Prove da decidere · filtri». -->
         <div class="row">
             <div class="col-sm-12">
                 <section class="filtri" data-filtri="movimenti-esempio" data-filtri-oggi="2026-10-02" aria-labelledby="filtri-titolo">
                     <h3 class="filtri-titolo" id="filtri-titolo">Movimenti del conto</h3>
                     <fieldset class="form-choices">
-                        <legend>Tipo di movimento</legend>
+                        <legend>Tipo di movimento <span class="legenda-quante">· anche più di uno</span></legend>
                         <div class="container-switch switch-boxed">
                             <ul class="list-inline-basic mt-0">
                                 <li><label class="relative switch" for="filtro-bonifici"><input type="checkbox" name="filtri-tipo" value="bonifico" id="filtro-bonifici" checked><span class="lever">Bonifici</span></label></li>
@@ -633,7 +636,7 @@
                         </div>
                     </fieldset>
                     <fieldset class="form-choices">
-                        <legend>Periodo</legend>
+                        <legend>Periodo <span class="legenda-quante">· uno solo</span></legend>
                         <div class="container-switch switch-boxed">
                             <ul class="list-inline-basic mt-0">
                                 <li><label class="relative switch" for="filtri-periodo-7"><input type="radio" name="filtri-periodo" value="7" id="filtri-periodo-7"><span class="lever">Ultimi 7 giorni</span></label></li>
@@ -642,12 +645,10 @@
                             </ul>
                         </div>
                     </fieldset>
-                    <div class="filtri-applicati" hidden>
-                        <h4 class="filtri-applicati-titolo" id="filtri-applicati-titolo">Filtri applicati: <span data-filtri-quanti>0</span></h4>
-                        <ul class="filtri-applicati-elenco" aria-labelledby="filtri-applicati-titolo"></ul>
-                        <button type="button" class="filtri-azzera">Azzera filtri</button>
+                    <div class="filtri-riepilogo">
+                        <p class="filtri-conteggio" data-filtri-conteggio></p>
+                        <button type="button" class="filtri-azzera" hidden>Azzera filtri</button>
                     </div>
-                    <p class="filtri-conteggio" data-filtri-conteggio></p>
                     <p class="sr-only" role="status" data-filtri-annuncio></p>
                     <ul class="filtri-risultati" aria-labelledby="filtri-titolo"></ul>
                     <script type="application/json" id="movimenti-esempio">[
@@ -2555,6 +2556,144 @@
                     <li><span class="prova-esiti-icona"><img src="/assets-da/app/generic/img/input-state-success.svg" alt=""></span> valido</li>
                 </ul>
                 <p class="prova-spiegazione">Errore: un ottagono pieno disegnato come le pillole, da chiedere alla library. Attenzione e valido: le pillole del kit.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 7-quater. Prove da decidere: la barra di ricerca ===================== -->
+<!-- Commento in Figma (02/10): «fare le varie proposte da scegliere… con lente vicino a "Cerca", con comando separato ecc.».
+     Quattro barre funzionanti (Invio cerca, × svuota, suggerimenti), stesse regole d'hover e di focus. Il default del modulo
+     (A, nella sezione «Ricerca e indirizzo») NON cambia. Nella pagina vera il contenitore è <form role="search">. -->
+<div class="main-pills main-pills-xs-basic separator prove-da-decidere prova-ricerca">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Prove da decidere · la barra di ricerca</h2>
+                <p class="prova-intro">La stessa barra in quattro forme. Si cerca con Invio o col comando; la × svuota; i suggerimenti sono quelli del modulo.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <p class="prova-titolo">A · lente che indica, «Cerca» scritto nel box (oggi)</p>
+                <div class="ricerca-pagina" role="search" aria-label="Prova A" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="prb-a">Cerca in Poste Italiane</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true"><span class="icon"><svg focusable="false" aria-hidden="true"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m" href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use></svg></span></div>
+                            <input type="search" class="form-control" id="prb-a" placeholder="" enterkeyhint="search" data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m" href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use></svg></span></button>
+                            </div>
+                            <div class="input-group-addon"><button type="button" class="btn-addon-text ricerca-avvia" data-ricerca-avvia>Cerca</button></div>
+                        </div>
+                    </div>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <p class="prova-titolo">B · lente e «Cerca» insieme, un comando solo</p>
+                <div class="ricerca-pagina" role="search" aria-label="Prova B" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="prb-b">Cerca in Poste Italiane</label>
+                        <div class="input-group">
+                            <input type="search" class="form-control" id="prb-b" placeholder="" enterkeyhint="search" data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m" href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use></svg></span></button>
+                            </div>
+                            <div class="input-group-addon"><button type="button" class="btn-addon-text ricerca-avvia ricerca-avvia-lente" data-ricerca-avvia><svg class="ricerca-avvia-icona" focusable="false" aria-hidden="true"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m" href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use></svg><span>Cerca</span></button></div>
+                        </div>
+                    </div>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <p class="prova-titolo">C · bottone «Cerca» fuori dal box</p>
+                <div class="ricerca-pagina ricerca-con-bottone" role="search" aria-label="Prova C" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="prb-c">Cerca in Poste Italiane</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true"><span class="icon"><svg focusable="false" aria-hidden="true"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m" href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use></svg></span></div>
+                            <input type="search" class="form-control" id="prb-c" placeholder="" enterkeyhint="search" data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m" href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use></svg></span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary ricerca-bottone" data-ricerca-avvia>Cerca</button>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <p class="prova-titolo">D · solo la lente, come comando</p>
+                <div class="ricerca-pagina" role="search" aria-label="Prova D" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="prb-d">Cerca in Poste Italiane</label>
+                        <div class="input-group">
+                            <input type="search" class="form-control" id="prb-d" placeholder="" enterkeyhint="search" data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m" href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use></svg></span></button>
+                            </div>
+                            <div class="input-group-addon"><button type="button" class="btn btn-addon ricerca-avvia-sola-lente" data-ricerca-avvia aria-label="Cerca"><span class="icon" aria-hidden="true"><svg focusable="false" aria-hidden="true"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m" href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use></svg></span></button></div>
+                        </div>
+                    </div>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 7-quinquies. Prove da decidere: filtri in pagina o in un pannello ===================== -->
+<!-- Richiesta del 02/10: le chip scelte e la riga dei filtri applicati dicevano la stessa cosa due volte. Default (sezione
+     «Ricerca e indirizzo»): A, le chip in pagina sono il filtro e il suo stato. Qui B: i filtri dietro «Filtri (n)», che
+     apre una sezione con le stesse chip (W3C APG Disclosure); fuori restano solo le chip applicate da togliere e «Azzera
+     filtri». Per quando i filtri sono tanti o lo spazio è poco. -->
+<div class="main-pills main-pills-xs-basic separator prove-da-decidere prova-filtri">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Prove da decidere · filtri in pagina o in un pannello</h2>
+                <p class="prova-intro">A è nel modulo, nella sezione «Ricerca e indirizzo»: le chip restano in vista e dicono da sole che cosa è scelto. B, qui sotto: i filtri si aprono con «Filtri»; fuori restano le chip dei filtri applicati, da togliere con la ×.</p>
+                <p class="prova-titolo">B · filtri dietro un comando, fuori le chip applicate</p>
+                <section class="filtri filtri-a-pannello" data-filtri="movimenti-esempio" data-filtri-oggi="2026-10-02" aria-labelledby="pfb-titolo">
+                    <h3 class="filtri-titolo" id="pfb-titolo">Movimenti del conto</h3>
+                    <button type="button" class="btn btn-secondary filtri-apri" aria-expanded="false" aria-controls="pfb-pannello" data-filtri-apri>Filtri <span data-filtri-quanti-bottone>(2)</span></button>
+                    <div class="filtri-pannello" id="pfb-pannello" hidden>
+                        <fieldset class="form-choices">
+                            <legend>Tipo di movimento <span class="legenda-quante">· anche più di uno</span></legend>
+                            <div class="container-switch switch-boxed">
+                                <ul class="list-inline-basic mt-0">
+                                    <li><label class="relative switch" for="pfb-tipo-bonifico"><input type="checkbox" name="pfb-tipo" value="bonifico" id="pfb-tipo-bonifico" checked><span class="lever">Bonifici</span></label></li>
+                                    <li><label class="relative switch" for="pfb-tipo-carta"><input type="checkbox" name="pfb-tipo" value="carta" id="pfb-tipo-carta"><span class="lever">Pagamenti con carta</span></label></li>
+                                    <li><label class="relative switch" for="pfb-tipo-bollettino"><input type="checkbox" name="pfb-tipo" value="bollettino" id="pfb-tipo-bollettino" checked><span class="lever">Bollettini</span></label></li>
+                                    <li><label class="relative switch" for="pfb-tipo-ricarica"><input type="checkbox" name="pfb-tipo" value="ricarica" id="pfb-tipo-ricarica"><span class="lever">Ricariche</span></label></li>
+                                    <li><label class="relative switch" for="pfb-tipo-prelievo"><input type="checkbox" name="pfb-tipo" value="prelievo" id="pfb-tipo-prelievo"><span class="lever">Prelievi</span></label></li>
+                                </ul>
+                            </div>
+                        </fieldset>
+                        <fieldset class="form-choices">
+                            <legend>Periodo <span class="legenda-quante">· uno solo</span></legend>
+                            <div class="container-switch switch-boxed">
+                                <ul class="list-inline-basic mt-0">
+                                    <li><label class="relative switch" for="pfb-periodo-7"><input type="radio" name="pfb-periodo" value="7" id="pfb-periodo-7"><span class="lever">Ultimi 7 giorni</span></label></li>
+                                    <li><label class="relative switch" for="pfb-periodo-30"><input type="radio" name="pfb-periodo" value="30" id="pfb-periodo-30"><span class="lever">Ultimo mese</span></label></li>
+                                    <li><label class="relative switch" for="pfb-periodo-90"><input type="radio" name="pfb-periodo" value="90" id="pfb-periodo-90" checked data-filtro-partenza><span class="lever">Ultimi 3 mesi</span></label></li>
+                                </ul>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="filtri-applicati" hidden>
+                        <h4 class="filtri-applicati-titolo" id="pfb-applicati-titolo">Filtri applicati: <span data-filtri-quanti>0</span></h4>
+                        <ul class="filtri-applicati-elenco" aria-labelledby="pfb-applicati-titolo"></ul>
+                        <button type="button" class="filtri-azzera">Azzera filtri</button>
+                    </div>
+                    <p class="filtri-conteggio" data-filtri-conteggio></p>
+                    <p class="sr-only" role="status" data-filtri-annuncio></p>
+                    <ul class="filtri-risultati" aria-labelledby="pfb-titolo"></ul>
+                </section>
             </div>
         </div>
     </div>

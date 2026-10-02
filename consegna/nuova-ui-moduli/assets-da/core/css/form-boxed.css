@@ -912,9 +912,12 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
      selezione. Ora fondo azzurro chiaro #F2F8FF (color/interaction/default/surface/hover → ice-blue/97, lo stesso dell’hover dei giorni del calendario), bordo e testo blu: resta un chip non scelto. */
   .form-ui-boxed label.switch:hover > input[type=radio]:not(:checked, :disabled) + .lever,
   .form-ui-boxed label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever { background-color: #F2F8FF; color: #0047BB; border-color: #0047BB; }
-  /* chip scelto: nel kit schiariva a #4270E4; ora #1456C0, lo strato di stato del bottone primario (bianco 6,73:1), lo
-     stesso del controllo segmentato */
-  .form-ui-boxed label.switch:hover > input:is([type=radio], [type=checkbox]):checked:not(:disabled) + .lever { background-color: #1456c0; border-color: #1456c0; color: #fff; }
+  /* chip scelto: nel kit schiariva a #4270E4. Fino al 02/10 sera #1456C0 (lo strato del bottone primario), ma accanto a
+     una chip scelta a riposo (#0047BB) sembrava un secondo stato (rilievo dell'utente sui filtri: «due blu diversi»).
+     Ora il fondo resta #0047BB e il segno dell'hover è la sottolineatura del testo (2 px, scostata 3): non è solo un
+     colore e non si scambia per una scelta diversa. Vale anche per il segmentato. */
+  .form-ui-boxed label.switch:hover > input:is([type=radio], [type=checkbox]):checked:not(:disabled) + .lever { background-color: #0047bb; border-color: #0047bb; color: #fff;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1875rem; }
   /* comandi a icona (× che svuota, calendario, × del messaggio): non cambiavano affatto — l'icona ha un colore suo.
      Strato di stato all'8% del testo, tondo da 40 (24 di icona + 8 per lato), come le icone di Material. */
   .form-group-boxed .input-group-addon > .btn-addon:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); border-radius: 50%; }
@@ -1404,6 +1407,18 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 /* esito sotto la barra: 8 dal box, allineato al testo del campo, come le note */
 .ricerca-esito { margin: 0.5rem 0 1.5rem; padding: 0 calc(1rem + 1px); font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
 .ricerca-esito:empty { margin-top: 0; }
+/* prove della barra (Prove da decidere · la barra di ricerca) ---------------------------------------------------------
+   B: lente e «Cerca» un comando solo, a destra; niente lente in testa (l'etichetta parte a 16 come nei campi senza icona) */
+.form-group-ricerca .ricerca-avvia-lente { display: inline-flex; align-items: center; gap: 0.25rem; }
+.form-group-ricerca .ricerca-avvia-lente .ricerca-avvia-icona { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: 0 0 auto; }
+.form-group.form-group-ricerca:has(.ricerca-avvia-lente) label.control-label { max-width: calc(100% - 3.5rem - 1px - 8rem); }
+/* C: «Cerca» è il bottone primario del kit fuori dal box, alto come il box (66), a destra; il box si prende il resto */
+.ricerca-con-bottone { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; }
+.ricerca-con-bottone > .form-group-ricerca { grid-column: 1; }
+.ricerca-con-bottone > .ricerca-bottone { grid-column: 2; grid-row: 1; align-self: start; height: 4.125rem; margin: 0; padding: 0 1.5rem; }
+.ricerca-con-bottone > .ricerca-esito { grid-column: 1 / -1; }
+/* D: solo la lente, comando a icona (nome «Cerca»), come gli altri comandi a icona nel box: nera, disco in hover */
+.form-group-ricerca .ricerca-avvia-sola-lente svg { fill: #1a1c1e; }
 
 /* --- 2. indirizzo: ricerca + campi ----------------------------------------------------------------------- */
 .form-indirizzo > legend { margin-bottom: 1rem; }
@@ -1457,6 +1472,18 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 @media (prefers-reduced-motion: no-preference) {
   .filtri .filtro-applicato { transition: background-color .15s ease-out, border-color .15s ease-out; }
 }
+/* A (default): il conteggio e «Azzera filtri» sulla stessa riga, sotto le chip */
+.filtri .filtri-riepilogo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin: 0 0 0.5rem; }
+.filtri .filtri-riepilogo > .filtri-conteggio { margin: 0; }
+.filtri .filtri-riepilogo > .filtri-azzera[hidden] { display: none; }
+/* la legenda dice quante se ne scelgono: la spunta sta solo sulle chip a scelta multipla (filter chip di Material),
+   la scelta singola è piena senza spunta (choice chip) */
+.form-choices legend .legenda-quante { font-weight: 400; color: #5d5e61; }
+/* B (prova): «Filtri (n)» apre la sezione con le chip, sotto il comando */
+.filtri .filtri-apri { margin: 0 0 1rem; gap: 0.25rem; }   /* il bottone del kit è inline-flex: lo spazio fra «Filtri» e «(2)» lo dà il gap */
+.filtri .filtri-apri > [data-filtri-quanti-bottone]:empty { display: none; }
+.filtri .filtri-pannello { margin: 0 0 1rem; padding: 1rem 1rem 0; border: 1px solid #c6c6c9; border-radius: 1rem; }
+.filtri .filtri-pannello[hidden] { display: none; }
 /* conteggio dei risultati: si legge sopra l'elenco; l'annuncio lo fa la regione sr-only, una volta sola */
 .filtri .filtri-conteggio { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e; }
 /* elenco dei movimenti: data sopra, descrizione sotto, importo a destra (cifre allineate) */

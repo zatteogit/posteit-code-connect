@@ -300,7 +300,7 @@
     :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever,
     :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input[type=radio]:not(:checked, :disabled) + .lever { background-color: rgba(238, 220, 0, 0.14); color: #eedc00; border-color: #eedc00; }
     :scope .switch input:checked + span.lever:hover,
-    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input:is([type=radio], [type=checkbox]):checked:not(:disabled) + .lever { background-color: #dac900; border-color: #dac900; color: #1a1c1e; }   /* yellow/80 del kit (la regola chiara è più specifica) */
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input:is([type=radio], [type=checkbox]):checked:not(:disabled) + .lever { background-color: #eedc00; border-color: #eedc00; color: #1a1c1e; }   /* come in chiaro: il fondo resta quello della scelta, l'hover è la sottolineatura (la regola chiara è più specifica) */
   }
   @media (hover: none) { :scope .switch input:not(:checked) + span.lever:hover { background-color: transparent; color: #eedc00; } }
   /* risposta chiusa (la chip scelta che resta, con la ×): come una chip scelta, gialla col testo scuro (12,1:1) */
@@ -421,6 +421,9 @@
   :scope .filtri .filtro-applicato { border-color: #989b9f; color: #ffffff; }
   :scope .filtri .filtro-applicato-x { fill: #ffffff; }   /* come in chiaro (#1A1C1E): la × del chip segue il testo */
   :scope .filtri .filtri-risultato-data { color: #989b9f; }
+  :scope .form-choices legend .legenda-quante { color: #c6c6c9; }
+  :scope .filtri .filtri-pannello { border-color: #3d3f42; }
+  :scope .form-group-ricerca .ricerca-avvia-sola-lente svg { fill: #ffffff; }
   :scope .filtri .filtri-risultato-importo.is-entrata { color: #7dd9a0; }
   :scope .filtri .filtri-risultati,
   :scope .filtri .filtri-risultati > li { border-color: #3d3f42; }

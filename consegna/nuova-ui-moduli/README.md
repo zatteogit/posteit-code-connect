@@ -244,6 +244,33 @@ centrata nella riga da 44, riempita `#F2F8FF` (token `color/interaction/default/
 verso l’interno; il cerchio d’hover e quello della fine in anteprima sono 44, riempiti `#F2F8FF` con stroke 2 INSIDE
 `#0047BB`. In scuro: fascia `#3D3F42`, filo `#DAC900`, cerchio `#3D3F42` con stroke `#EEDC00`.*
 
+## Filtri a chip: una strada sola (02/10 sera)
+
+Rilievo dell’utente: le chip scelte e la riga «Filtri applicati: 2» con le chip rimovibili dicevano la stessa cosa due
+volte. **Default (A)**: le chip in pagina sono il filtro e il suo stato; sotto solo il conteggio dei risultati
+(annunciato) e «Azzera filtri», che compare con almeno un filtro e riporta il focus sul primo filtro. Niente riga di chip
+applicate. **Alternativa (B)**, in «Prove da decidere · filtri in pagina o in un pannello»: i filtri dietro
+«Filtri (n)» (bottone secondario, `aria-expanded`, apre la sezione con le stesse chip sotto il comando), fuori solo le chip
+applicate con la × e «Azzera filtri»; è la strada quando i filtri sono tanti o lo spazio è poco. Markup: in A
+`.filtri-riepilogo` (conteggio + `.filtri-azzera[hidden]`); in B `[data-filtri-apri]` con `[data-filtri-quanti-bottone]`,
+il pannello col suo id in `aria-controls`, e `.filtri-applicati`. Lo stesso `form-boxed.js` serve tutte e due: senza
+`.filtri-applicati-elenco` lavora come A.
+
+**Spunta**: resta sulle chip a scelta multipla e non sulle singole (filter chip e choice chip di Material); la legenda
+lo dice («Tipo di movimento · anche più di uno», «Periodo · uno solo», `.legenda-quante`, grigio `#5D5E61`). La chip
+scelta è `#0047BB` in entrambi i casi, anche in hover (sopra).
+
+## Prove da decidere: la barra di ricerca (02/10 sera)
+
+Quattro barre funzionanti (Invio cerca, × svuota e torna al campo, suggerimenti del modulo), stesse regole d’hover e di
+focus, chiaro e scuro, 414 e 1024. **A** lente che indica a sinistra, «Cerca» scritto nel box (il default, invariato);
+**B** niente lente a sinistra, a destra un comando solo lente + «Cerca» (`.ricerca-avvia-lente`); **C** lente a sinistra e
+il bottone primario «Cerca» fuori dal box, alto 66 come il box (`.ricerca-con-bottone`, griglia: il box prende il resto);
+**D** solo la lente a destra come comando a icona, `aria-label="Cerca"`, nera col disco in hover
+(`.ricerca-avvia-sola-lente`). Consiglio: **C** dove la ricerca è il compito della pagina (GOV.UK, USWDS: bottone accanto
+al campo), **A** nei moduli e nelle testate; B e D da scartare (B toglie l’indicazione prima di scrivere, D è il comando
+meno riconoscibile e non ha parola visibile). Fonti e motivi nella voce di confronto della sezione.
+
 ## Hover (02/10)
 
 Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,
@@ -408,6 +435,7 @@ Solo dove il puntatore sta sopra (`@media (hover: hover)`): sul telefono l'hover
 | voci selezionabili | opzioni delle liste, giorni del calendario | fondo grigio `#F5F5F7`; l'azzurro `#F2F8FF` resta a ciò che è attivo o scelto |
 | giorni del calendario del periodo | hover e fine in anteprima | cerchio azzurro `#F2F8FF` (in scuro `#3D3F42`), il fondo della fascia: l’hover anticipa il periodo; dentro la fascia anche il contorno blu da 2 (sezione «Calendario del periodo») |
 | bottoni | primario, secondario, chip | primario `#1456C0`; secondario e chip non scelto: fondo `#F2F8FF`, bordo e testo blu |
+| chip e segmenti scelti | chip a scelta singola e multipla, segmentato | il fondo **resta** `#0047BB` (in scuro `#EEDC00`) e il testo si sottolinea (2 px): fino al 02/10 sera il fondo passava a `#1456C0`, e accanto a una chip scelta a riposo sembrava un secondo stato («due blu diversi», rilievo sui filtri) |
 | interruttore | spento / acceso | spento: binario e pomello scuriscono; acceso: binario `#1456C0` |
 
 Difetti trovati dal censimento e corretti: «Elenco» tagliato dal `overflow: hidden` del `.btn` del kit; OTP senza hover;
