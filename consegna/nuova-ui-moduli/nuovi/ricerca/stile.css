@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Ricerca e indirizzo — solo le regole nuove (02/10). IN PROVA.
+   Si carica DOPO form-boxed.css, le proposte (focus ring, hover, fondi) e tema-scuro-proposta.css.
+   Il box, l'etichetta che sale, la lente in testa, la ×, «Cerca» come comando testuale, l'elenco dei suggerimenti
+   e le chip sono quelli di form-boxed.css: qui ci sono solo gli scarti e i pezzi che non c'erano.
+   ========================================================================== */
+
+/* --- 1. barra di ricerca della pagina ------------------------------------------------------------------- */
+/* Nel kit (.form-searchbar, core.css:5118) è una pillola alta 60, raggio 30, fondo bianco, col bottone tondo blu
+   sovrapposto a destra. Qui è un campo boxed: 66, raggio 16, la lente in testa che indica, in coda la × (solo con
+   del testo) e «Cerca». */
+.ricerca-pagina > .form-group-ricerca { padding-bottom: 0; }
+/* la × sta prima di «Cerca»: un addon suo, senza il rientro da 16 degli addon (la × e «Cerca» sono un gruppo) */
+.form-group-ricerca > .input-group > .input-group-addon.input-group-addon-cancella { position: relative; z-index: 3; padding: 0 0.25rem 0 0; }
+/* la × compare solo con un valore, quindi sta sempre sulla riga del valore, insieme a «Cerca» (regola unica di form-boxed.css) */
+.form-group-ricerca > .input-group > .input-group-addon.input-group-addon-cancella { align-items: flex-end; padding-bottom: 0.5rem; }
+.form-group-ricerca > .input-group > .input-group-addon-cancella:not(:has(> [data-cancella]:not([hidden]))) { display: none; }
+.form-group-ricerca > .input-group > .form-control:has(+ .input-group-addon-cancella) { padding-right: 0.5rem; }
+/* area di tocco della ×: 48 di larghezza, alta quanto il box (la stessa regola dei comandi in coda) */
+.form-group-ricerca > .input-group > .input-group-addon-cancella > .btn-addon { position: static; }
+.form-group-ricerca > .input-group > .input-group-addon-cancella > .btn-addon::after { content: ""; position: absolute; top: 0; bottom: 0; left: -0.75rem; right: 0; }
+/* «Cerca»: il comando testuale del box («Applica»), staccato dalla × di 8 + 4 */
+.form-group-ricerca > .input-group > .input-group-addon:last-child:has(> .ricerca-avvia) { padding-left: 0.5rem; }
+.form-group-ricerca .ricerca-avvia { cursor: pointer; }
+/* l'etichetta, lunga, non passa sotto × e «Cerca» (24 + 4 + 8 + «Cerca» ~48 + 16) */
+.form-group.form-group-ricerca:has(> .input-group > .input-group-addon:last-child .ricerca-avvia) label.control-label {
+  max-width: calc(100% - 3.5rem - 1px - 6.5rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* esito sotto la barra: 8 dal box, allineato al testo del campo, come le note */
+.ricerca-esito { margin: 0.5rem 0 1.5rem; padding: 0 calc(1rem + 1px); font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.ricerca-esito:empty { margin-top: 0; }
+
+/* --- 2. indirizzo: ricerca + campi ----------------------------------------------------------------------- */
+.form-indirizzo > legend { margin-bottom: 1rem; }
+.form-indirizzo .indirizzo-campi[hidden],
+.form-indirizzo .indirizzo-cerca[hidden],
+.form-indirizzo .indirizzo-a-mano[hidden] { display: none; }
+.form-indirizzo .indirizzo-cerca { margin-bottom: 0; }
+/* «Inseriscilo a mano»: un link sotto la nota (lo stesso posto dell'aiuto sotto il campo), ma a 16/24 perché è
+   l'altra strada per rispondere, non una spiegazione. Area di tocco 48 di altezza; il testo sta a 17 dal bordo
+   come la nota. È un <button>: apre i campi nella pagina, non porta altrove. */
+.form-indirizzo .indirizzo-a-mano {
+  display: inline-flex; align-items: center; min-height: 3rem; margin: 0.25rem 0 -0.75rem; padding: 0 calc(1rem + 1px);
+  border: 0; background: none; color: #0047bb; font-size: 1rem; line-height: 1.5rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; cursor: pointer;
+}
+@media (hover: hover) { .form-indirizzo .indirizzo-a-mano:hover { text-decoration-thickness: max(3px, .1875rem, .12em); } }
+.form-indirizzo .indirizzo-a-mano:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 0.25rem; }
+/* CAP e provincia: corti anche a xs (form-group-short è 200), ma il testo resta a sinistra: sono codici, non quantità */
+.form-indirizzo .form-group-short { max-width: 12.5rem; }
+@media (min-width: 768px) { .form-indirizzo .form-group-short { max-width: none; } }
+
+/* --- 3. filtri a chip --------------------------------------------------------------------------------- */
+.filtri .filtri-titolo { margin: 0 0 1rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; color: #1a1c1e; }
+/* filtri applicati: titolo con il numero, le chip da togliere e «Azzera filtri» sulla stessa riga quando ci stanno */
+.filtri .filtri-applicati { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1rem; }
+.filtri .filtri-applicati[hidden] { display: none; }
+.filtri .filtri-applicati-titolo { flex: 0 0 100%; margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e; }
+.filtri .filtri-applicati-elenco { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.filtri .filtri-applicati-elenco > li { margin: 0; padding: 0; }
+/* chip del filtro applicato: la geometria delle chip (48, raggio 8, 16 semibold) ma neutra — bordo e testo come i
+   campi — perché dice uno stato già scelto e si tocca per toglierlo; la × in coda (24) è il segno del comando.
+   Così non si confonde con le chip dei filtri sopra, che sono blu: non scelte col bordo, scelte piene. */
+.filtri .filtro-applicato {
+  display: inline-flex; align-items: center; gap: 0.25rem; min-height: 3rem; margin: 0; padding: 0 0.6875rem 0 0.9375rem;
+  border: 1px solid #909194; border-radius: 0.5rem; background: transparent; color: #1a1c1e;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; cursor: pointer;
+}
+.filtri .filtro-applicato-x { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: 0 0 auto; }
+.filtri .filtro-applicato:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; }
+/* «Azzera filtri»: comando testuale fuori dal box, come i link; area 48 */
+.filtri .filtri-azzera {
+  display: inline-flex; align-items: center; min-height: 3rem; margin: 0; padding: 0 0.5rem; border: 0; background: none;
+  color: #0047bb; font-size: 1rem; line-height: 1.5rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; cursor: pointer;
+}
+.filtri .filtri-azzera:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 0.25rem; }
+@media (hover: hover) {
+  .filtri .filtro-applicato:hover { background: #f2f8ff; border-color: #5d5e61; }
+  .filtri .filtri-azzera:hover { text-decoration-thickness: max(3px, .1875rem, .12em); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filtri .filtro-applicato { transition: background-color .15s ease-out, border-color .15s ease-out; }
+}
+/* conteggio dei risultati: si legge sopra l'elenco; l'annuncio lo fa la regione sr-only, una volta sola */
+.filtri .filtri-conteggio { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e; }
+/* elenco dei movimenti: data sopra, descrizione sotto, importo a destra (cifre allineate) */
+.filtri .filtri-risultati { margin: 0 0 1.5rem; padding: 0; list-style: none; border-top: 1px solid #e2e2e6; }
+.filtri .filtri-risultati > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; margin: 0; padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e2e6;
+}
+.filtri .filtri-risultato-data { grid-column: 1; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.filtri .filtri-risultato-testo { grid-column: 1; font-size: 1rem; line-height: 1.5rem; color: #1a1c1e; }
+.filtri .filtri-risultato-importo { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1rem; line-height: 1.5rem;
+  font-weight: 600; color: #1a1c1e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.filtri .filtri-risultato-importo.is-entrata { color: #006d36; }
+
+/* ==========================================================================
+   Tema scuro (proposta, palette dell'app). Stessa forma di tema-scuro-proposta.css.
+   ========================================================================== */
+@scope (.tema-scuro) to (.tema-chiaro) {
+  :scope .ricerca-esito { color: #989b9f; }
+  :scope .form-indirizzo .indirizzo-a-mano,
+  :scope .filtri .filtri-azzera { color: #eedc00; }
+  :scope .form-indirizzo .indirizzo-a-mano:focus-visible,
+  :scope .filtri .filtri-azzera:focus-visible,
+  :scope .filtri .filtro-applicato:focus-visible { outline-color: #eedc00; }
+  :scope .filtri .filtri-titolo,
+  :scope .filtri .filtri-applicati-titolo,
+  :scope .filtri .filtri-conteggio,
+  :scope .filtri .filtri-risultato-testo,
+  :scope .filtri .filtri-risultato-importo { color: #ffffff; }
+  :scope .filtri .filtro-applicato { border-color: #989b9f; color: #ffffff; }
+  :scope .filtri .filtri-risultato-data { color: #989b9f; }
+  :scope .filtri .filtri-risultato-importo.is-entrata { color: #7dd9a0; }
+  :scope .filtri .filtri-risultati,
+  :scope .filtri .filtri-risultati > li { border-color: #3d3f42; }
+  @media (hover: hover) {
+    :scope .filtri .filtro-applicato:hover { background: #3d3f42; border-color: #ffffff; }
+  }
+}

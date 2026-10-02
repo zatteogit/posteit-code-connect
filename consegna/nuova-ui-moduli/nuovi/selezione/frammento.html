@@ -1,0 +1,300 @@
+<!-- ===================== Più scelte e codice (consegna «selezione», 02/10) =====================
+     1. Selezione multipla da elenco con le scelte come chip (W3C APG Combobox, listbox aria-multiselectable).
+        Il markup di partenza è un gruppo di chip a checkbox del modulo (.container-switch.switch-boxed): senza
+        JavaScript si sceglie lì e il modulo si invia; con selezione.js diventa il campo con l'elenco, e le
+        checkbox restano nascoste a portare i valori all'invio.
+     2. Codice via SMS: «Invialo di nuovo» con l'attesa, codice scaduto. Senza JavaScript il bottone invia
+        il modulo (name="azione" value="reinvia-codice"): il servizio rimanda il codice.
+     3. Prova da decidere: lo stesso codice in un campo unico. v. NOTE.md -->
+<div class="main-pills main-pills-xs-basic separator selezione-sezione">
+<div class="main-pills-wrap">
+<div class="row"><div class="col-sm-12"><h2 class="area-heading mt-sm-0">Più scelte e codice</h2>
+<p class="selezione-intro">Una scelta multipla da un elenco lungo, con le scelte come chip, e il codice via SMS con il reinvio e la scadenza. In fondo, la prova del codice in un campo unico accanto alle caselle.</p></div></div>
+<h3 class="selezione-titolo">Selezione multipla da elenco</h3>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">vuoto · si scrive o si apre l’elenco</p>
+<div class="scelta-multipla" data-scelta-multipla data-scelta-id="sel-m1" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m1-1"><input type="checkbox" name="servizi" value="conto" id="sel-m1-1"><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m1-2"><input type="checkbox" name="servizi" value="libretto" id="sel-m1-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m1-3"><input type="checkbox" name="servizi" value="buoni" id="sel-m1-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m1-4"><input type="checkbox" name="servizi" value="postepay" id="sel-m1-4"><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m1-5"><input type="checkbox" name="servizi" value="credito" id="sel-m1-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m1-6"><input type="checkbox" name="servizi" value="prestiti" id="sel-m1-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m1-7"><input type="checkbox" name="servizi" value="mutui" id="sel-m1-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m1-8"><input type="checkbox" name="servizi" value="casa" id="sel-m1-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m1-9"><input type="checkbox" name="servizi" value="salute" id="sel-m1-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m1-10"><input type="checkbox" name="servizi" value="investimenti" id="sel-m1-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m1-11"><input type="checkbox" name="servizi" value="pacchi" id="sel-m1-11"><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m1-12"><input type="checkbox" name="servizi" value="raccomandate" id="sel-m1-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m1-13"><input type="checkbox" name="servizi" value="bollettini" id="sel-m1-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m1-14"><input type="checkbox" name="servizi" value="posteid" id="sel-m1-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m1-15"><input type="checkbox" name="servizi" value="mobile" id="sel-m1-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m1-16"><input type="checkbox" name="servizi" value="energia" id="sel-m1-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">compilato · 3 scelte</p>
+<div class="scelta-multipla" data-scelta-multipla data-scelta-id="sel-m2" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m2-1"><input type="checkbox" name="servizi" value="conto" id="sel-m2-1" checked><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m2-2"><input type="checkbox" name="servizi" value="libretto" id="sel-m2-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m2-3"><input type="checkbox" name="servizi" value="buoni" id="sel-m2-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m2-4"><input type="checkbox" name="servizi" value="postepay" id="sel-m2-4" checked><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m2-5"><input type="checkbox" name="servizi" value="credito" id="sel-m2-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m2-6"><input type="checkbox" name="servizi" value="prestiti" id="sel-m2-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m2-7"><input type="checkbox" name="servizi" value="mutui" id="sel-m2-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m2-8"><input type="checkbox" name="servizi" value="casa" id="sel-m2-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m2-9"><input type="checkbox" name="servizi" value="salute" id="sel-m2-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m2-10"><input type="checkbox" name="servizi" value="investimenti" id="sel-m2-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m2-11"><input type="checkbox" name="servizi" value="pacchi" id="sel-m2-11" checked><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m2-12"><input type="checkbox" name="servizi" value="raccomandate" id="sel-m2-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m2-13"><input type="checkbox" name="servizi" value="bollettini" id="sel-m2-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m2-14"><input type="checkbox" name="servizi" value="posteid" id="sel-m2-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m2-15"><input type="checkbox" name="servizi" value="mobile" id="sel-m2-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m2-16"><input type="checkbox" name="servizi" value="energia" id="sel-m2-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">errore · esito + nota</p>
+<div class="scelta-multipla has-error" data-scelta-multipla data-scelta-id="sel-m3" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend><span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m3-1"><input type="checkbox" name="servizi" value="conto" id="sel-m3-1"><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m3-2"><input type="checkbox" name="servizi" value="libretto" id="sel-m3-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m3-3"><input type="checkbox" name="servizi" value="buoni" id="sel-m3-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m3-4"><input type="checkbox" name="servizi" value="postepay" id="sel-m3-4"><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m3-5"><input type="checkbox" name="servizi" value="credito" id="sel-m3-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m3-6"><input type="checkbox" name="servizi" value="prestiti" id="sel-m3-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m3-7"><input type="checkbox" name="servizi" value="mutui" id="sel-m3-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m3-8"><input type="checkbox" name="servizi" value="casa" id="sel-m3-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m3-9"><input type="checkbox" name="servizi" value="salute" id="sel-m3-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m3-10"><input type="checkbox" name="servizi" value="investimenti" id="sel-m3-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m3-11"><input type="checkbox" name="servizi" value="pacchi" id="sel-m3-11"><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m3-12"><input type="checkbox" name="servizi" value="raccomandate" id="sel-m3-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m3-13"><input type="checkbox" name="servizi" value="bollettini" id="sel-m3-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m3-14"><input type="checkbox" name="servizi" value="posteid" id="sel-m3-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m3-15"><input type="checkbox" name="servizi" value="mobile" id="sel-m3-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m3-16"><input type="checkbox" name="servizi" value="energia" id="sel-m3-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<span class="help-block">Scegli almeno un servizio</span>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">attenzione · il massimo è raggiunto</p>
+<div class="scelta-multipla has-warning" data-scelta-multipla data-scelta-id="sel-m4" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend><span class="icon"><img src="/assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m4-1"><input type="checkbox" name="servizi" value="conto" id="sel-m4-1" checked><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m4-2"><input type="checkbox" name="servizi" value="libretto" id="sel-m4-2" checked><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m4-3"><input type="checkbox" name="servizi" value="buoni" id="sel-m4-3" checked><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m4-4"><input type="checkbox" name="servizi" value="postepay" id="sel-m4-4" checked><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m4-5"><input type="checkbox" name="servizi" value="credito" id="sel-m4-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m4-6"><input type="checkbox" name="servizi" value="prestiti" id="sel-m4-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m4-7"><input type="checkbox" name="servizi" value="mutui" id="sel-m4-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m4-8"><input type="checkbox" name="servizi" value="casa" id="sel-m4-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m4-9"><input type="checkbox" name="servizi" value="salute" id="sel-m4-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m4-10"><input type="checkbox" name="servizi" value="investimenti" id="sel-m4-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m4-11"><input type="checkbox" name="servizi" value="pacchi" id="sel-m4-11" checked><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m4-12"><input type="checkbox" name="servizi" value="raccomandate" id="sel-m4-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m4-13"><input type="checkbox" name="servizi" value="bollettini" id="sel-m4-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m4-14"><input type="checkbox" name="servizi" value="posteid" id="sel-m4-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m4-15"><input type="checkbox" name="servizi" value="mobile" id="sel-m4-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m4-16"><input type="checkbox" name="servizi" value="energia" id="sel-m4-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<span class="help-block">Ne hai già scelti 5, il massimo: per aggiungerne un altro, togline uno</span>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">disabilitato</p>
+<div class="scelta-multipla" data-scelta-multipla data-scelta-id="sel-m5" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices" disabled>
+<legend>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m5-1"><input type="checkbox" name="servizi" value="conto" id="sel-m5-1" checked><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m5-2"><input type="checkbox" name="servizi" value="libretto" id="sel-m5-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m5-3"><input type="checkbox" name="servizi" value="buoni" id="sel-m5-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m5-4"><input type="checkbox" name="servizi" value="postepay" id="sel-m5-4"><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m5-5"><input type="checkbox" name="servizi" value="credito" id="sel-m5-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m5-6"><input type="checkbox" name="servizi" value="prestiti" id="sel-m5-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m5-7"><input type="checkbox" name="servizi" value="mutui" id="sel-m5-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m5-8"><input type="checkbox" name="servizi" value="casa" id="sel-m5-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m5-9"><input type="checkbox" name="servizi" value="salute" id="sel-m5-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m5-10"><input type="checkbox" name="servizi" value="investimenti" id="sel-m5-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m5-11"><input type="checkbox" name="servizi" value="pacchi" id="sel-m5-11" checked><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m5-12"><input type="checkbox" name="servizi" value="raccomandate" id="sel-m5-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m5-13"><input type="checkbox" name="servizi" value="bollettini" id="sel-m5-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m5-14"><input type="checkbox" name="servizi" value="posteid" id="sel-m5-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m5-15"><input type="checkbox" name="servizi" value="mobile" id="sel-m5-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m5-16"><input type="checkbox" name="servizi" value="energia" id="sel-m5-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<small class="note">Li scegli dopo aver confermato l’indirizzo</small>
+</fieldset>
+</div>
+</div>
+</div>
+<h3 class="selezione-titolo">Codice via SMS: reinvio e scadenza</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">in attesa · dal vivo (il codice scade dopo 5 minuti)</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group">
+<legend class="label-like stable" id="sel-o1-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-o1-legenda" data-otp>
+<label class="sr-only" for="sel-o1-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-o1-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-o1-2" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-o1-3" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-o1-4" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-o1-5" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-o1-6" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+</div>
+<small class="note" id="sel-o1-nota">Ti abbiamo mandato un SMS al numero •••• 4321. Il codice vale 5 minuti</small>
+<div class="otp-reinvio" data-otp-attesa="30" data-otp-scadenza="300">
+<p class="otp-reinvio-domanda" id="sel-o1-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-o1-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">dopo l’attesa · si può chiedere</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group">
+<legend class="label-like stable" id="sel-o2-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-o2-legenda" data-otp>
+<label class="sr-only" for="sel-o2-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-o2-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="4" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-o2-2" placeholder="" maxlength="1" inputmode="numeric" value="8" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-o2-3" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-o2-4" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-o2-5" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-o2-6" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+</div>
+<small class="note" id="sel-o2-nota">Ti abbiamo mandato un SMS al numero •••• 4321</small>
+<div class="otp-reinvio" data-otp-attesa="0">
+<p class="otp-reinvio-domanda" id="sel-o2-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-o2-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">attenzione · codice scaduto</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group has-warning">
+<legend class="label-like stable" id="sel-o3-legenda"><span class="icon"><img src="/assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span>Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-o3-legenda" data-otp>
+<label class="sr-only" for="sel-o3-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-o3-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="4" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-o3-2" placeholder="" maxlength="1" inputmode="numeric" value="8" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-o3-3" placeholder="" maxlength="1" inputmode="numeric" value="2" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-o3-4" placeholder="" maxlength="1" inputmode="numeric" value="9" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-o3-5" placeholder="" maxlength="1" inputmode="numeric" value="1" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-o3-6" placeholder="" maxlength="1" inputmode="numeric" value="3" aria-describedby="sel-o3-esito sel-o3-nota">
+</div>
+<span class="help-block" id="sel-o3-esito">Il codice è scaduto: chiedine uno nuovo</span>
+<small class="note" id="sel-o3-nota">Il codice vale 5 minuti</small>
+<div class="otp-reinvio" data-otp-attesa="0" data-otp-stato="scaduto">
+<p class="otp-reinvio-domanda" id="sel-o3-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-o3-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+</div>
+<h3 class="selezione-titolo">Prova da decidere · il codice in caselle o in un campo unico</h3>
+<p class="selezione-intro">Stesso codice, stesso reinvio. Le caselle sono quelle del modulo; il campo unico è il pattern di GOV.UK. Pro e contro in NOTE.md.</p>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">A · sei caselle (nel modulo oggi)</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group">
+<legend class="label-like stable" id="sel-pa-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-pa-legenda" data-otp>
+<label class="sr-only" for="sel-pa-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-pa-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-pa-2" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-pa-3" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-pa-4" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-pa-5" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-pa-6" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+</div>
+<small class="note" id="sel-pa-nota">Ti abbiamo mandato un SMS al numero •••• 4321</small>
+<div class="otp-reinvio" data-otp-attesa="30">
+<p class="otp-reinvio-domanda" id="sel-pa-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pa-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">B · un campo unico</p>
+<div class="form-group form-group-abs form-group-boxed form-group-otp-unico">
+<label class="control-label" for="sel-pb">Codice ricevuto via SMS</label>
+<input type="text" class="form-control" id="sel-pb" name="codice" placeholder="" value="" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" spellcheck="false" data-otp-unico aria-describedby="sel-pb-nota">
+<small class="note" id="sel-pb-nota">Ti abbiamo mandato un SMS al numero •••• 4321</small>
+<div class="otp-reinvio" data-otp-attesa="30">
+<p class="otp-reinvio-domanda" id="sel-pb-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pb-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">B · errore · esito + nota</p>
+<div class="form-group form-group-abs form-group-boxed form-group-otp-unico has-error">
+<label class="control-label" for="sel-pb2"><span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Codice ricevuto via SMS</label>
+<input type="text" class="form-control" id="sel-pb2" name="codice" placeholder="" value="482910" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" spellcheck="false" data-otp-unico aria-describedby="sel-pb2-esito sel-pb2-nota" aria-invalid="true">
+<span class="help-block" id="sel-pb2-esito">Il codice non è corretto: controlla l’SMS</span>
+<small class="note" id="sel-pb2-nota">Tentativo 2 di 3</small>
+<div class="otp-reinvio" data-otp-attesa="0">
+<p class="otp-reinvio-domanda" id="sel-pb2-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pb2-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">B · attenzione · codice scaduto</p>
+<div class="form-group form-group-abs form-group-boxed form-group-otp-unico has-warning">
+<label class="control-label" for="sel-pb3"><span class="icon"><img src="/assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span>Codice ricevuto via SMS</label>
+<input type="text" class="form-control" id="sel-pb3" name="codice" placeholder="" value="482913" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" spellcheck="false" data-otp-unico aria-describedby="sel-pb3-esito sel-pb3-nota">
+<span class="help-block" id="sel-pb3-esito">Il codice è scaduto: chiedine uno nuovo</span>
+<small class="note" id="sel-pb3-nota">Il codice vale 5 minuti</small>
+<div class="otp-reinvio" data-otp-attesa="0" data-otp-stato="scaduto">
+<p class="otp-reinvio-domanda" id="sel-pb3-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pb3-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,190 @@
+/* ==========================================================================
+   numeri/stile.css — Quantità e scelte brevi (02/10). IN PROVA, DA VALIDARE.
+   Si carica DOPO form-boxed.css e le proposte (focus ring, hover, tema scuro).
+   Solo regole nuove, ognuna sotto il modificatore del suo controllo:
+
+     .form-group-stepper   sul .form-group-boxed   -> stepper numerico «− n +»
+     .cursore-boxed        sul fieldset.form-choices -> cursore con campo collegato
+     .switch-segmentato    sul .container-switch.switch-boxed -> controllo segmentato
+
+   Decisioni e fonti: NOTE.md accanto a questo file.
+   ========================================================================== */
+
+/* --- 1. STEPPER NUMERICO ---------------------------------------------------- */
+/* Il box è quello dei campi (.input-group nel .form-group-boxed): bordo, raggio 16, stati, focus e tema scuro arrivano
+   da form-boxed.css. Qui: valore al centro, − a sinistra e + a destra come comandi a icona sulla riga del valore. */
+.form-group-boxed.form-group-stepper > .input-group > .form-control {
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;                  /* il numero sta fra i due comandi che lo cambiano */
+  font-variant-numeric: tabular-nums;  /* 9 → 10 non fa saltare le cifre */
+}
+/* corto il box, non il testo sotto: esito e nota prendono la colonna (a 200 andavano a capo ogni tre parole) */
+.form-group-boxed.form-group-short.form-group-stepper { max-width: none; }
+.form-group-boxed.form-group-stepper > .input-group { max-width: 12.5rem; }
+/* l'etichetta è sempre alzata (il valore c'è sempre) e non intercetta i tocchi: sopra il − c'è lei, e senza questa
+   riga l'area del − scendeva a 56 × 35 */
+.form-group.form-group-boxed.form-group-stepper label.control-label { pointer-events: none; }
+
+/* il comando: area 56 × 64 (tutta l'altezza del box), icona 24 sulla riga del valore, a 16 dal bordo come il testo */
+.form-group-stepper .stepper-comando {
+  position: relative; z-index: 3;      /* sopra l'input (Bootstrap gli dà z-index 2) */
+  display: flex; flex: 0 0 3.5rem; align-items: flex-end;
+  margin: 0; padding: 0 0 0.5rem 1rem;
+  border: 0; border-radius: 0; background: none;
+  color: #0047bb;                      /* colore d'interazione: 7,4:1 sul fondo del box */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.form-group-stepper .stepper-comando[data-stepper-piu] { justify-content: flex-end; padding: 0 1rem 0.5rem 0; }
+.form-group-stepper .stepper-comando .icon { display: block; width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.form-group.form-group-stepper .stepper-comando .icon svg { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; color: inherit; }
+/* spento al minimo (−) e al massimo (+): aria-disabled, così il bottone resta raggiungibile e il focus non si perde */
+.form-group-stepper .stepper-comando[aria-disabled="true"],
+.form-group-stepper .stepper-comando:disabled { color: #909194; cursor: default; }
+/* focus ring: attorno al disco dell'icona, non al rettangolo dell'area (il bottone è fuori dal Tab, ma il lettore di
+   schermo e il clic lo possono mettere a fuoco) */
+.form-group.form-group-stepper .stepper-comando:focus-visible { outline: 0; box-shadow: none; }
+.form-group.form-group-stepper .stepper-comando:focus-visible:not(.focus-mouse) .icon {
+  outline: 3px solid var(--focus-ring, #0047bb); outline-offset: 0.625rem;
+}
+/* hover: disco di 40 nel colore dell'icona al 10%, come gli altri comandi a icona del modulo; premuto al 16% */
+@media (hover: hover) {
+  .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):hover .icon {
+    background-color: rgba(0, 71, 187, 0.1); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.1);
+  }
+}
+.form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):active .icon {
+  background-color: rgba(0, 71, 187, 0.16); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.16);
+}
+/* disabilitato: il valore prende il grigio del campo disabilitato */
+.form-group-boxed.disabled.form-group-stepper > .input-group > .form-control { color: #909194; -webkit-text-fill-color: #909194; }
+
+/* --- 2. CURSORE CON CAMPO COLLEGATO ------------------------------------------- */
+/* A xs il cursore sopra e il campo sotto; da sm il campo a destra, come il Slider di Carbon. */
+.cursore-boxed .cursore-riga { display: flex; flex-direction: column; gap: 0.5rem; }
+@media (min-width: 768px) {
+  .cursore-boxed .cursore-riga { flex-direction: row; align-items: flex-start; gap: 1.5rem; }
+  .cursore-boxed .cursore-pista { flex: 1 1 auto; min-width: 0; padding-top: 0.5625rem; }   /* 9: il centro del cursore (24) cade a 33, il centro del box */
+}
+.cursore-boxed .cursore-campo { flex: none; width: 12.5rem; max-width: 100%; margin: 0; padding-bottom: 0; }   /* 200, il campo corto */
+@media (min-width: 768px) { .cursore-boxed .cursore-campo { flex: 0 0 12.5rem; } }
+.cursore-boxed > .note { display: block; margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-style: normal; letter-spacing: 0; color: #5d5e61; }
+
+/* l'input range nativo, ridisegnato: pista 4, pomello 24, area 48 di altezza (l'input intero è alto 48) */
+.cursore-boxed .cursore-range {
+  --pieno: 0%;                         /* la parte piena della pista, la scrive script.js */
+  display: block; width: 100%; height: 3rem; margin: 0; padding: 0;
+  background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.cursore-boxed .cursore-range:focus { outline: 0; }
+.cursore-boxed .cursore-range:focus-visible { outline: 0; box-shadow: none; }   /* il focus ring sta sul pomello, non sul rettangolo */
+.cursore-boxed .cursore-range::-webkit-slider-runnable-track {
+  height: 0.25rem; border-radius: 0.125rem;
+  background: linear-gradient(to right, #0047bb 0 var(--pieno), #909194 var(--pieno) 100%);   /* #909194: 3,1:1 sul bianco, la pista si vede */
+}
+.cursore-boxed .cursore-range::-moz-range-track { height: 0.25rem; border-radius: 0.125rem; background: #909194; }
+.cursore-boxed .cursore-range::-moz-range-progress { height: 0.25rem; border-radius: 0.125rem; background: #0047bb; }
+.cursore-boxed .cursore-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 1.5rem; height: 1.5rem; margin-top: -0.625rem;   /* (4 − 24) / 2 */
+  border: 0; border-radius: 50%; background: #0047bb;
+}
+.cursore-boxed .cursore-range::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: #0047bb; }
+@media (hover: hover) {
+  .cursore-boxed .cursore-range:hover::-webkit-slider-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.1); }   /* disco di 48 */
+  .cursore-boxed .cursore-range:hover::-moz-range-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.1); }
+}
+.cursore-boxed .cursore-range:active::-webkit-slider-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.16); }
+.cursore-boxed .cursore-range:active::-moz-range-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.16); }
+/* focus ring da tastiera: 3 px blu con 2 di distacco bianco, la forma della proposta di focus ring */
+.cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--focus-ring-alone, #fff), 0 0 0 5px var(--focus-ring, #0047bb);
+}
+.cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-moz-range-thumb {
+  box-shadow: 0 0 0 2px var(--focus-ring-alone, #fff), 0 0 0 5px var(--focus-ring, #0047bb);
+}
+.cursore-boxed .cursore-range:disabled { cursor: default; }
+.cursore-boxed .cursore-range:disabled::-webkit-slider-thumb { background: #909194; }
+.cursore-boxed .cursore-range:disabled::-webkit-slider-runnable-track { background: #c6c6c9; }
+/* minimo e massimo sotto le estremità della pista */
+.cursore-boxed .cursore-limiti {
+  display: flex; justify-content: space-between; margin-top: -0.5rem;
+  font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61;      /* 6,48:1 sul bianco */
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cursore-boxed .cursore-range::-webkit-slider-thumb { transition: box-shadow 0.1s ease-out; }
+  .form-group-stepper .stepper-comando .icon { transition: background-color 0.1s ease-out, box-shadow 0.1s ease-out; }
+}
+
+/* --- 3. CONTROLLO SEGMENTATO ------------------------------------------------- */
+/* Le chip del kit (.switch-boxed: alte 48, raggio 8, testo 16 semibold, scelta piena #0047BB) fuse in UNA barra:
+   segmenti larghi uguali, bordi in comune, raggio solo agli estremi. */
+.container-switch.switch-boxed.switch-segmentato ul { flex-wrap: nowrap; gap: 0; }
+.container-switch.switch-boxed.switch-segmentato ul li { flex: 1 1 0; min-width: 0; }
+.container-switch.switch-boxed.switch-segmentato ul li + li { margin-left: -1px !important; }   /* un filo solo fra due segmenti */
+.container-switch.switch-boxed.switch-segmentato ul li label.switch { flex: 1 1 auto; min-width: 0; }
+.container-switch.switch-boxed.switch-segmentato .switch input + span.lever,
+.container-switch.switch-boxed.switch-segmentato .switch input + span.lever:hover {
+  flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center;
+  overflow: hidden; text-overflow: ellipsis;
+  border-radius: 0;
+}
+.container-switch.switch-boxed.switch-segmentato li:first-child .switch input + span.lever,
+.container-switch.switch-boxed.switch-segmentato li:first-child .switch input + span.lever:hover { border-radius: 0.5rem 0 0 0.5rem; }
+.container-switch.switch-boxed.switch-segmentato li:last-child .switch input + span.lever,
+.container-switch.switch-boxed.switch-segmentato li:last-child .switch input + span.lever:hover { border-radius: 0 0.5rem 0.5rem 0; }
+.container-switch.switch-boxed.switch-segmentato .switch input:checked + span.lever { z-index: 1; }
+.container-switch.switch-boxed.switch-segmentato .switch input:focus-visible + span.lever { z-index: 2; }   /* il focus ring sopra i vicini */
+@media (hover: hover) {
+  /* scelto: come il bottone primario (#1456C0, bianco 6,73:1); il kit lo schiariva a #4270E4 */
+  .form-ui-boxed .container-switch.switch-segmentato label.switch:hover > input:checked + .lever { background-color: #1456c0; border-color: #1456c0; color: #fff; }
+}
+/* i campi che il segmentato mostra o nasconde */
+.form-ui-boxed [data-segmentato-pannello][hidden] { display: none; }
+
+/* ==========================================================================
+   TEMA SCURO (palette dell'app, v. tema-scuro-proposta.css)
+   ========================================================================== */
+@scope (.tema-scuro) to (.tema-chiaro) {
+  /* stepper: comandi gialli come l'interazione dell'app, disco giallo al 10% */
+  .form-group-stepper .stepper-comando { color: #eedc00; }                                   /* 8,98:1 sul box */
+  /* tema-scuro-proposta.css fa bianche le icone nel box (:scope .form-group-boxed .icon svg): qui sono comandi, gialli */
+  .form-group.form-group-stepper .stepper-comando .icon svg { fill: currentColor; color: inherit; }
+  .form-group-stepper .stepper-comando[aria-disabled="true"],
+  .form-group-stepper .stepper-comando:disabled { color: #6f7175; }                           /* spento: non è un controllo */
+  @media (hover: hover) {
+    .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):hover .icon {
+      background-color: rgba(238, 220, 0, 0.1); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.1);
+    }
+  }
+  .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):active .icon {
+    background-color: rgba(238, 220, 0, 0.16); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.16);
+  }
+  .form-group-boxed.disabled.form-group-stepper > .input-group > .form-control { color: #989b9f; -webkit-text-fill-color: #989b9f; }
+
+  /* cursore: pista #989B9F (5,43:1 sulla superficie), parte piena e pomello gialli */
+  .cursore-boxed .cursore-range::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, #eedc00 0 var(--pieno), #989b9f var(--pieno) 100%);
+  }
+  .cursore-boxed .cursore-range::-moz-range-track { background: #989b9f; }
+  .cursore-boxed .cursore-range::-moz-range-progress { background: #eedc00; }
+  .cursore-boxed .cursore-range::-webkit-slider-thumb { background: #eedc00; }
+  .cursore-boxed .cursore-range::-moz-range-thumb { background: #eedc00; }
+  @media (hover: hover) {
+    .cursore-boxed .cursore-range:hover::-webkit-slider-thumb { box-shadow: 0 0 0 0.75rem rgba(238, 220, 0, 0.12); }
+    .cursore-boxed .cursore-range:hover::-moz-range-thumb { box-shadow: 0 0 0 0.75rem rgba(238, 220, 0, 0.12); }
+  }
+  .cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-webkit-slider-thumb { box-shadow: 0 0 0 2px #252628, 0 0 0 5px #eedc00; }
+  .cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-moz-range-thumb { box-shadow: 0 0 0 2px #252628, 0 0 0 5px #eedc00; }
+  .cursore-boxed .cursore-limiti,
+  .cursore-boxed > .note { color: #989b9f; }
+
+  /* segmentato: i colori sono quelli delle chip scure (tema-scuro-proposta.css); qui solo l'hover dello scelto */
+  @media (hover: hover) {
+    .container-switch.switch-segmentato label.switch:hover > input:checked + .lever { background-color: #dac900; border-color: #dac900; color: #1a1c1e; }
+  }
+}

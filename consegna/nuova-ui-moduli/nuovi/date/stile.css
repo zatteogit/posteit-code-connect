@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Date: periodo e scadenza — regole nuove (02/10). IN PROVA.
+   Si carica DOPO form-boxed.css e tema-scuro-proposta.css. Riusa il calendario del
+   modulo (.calendario, .calendario-giorno, .is-chiusa, .is-oggi): qui solo ciò che
+   l'intervallo aggiunge — la riga di stato, la fascia dei giorni, inizio e fine.
+   ========================================================================== */
+
+/* --- 1. intervallo: un calendario sotto la riga dei due box -------------------------- */
+.form-intervallo .form-boxed-row.intervallo-riga { position: relative; }
+.form-intervallo .calendario.calendario-intervallo { top: calc(4.125rem + 0.25rem); }   /* 66 di box + 4, come il calendario del modulo */
+/* che cosa fare adesso: «Scegli il giorno di inizio», «Inizio 3 ottobre, scegli la fine» (è anche l'annuncio) */
+.calendario-intervallo .intervallo-stato {
+  margin: 0 0 0.5rem; min-height: 1.25rem; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61;
+}
+/* la fascia: i giorni in mezzo su #F2F8FF, inizio e fine pieni #0047BB (la regola del modulo su aria-selected) con
+   mezza fascia verso l'interno, così il periodo si legge come un pezzo solo */
+.calendario-intervallo td.is-banda { background: #f2f8ff; }
+.calendario-intervallo td.is-banda-inizio { background: linear-gradient(to right, transparent 50%, #f2f8ff 50%); }
+.calendario-intervallo td.is-banda-fine { background: linear-gradient(to left, transparent 50%, #f2f8ff 50%); }
+.calendario-intervallo .calendario-giorno.is-inizio,
+.calendario-intervallo .calendario-giorno.is-fine { font-weight: 600; }
+/* anteprima dopo il primo tocco: la fascia segue il puntatore o il focus, la fine possibile ha solo il contorno */
+.calendario-intervallo .calendario-giorno.is-anteprima-fine { box-shadow: inset 0 0 0 2px #0047bb; }
+/* un giorno barrato dentro il periodo resta barrato: la fascia passa sotto */
+.calendario-intervallo td.is-banda .calendario-giorno.is-chiusa { background: none; }
+@media (hover: hover) {
+  /* hover dei giorni come le voci di lista (#F5F5F7); dentro la fascia il grigio sparirebbe: lì il contorno */
+  .calendario-intervallo .calendario-giorno:not(.is-chiusa, .is-inizio, .is-fine):hover { background: #f5f5f7; }
+  .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { background: none; box-shadow: inset 0 0 0 2px #0047bb; }
+}
+
+/* --- messaggi sotto la riga dei box (intervallo e scadenza) --------------------------- */
+/* stessa posizione della nota del gruppo; rosso come gli altri errori, la legenda resta nera (come «Altro periodo») */
+.form-fieldset-boxed > .help-block.date-errore { color: #ba1b1b; margin-bottom: 0; }
+.form-fieldset-boxed > .help-block.date-errore + .help-block.date-errore { margin-top: 0.25rem; }
+.form-fieldset-boxed > .date-errore + .note { margin-top: 0.25rem; }
+/* un messaggio rimesso dopo che il validatore del modulo l'aveva tolto non rifà la dissolvenza */
+.form-fieldset-boxed > .help-block.date-errore.date-errore-fermo { animation: none; }
+
+/* --- 2. mese e anno: i box della data di nascita (.form-group-w-2) -------------------- */
+.form-scadenza .form-control { font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   Tema scuro (proposta, palette dell'app)
+   ========================================================================== */
+@scope (.tema-scuro) to (.tema-chiaro) {
+  :scope .calendario-intervallo .intervallo-stato { color: #c6c6c9; }   /* come la legenda del calendario: 7,6:1 sul box */
+  /* fascia: la voce attiva dell'app (#3D3F42); inizio e fine gialli col testo scuro (regola del modulo) */
+  :scope .calendario-intervallo td.is-banda { background: #3d3f42; }
+  :scope .calendario-intervallo td.is-banda-inizio { background: linear-gradient(to right, transparent 50%, #3d3f42 50%); }
+  :scope .calendario-intervallo td.is-banda-fine { background: linear-gradient(to left, transparent 50%, #3d3f42 50%); }
+  :scope .calendario-intervallo .calendario-giorno.is-anteprima-fine { box-shadow: inset 0 0 0 2px #eedc00; }
+  @media (hover: hover) {
+    :scope .calendario-intervallo .calendario-giorno:not(.is-chiusa, .is-inizio, .is-fine):hover { background: #3d3f42; }
+    :scope .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { background: none; box-shadow: inset 0 0 0 2px #eedc00; }
+  }
+  :scope .form-fieldset-boxed > .help-block.date-errore { color: #f2a6a6; }
+}

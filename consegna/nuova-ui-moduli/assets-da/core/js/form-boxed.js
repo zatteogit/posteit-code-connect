@@ -295,7 +295,12 @@
       if (i >= 0) { c.setAttribute('aria-activedescendant', opz[i].id); opz[i].scrollIntoView({ block: 'nearest' }); }
       else c.removeAttribute('aria-activedescendant');
     }
-    function scegli(i) { if (i < 0 || !trovate[i]) return; c.value = typeof trovate[i] === 'string' ? trovate[i] : trovate[i].testo; chiudi(); c.dispatchEvent(new Event('change', { bubbles: true })); mostraCancella(); }
+    // alla scelta, oltre al change, un evento con la voce scelta: chi compone (indirizzo, ricerca) non deve rileggere l'elenco
+    function scegli(i) {
+      if (i < 0 || !trovate[i]) return; var v = trovate[i];
+      c.value = typeof v === 'string' ? v : v.testo; chiudi(); c.dispatchEvent(new Event('change', { bubbles: true })); mostraCancella();
+      c.dispatchEvent(new CustomEvent('autocomplete:scelta', { bubbles: true, detail: { voce: v, indice: i } }));
+    }
     function filtra(elencoIntero) {
       var q = normalizza(c.value.trim());
       lista.innerHTML = ''; attiva = -1;

@@ -1,0 +1,195 @@
+<!-- ===================== Quantità e scelte brevi =====================
+     Tre controlli nuovi (numeri/NOTE.md): stepper numerico, cursore con campo collegato, controllo segmentato.
+     Stile: numeri/stile.css. Comportamento: numeri/script.js (si accende da data-stepper, data-cursore, data-segmentato).
+     Senza lo script i campi restano compilabili e i radio si scelgono; mancano i tasti − e +, la sincronia del
+     cursore e lo scambio dei campi sotto il segmentato (si vedono entrambi i campi, e si compila quello che serve). -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Quantità e scelte brevi</h2>
+            </div>
+        </div>
+
+        <!-- Stepper numerico: campo di testo con tastiera numerica (W3C APG, «Quantity Spin Button»): role=spinbutton,
+             frecce su/giù, PagSu/PagGiù, Home/Fine. I bottoni − e + stanno fuori dalla sequenza del Tab (le frecce fanno
+             la stessa cosa) e annunciano il valore nell'output. Al minimo il − si spegne, al massimo il +. -->
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper" data-stepper>
+                    <label class="control-label stable" for="quantita-buste">Quantità di buste</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="quantita-buste">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="quantita-buste" name="quantita-buste" value="0"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"
+                            data-errore-max="Al massimo 10 pezzi" data-errore-min="Almeno 0 pezzi"
+                            data-errore-formato="Scrivi un numero da 0 a 10" aria-describedby="quantita-buste-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="quantita-buste">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <small class="note" id="quantita-buste-nota">Buste preaffrancate A4, da 0 a 10</small>
+                    <output class="sr-only" data-stepper-annuncio></output>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Errore: il valore scritto supera il massimo. L'esito dice che cosa fare, la nota resta. -->
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper has-error" data-stepper>
+                    <label class="control-label stable" for="quantita-cartoline">
+                        <span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>
+                        Quantità di cartoline</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="quantita-cartoline">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="quantita-cartoline" name="quantita-cartoline" value="12"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="1" aria-valuemax="10" aria-valuetext="12" aria-invalid="true"
+                            data-errore-max="Al massimo 10 pezzi" data-errore-min="Almeno 1 pezzo"
+                            data-errore-formato="Al massimo 10 pezzi"
+                            aria-describedby="quantita-cartoline-errore quantita-cartoline-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="quantita-cartoline" aria-disabled="true">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <span class="help-block" id="quantita-cartoline-errore">Al massimo 10 pezzi</span>
+                    <small class="note" id="quantita-cartoline-nota">Cartoline del Giubileo, da 1 a 10 per ordine</small>
+                    <output class="sr-only" data-stepper-annuncio></output>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Valido: la conferma verde sopra, la nota grigia resta -->
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper has-success" data-stepper>
+                    <label class="control-label stable" for="pacchi-ritiro">
+                        <span class="icon"><img src="/assets-da/app/generic/img/input-state-success.svg" alt="Valido:"></span>
+                        Pacchi da ritirare</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="pacchi-ritiro">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="pacchi-ritiro" name="pacchi-ritiro" value="2"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="1" aria-valuemax="5" aria-valuenow="2"
+                            data-errore-max="Al massimo 5 pacchi" data-errore-min="Almeno 1 pacco"
+                            data-errore-formato="Scrivi un numero da 1 a 5"
+                            aria-describedby="pacchi-ritiro-esito pacchi-ritiro-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="pacchi-ritiro">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <span class="help-block help-block-success" id="pacchi-ritiro-esito">Pronti all’ufficio di Rieti Centro</span>
+                    <small class="note" id="pacchi-ritiro-nota">Da 1 a 5 con una sola delega</small>
+                    <output class="sr-only" data-stepper-annuncio></output>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Disabilitato: fondo pieno, niente bordo, − e + spenti. La nota dice perché. -->
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper disabled" data-stepper>
+                    <label class="control-label stable" for="copie-ricevuta">Copie della ricevuta</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="copie-ricevuta" disabled>
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="copie-ricevuta" name="copie-ricevuta" value="1"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" disabled
+                            aria-describedby="copie-ricevuta-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="copie-ricevuta" disabled>
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <small class="note" id="copie-ricevuta-nota">Con il pagamento in carta la copia è una sola</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cursore con campo collegato: il cursore per la stima veloce, il campo per il valore preciso. Si muovono
+             insieme. Il cursore è l'input range nativo (W3C APG Slider: frecce, PagSu/PagGiù, Home/Fine); il campo è un
+             campo boxed con il suffisso € fisso. -->
+        <div class="row">
+            <div class="col-sm-12 col-md-8">
+                <fieldset class="form-choices cursore-boxed" data-cursore aria-describedby="rata-nota">
+                    <legend id="rata-legenda">Importo della rata</legend>
+                    <div class="cursore-riga">
+                        <div class="cursore-pista">
+                            <input type="range" class="cursore-range" id="rata-cursore" min="50" max="500" step="10" value="150"
+                                aria-labelledby="rata-legenda" aria-valuetext="150 euro" data-passo-grande="50">
+                            <div class="cursore-limiti" aria-hidden="true">
+                                <span>50 €</span>
+                                <span>500 €</span>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-numeric cursore-campo">
+                            <label class="control-label stable" for="rata-importo">Importo</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="rata-importo" name="rata-importo" value="150"
+                                    inputmode="numeric" autocomplete="off" spellcheck="false"
+                                    data-errore-formato="Scrivi un importo da 50 a 500 €">
+                                <div class="input-group-addon">€</div>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="rata-nota">Da 50 a 500 € al mese, a passi di 10 €</small>
+                </fieldset>
+            </div>
+        </div>
+
+        <!-- Controllo segmentato: due o tre scelte brevi su una barra sola. È un gruppo di radio (W3C APG Radio Group),
+             non una tablist: la scelta è un DATO che si invia («tipo di cliente») e cambia quali campi compilare, non la
+             vista della pagina. Stesso markup delle chip del kit (.container-switch › label.switch › radio + .lever). -->
+        <div class="row">
+            <div class="col-sm-6">
+                <fieldset class="form-choices" data-segmentato>
+                    <legend>Intestatario della spedizione</legend>
+                    <div class="container-switch switch-boxed switch-segmentato">
+                        <ul class="list-inline-basic mt-0">
+                            <li>
+                                <label class="relative switch" for="cliente-privato">
+                                    <input type="radio" name="tipo-cliente" id="cliente-privato" value="privato" checked data-mostra="campo-cf">
+                                    <span class="lever">Privato</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="cliente-azienda">
+                                    <input type="radio" name="tipo-cliente" id="cliente-azienda" value="azienda" data-mostra="campo-piva">
+                                    <span class="lever">Azienda</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed" id="campo-cf" data-segmentato-pannello>
+                    <label class="control-label" for="intestatario-cf">Codice fiscale</label>
+                    <input type="text" class="form-control" id="intestatario-cf" name="intestatario-cf" placeholder=""
+                        maxlength="16" autocomplete="off" spellcheck="false" autocapitalize="characters" data-maiuscolo
+                        data-lunghezza="16" data-errore-lunghezza="Il codice fiscale deve avere 16 caratteri"
+                        aria-describedby="intestatario-cf-nota">
+                    <small class="note" id="intestatario-cf-nota">16 caratteri, lo trovi sulla tessera sanitaria</small>
+                </div>
+                <div class="form-group form-group-abs form-group-boxed" id="campo-piva" data-segmentato-pannello>
+                    <label class="control-label" for="intestatario-piva">Partita IVA</label>
+                    <input type="text" class="form-control" id="intestatario-piva" name="intestatario-piva" placeholder=""
+                        maxlength="11" inputmode="numeric" autocomplete="off" spellcheck="false"
+                        data-lunghezza="11" data-errore-lunghezza="La partita IVA deve avere 11 cifre"
+                        aria-describedby="intestatario-piva-nota">
+                    <small class="note" id="intestatario-piva-nota">11 cifre, senza il prefisso IT</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

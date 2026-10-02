@@ -1,0 +1,127 @@
+/* ==========================================================================
+   selezione — «Più scelte e codice» (nuova UI dei moduli, Poste.it). IN PROVA.
+   Solo le regole nuove; si carica DOPO form-boxed.css (e dopo le proposte di focus ring, hover e tema scuro).
+   Riusa: il box dei campi (.form-group-boxed), l'elenco dell'autocomplete (.autocomplete-elenco), la chip scelta con
+   la × (.risposta-chiusa / .risposta-annulla), le caselle OTP (.form-otp-boxed), l'anello d'attesa (.attesa-anello).
+   ========================================================================== */
+
+/* --- la sezione (titoli delle prove, come «Stati dei campi») --------------------------------------------------- */
+.selezione-sezione .selezione-intro { margin: 0 0 1rem; color: #5d5e61; }
+.selezione-sezione .selezione-titolo { margin: 2rem 0 1rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.selezione-sezione .selezione-titolo + .selezione-intro { margin-top: -0.5rem; }
+.selezione-sezione .prova-titolo { margin: 0 0 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #5d5e61; }
+
+/* ==========================================================================
+   1. SELEZIONE MULTIPLA DA ELENCO
+   ========================================================================== */
+/* il gruppo di chip di partenza resta nel DOM per l'invio, nascosto */
+.scelta-multipla > fieldset[hidden] { display: none; }
+
+/* --- l'elenco: quello dell'autocomplete, con la casella di spunta a sinistra --------------------------------- */
+/* In un elenco a scelta multipla aria-selected vuol dire «scelta», non «voce attiva»: la regola dell'autocomplete
+   (fondo azzurro + filetto a sinistra su aria-selected) qui passa alla voce attiva, .is-attiva. */
+.autocomplete-elenco.scelta-elenco [role=option] { display: flex; align-items: flex-start; gap: 0.75rem; }
+.autocomplete-elenco.scelta-elenco [role=option][aria-selected=true] { background: none; box-shadow: none; }
+.autocomplete-elenco.scelta-elenco [role=option].is-attiva { background: #f2f8ff; box-shadow: inset 3px 0 0 #0047bb; }
+.autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true] { color: #909194; cursor: not-allowed; }
+/* la casella: quella della checkbox del kit (18, raggio 4, bordo 1 #0047BB; scelta piena con la spunta bianca) */
+.scelta-segno { position: relative; flex: 0 0 1.125rem; width: 1.125rem; height: 1.125rem; margin-top: 0.1875rem;
+  border: 1px solid #0047bb; border-radius: 0.25rem; box-sizing: border-box; }
+[aria-selected=true] > .scelta-segno { background: #0047bb; }
+[aria-selected=true] > .scelta-segno::after {     /* la spunta della checkbox: 6,4 × 11,2, tratto 2, ruotata di 40° */
+  content: ""; position: absolute; left: 0.3125rem; top: 0.0625rem; width: 0.4rem; height: 0.7rem; box-sizing: border-box;
+  border: solid #fff; border-width: 0 2px 2px 0; border-radius: 0 0 1px 0; transform: rotate(40deg); }
+[aria-disabled=true] > .scelta-segno { border-color: #c6c6c9; }
+.scelta-voce-testo { min-width: 0; overflow-wrap: anywhere; }
+@media (hover: hover) {
+  .autocomplete-elenco.scelta-elenco [role=option]:hover:not(.is-attiva) { background: #f5f5f7; }
+  .autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true]:hover { background: none; }
+}
+
+/* --- sotto il box: esito e nota (form-boxed.css), poi il contatore e le chip ---------------------------------- */
+/* 16 dalla nota: le chip sono il valore del campo, non un altro aiuto. Il contatore sta sull'asse del testo (17, come
+   la nota), le chip sull'asse dei box (0, come il campo). */
+.form-group-scelta > .scelta-scelte { margin-top: 1rem; }
+.form-group-scelta > .scelta-scelte[hidden] { display: none; }
+.scelta-conta { margin: 0 0 0.5rem; padding: 0 calc(1rem + 1px); font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #1a1c1e; }
+.scelta-chip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.scelta-chip > li { display: flex; max-width: 100%; margin: 0; }
+/* la chip è la .risposta-chiusa del modulo (48, raggio 8, 16/24 semibold, piena di blu, × da 40 con 48 di tocco);
+   qui va a capo invece di uscire dalla colonna con un nome lungo */
+.scelta-chip .risposta-chiusa { max-width: 100%; }
+.scelta-chip .scelta-chip-testo { min-width: 0; padding: 0.75rem 0; overflow-wrap: anywhere; }
+.scelta-chip .risposta-annulla { flex: 0 0 auto; }
+/* da disabilitato: il valore resta leggibile, senza la × (come il campo disabilitato: fondo pieno, testo grigio) */
+.scelta-chip .risposta-chiusa.is-spenta { padding-right: 1rem; background: #e8e8eb; color: #5d5e61; }
+.form-group-scelta.disabled .scelta-conta { color: #5d5e61; }   /* non è un controllo: il testo resta a 4,5:1 */
+.form-group-scelta.disabled .btn-addon-elenco,
+.form-group-scelta.disabled .btn-addon-elenco .apri-elenco-testo { color: #909194; cursor: default; }
+
+@keyframes selezione-compare { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .scelta-chip > li { animation: selezione-compare .15s ease-out; }
+  .scelta-segno { transition: background-color .1s ease-out, border-color .1s ease-out; }
+}
+
+/* ==========================================================================
+   2. CODICE VIA SMS: REINVIO E SCADENZA
+   ========================================================================== */
+/* Sotto la nota, sull'asse del testo (17). «Non hai ricevuto il codice?» 14/20 grigio come la nota; sotto, l'attesa
+   (14/20, cifre a larghezza fissa: il conto non balla) o il bottone, che si legge come un link. */
+.otp-reinvio { margin-top: 0.75rem; padding: 0 calc(1rem + 1px); }
+.otp-reinvio p { margin: 0; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.otp-reinvio p[hidden], .otp-reinvio-invia[hidden] { display: none; }
+.otp-reinvio-conto { font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1c1e; }
+.otp-reinvio-attesa { margin-top: 0.25rem !important; }
+/* il comando: testo blu sottolineato (link fuori dal box), 16/24 semibold; area di tocco 48 senza spostare il disegno */
+.otp-reinvio-invia { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0 0; padding: 0;
+  border: 0; background: none; color: #0047bb; font: inherit; font-size: 1rem; line-height: 1.5rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; cursor: pointer; }
+.otp-reinvio-invia::after { content: ""; position: absolute; inset: -0.75rem -0.5rem; }   /* 48 di altezza */
+.otp-reinvio-domanda[hidden] + .otp-reinvio-attesa[hidden] + .otp-reinvio-invia { margin-top: 0; }
+.otp-reinvio-invia:focus-visible:not(.focus-mouse) { outline: 3px solid var(--focus-ring, #0047bb); outline-offset: 2px; border-radius: 0.125rem; }
+.otp-reinvio-invia[aria-disabled=true] { color: #5d5e61; text-decoration: none; cursor: progress; }
+@media (hover: hover) { .otp-reinvio-invia:not([aria-disabled=true]):hover { text-decoration-thickness: 3px; } }
+/* il campo unico ha il suo padding-bottom (24) dopo il reinvio: come ogni campo */
+
+/* ==========================================================================
+   3. PROVA: IL CODICE IN UN CAMPO UNICO
+   ========================================================================== */
+/* Un campo boxed largo quanto la fila delle sei caselle (6 × 48 + 5 × 4 = 308), cifre a larghezza fissa e spaziatura
+   larga, così le sei cifre si contano a occhio come nelle caselle e il confronto è alla pari. */
+.form-group-boxed.form-group-otp-unico { max-width: 19.25rem; }
+.form-group-boxed.form-group-otp-unico > .form-control { font-variant-numeric: tabular-nums; letter-spacing: 0.5em; }
+.form-group-boxed.form-group-otp-unico > .otp-reinvio { padding: 0 calc(1rem + 1px); }
+
+/* ==========================================================================
+   TEMA SCURO (proposta, come tema-scuro-proposta.css)
+   ========================================================================== */
+@scope (.tema-scuro) to (.tema-chiaro) {
+  :scope .selezione-sezione .selezione-intro,
+  :scope .selezione-sezione .prova-titolo { color: #989b9f; }
+  :scope .selezione-sezione .selezione-titolo { color: #ffffff; }
+
+  /* elenco: voce attiva #3D3F42 col filetto giallo (come l'autocomplete scuro); le scelte non cambiano il fondo */
+  :scope .autocomplete-elenco.scelta-elenco [role=option][aria-selected=true] { background: none; box-shadow: none; }
+  :scope .autocomplete-elenco.scelta-elenco [role=option].is-attiva { background: #3d3f42; box-shadow: inset 3px 0 0 #eedc00; }
+  :scope .autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true] { color: #989b9f; }
+  :scope .scelta-segno { border-color: #eedc00; }
+  :scope [aria-selected=true] > .scelta-segno { background: #eedc00; }
+  :scope [aria-selected=true] > .scelta-segno::after { border-color: #1a1c1e; }
+  :scope [aria-disabled=true] > .scelta-segno { border-color: #5d5e61; }
+  @media (hover: hover) {
+    :scope .autocomplete-elenco.scelta-elenco [role=option]:hover:not(.is-attiva) { background: #3d3f42; }
+    :scope .autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true]:hover { background: none; }
+  }
+  :scope .scelta-conta { color: #ffffff; }
+  :scope .scelta-chip .risposta-chiusa.is-spenta { background: #3d3f42; color: #c6c6c9; }
+  :scope .form-group-scelta.disabled .scelta-conta,
+  :scope .form-group-scelta.disabled .btn-addon-elenco,
+  :scope .form-group-scelta.disabled .btn-addon-elenco .apri-elenco-testo { color: #989b9f; }   /* 5,43:1 sulla superficie */
+
+  :scope .otp-reinvio p { color: #989b9f; }
+  :scope .otp-reinvio-conto { color: #ffffff; }
+  :scope .otp-reinvio-invia { color: #eedc00; }
+  :scope .otp-reinvio-invia[aria-disabled=true] { color: #989b9f; }
+  :scope .otp-reinvio-invia:focus-visible:not(.focus-mouse) { outline-color: #eedc00; }
+}
