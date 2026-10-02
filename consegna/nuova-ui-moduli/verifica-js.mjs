@@ -130,6 +130,14 @@ try {
       ok('tendina custom: Esc chiude senza scegliere', await pg.evaluate(() => [document.getElementById('estero-prefisso').getAttribute('aria-expanded'), document.querySelector('input[name=estero-prefisso]').value]), ['false', '+41'])
       await pg.click('.form-group:has(#paese-nascita) [data-apri-elenco]')
       ok('misto: la freccia con l’etichetta «Elenco» ha il nome che comincia con la parola visibile (WCAG 2.5.3)', await pg.evaluate(() => { const b = document.querySelector('.btn-addon-elenco'); return [b.textContent.replace(/\s+/g, ' ').trim(), !b.hasAttribute('aria-label')] }), ['Elenco dei paesi', true])
+      await pg.waitForTimeout(250)
+      ok('misto: «Elenco» aperto → freccia su; scelta una voce → elenco chiuso e freccia giù, nera', await pg.evaluate(async () => {
+        const b = document.querySelector('.form-group:has(#paese-nascita) .btn-addon-elenco'), su = b.getAttribute('aria-expanded')
+        document.querySelector('#' + document.getElementById('paese-nascita').getAttribute('aria-controls') + ' [role=option]').dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+        document.querySelector('#' + document.getElementById('paese-nascita').getAttribute('aria-controls') + ' [role=option]').click()
+        await new Promise(r => setTimeout(r, 300))
+        const r = [su, b.getAttribute('aria-expanded'), getComputedStyle(b.querySelector('.icon')).transform, getComputedStyle(b.querySelector('svg')).fill]
+        const v = document.getElementById('paese-nascita'); v.value = ''; b.click(); await new Promise(r => setTimeout(r, 250)); return r }), ['true', 'false', 'none', 'rgb(26, 28, 30)'])   // riapre, per il controllo seguente
       ok('misto con autocomplete: la freccia apre l’elenco intero, il focus resta nel campo', await pg.evaluate(() => { const c = document.getElementById('paese-nascita'); return [c.getAttribute('aria-expanded'), document.getElementById(c.getAttribute('aria-controls')).querySelectorAll('[role=option]').length, document.activeElement.id] }), ['true', 20, 'paese-nascita'])
       await pg.keyboard.press('Escape')
       await pg.locator('#motivo').fill(''); await pg.locator('#motivo').type('Cambio di residenza'); await pg.waitForTimeout(100)
@@ -152,11 +160,17 @@ try {
       ok('password: criteri che si spuntano mentre si scrive (box grigio → verde come nel kit)', await pg.evaluate(() => [...document.querySelectorAll('#password-requisiti li')].map(li => li.classList.contains('is-fatto') && li.querySelector('.box-rack').classList.contains('box-green') && !!li.querySelector('.object-state.state-success'))), [true, true, false, true])
       await pg.locator('#password').type('X')
       ok('password: tutti i criteri, testo nascosto «soddisfatto»', await pg.evaluate(() => [...document.querySelectorAll('#password-requisiti li')].every(li => li.classList.contains('is-fatto') && /^Criterio di sicurezza soddisfatto/.test(li.querySelector('.stato').textContent))), true)
-      for (const k of ['a', 'b', 'c']) {
-        await pg.click('[aria-controls=prova-i-' + k + '-aiuto]')
-        ok('prova «i» ' + k.toUpperCase() + ': apre la spiegazione sotto il campo, aria-expanded', await pg.evaluate(k => { const b = document.querySelector('[aria-controls=prova-i-' + k + '-aiuto]'), t = document.getElementById('prova-i-' + k + '-aiuto'), c = document.getElementById('prova-i-' + k); return [b.getAttribute('aria-expanded'), !t.hidden, t.getBoundingClientRect().top >= c.getBoundingClientRect().bottom, b.getBoundingClientRect().width >= 24] }, k), ['true', true, true, true])
-        await pg.click('[aria-controls=prova-i-' + k + '-aiuto]')
+      for (const k of ['a', 'b']) {   // A e B: il popover del kit, sopra la «i»; Esc lo chiude e torna sulla «i»
+        const i = '#prova-i-' + k + ' ~ * .aiuto-icona, #prova-i-' + k + ' ~ .aiuto-icona'
+        const b = await pg.evaluateHandle(k => document.getElementById('prova-i-' + k).closest('.form-group').querySelector('.aiuto-icona'), k)
+        await b.click(); await pg.waitForTimeout(300)
+        ok('prova «i» ' + k.toUpperCase() + ': popover del kit sopra la «i», aria-expanded', await pg.evaluate(b => { const p = document.querySelector('.popover.in'); return [b.getAttribute('aria-expanded'), !!p && p.classList.contains('top'), !!p && p.getBoundingClientRect().bottom <= b.getBoundingClientRect().top + 1, !!p && /10 cifre/.test(p.textContent)] }, b), ['true', true, true, true])
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(300)
+        ok('prova «i» ' + k.toUpperCase() + ': Esc chiude il popover e il focus torna sulla «i»', await pg.evaluate(b => [b.getAttribute('aria-expanded'), !document.querySelector('.popover.in'), document.activeElement === b], b), ['false', true, true])
       }
+      await pg.click('[aria-controls=prova-i-c-aiuto]')
+      ok('prova «i» C: apre la spiegazione sotto il campo, aria-expanded', await pg.evaluate(() => { const b = document.querySelector('[aria-controls=prova-i-c-aiuto]'), t = document.getElementById('prova-i-c-aiuto'), c = document.getElementById('prova-i-c'); return [b.getAttribute('aria-expanded'), !t.hidden, t.getBoundingClientRect().top >= c.getBoundingClientRect().bottom] }), ['true', true, true])
+      await pg.click('[aria-controls=prova-i-c-aiuto]')
       // tendina ricca con autocomplete (sezione stati): filtra sul nome e sulle cifre dell'IBAN, mostra titolo + dettaglio
       await pg.fill('#st-r1', ''); await pg.click('#st-r1'); await pg.keyboard.type('click')
       ok('ricca: scrivendo il nome trova la voce con titolo e dettaglio', await pg.evaluate(() => { const l = document.getElementById(document.getElementById('st-r1').getAttribute('aria-controls')); const o = l.querySelector('[role=option]'); return [l.querySelectorAll('[role=option]').length, o.querySelector('.tendina-titolo').textContent, !!o.querySelector('.tendina-dettaglio')] }), [1, 'Conto BancoPosta Click', true])
@@ -188,6 +202,8 @@ try {
       ok('interruttore: errore → torna indietro col messaggio', await pg.evaluate(() => { const i = document.getElementById('notifiche-email'); return [i.checked, i.getAttribute('aria-invalid'), i.closest('.toggles').querySelector('.toggles-errore')?.textContent] }), [false, 'true', 'Non siamo riusciti a salvare: riprova'])
       await pg.click('label[for=notifiche-email]'); await pg.waitForTimeout(1000)
       ok('interruttore: riprova → salvato', await pg.evaluate(() => { const i = document.getElementById('notifiche-email'); return [i.checked, !i.closest('.toggles').querySelector('.toggles-errore'), i.closest('label').querySelector('.toggles-description').textContent] }), [true, true, 'Salvato'])
+      await pg.click('label[for=notifiche-sms]'); await pg.waitForTimeout(1000)
+      ok('interruttore: esito neutro → salvato con un’informazione che resta, in testo scuro', await pg.evaluate(() => { const i = document.getElementById('notifiche-sms'), d = i.closest('label').querySelector('.toggles-description'); return [i.checked, d.textContent, getComputedStyle(d).color] }), [true, 'Salvato: gli SMS partono entro 24 ore', 'rgb(26, 28, 30)'])
       await pg.setInputFiles('#documento', { name: 'carta.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') })
       ok('file: il cestino compare con un file', await pg.evaluate(() => getComputedStyle(document.querySelector('.input-upload-togli')).display !== 'none'), true)
       await pg.click('[data-togli-file]')

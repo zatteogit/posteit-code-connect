@@ -301,6 +301,12 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 142 | 02/10 | Domande con le opzioni dove serve | ✓ | regola |
 | 144 | 02/10 | Alla fine verifica di allineamento fra quanto fatto e scritto, Figma e kit | ○ | F |
 | 143 | 02/10 | Risposte: interruttore ottimista, «Cerco…», skeleton, «Elenco» anche sul Motivo, **cestino** (non la ×) per togliere il file | ✓ HTML · ○ Figma | D |
+| 145 | 02/10 | Aggiorna anche i contenuti del confronto | ◐ tavola di confronto: M6·M7, M9, M10, M11, M14, M20 aggiornate, M24–M29 nuove, sintesi; in corso pulizia termini tecnici e colonna «piano» · ○ confronto nelle sezioni dell'artefatto | D, P2 |
+| 146 | 02/10 | Spunta dell'interruttore minuscola e decentrata | ✓ HTML (4 × 7,5, inchiostro centrato a 0,2 px) · ○ Figma (pomello) | D |
+| 147 | 02/10 | Clic sulla «i» → tip come da kit | ✓ HTML: prove A e B col popover del kit (sopra la «i»), Esc e clic fuori lo chiudono; C resta sotto il campo · ◐ Figma (M9, C12) | D |
+| 148 | 02/10 | Freccia di «Elenco»: giù da chiusa, nera | ✓ HTML (la freccia segue l'elenco anche dopo la scelta) · ◐ Figma | D |
+| 149 | 02/10 | Colore del messaggio d'attenzione: accessibilità | ✓ verificato: testo #A85700 5,13:1 sul fondo pagina (AA); bordo e icona #DF7400 del kit 3,11:1 (sopra il 3:1 degli elementi grafici, di poco) | — |
+| 150 | 02/10 | Esiti dell'interruttore che salva: positivo, negativo e neutro | ✓ HTML («Notifiche via SMS»: neutro, testo scuro che resta) · ◐ Figma (C18, M26) | D |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.

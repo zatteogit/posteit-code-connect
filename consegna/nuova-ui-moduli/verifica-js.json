@@ -261,6 +261,15 @@
   ],
   "ok": true
  },
+ "misto: «Elenco» aperto → freccia su; scelta una voce → elenco chiuso e freccia giù, nera": {
+  "v": [
+   "true",
+   "false",
+   "none",
+   "rgb(26, 28, 30)"
+  ],
+  "ok": true
+ },
  "misto con autocomplete: la freccia apre l’elenco intero, il focus resta nel campo": {
   "v": [
    "true",
@@ -339,7 +348,7 @@
   "v": true,
   "ok": true
  },
- "prova «i» A: apre la spiegazione sotto il campo, aria-expanded": {
+ "prova «i» A: popover del kit sopra la «i», aria-expanded": {
   "v": [
    "true",
    true,
@@ -348,10 +357,26 @@
   ],
   "ok": true
  },
- "prova «i» B: apre la spiegazione sotto il campo, aria-expanded": {
+ "prova «i» A: Esc chiude il popover e il focus torna sulla «i»": {
+  "v": [
+   "false",
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "prova «i» B: popover del kit sopra la «i», aria-expanded": {
   "v": [
    "true",
    true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "prova «i» B: Esc chiude il popover e il focus torna sulla «i»": {
+  "v": [
+   "false",
    true,
    true
   ],
@@ -360,7 +385,6 @@
  "prova «i» C: apre la spiegazione sotto il campo, aria-expanded": {
   "v": [
    "true",
-   true,
    true,
    true
   ],
@@ -464,6 +488,14 @@
    true,
    true,
    "Salvato"
+  ],
+  "ok": true
+ },
+ "interruttore: esito neutro → salvato con un’informazione che resta, in testo scuro": {
+  "v": [
+   true,
+   "Salvato: gli SMS partono entro 24 ore",
+   "rgb(26, 28, 30)"
   ],
   "ok": true
  },

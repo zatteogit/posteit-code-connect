@@ -1266,7 +1266,8 @@ header, .content { overflow-x: clip; }
                 </fieldset>
                 <!-- Interruttore: solo per ciò che vale subito, non per ciò che si conferma con «Conferma». Salva da solo (modello ottimista:
                      scatta subito, l’anello nel pomello dice che sta salvando; se il server dice no torna indietro col messaggio).
-                     «Notifiche via email» simula un errore al primo tentativo. -->
+                     Tre esiti: «Notifiche sull’app» positivo (Salvato), «Notifiche via email» negativo al primo tentativo,
+                     «Notifiche via SMS» neutro (salvato, con un’informazione che resta). -->
                 <fieldset class="form-choices">
                     <legend>Notifiche</legend>
                     <div class="container-toggles toggles-boxed">
@@ -1283,6 +1284,12 @@ header, .content { overflow-x: clip; }
                                 <span class="lever"></span> Notifiche via email
                             </label>
                         </div>
+                        <div class="toggles">
+                            <label for="notifiche-sms">
+                                <input type="checkbox" id="notifiche-sms" data-salva-subito data-salva-prova="neutro" data-salva-messaggio="Salvato: gli SMS partono entro 24 ore">
+                                <span class="lever"></span> Notifiche via SMS
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
             </div>
@@ -1293,7 +1300,8 @@ header, .content { overflow-x: clip; }
 <!-- ===================== 7. Prove da decidere: la «i» dentro o fuori dal box ===================== -->
 <!-- Tre prove sullo stesso campo, per la decisione del gruppo di design (non vanno nel modulo vero):
      A «i» cliccabile in coda nel box · B «i» cliccabile fuori dal box, sulla riga del box · C link d'aiuto sotto la nota.
-     In tutte la spiegazione si apre SOTTO il campo, nel flusso (W3C APG Disclosure), mai sopra quello che si scrive. -->
+     A e B aprono al clic il popover del kit (Bootstrap, data-toggle="popover", sopra la «i», come in ui-elements-form);
+     C apre la spiegazione SOTTO il campo, nel flusso (W3C APG Disclosure). -->
 <div class="main-pills main-pills-xs-basic separator prove-da-decidere">
     <div class="main-pills-wrap">
         <div class="row">
@@ -1309,12 +1317,11 @@ header, .content { overflow-x: clip; }
                     <div class="input-group">
                         <input type="text" class="form-control" id="prova-i-a" placeholder="" inputmode="numeric" autocomplete="off" aria-describedby="prova-i-a-nota">
                         <div class="input-group-addon">
-                            <button type="button" class="aiuto-icona" aria-label="Aiuto: dove trovo il codice cliente" aria-expanded="false" aria-controls="prova-i-a-aiuto">
+                            <button type="button" class="aiuto-icona" aria-label="Aiuto: dove trovo il codice cliente" aria-expanded="false" data-container="body" data-toggle="popover" data-placement="top" data-content="È il numero di 10 cifre in alto a destra nella lettera di benvenuto, sotto il tuo nome.">
                             <svg focusable="false" aria-hidden="true"><use xlink:href="assets-da/core/img/iconset/sprite.svg#005a-info-m" href="assets-da/core/img/iconset/sprite.svg#005a-info-m"></use></svg></button>
                         </div>
                     </div>
                     <small class="note" id="prova-i-a-nota">Lo trovi sulla lettera di benvenuto</small>
-                    <div class="aiuto-testo" id="prova-i-a-aiuto" hidden>È il numero di 10 cifre in alto a destra nella lettera di benvenuto, sotto il tuo nome.</div>
                 </div>
             </div>
             <div class="col-sm-6 col-lg-4">
@@ -1324,10 +1331,9 @@ header, .content { overflow-x: clip; }
                     <div class="input-group">
                         <input type="text" class="form-control" id="prova-i-b" placeholder="" inputmode="numeric" autocomplete="off" aria-describedby="prova-i-b-nota">
                     </div>
-                    <button type="button" class="aiuto-icona" aria-label="Aiuto: dove trovo il codice cliente" aria-expanded="false" aria-controls="prova-i-b-aiuto">
+                    <button type="button" class="aiuto-icona" aria-label="Aiuto: dove trovo il codice cliente" aria-expanded="false" data-container="body" data-toggle="popover" data-placement="top" data-content="È il numero di 10 cifre in alto a destra nella lettera di benvenuto, sotto il tuo nome.">
                             <svg focusable="false" aria-hidden="true"><use xlink:href="assets-da/core/img/iconset/sprite.svg#005a-info-m" href="assets-da/core/img/iconset/sprite.svg#005a-info-m"></use></svg></button>
                     <small class="note" id="prova-i-b-nota">Lo trovi sulla lettera di benvenuto</small>
-                    <div class="aiuto-testo" id="prova-i-b-aiuto" hidden>È il numero di 10 cifre in alto a destra nella lettera di benvenuto, sotto il tuo nome.</div>
                 </div>
             </div>
             <div class="col-sm-6 col-lg-4">

@@ -285,8 +285,9 @@
     var stato = document.createElement('span'); stato.className = 'sr-only'; stato.setAttribute('aria-live', 'polite'); lista.insertAdjacentElement('afterend', stato);
     var attiva = -1, trovate = [], max = +(c.dataset.autocompleteMax || 8), timer, timerAttesa, attesa = +(c.dataset.autocompleteAttesa || 0);
 
-    function apri() { lista.hidden = false; c.setAttribute('aria-expanded', 'true'); }
-    function chiudi() { lista.hidden = true; c.setAttribute('aria-expanded', 'false'); c.removeAttribute('aria-activedescendant'); attiva = -1; }
+    // la freccia «Elenco» segue l'elenco in ogni modo in cui si apre o si chiude (scelta, Esc, Tab, clic fuori)
+    function apri() { lista.hidden = false; c.setAttribute('aria-expanded', 'true'); if (freccia) freccia.setAttribute('aria-expanded', 'true'); }
+    function chiudi() { lista.hidden = true; c.setAttribute('aria-expanded', 'false'); c.removeAttribute('aria-activedescendant'); attiva = -1; if (freccia) freccia.setAttribute('aria-expanded', 'false'); }
     function evidenzia(i) {
       var opz = $$('[role=option]', lista);
       opz.forEach(function (o, k) { o.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
@@ -359,7 +360,7 @@
       freccia.setAttribute('aria-controls', lista.id); freccia.setAttribute('aria-expanded', 'false');
       freccia.addEventListener('mousedown', function (e) { e.preventDefault(); });
       freccia.addEventListener('click', function () {
-        if (lista.hidden) { filtra(true); freccia.setAttribute('aria-expanded', 'true'); } else { chiudi(); freccia.setAttribute('aria-expanded', 'false'); }
+        if (lista.hidden) filtra(true); else chiudi();
         fuocoSenzaAnello(c);
       });
     }
@@ -915,7 +916,7 @@
     var base = desc.textContent, err = null, tornaBase;
     inp.addEventListener('click', function (e) { if (g.classList.contains('is-attesa')) e.preventDefault(); });
     inp.addEventListener('change', function () {
-      var nuovo = inp.checked; tentativi++; clearTimeout(tornaBase);
+      var nuovo = inp.checked; tentativi++; clearTimeout(tornaBase); g.classList.remove('is-salvato', 'is-informato');
       if (err) { err.remove(); err = null; inp.removeAttribute('aria-invalid'); }
       g.classList.add('is-attesa'); inp.setAttribute('aria-busy', 'true'); desc.textContent = 'Salvataggio…';
       setTimeout(function () {
@@ -926,7 +927,11 @@
           err.textContent = 'Non siamo riusciti a salvare: riprova'; g.appendChild(err);
           inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', ((inp.getAttribute('aria-describedby') || '') + ' ' + err.id).trim());
           annuncia('Non siamo riusciti a salvare: riprova');
+        } else if (inp.dataset.salvaProva === 'neutro' && nuovo) {
+          // esito neutro: salvato, ma con un'informazione da tenere (tempi, condizioni): il testo resta
+          var m = inp.dataset.salvaMessaggio || 'Salvato'; desc.textContent = m; g.classList.add('is-informato'); annuncia(m);
         } else {
+          g.classList.remove('is-informato');
           desc.textContent = 'Salvato'; g.classList.add('is-salvato'); annuncia('Salvato');
           tornaBase = setTimeout(function () { desc.textContent = base; g.classList.remove('is-salvato'); }, 2500);
         }
@@ -974,7 +979,32 @@
     dal.addEventListener('change', controlla); al.addEventListener('change', controlla);
   }
 
+  /* ------------------------------------------------------------------------
+     «i» d'aiuto: il popover del kit (Bootstrap 3, data-toggle="popover", al clic), inizializzato come nelle pagine
+     ui-elements del kit. In più rispetto al kit: aria-expanded segue il popover (stato e disco della «i»), Esc lo
+     chiude e rimette il focus sulla «i», un clic fuori lo chiude (WCAG 1.4.13: contenuto che si può chiudere).
+     ------------------------------------------------------------------------ */
+  function iniziaPopover() {
+    var $ = window.jQuery; if (!$ || !$.fn.popover) return;
+    var sel = '.form-ui-boxed [data-toggle="popover"]';
+    $(sel).popover()
+      .on('shown.bs.popover', function () { this.setAttribute('aria-expanded', 'true'); })
+      .on('hidden.bs.popover', function () {
+        this.setAttribute('aria-expanded', 'false');
+        var d = $(this).data('bs.popover'); if (d && d.inState) d.inState.click = false;   // Bootstrap 3.3: senza, il clic dopo una chiusura esterna va a vuoto
+      });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      $(sel).filter('[aria-expanded=true]').each(function () { $(this).popover('hide'); this.focus(); });
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.popover') || e.target.closest(sel)) return;
+      $(sel).filter('[aria-expanded=true]').popover('hide');
+    });
+  }
+
   function avvia() {
+    iniziaPopover();
     $$('form[data-valida]').forEach(iniziaValidazione);
     $$('textarea[data-contatore]').forEach(iniziaContatore);
     $$('input[data-autocomplete]').forEach(iniziaAutocomplete);

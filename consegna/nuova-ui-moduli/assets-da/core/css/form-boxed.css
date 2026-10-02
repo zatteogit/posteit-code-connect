@@ -650,8 +650,8 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::before {
   /* la spunta della checkbox (tratto 2, raggio 1, 40°) alla scala del pomello da 14. Il kit dà 50% di raggio al
      ::before (nel kit è il pomello): va riscritto, o le gambette diventano una virgola. */
-  display: block; z-index: 1; background: none; width: 0.21875rem; height: 0.40625rem; margin: 0;
-  left: 16px; top: 4px;
+  display: block; z-index: 1; background: none; width: 0.25rem; height: 0.46875rem; margin: 0;
+  left: 17px; top: 4px;   /* 4 × 7,5: inchiostro 7,4 × 6,9 centrato sul pomello a 0,2 px (spunta.mjs + spunta.py, 8×); la posizione si aggancia al pixel intero */
   border: solid #0047BB; border-width: 0 2px 2px 0; border-radius: 1px; transform: rotate(40deg); box-sizing: border-box;
 }
 /* disabilitato: tutto in grigio, la forma resta */
@@ -1037,7 +1037,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
    segue il testo e si gira quando l'elenco è aperto. L'area resta 48 di altezza. */
 .form-group-boxed .btn.btn-addon.btn-addon-elenco { display: inline-flex; align-items: center; gap: 0.25rem; color: #0047bb;
   font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-.form-group-boxed .btn-addon-elenco .icon svg { fill: #0047bb; }
+.form-group-boxed .btn-addon-elenco .icon svg { fill: #1a1c1e; }   /* nera come la freccia delle tendine: la freccia dice «elenco», il colore d'interazione sta sulla parola */
 .form-group-boxed .btn-addon-elenco[aria-expanded=true] .icon { transform: rotate(180deg); }
 @media (prefers-reduced-motion: no-preference) { .form-group-boxed .btn-addon-elenco .icon { transition: transform .2s ease-out; } }
 @media (hover: hover) { .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover { background: none; box-shadow: none; }
@@ -1158,7 +1158,11 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox]:checked + .lever::before { display: none; }
 @media (prefers-reduced-motion: reduce) { .container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox] + .lever::after { animation-duration: 2.4s; } }
 .container-toggles.toggles-boxed .toggles.is-salvato .toggles-description { color: #006d36; }
-.container-toggles.toggles-boxed .toggles > .toggles-errore { display: block; margin: 0.25rem 0 0 2.25rem; font-size: 0.875rem; line-height: 1.25rem; color: #ba1b1b; }
+/* tre esiti dopo il salvataggio: positivo (verde, «Salvato», torna alla descrizione dopo 2,5 s), negativo (rosso, sotto,
+   l'interruttore torna indietro), neutro (testo scuro, resta: porta un'informazione). Il significato sta nelle parole (WCAG 1.4.1). */
+.container-toggles.toggles-boxed .toggles.is-informato .toggles-description { color: #1a1c1e; }
+.container-toggles.toggles-boxed .toggles .toggles-description:empty { display: none; }   /* niente riga vuota sopra il messaggio d’errore */
+.container-toggles.toggles-boxed .toggles > .toggles-errore { display: block; margin: -0.125rem 0 0 2.25rem;   /* subito sotto il testo, come la descrizione */ font-size: 0.875rem; line-height: 1.25rem; color: #ba1b1b; }
 
 /* skeleton nel box: etichetta vera, il valore è una barra che pulsa; la freccia non c'è finché non si può aprire */
 .form-group-boxed.is-caricamento > .tendina-custom.form-control { position: relative; background-image: none; cursor: progress; }
