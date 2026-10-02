@@ -325,6 +325,8 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 166 | 02/10 | Chip della risposta chiusa in scuro: giallo | ✓ | — |
 | 167 | 02/10 | Icona del caricamento deformata | ✓ 62 × 48 come l'immagine del kit | — |
 | 168 | 02/10 | Hover dei bottoni in scuro (azzurro del chiaro) | ✓ l'hover chiaro ora esclude il tema scuro | — |
+| 169 | 02/10 | Domande e risposte sui controlli mancanti | ✓ stepper costruito sui riferimenti; intervallo con UN calendario a due tocchi; barra di ricerca in box; codice via SMS: caselle + prova del campo unico; indirizzo ricerca + campi; segmentato per 2-3 opzioni; tutto in parallelo | — |
+| 170 | 02/10 | Controlli mancanti, in parallelo | ◐ quattro agenti in `nuovi/` (BRIEF.md): date (intervallo, mese/anno) · ricerca (indirizzo, barra in box, filtri a chip) · numeri (stepper, cursore, segmentato) · selezione (multi-selezione a chip, reinvio del codice, campo unico) → integrazione nel modulo, test, confronto, Figma | P1/P2 |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.
