@@ -209,6 +209,8 @@ header, .content { overflow-x: clip; }
                     <input type="text" class="form-control" id="cognome" placeholder="" autocomplete="family-name" required data-errore-richiesto="Inserisci il cognome">
                 </div>
             </div>
+        </div>
+        <div class="row">
             <div class="col-sm-6">
                 <div class="form-group form-group-abs form-group-boxed has-error">
                     <label class="control-label" for="codice-fiscale">
@@ -269,6 +271,8 @@ header, .content { overflow-x: clip; }
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="row">
             <div class="col-sm-6">
                 <!-- Autocompletamento: si scrive, l'elenco suggerisce (W3C APG Combobox) -->
                 <div class="form-group form-group-abs form-group-boxed">
@@ -287,7 +291,7 @@ header, .content { overflow-x: clip; }
                             </button>
                         </div>
                     </div>
-                    <small class="note" id="comune-nota">Scrivi almeno 2 lettere</small>
+                    <small class="note" id="comune-nota">Scrivi almeno 2 lettere e scegli fra i comuni suggeriti</small>
                     <script type="application/json" id="comuni-lazio">["Accumoli","Amatrice","Antrodoco","Borgorose","Cantalice","Cittaducale","Cittareale","Contigliano","Fara in Sabina","Greccio","Leonessa","Magliano Sabina","Poggio Mirteto","Rieti","Roma","Fiumicino","Guidonia Montecelio","Tivoli","Viterbo","Civitavecchia","Latina","Frosinone","Terni","Cassino","Formia","Anzio","Pomezia","Velletri","Aprilia","Montefiascone"]</script>
                 </div>
             </div>
@@ -360,6 +364,8 @@ header, .content { overflow-x: clip; }
                     </div>
                 </fieldset>
             </div>
+        </div>
+        <div class="row">
             <div class="col-sm-6">
                 <!-- Prefisso fisso: testo nel box, nel grigio dell'etichetta -->
                 <div class="form-group form-group-abs form-group-boxed has-warning">
@@ -501,6 +507,39 @@ header, .content { overflow-x: clip; }
                 </fieldset>
             </div>
         </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <!-- Scelte in box a scelta multipla: checkbox invece del radio. La prima è evidenziata (box-recommended, bordo
+                     giallo del kit: «consigliata»), la seconda no. Lo stato scelto è lo stesso dei radio: bordo blu da 2 e fondo azzurro. -->
+                <fieldset class="form-choices">
+                    <legend id="servizi-legenda">Servizi aggiuntivi (facoltativo)</legend>
+                    <div class="box-rack box-recommended">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="servizi" type="checkbox" id="servizio-sms" checked
+                                        aria-labelledby="servizio-sms-etichetta servizi-legenda" aria-describedby="servizio-sms-nota">
+                                    <label id="servizio-sms-etichetta" class="control-label" for="servizio-sms">Avviso via SMS quando la carta è pronta</label>
+                                    <div class="ms-5 ps-1" id="servizio-sms-nota">Consigliato, gratuito</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="servizi" type="checkbox" id="servizio-assicurazione"
+                                        aria-labelledby="servizio-assicurazione-etichetta servizi-legenda" aria-describedby="servizio-assicurazione-nota">
+                                    <label id="servizio-assicurazione-etichetta" class="control-label" for="servizio-assicurazione">Assicurazione sulla spedizione</label>
+                                    <div class="ms-5 ps-1" id="servizio-assicurazione-nota">2,00 &euro;, rimborso fino a 100 &euro;</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -563,6 +602,39 @@ header, .content { overflow-x: clip; }
             </div>
         </div>
         <div class="row">
+            <div class="col-sm-12">
+                <!-- Ricerca con suggerimenti: lo stesso autocomplete del comune su un campo di ricerca. La lente in testa dice che
+                     è una ricerca e non si clicca; la × in coda svuota; la nota dice che ci sono i suggerimenti. -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="ufficio">Ufficio postale di ritiro</label>
+                    <div class="input-group">
+                        <div class="input-group-addon" aria-hidden="true">
+                            <span class="icon">
+                                <svg focusable="false">
+                                    <use xlink:href="assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                        href="assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                </svg>
+                            </span>
+                        </div>
+                        <input type="search" class="form-control" id="ufficio" placeholder="" enterkeyhint="search"
+                            data-autocomplete="uffici-rieti" aria-describedby="ufficio-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="ufficio-nota">Scrivi via, comune o CAP e scegli fra gli uffici suggeriti</small>
+                    <script type="application/json" id="uffici-rieti">["Rieti Centro, via Garibaldi 1","Rieti 1, piazza Mazzini 4","Rieti 2, viale Maraini 12","Cittaducale, via Roma 3","Contigliano, piazza Garibaldi 2","Cantalice, via della Chiesa 8","Poggio Bustone, piazza Rinaldi 1","Greccio, via Limiti 5","Fara in Sabina, via Garibaldi 9","Poggio Mirteto, piazza Martiri 6","Antrodoco, corso Roma 14","Leonessa, piazza VII Aprile 2"]</script>
+                </div>
+            </div>
+        </div>
+        <div class="row">
             <div class="col-sm-6">
                 <!-- Data con disponibilità: il campo resta scrivibile, il calendario è un aiuto che si apre dal campo -->
                 <div class="form-group form-group-abs form-group-boxed">
@@ -586,6 +658,26 @@ header, .content { overflow-x: clip; }
                     <small class="note" id="appuntamento-nota">gg/mm/aaaa, da lunedì a sabato<span class="sr-only">. Freccia giù apre il calendario</span></small>
                 </div>
             </div>
+            <div class="col-sm-6">
+                <!-- Orario: il selettore di sistema, con l'orologio in testa come icona di tipo (non si clicca: si apre toccando
+                     il campo). Passo di 15 minuti dentro l'orario di apertura. -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label stable" for="ora-appuntamento">Ora dell’appuntamento</label>
+                    <div class="input-group">
+                        <div class="input-group-addon" aria-hidden="true">
+                            <span class="icon">
+                                <svg focusable="false">
+                                    <use xlink:href="assets-da/core/img/iconset/sprite.svg#026a-schedule-m"
+                                        href="assets-da/core/img/iconset/sprite.svg#026a-schedule-m"></use>
+                                </svg>
+                            </span>
+                        </div>
+                        <input type="time" class="form-control" id="ora-appuntamento" value="10:30" min="08:30" max="19:00" step="900"
+                            aria-describedby="ora-appuntamento-nota">
+                    </div>
+                    <small class="note" id="ora-appuntamento-nota">Dalle 8:30 alle 19:00, ogni 15 minuti</small>
+                </div>
+            </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
@@ -594,6 +686,155 @@ header, .content { overflow-x: clip; }
                     <textarea class="form-control" rows="4" id="note-ritiro" aria-describedby="note-ritiro-nota" data-contatore="200" data-contatore-nota="note-ritiro-nota"></textarea>
                     <small class="note" id="note-ritiro-nota">Al massimo 200 caratteri</small>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 4-bis. Profilo: selettore che si chiude sulla risposta (M17 + M22) ===================== -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Profilo</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <!-- Scelta unica fra 3 o più opzioni brevi: al clic, al tocco o con Spazio la domanda si chiude sulla risposta
+                     (resta la chip scelta con la ×) e compare la domanda che ne dipende. Le frecce spostano e selezionano come in
+                     ogni gruppo di radio, ma NON chiudono. La × annulla la risposta: tornano le opzioni, la domanda dipendente
+                     sparisce e si svuota, il focus va sulla prima opzione. -->
+                <fieldset class="form-choices" data-chiudi-risposta data-dipende="anni-domanda">
+                    <legend id="professione-legenda">Qual è la tua professione?</legend>
+                    <div class="container-switch switch-boxed">
+                        <ul class="list-inline-basic mt-0">
+                            <li>
+                                <label class="relative switch" for="professione-1">
+                                    <input type="radio" name="professione" id="professione-1">
+                                    <span class="lever">Dipendente</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="professione-2">
+                                    <input type="radio" name="professione" id="professione-2">
+                                    <span class="lever">Libero/a professionista</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="professione-3">
+                                    <input type="radio" name="professione" id="professione-3">
+                                    <span class="lever">Studente/ssa</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="professione-4">
+                                    <input type="radio" name="professione" id="professione-4">
+                                    <span class="lever">Pensionato/a</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="professione-5">
+                                    <input type="radio" name="professione" id="professione-5">
+                                    <span class="lever">In cerca di lavoro</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row" id="anni-domanda" hidden>
+            <div class="col-sm-12">
+                <fieldset class="form-choices" data-chiudi-risposta>
+                    <legend id="anni-legenda">Da quanti anni?</legend>
+                    <div class="container-switch switch-boxed">
+                        <ul class="list-inline-basic mt-0">
+                            <li>
+                                <label class="relative switch" for="anni-1">
+                                    <input type="radio" name="anni" id="anni-1">
+                                    <span class="lever">Meno di 2</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="anni-2">
+                                    <input type="radio" name="anni" id="anni-2">
+                                    <span class="lever">Da 2 a 5</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="anni-3">
+                                    <input type="radio" name="anni" id="anni-3">
+                                    <span class="lever">Più di 5</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <!-- Scelta multipla: sempre aperta, ogni scelta con la spunta, si toglie toccandola di nuovo. Niente ×. -->
+                <fieldset class="form-choices">
+                    <legend id="interessi-legenda">Che cosa ti interessa? (facoltativo)</legend>
+                    <div class="container-switch switch-boxed">
+                        <ul class="list-inline-basic mt-0">
+                            <li>
+                                <label class="relative switch" for="interessi-1">
+                                    <input type="checkbox" name="interessi" id="interessi-1">
+                                    <span class="lever">Risparmio</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="interessi-2">
+                                    <input type="checkbox" name="interessi" id="interessi-2">
+                                    <span class="lever">Pagamenti</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="interessi-3">
+                                    <input type="checkbox" name="interessi" id="interessi-3">
+                                    <span class="lever">Spedizioni</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="interessi-4">
+                                    <input type="checkbox" name="interessi" id="interessi-4">
+                                    <span class="lever">Assicurazioni</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <!-- Scelta binaria: due box affiancati, sempre aperti; si cambia toccando l'altro. -->
+                <fieldset class="form-choices form-choices-binaria">
+                    <legend id="convivi-legenda">Vivi da solo/a?</legend>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="convivi" type="radio" id="convivi-si" aria-labelledby="convivi-si-etichetta convivi-legenda">
+                                    <label id="convivi-si-etichetta" class="control-label" for="convivi-si">Sì</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-rack">
+                        <div class="box-wrap">
+                            <div class="box-body">
+                                <div class="form-check form-boxed">
+                                    <input name="convivi" type="radio" id="convivi-no" aria-labelledby="convivi-no-etichetta convivi-legenda">
+                                    <label id="convivi-no-etichetta" class="control-label" for="convivi-no">No, convivo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
         </div>
     </div>
@@ -640,6 +881,31 @@ header, .content { overflow-x: clip; }
                         </div>
                     </div>
                     <small class="note" id="password-nota">Almeno 8 caratteri, con una maiuscola e un numero</small>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Mostra/nascondi con l'icona (variante): l'occhio al posto della parola. Il nome del bottone resta «Mostra la
+                     password» e lo stato lo dice aria-pressed; l'icona passa all'occhio barrato quando la password si vede. -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label for="password-ripeti" class="control-label">Ripeti la password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="password-ripeti" placeholder=""
+                            autocomplete="new-password" aria-describedby="password-ripeti-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-mostra-password="password-ripeti" aria-controls="password-ripeti"
+                                aria-pressed="false" aria-label="Mostra la password">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#016b-visibility-on-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#016b-visibility-on-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="password-ripeti-nota">Scrivila uguale a quella sopra</small>
                 </div>
             </div>
         </div>
@@ -701,6 +967,49 @@ header, .content { overflow-x: clip; }
                     </div>
                     <div class="box-body">
                         <p class="mb-0">I consensi facoltativi si modificano quando vuoi dal tuo profilo.</p>
+                    </div>
+                    <button type="button" class="close box-messages-dismiss" aria-label="Chiudi il messaggio">
+                        <span class="icon pt-1" aria-hidden="true">
+                            <svg focusable="false">
+                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                    href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <!-- Messaggio medio con la ×: nel kit esiste (bpol/conti.shtml, core.css «box-messages-medium .box-messages-dismiss»). -->
+                <div role="status" class="box-advice box-messages box-messages-medium box-info mb-4">
+                    <div class="box-body">
+                        <span class="icon icon-round icon-round-info">
+                            <svg focusable="false" aria-hidden="true">
+                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#005a-info-m" href="assets-da/core/img/iconset/sprite.svg#005a-info-m"></use>
+                            </svg>
+                        </span>
+                        <p class="mb-0">Le preferenze valgono per tutti i servizi Poste.</p>
+                    </div>
+                    <button type="button" class="close box-messages-dismiss" aria-label="Chiudi il messaggio">
+                        <span class="icon pt-1" aria-hidden="true">
+                            <svg focusable="false">
+                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                    href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <!-- Messaggio piccolo con la × (PROPOSTA): nel kit il piccolo non ha mai la ×, né il CSS per metterla. La × va solo su
+                     info e conferme: un errore o un avviso si tolgono risolvendo il problema, non chiudendo il messaggio. -->
+                <div role="status" class="box-advice box-messages box-messages-small box-success mb-4">
+                    <div class="box-body fs-small pt-2">
+                        <span class="icon icon-small-square icon-square-success me-1">
+                            <svg focusable="false" aria-hidden="true">
+                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#006a-success-m" href="assets-da/core/img/iconset/sprite.svg#006a-success-m"></use>
+                            </svg>
+                        </span>
+                        <p>Preferenze salvate</p>
                     </div>
                     <button type="button" class="close box-messages-dismiss" aria-label="Chiudi il messaggio">
                         <span class="icon pt-1" aria-hidden="true">

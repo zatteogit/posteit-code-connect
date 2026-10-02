@@ -551,7 +551,11 @@
     var mostra = campo.type === 'password';
     campo.type = mostra ? 'text' : 'password';
     b.setAttribute('aria-pressed', mostra ? 'true' : 'false');
-    b.textContent = mostra ? 'Nascondi' : 'Mostra';
+    var u = b.querySelector('use');
+    if (u) {   // variante con l'icona: il nome resta «Mostra la password», cambia lo stato e l'occhio
+      var h = (u.getAttribute('href') || '').replace(/#.*$/, '') + (mostra ? '#016a-visibility-off-m' : '#016b-visibility-on-m');
+      u.setAttribute('href', h); u.setAttribute('xlink:href', h);
+    } else b.textContent = mostra ? 'Nascondi' : 'Mostra';
   });
 
   // Importo con i centesimi in un campo solo: all'uscita due decimali («21» → «21,00»).
@@ -569,10 +573,68 @@
      lo consente. */
   document.addEventListener('click', function (e) {
     var g = e.target.closest && e.target.closest('.form-group-boxed > .input-group');
-    var c = g ? g.querySelector('input[type=date]') : null;
+    var c = g ? g.querySelector('input[type=date], input[type=time]') : null;
     if (!c || c.disabled || c.readOnly || typeof c.showPicker !== 'function') return;
     try { c.showPicker(); } catch (err) { /* in un iframe di un altro dominio il browser lo rifiuta: resta l'icona */ }
   });
+
+  // Un esito valido vale per il valore verificato: se il valore cambia, conferma verde e icona si tolgono.
+  document.addEventListener('input', function (e) {
+    var c = e.target;
+    if (!c.matches || !c.matches('.form-group-boxed .form-control') || c.readOnly) return;
+    var g = c.closest('.form-group');
+    if (g && g.classList.contains('has-success')) togliValido(c);
+  });
+
+  /* ------------------------------------------------------------------------
+     Selettore che si chiude sulla risposta (M17 + M22): fieldset[data-chiudi-risposta]
+     con le chip a scelta unica. Si chiude al clic, al tocco o con Spazio; le frecce
+     spostano e selezionano come in ogni gruppo di radio ma NON chiudono (W3C APG
+     Radio Group: altrimenti la prima freccia chiuderebbe la domanda). Chiusa, resta
+     la chip scelta con la × («Annulla risposta: …») e compare la domanda indicata da
+     data-dipende. La × riapre: opzioni senza scelta, domanda dipendente nascosta e
+     svuotata, focus sulla prima opzione.
+     ------------------------------------------------------------------------ */
+  function iniziaRisposta(fs) {
+    var radios = $$('input[type=radio]', fs), cont = fs.querySelector('.container-switch'), frecce = false;
+    var lg = fs.querySelector('legend');
+    var r = document.createElement('div'); r.className = 'risposta-chiusa'; r.hidden = true;
+    r.innerHTML = '<span class="risposta-testo"></span><button type="button" class="risposta-annulla">' +
+      '<svg aria-hidden="true" focusable="false"><use href="' + SPRITE + '#009a-close-m"></use></svg></button>';
+    cont.insertAdjacentElement('afterend', r);
+    var testo = r.querySelector('.risposta-testo'), x = r.querySelector('.risposta-annulla');
+    function dipendente() { return fs.dataset.dipende ? document.getElementById(fs.dataset.dipende) : null; }
+    function chiudi(radio, daMouse) {
+      var etich = radio.closest('label').querySelector('.lever').textContent.trim();
+      testo.textContent = etich; x.setAttribute('aria-label', 'Annulla risposta: ' + etich);
+      cont.hidden = true; r.hidden = false;
+      var d = dipendente(), nuova = '';
+      if (d) { d.hidden = false; var l2 = d.querySelector('legend'); nuova = l2 ? ' Nuova domanda: ' + l2.textContent.trim() : ''; }
+      if (daMouse) fuocoSenzaAnello(x); else x.focus();
+      annuncia('Risposta: ' + etich + '.' + nuova);
+    }
+    function riapri() {
+      radios.forEach(function (q) { q.checked = false; });
+      r.hidden = true; cont.hidden = false;
+      var d = dipendente();
+      if (d) {
+        d.hidden = true;
+        $$('input', d).forEach(function (q) { q.checked = false; });
+        $$('.risposta-chiusa', d).forEach(function (q) { q.hidden = true; });
+        $$('.container-switch', d).forEach(function (q) { q.hidden = false; });
+      }
+      radios[0].focus();
+      annuncia((lg ? lg.textContent.trim() + ': ' : '') + 'risposta annullata');
+    }
+    fs.addEventListener('keydown', function (e) { if (/^Arrow/.test(e.key)) frecce = true; });
+    fs.addEventListener('keyup', function (e) { if (/^Arrow/.test(e.key)) frecce = false; });
+    radios.forEach(function (q) {
+      q.addEventListener('click', function (e) { if (frecce) return; chiudi(q, e.detail > 0); });
+      // Spazio su un radio già scelto (scelto con le frecce) non genera un clic: chiude da qui
+      q.addEventListener('keydown', function (e) { if (e.key === ' ' && q.checked) { e.preventDefault(); chiudi(q, false); } });
+    });
+    x.addEventListener('click', riapri);
+  }
 
   function avvia() {
     $$('form[data-valida]').forEach(iniziaValidazione);
@@ -581,6 +643,7 @@
     $$('input[data-calendario]').forEach(iniziaCalendario);
     $$('.input-group[data-otp]').forEach(iniziaOtp);
     $$('[data-codice-sconto]').forEach(iniziaSconto);
+    $$('fieldset[data-chiudi-risposta]').forEach(iniziaRisposta);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();

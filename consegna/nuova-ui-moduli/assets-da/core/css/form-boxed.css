@@ -925,3 +925,69 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group-boxed .help-block.help-block-success { color: #006d36; }   /* 6,48:1 sul fondo pagina */
 .form-group-boxed > .help-block + .note,
 .form-group-boxed > .help-block-success + .note { margin-top: 0.25rem; }
+
+/* --- allineamento nelle righe a due colonne (02/10, rilievo dell'utente) --------------- */
+/* Un gruppo con la domanda come legenda (data in tre box, prefisso + numero, euro + centesimi, chip, OTP) ha il box
+   32 px più in basso di un campo singolo (legenda 24 + 8). Affiancati, i box stavano a quote diverse. Da sm in su il
+   campo singolo accanto a un gruppo scende della stessa misura, così i box partono alla stessa quota. A xs le colonne
+   si impilano e la regola non serve. Vale per righe da due colonne: una riga che ne ha di più va a capo da sola e il
+   CSS non sa chi le sta accanto, quindi nel markup ogni coppia ha la sua .row. */
+@media (min-width: 768px) {
+  .form-ui-boxed .row:has(> [class*="col-sm-"] > :is(.form-fieldset-boxed, fieldset.form-choices, .form-otp-boxed)) > [class*="col-sm-"] > .form-group-boxed:first-child { margin-top: 2rem; }
+}
+
+/* ==========================================================================
+   PEZZI NUOVI DEL 02/10: ricerca con suggerimenti, orario, scelte in box a checkbox, risposta chiusa (M17 + M22),
+   messaggio piccolo con la ×
+   ========================================================================== */
+
+/* --- campo di ricerca: la × è la nostra (data-cancella), non quella del browser -------------------- */
+.form-group-boxed input[type=search].form-control { -webkit-appearance: none; appearance: none; }
+.form-group-boxed input[type=search].form-control::-webkit-search-cancel-button,
+.form-group-boxed input[type=search].form-control::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+
+/* --- orario di sistema: come la data (icona di tipo in testa, clic sul campo che apre il selettore) -- */
+.form-group-boxed input[type=time].form-control { cursor: pointer; }
+.form-group-boxed input[type=time].form-control:disabled { cursor: default; }
+.form-group-boxed input[type=time].form-control::-webkit-calendar-picker-indicator { display: none; }
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit { padding: 0; line-height: 1.5rem; color: #1a1c1e; }
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-hour-field,
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-minute-field,
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-text { color: #1a1c1e; padding: 0; }
+.form-group-boxed > .input-group:has(input[type=time]) > .input-group-addon:first-child { cursor: pointer; }
+.form-group-boxed > .input-group:has(input[type=time].form-control:focus:not(.focus-mouse)) { outline: 3px solid #E47701; outline-offset: 0; }
+
+/* --- scelte in box a checkbox: gli stessi stati dei radio (il kit li scrive solo per [type=radio]) ------ */
+.form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=checkbox]:not(:checked)) .box-wrap::before { border: 1px solid #909194; }
+.form-ui-boxed .box-rack:has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):checked) { background-color: #f2f8ff; }
+.form-ui-boxed .box-rack:has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):checked) .box-wrap::before { border: 2px solid #0047bb; }
+/* scelta evidenziata («consigliata», box-recommended): bordo giallo da 1 finché non è scelta; scelta, vince il blu */
+@media (hover: hover) {
+  .form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=checkbox]:not(:checked, :disabled)):hover .box-wrap::before { border-color: #5D5E61; }
+}
+
+/* --- scelta binaria: due box affiancati da sm in su ---------------------------------------------------- */
+@media (min-width: 768px) {
+  .form-ui-boxed .form-choices-binaria { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .form-ui-boxed .form-choices-binaria > .box-rack { margin-bottom: 0; }
+}
+
+/* --- risposta chiusa (M17 + M22): la chip scelta resta, con la × che annulla la risposta ---------------- */
+/* Stessa chip del selettore (alta 48, raggio 8, 16/24), piena di blu come una chip scelta; la × è un bottone
+   a sé dentro la chip («Annulla risposta: …»), con l'area di tocco a 48. */
+.risposta-chiusa { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 3rem; padding: 0 0.25rem 0 1rem;
+  border-radius: 0.5rem; background: #0047bb; color: #fff; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.risposta-chiusa[hidden] { display: none; }
+.risposta-annulla { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem;
+  padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.risposta-annulla svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.risposta-annulla::after { content: ""; position: absolute; inset: -0.25rem; }
+.risposta-annulla:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+@media (hover: hover) { .risposta-annulla:hover { background: rgba(255, 255, 255, 0.16); } }
+
+/* --- messaggio piccolo con la × (PROPOSTA: il kit non ce l'ha) ------------------------------------------ */
+.box-messages.box-messages-small:has(> .box-messages-dismiss) { padding-right: 3rem; }
+.box-messages.box-messages-small > .box-messages-dismiss { top: 50%; right: 0.75rem; transform: translateY(-50%); }
+.form-ui-boxed .container-switch[hidden], .form-ui-boxed .row[hidden] { display: none; }
+.box-messages.box-messages-small > .box-messages-dismiss .icon { padding-top: 0 !important; display: block; }

@@ -142,9 +142,69 @@
  },
  "×: messaggio tolto, fuoco sul titolo della sezione": {
   "v": [
-   true,
+   false,
    "H2",
    "Consensi e preferenze"
+  ],
+  "ok": true
+ },
+ "ricerca: suggerimenti sul campo di ricerca": {
+  "v": [
+   "combobox",
+   "true",
+   true
+  ],
+  "ok": true
+ },
+ "password con icona: mostra, stato premuto, occhio barrato, nome invariato": {
+  "v": [
+   "text",
+   "true",
+   "016a-visibility-off-m",
+   "Mostra la password"
+  ],
+  "ok": true
+ },
+ "risposta: le frecce selezionano ma non chiudono": {
+  "v": [
+   true,
+   false
+  ],
+  "ok": true
+ },
+ "risposta: Spazio chiude, resta la risposta con la ×, compare la domanda dipendente": {
+  "v": [
+   true,
+   "Libero/a professionista",
+   "Annulla risposta: Libero/a professionista",
+   true
+  ],
+  "ok": true
+ },
+ "risposta: la × riapre, svuota e nasconde la domanda dipendente, focus sulla prima opzione": {
+  "v": [
+   false,
+   false,
+   true,
+   false,
+   "professione-1"
+  ],
+  "ok": true
+ },
+ "scelta in box a checkbox: bordo blu da 2 e fondo azzurro": {
+  "v": [
+   true,
+   "rgb(242, 248, 255)",
+   "2px",
+   "rgb(0, 71, 187)"
+  ],
+  "ok": true
+ },
+ "valido: cambiando il valore si tolgono conferma e icona": {
+  "v": [
+   false,
+   false,
+   false
   ],
   "ok": true
  },

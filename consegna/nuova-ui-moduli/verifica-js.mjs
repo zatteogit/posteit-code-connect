@@ -100,6 +100,24 @@ try {
       ok('contatore oltre il limite', await pg.evaluate(() => [document.getElementById('note-ritiro-nota').textContent, document.getElementById('note-ritiro').closest('.form-group').classList.contains('has-error'), document.querySelector('#note-ritiro-nota + .sr-only').textContent]))
       // 9. messaggio con la ×
       await pg.click('.box-messages-dismiss'); ok('×: messaggio tolto, fuoco sul titolo della sezione', await pg.evaluate(() => [!document.querySelector('.box-messages-dismiss'), document.activeElement.tagName, document.activeElement.textContent.trim()]))
+      // 9-ter. pezzi del 02/10
+      await pg.fill('#ufficio', ''); await pg.locator('#ufficio').focus(); await pg.keyboard.type('rie'); await pg.waitForTimeout(250)
+      ok('ricerca: suggerimenti sul campo di ricerca', await pg.evaluate(() => { const c = document.getElementById('ufficio'); const l = document.getElementById(c.getAttribute('aria-controls')); return [c.getAttribute('role'), c.getAttribute('aria-expanded'), l.querySelectorAll('[role=option]').length > 0] }), ['combobox', 'true', true])
+      await pg.keyboard.press('Escape')
+      await pg.click('[data-mostra-password="password-ripeti"]')
+      ok('password con icona: mostra, stato premuto, occhio barrato, nome invariato', await pg.evaluate(() => { const b = document.querySelector('[data-mostra-password="password-ripeti"]'); return [document.getElementById('password-ripeti').type, b.getAttribute('aria-pressed'), b.querySelector('use').getAttribute('href').split('#')[1], b.getAttribute('aria-label')] }), ['text', 'true', '016a-visibility-off-m', 'Mostra la password'])
+      await pg.locator('#professione-1').focus(); await pg.keyboard.press('ArrowRight')
+      ok('risposta: le frecce selezionano ma non chiudono', await pg.evaluate(() => [document.getElementById('professione-2').checked, document.querySelector('fieldset[data-chiudi-risposta] .container-switch').hidden]), [true, false])
+      await pg.keyboard.press('Space'); await pg.waitForTimeout(50)
+      ok('risposta: Spazio chiude, resta la risposta con la ×, compare la domanda dipendente', await pg.evaluate(() => { const fs = document.querySelector('fieldset[data-chiudi-risposta]'); const r = fs.querySelector('.risposta-chiusa'); return [!r.hidden, r.textContent.trim(), document.activeElement.getAttribute('aria-label'), !document.getElementById('anni-domanda').hidden] }), [true, 'Libero/a professionista', 'Annulla risposta: Libero/a professionista', true])
+      await pg.click('label[for="anni-2"]')
+      await pg.click('fieldset[data-chiudi-risposta] .risposta-annulla >> nth=0')
+      ok('risposta: la × riapre, svuota e nasconde la domanda dipendente, focus sulla prima opzione', await pg.evaluate(() => [document.querySelector('fieldset[data-chiudi-risposta] .container-switch').hidden, [...document.querySelectorAll('input[name=professione]')].some(x => x.checked), document.getElementById('anni-domanda').hidden, document.getElementById('anni-2').checked, document.activeElement.id]), [false, false, true, false, 'professione-1'])
+      await pg.click('.box-rack:has(#servizio-assicurazione)')
+      ok('scelta in box a checkbox: bordo blu da 2 e fondo azzurro', await pg.evaluate(() => { const r = document.getElementById('servizio-assicurazione').closest('.box-rack'); const b = getComputedStyle(r.querySelector('.box-wrap'), '::before'); return [document.getElementById('servizio-assicurazione').checked, getComputedStyle(r).backgroundColor, b.borderTopWidth, b.borderTopColor] }), [true, 'rgb(242, 248, 255)', '2px', 'rgb(0, 71, 187)'])
+      // 9-bis. il valido si toglie quando il valore cambia
+      await pg.fill('#email', 'altro@esempio.it')
+      ok('valido: cambiando il valore si tolgono conferma e icona', await pg.evaluate(() => { const g = document.getElementById('email').closest('.form-group'); return [g.classList.contains('has-success'), !!g.querySelector('.help-block-success'), !!g.querySelector('label .icon')] }), [false, false, false])
       // 10. focus ring: clic su un giorno del calendario no, tastiera sì
       await axe(pg, 'fine')
     }
