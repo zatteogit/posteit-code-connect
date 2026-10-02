@@ -18,23 +18,37 @@ writeFileSync(join(KIT, '__hv.shtml'), readFileSync(join(PKG, 'pages/posteit-are
   .replace('/includes-da/object/pills-light-genericform-boxed.html', '/__genericform-boxed.html'))
 // [nome, selettore del bersaglio, preparazione opzionale]
 const PEZZI = [
-  ['× messaggio grande', '.box-messages-large .box-messages-dismiss, .box-messages:not(.box-messages-medium):not(.box-messages-small) .box-messages-dismiss'],
+  ['× messaggio grande', '.box-messages-large .box-messages-dismiss'],
   ['× messaggio medio', '.box-messages-medium .box-messages-dismiss'],
-  ['link d’aiuto', '.aiuto-campo'],
-  ['Mostra (testo)', '[data-mostra-password]:not(:has(svg))'],
-  ['occhio (icona)', '[data-mostra-password]:has(svg)'],
+  ['link riepilogo errori', '#riepilogo-errori li > a'],
+  ['link d’aiuto', '.form-group-boxed > .aiuto-campo'],
+  ['«i» dentro (prova A)', '#prova-i-a ~ .input-group-addon .aiuto-icona, .input-group-addon > .aiuto-icona'],
+  ['«i» fuori (prova B)', '.aiuto-fuori > .aiuto-icona'],
+  ['occhio password', '[data-mostra-password="password"]'],
   ['Applica', '[data-codice-sconto]'],
-  ['× cancella ricerca', '[data-cancella]', async pg => { const i = pg.locator('#ufficio'); await i.fill('Rieti'); }],
-  ['freccia apri elenco', '[data-apri-elenco]'],
-  ['tendina custom', '.tendina-custom'],
-  ['campo di testo', '#email'],
-  ['tendina di sistema', 'select.form-control'],
-  ['interruttore', '.toggles label'],
-  ['checkbox', '.form-check:not(.form-boxed) input[type=checkbox] + label'],
-  ['scelta in box', '.box-rack:has(.form-boxed)'],
-  ['chip selettore', '.container-switch .switch .lever'],
-  ['chip risposta chiusa', '.risposta-annulla', async pg => { const r = pg.locator('fieldset[data-chiudi-risposta] input[type=radio]').first(); await r.check({ force: true }); }],
-  ['caricamento file', '.input-upload'],
+  ['× cancella ricerca', '[data-cancella]:not([hidden])', async pg => { await pg.fill('#comune', 'Rieti'); await pg.dispatchEvent('#comune', 'input') }],
+  ['Elenco (campo misto)', '.btn-addon-elenco'],
+  ['tendina custom', '#pagamento'],
+  ['voce della lista', '.autocomplete-elenco:not([hidden]) [role=option]:nth-child(2)', async pg => { await pg.click('#paese-nascita'); await pg.click('.btn-addon-elenco') }],
+  ['campo di testo vuoto', '#cognome'],
+  ['tendina di sistema', '#provincia'],
+  ['data', '#data-ritiro'],
+  ['caricamento file', '.input-upload > .input-group'],
+  ['cestino del file', '[data-togli-file="documento"]', async pg => { await pg.setInputFiles('#documento', { name: 'a.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') }) }],
+  ['OTP', '#otp-2'],
+  ['interruttore spento', 'label[for=notifiche-email]'],
+  ['interruttore acceso', 'label[for=notifiche-app]'],
+  ['checkbox', '.form-check:not(.form-boxed) label[for]'],
+  ['radio', 'fieldset:not([data-chiudi-risposta]) .form-check:not(.form-boxed) input[type=radio] + label'],
+  ['scelta in box (radio) non scelta', '.box-rack:has(.form-boxed input[type=radio]:not(:checked))'],
+  ['scelta in box (checkbox) non scelta', '.box-rack:has(.form-boxed input[type=checkbox]:not(:checked))'],
+  ['chip non scelto', '.container-switch .switch:has(input:not(:checked)) .lever'],
+  ['chip risposta (×)', '.risposta-annulla', async pg => { const r = pg.locator('fieldset[data-chiudi-risposta] input[type=radio]').first(); await r.check({ force: true }) }],
+  ['bottone primario', '.btn-primary'],
+  ['bottone secondario', '.btn-secondary'],
+  ['link nel testo', '.form-ui-boxed p a, .form-ui-boxed .form-check label a'],
+  ['giorno del calendario', '.calendario-giorno:not([aria-disabled=true]):not([aria-selected=true])', async pg => { await pg.click('#appuntamento') }],
+  ['Rimuovi (codice congelato)', '.sconto-rimuovi', async pg => { await pg.click('[data-codice-sconto]'); await pg.waitForTimeout(900) }],
 ]
 const PROPS = ['color', 'backgroundColor', 'borderTopColor', 'borderTopWidth', 'textDecorationLine', 'boxShadow', 'outlineStyle', 'opacity', 'cursor']
 const b = await chromium.launch({ executablePath: trovaChromium() })
@@ -42,6 +56,7 @@ const righe = []
 try {
   execFileSync('python3', [join(REPO, 'tools/ssi_inline.py'), '/__hv.shtml', '__hv.html'], { cwd: REPO, stdio: 'ignore' })
   const pg = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
+  await pg.emulateMedia({ reducedMotion: 'reduce' })
   await pg.goto('http://localhost:8077/__hv.html', { waitUntil: 'networkidle' })
   for (const [nome, sel, prep] of PEZZI) {
     try {

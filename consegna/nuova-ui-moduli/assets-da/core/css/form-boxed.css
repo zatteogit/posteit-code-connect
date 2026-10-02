@@ -1184,3 +1184,19 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 /* sezione «Stati dei campi» */
 .stati-campi .stati-intro { margin: 0 0 1rem; color: #5d5e61; }
 .stati-campi .stati-titolo { margin: 2rem 0 1rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+
+/* --- hover: una regola per famiglia (02/10 notte, censimento di 31 pezzi) ---------------------------
+   box (campi, tendine, data, OTP, caricamento, scelte in box) → il bordo scurisce #909194 → #5D5E61
+   comandi a icona (×, occhio, cestino, «i», × dei messaggi) → disco di 40 nel colore dell'icona al 10%
+   comandi testuali nel box («Applica», «Elenco») → compare la sottolineatura; link fuori dal box → si ispessisce
+   voci selezionabili (opzioni, giorni del calendario) → fondo grigio #F5F5F7; l'azzurro #F2F8FF resta a ciò che è
+   attivo o scelto e ai bottoni (chip, secondario). Solo con un puntatore che sta sopra: @media (hover: hover). */
+.form-group-boxed .btn.btn-addon.btn-addon-elenco { overflow: visible; }   /* il .btn del kit ritagliava la sottolineatura e la «E» */
+@media (hover: hover) {
+  .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover .apri-elenco-testo { text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
+  .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(26, 28, 30, 0.1); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.1); }
+  .aiuto-icona:hover, .aiuto-icona[aria-expanded=true] { background-color: rgba(0, 71, 187, 0.1); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.1); }
+  .form-ui-boxed .box-messages-dismiss:hover { background-color: color-mix(in srgb, var(--tinta) 10%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--tinta) 10%, transparent); }
+  .form-otp-boxed:not(.has-error, .has-warning) .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #5D5E61 !important; }
+  .calendario-giorno:hover:not([aria-selected=true], [aria-disabled=true]) { background: #f5f5f7; }
+}

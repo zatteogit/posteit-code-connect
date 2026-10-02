@@ -338,3 +338,20 @@ l'anello gira più piano e lo skeleton sta fermo.
 | dati dal profilo (conto da addebitare) | skeleton nel box: etichetta vera, barra al posto del valore, niente freccia; non si apre finché non arrivano; la nota dice «Carichiamo i tuoi conti» | `aria-busy` e `aria-disabled` finché non arrivano |
 | caricamento file | con un file scelto compare a destra il **cestino** «Togli il file» (comando sul valore) | annuncio «File tolto», il focus torna alla scelta del file |
 | codice sconto | «Verifica…» sul comando e nella nota (c'era già) | `aria-busy` sul gruppo |
+
+## Hover: una regola per famiglia (02/10 notte, censimento di 31 pezzi)
+
+Solo dove il puntatore sta sopra (`@media (hover: hover)`): sul telefono l'hover non c'è e non resta «incollato».
+
+| famiglia | pezzi | hover |
+|---|---|---|
+| box | campo, tendina di sistema e custom, data, ora, OTP, caricamento, scelte in box | il bordo scurisce `#909194` → `#5D5E61` (la regola del kit per i campi, estesa a tutti i box) |
+| comandi a icona | ×, occhio, cestino, «i», × dei messaggi | disco di 40 centrato sull'icona, nel **colore dell'icona al 10%** (neutro per ×, occhio e cestino; blu per la «i»; tinta dello stato per la × del messaggio) |
+| comandi testuali nel box | «Applica», «Elenco» | compare la sottolineatura (a riposo non c'è, come nel kit) |
+| link fuori dal box | link d'aiuto, link del riepilogo errori, «Rimuovi» | la sottolineatura si ispessisce (proposta hover dei link) |
+| voci selezionabili | opzioni delle liste, giorni del calendario | fondo grigio `#F5F5F7`; l'azzurro `#F2F8FF` resta a ciò che è attivo o scelto |
+| bottoni | primario, secondario, chip | primario `#1456C0`; secondario e chip non scelto: fondo `#F2F8FF`, bordo e testo blu |
+| interruttore | spento / acceso | spento: binario e pomello scuriscono; acceso: binario `#1456C0` |
+
+Difetti trovati dal censimento e corretti: «Elenco» tagliato dal `overflow: hidden` del `.btn` del kit; OTP senza hover;
+opacità dei dischi diverse (8% e 12%) unificate al 10%; giorni del calendario in azzurro come le voci attive.

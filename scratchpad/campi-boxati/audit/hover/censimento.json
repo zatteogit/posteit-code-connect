@@ -1,15 +1,21 @@
 [
  [
   "× messaggio grande",
-  "backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "color: rgb(0, 0, 0) → rgb(0, 71, 187) · backgroundColor: rgba(0, 0, 0, 0) → color(srgb 0 0.278431 0.733333 / 0.12) · borderTopColor: rgb(0, 0, 0) → rgb(0, 71, 187) · boxShadow: none → color(srgb 0 0.278431 0.733333 / 0.12) 0px 0px 0px 8px · svgFill: rgb(0, 0, 0) → rgb(0, 71, 187)",
   "cursor pointer",
   "box 24×24"
  ],
  [
   "× messaggio medio",
-  "backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "color: rgb(0, 0, 0) → rgb(0, 71, 187) · backgroundColor: rgba(0, 0, 0, 0) → color(srgb 0 0.278431 0.733333 / 0.12) · borderTopColor: rgb(0, 0, 0) → rgb(0, 71, 187) · boxShadow: none → color(srgb 0 0.278431 0.733333 / 0.12) 0px 0px 0px 8px · svgFill: rgb(0, 0, 0) → rgb(0, 71, 187)",
   "cursor pointer",
   "box 24×24"
+ ],
+ [
+  "link riepilogo errori",
+  "NESSUN CAMBIO",
+  "cursor pointer",
+  "box 300×20"
  ],
  [
   "link d’aiuto",
@@ -18,13 +24,19 @@
   "box 158×44"
  ],
  [
-  "Mostra (testo)",
-  "textDecorationLine: none → underline",
+  "«i» dentro (prova A)",
+  "backgroundColor: rgba(0, 0, 0, 0) → rgba(0, 71, 187, 0.12) · boxShadow: none → rgba(0, 71, 187, 0.12) 0px 0px 0px 8px",
   "cursor pointer",
-  "box 54×24"
+  "box 24×24"
  ],
  [
-  "occhio (icona)",
+  "«i» fuori (prova B)",
+  "backgroundColor: rgba(0, 0, 0, 0) → rgba(0, 71, 187, 0.12) · boxShadow: none → rgba(0, 71, 187, 0.12) 0px 0px 0px 8px",
+  "cursor pointer",
+  "box 24×24"
+ ],
+ [
+  "occhio password",
   "color: rgb(255, 255, 255) → rgb(51, 51, 51) · backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
   "cursor pointer",
   "box 26×26"
@@ -37,23 +49,31 @@
  ],
  [
   "× cancella ricerca",
-  "ERRORE locator.scrollIntoViewIfNeeded: Timeout 29987.672ms exceeded.\nCall log:\n\u001b[2m  - "
- ],
- [
-  "freccia apri elenco",
-  "color: rgb(255, 255, 255) → rgb(51, 51, 51) · borderTopColor: rgb(255, 255, 255) → rgb(51, 51, 51) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "color: rgb(255, 255, 255) → rgb(51, 51, 51) · backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · borderTopColor: rgb(255, 255, 255) → rgb(51, 51, 51) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
   "cursor pointer",
   "box 24×24"
+ ],
+ [
+  "Elenco (campo misto)",
+  "NESSUN CAMBIO",
+  "cursor pointer",
+  "box 80×24"
  ],
  [
   "tendina custom",
   "borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
   "cursor pointer",
-  "box 140×66"
+  "box 436×66"
  ],
  [
-  "campo di testo",
-  "NESSUN CAMBIO",
+  "voce della lista",
+  "backgroundColor: rgba(0, 0, 0, 0) → rgb(245, 245, 247)",
+  "cursor pointer",
+  "box 434×48"
+ ],
+ [
+  "campo di testo vuoto",
+  "borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
   "cursor text",
   "box 436×66"
  ],
@@ -64,7 +84,35 @@
   "box 436×66"
  ],
  [
-  "interruttore",
+  "data",
+  "NESSUN CAMBIO",
+  "cursor pointer",
+  "box 394×64"
+ ],
+ [
+  "caricamento file",
+  "ERRORE locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('"
+ ],
+ [
+  "cestino del file",
+  "color: rgb(255, 255, 255) → rgb(51, 51, 51) · backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "cursor pointer",
+  "box 26×26"
+ ],
+ [
+  "OTP",
+  "NESSUN CAMBIO",
+  "cursor text",
+  "box 48×66"
+ ],
+ [
+  "interruttore spento",
+  "NESSUN CAMBIO",
+  "cursor pointer",
+  "box 175×28"
+ ],
+ [
+  "interruttore acceso",
   "NESSUN CAMBIO",
   "cursor pointer",
   "box 165×48"
@@ -74,27 +122,57 @@
   "ERRORE locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('"
  ],
  [
-  "scelta in box",
+  "radio",
+  "ERRORE locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('"
+ ],
+ [
+  "scelta in box (radio) non scelta",
   "NESSUN CAMBIO",
   "cursor auto",
-  "box 896×96"
+  "box 896×94"
  ],
  [
-  "chip selettore",
+  "scelta in box (checkbox) non scelta",
   "NESSUN CAMBIO",
-  "cursor pointer",
-  "box 68×48"
+  "cursor auto",
+  "box 896×94"
  ],
  [
-  "chip risposta chiusa",
+  "chip non scelto",
+  "backgroundColor: rgb(255, 255, 255) → rgb(242, 248, 255)",
+  "cursor pointer",
+  "box 75×48"
+ ],
+ [
+  "chip risposta (×)",
   "backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.16)",
   "cursor pointer",
   "box 40×40"
  ],
  [
-  "caricamento file",
+  "bottone primario",
+  "backgroundColor: rgb(0, 71, 187) → rgb(20, 86, 192) · borderTopColor: rgb(0, 71, 187) → rgb(20, 86, 192)",
+  "cursor pointer",
+  "box 126×52"
+ ],
+ [
+  "bottone secondario",
+  "ERRORE locator.scrollIntoViewIfNeeded: Timeout 29976.437999999995ms exceeded.\nCall log:"
+ ],
+ [
+  "link nel testo",
+  "NON TROVATO"
+ ],
+ [
+  "giorno del calendario",
+  "backgroundColor: rgba(0, 0, 0, 0) → rgb(242, 248, 255)",
+  "cursor pointer",
+  "box 44×44"
+ ],
+ [
+  "Rimuovi (codice congelato)",
   "NESSUN CAMBIO",
-  "cursor auto",
-  "box 436×66"
+  "cursor pointer",
+  "box 62×24"
  ]
 ]

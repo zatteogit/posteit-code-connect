@@ -280,7 +280,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 123j | 02/10 | Errori e warning: hint singolo o doppio | ✓ (OTP ancora no) | P2 |
 | 123k | 02/10 | UX/UI dei campi congelati | ✓ HTML · ○ Figma | D |
 | 124 | 02/10 | Microinterazioni curate maniacalmente | ○ | P2 |
-| 125 | 02/10 | Occhio agli hover (× dei messaggi) | ✓ | — |
+| 125 | 02/10 | Occhio agli hover (× dei messaggi) | ✓ HTML: censimento di 31 pezzi, regola per famiglia (README) · ○ Figma | D |
 | 126 | 02/10 | In tavola solo ciò che serve al gruppo; HTML nell'artefatto | ◐ casistiche e confronti asciugati; testo HTML ancora da portare nell'artefatto | P1 → P2 artefatto |
 | 127a | 02/10 | Confronto in ogni sezione dell'artefatto | ○ | P2 |
 | 127b | 02/10 | Chiaro, scuro e chiaro su fondi colorati | ○ | P2 |
