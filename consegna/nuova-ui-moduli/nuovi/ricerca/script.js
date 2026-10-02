@@ -34,25 +34,10 @@
     setTimeout(function () { regione.textContent = testo; }, 60);
   }
 
-  /* L'autocomplete di form-boxed.js, quando si sceglie una voce, scrive il TITOLO nel campo e invia un evento
-     «change» sintetico (isTrusted = false). Il titolo da solo non basta a riconoscere la voce (lo stesso «Via
-     Garibaldi 12» sta a Rieti e a Fara in Sabina), quindi si ricorda titolo + dettaglio dell'opzione scelta, col
-     clic o con Invio sull'opzione attiva. In cattura: prima che l'autocomplete chiuda e svuoti l'elenco. */
-  var ultimaScelta = null;
-  function ricordaOpzione(o) {
-    if (!o) return;
-    var t = o.querySelector('.tendina-titolo'), d = o.querySelector('.tendina-dettaglio');
-    ultimaScelta = { testo: (t || o).textContent.trim(), dettaglio: d ? d.textContent.trim() : '' };
-  }
-  document.addEventListener('click', function (e) {
-    var o = e.target.closest && e.target.closest('.autocomplete-elenco [role=option]'); if (o) ricordaOpzione(o);
-  }, true);
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('input[data-autocomplete]')) return;
-    var a = e.target.getAttribute('aria-activedescendant');
-    ricordaOpzione(a && document.getElementById(a));
-  }, true);
-  function sceltaDaElenco(e) { return e.isTrusted === false; }
+  /* La scelta di un suggerimento: l'autocomplete di form-boxed.js emette sul campo «autocomplete:scelta» con
+     detail.voce (la voce così come sta nei dati: qui {testo, dettaglio, via, cap, comune, provincia}) e detail.indice,
+     dopo aver scritto il titolo nel campo e chiuso l'elenco. */
+  var SCELTA = 'autocomplete:scelta';
 
   /* ------------------------------------------------------------------------
      1. Barra di ricerca della pagina
@@ -85,13 +70,10 @@
     // scritto. Dentro il modulo Invio non deve inviare il modulo intero.
     c.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || e.defaultPrevented) return;
-      e.preventDefault();
-      // l'elenco dei suggerimenti aperto coprirebbe l'esito: lo chiude l'Esc dell'autocomplete
-      if (c.getAttribute('aria-expanded') === 'true') c.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      cerca();
+      e.preventDefault(); cerca();
     });
     // la scelta di un suggerimento avvia subito la ricerca: il suggerimento è già una domanda completa
-    c.addEventListener('change', function (e) { if (sceltaDaElenco(e)) cerca(); });
+    c.addEventListener(SCELTA, cerca);
     // svuotato il campo, l'esito di prima non vale più
     c.addEventListener('input', function () { if (!c.value && esito) esito.textContent = ''; });
     var canc = r.querySelector('[data-cancella]');
@@ -191,12 +173,9 @@
     var pieni = tutti.some(function (c) { return c.value.trim(); }) || fs.querySelector('.indirizzo-campi .has-error');
     if (pieni) apriCampi(); else chiudiCampi();
 
-    cerca.addEventListener('change', function (e) {
-      if (!sceltaDaElenco(e)) return;
-      var s = ultimaScelta, v = null;
-      voci.forEach(function (x) { if (!v && s && x.testo === s.testo && (!s.dettaglio || x.dettaglio === s.dettaglio)) v = x; });
-      if (!v) voci.forEach(function (x) { if (!v && x.testo === cerca.value) v = x; });
-      if (!v) return;
+    cerca.addEventListener(SCELTA, function (e) {
+      var v = e.detail && e.detail.voce;
+      if (!v || typeof v !== 'object') return;
       apriCampi(); compila(v);
       // il focus resta nella ricerca (si può cambiare idea); il lettore di schermo sente dove sono andati i dati
       annuncia(stato, 'Indirizzo inserito nei campi qui sotto: ' + v.via + ', ' + v.cap + ' ' + v.comune + ' ' + v.provincia + '. Controllalo prima di continuare');

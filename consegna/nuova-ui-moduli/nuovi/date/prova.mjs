@@ -50,7 +50,7 @@ async function pagina(larghezza = 1024, scuro = false) {
   await p.goto(URL, { waitUntil: 'load' })
   await p.waitForTimeout(300)
   // giorni visibili strettamente fra l'inizio e una data (per contare la fascia, anche a cavallo di due mesi)
-  await p.evaluate(() => { window.attesaBanda = (sel, fine) => { const i = document.querySelector(sel + ' .is-inizio')?.dataset.data; if (!i || !fine) return -1;
+  await p.evaluate(() => { window.attesaBanda = (sel, fine) => { const v = document.querySelector(sel + ' [data-intervallo-inizio]').value.split('/'); const i = v[2] + '-' + v[1] + '-' + v[0]; if (v.length !== 3 || !fine) return -1;
     return [...document.querySelectorAll(sel + ' [data-data]')].filter((b) => b.dataset.data > i && b.dataset.data < fine).length } })
   return p
 }
@@ -197,7 +197,7 @@ const date = async (p) => p.evaluate(() => {
   await liberi.nth(9).click()
   await liberi.nth(4).hover()
   const h0 = await p.evaluate(() => document.querySelectorAll('#movimenti td.is-banda').length)
-  await liberi.nth(15).hover()
+  await liberi.nth(15).hover(); await p.waitForTimeout(250)
   const h1 = await p.evaluate(() => ({ banda: document.querySelectorAll('#movimenti td.is-banda.is-anteprima').length, fine: document.querySelectorAll('#movimenti .is-anteprima-fine').length }))
   esito(h0 === 0 && h1.banda === 5 && h1.fine === 1, 'anteprima in hover: sopra un giorno dopo l’inizio la fascia arriva lì; prima dell’inizio niente fascia', [h0, h1])
   const colori = await p.evaluate(() => {
@@ -334,7 +334,7 @@ for (const scuro of [false, true]) {
     esito(await p.evaluate(() => document.documentElement.classList.contains('tema-scuro')) === scuro, `${tema} ${w}: tema applicato`)
     await p.click('#movimenti-dal'); await p.click('#movimenti [data-mese="-1"]')
     const liberi = p.locator('#movimenti .calendario-giorno:not(.is-chiusa)')
-    await liberi.nth(3).click(); await liberi.nth(12).hover()
+    await liberi.nth(3).click(); await liberi.nth(12).hover(); await p.waitForTimeout(250)   // le transizioni finiscono in 0,1 s
     const c = await p.evaluate(() => {
       const cs = (s) => getComputedStyle(document.querySelector(s))
       const dlg = cs('#movimenti .calendario-intervallo')

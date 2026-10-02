@@ -92,6 +92,11 @@
 .form-group-boxed.form-group-otp-unico { max-width: 19.25rem; }
 .form-group-boxed.form-group-otp-unico > .form-control { font-variant-numeric: tabular-nums; letter-spacing: 0.5em; }
 .form-group-boxed.form-group-otp-unico > .otp-reinvio { padding: 0 calc(1rem + 1px); }
+/* Affiancato alle caselle, il box scende alla riga delle caselle (legenda 24 + 8 = 32 sotto il titolo della prova).
+   La regola del modulo (28, sm+) qui non basta: il margine del titolo della prova (8) collassa con il suo. */
+@media (min-width: 768px) {
+  .selezione-sezione .row:has(> [class*="col-"] > .form-otp-boxed) > [class*="col-"] > .prova-titolo + .form-group-otp-unico { margin-top: 2.5rem; }
+}
 
 /* ==========================================================================
    TEMA SCURO (proposta, come tema-scuro-proposta.css)
