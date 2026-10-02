@@ -314,6 +314,11 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 155 | 02/10 | Codice via SMS con doppio messaggio (123j) | ✓ HTML: stati valido, attenzione ed errore con esito + nota · ○ Figma | D |
 | 156 | 02/10 | Dal/Al del periodo senza calendario | ✓ campi in cifre gg/mm/aaaa, barre automatiche, errori sul campo che sbaglia (data che non esiste, dopo oggi, oltre 12 mesi, Al prima di Dal) · ○ Figma | D |
 | 157 | 02/10 | Il time picker non c'era davvero | ✓ HTML: pannello degli orari come il calendario (mattina/pomeriggio, passo 15, pieni barrati, frecce/Invio/Esc), campo scrivibile in 24 ore con i due punti automatici e controllo di apertura, passo e disponibilità · ○ Figma | D |
+| 158 | 02/10 | La spunta dei chip appare dopo un po' | ✓ era l'immagine del kit scaricata al primo clic: ora si carica con la pagina | — |
+| 159 | 02/10 | Caricamento di più file con l'area di trascinamento | ✓ HTML: area del kit col raggio dei box, «Scegli i file» vero bottone, un box per file (nome, peso, barra, esito, cestino), controlli di formato, peso e numero · ○ Figma | D |
+| 160 | 02/10 | Tema scuro: switch globale, ispirato al kit app | ◐ in corso (agente): interruttore nella fascia, tutta la pagina in scuro, palette dagli esempi scuri dell'app dei consulenti | P2 |
+| 161 | 02/10 | Prefisso tagliato («+3…») | ✓ box del prefisso con bandiera a 160: «+353» e «+1268» stanno interi | — |
+| 162 | 02/10 | Prosegui col piano | ✓ in corso: Figma (orario, periodo, fondi, codice via SMS; matrice degli stati, stress di larghezza, tocco 48) | D |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.

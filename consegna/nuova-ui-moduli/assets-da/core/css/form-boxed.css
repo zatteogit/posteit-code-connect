@@ -955,6 +955,8 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-2 { min-width: 3.5rem; }
 .form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-4 { min-width: 4.5rem; }
 .form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-prefix { flex: 0 1 8.75rem; min-width: 6rem; }
+/* prefisso a tendina con la bandiera: 160, così ci stanno 4 cifre («+353», «+1268») dopo bandiera e freccia (16 + 24 + 8 + 56 = 104 di contorno) */
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-prefix.form-group-tendina { flex: 0 1 10rem; min-width: 8.5rem; }
 .form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-euro { flex: 0 1 10rem; min-width: 5rem; }
 
 /* --- campo valido: due testi sotto il box (02/10) --------------------------------- */
@@ -1256,4 +1258,56 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   /* voce del riepilogo che esce quando il campo è corretto */
   [data-riepilogo-errori] .box-body li { transition: opacity .15s ease-out; }
   [data-riepilogo-errori] .box-body li.esce { opacity: 0; }
+}
+
+/* --- spunta dei chip senza ritardo (02/10) --------------------------------------- */
+/* Nel kit la spunta del chip scelto è un'immagine di sfondo che il browser scarica solo al primo clic: per un attimo il
+   chip è blu e vuoto. Qui la si carica con la pagina, in un pseudo-elemento invisibile da 1 px. */
+.form-ui-boxed::before {
+  content: url(/assets-da/core/img/iconset/010a-check-m-neutral100.svg);
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none;
+}
+
+/* --- caricamento di più file con l'area di trascinamento (02/10) ------------------- */
+/* La grammatica del kit (.dragging-upload: fondo #F6F6F6, bordo tratteggiato blu da 2, testo e bottone centrati) col
+   raggio dei box (16) e il fondo dei campi. Quando si trascinano sopra i file, l'area si accende: fondo #F2F8FF e bordo
+   pieno. Sul telefono (niente puntatore fine) il «Trascina qui» sparisce: resta il bottone. */
+.dragging-upload.dragging-upload-boxed { margin: 0; padding: 0; }
+.dragging-upload-boxed .dragging-upload-percentage { background: #f7f7f9; border: 0; border-radius: 1rem; padding: 0; }
+.dragging-upload-boxed .dragging-upload-bordered {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.5rem 1rem;
+  border: 2px dashed #0047bb; border-radius: 1rem; text-align: center;
+}
+.dragging-upload-boxed .caricamento-testo { margin: 0; font-size: 1rem; line-height: 1.5rem; color: #1a1c1e; }
+.dragging-upload-boxed .btn { margin: 0; }
+.dragging-upload-boxed .dragging-upload-percentage.is-sopra { background: #f2f8ff; }
+.dragging-upload-boxed .dragging-upload-percentage.is-sopra .dragging-upload-bordered { border-style: solid; }
+.dragging-upload-boxed .dragging-upload-percentage:hover { background: #f7f7f9; border: 0; cursor: default; }
+@media (hover: none), (pointer: coarse) { .dragging-upload-boxed .solo-trascina { display: none; } .dragging-upload-boxed .caricamento-testo { display: none; } }
+.caricamento-multiplo > .note { display: block; margin: 0.5rem 0 0; padding: 0 calc(1rem + 1px); }
+/* un box per file: stile del box rack piccolo (bordo #C6C6C9, raggio 8), nome, peso e stato, cestino a destra */
+.lista-allegati { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.lista-allegati:empty { display: none; }
+.allegato { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: #fff; border: 1px solid #c6c6c9; border-radius: 0.5rem; }
+.allegato-tipo { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; color: #5d5e61; }
+.allegato-tipo svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.allegato-testi { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.allegato-nome { font-size: 1rem; line-height: 1.5rem; color: #1a1c1e; overflow-wrap: anywhere; }
+.allegato-info { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.allegato.is-fatto .allegato-info { color: #006d36; }
+.allegato.is-errore { border-color: #ba1b1b; }
+.allegato.is-errore .allegato-info { color: #ba1b1b; }
+.allegato.is-errore .allegato-tipo { color: #ba1b1b; }
+.allegato-barra { display: block; height: 0.25rem; margin-top: 0.25rem; background: #e2e2e6; border-radius: 0.125rem; overflow: hidden; }
+.allegato-barra > span { display: block; height: 100%; width: 0; background: #0047bb; }
+.allegato .allegato-togli { flex: 0 0 auto; position: relative; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: #1a1c1e;
+  display: inline-flex; align-items: center; justify-content: center; }
+.allegato .allegato-togli::after { content: ""; position: absolute; inset: -0.25rem; }   /* 48 di tocco */
+.allegato .allegato-togli .icon, .allegato .allegato-togli svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+@media (hover: hover) { .allegato .allegato-togli:hover { background: rgba(26, 28, 30, 0.1); } .dragging-upload-boxed .dragging-upload-percentage:hover:not(.is-sopra) { background: #f2f8ff; } }
+@media (prefers-reduced-motion: no-preference) {
+  .allegato-barra > span { transition: width .08s linear; }
+  .allegato { animation: mi-compare .15s ease-out; }
+  .dragging-upload-boxed .dragging-upload-percentage { transition: background-color .1s ease-out; }
 }

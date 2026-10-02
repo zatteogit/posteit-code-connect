@@ -192,6 +192,14 @@ try {
       ok('periodo: date giuste → errori tolti', await pg.evaluate(() => [document.getElementById('periodo-al').closest('.form-group').classList.contains('has-error'), document.getElementById('periodo-dal').closest('.form-group').classList.contains('has-error'), !!document.querySelector('.periodo-errore')]), [false, false, false])
       await pg.click('label[for=periodo-30]')
       ok('periodo: tornando a un periodo pronto le date si chiudono', await pg.evaluate(() => document.getElementById('periodo-altro').hidden), true)
+      // caricamento multiplo: file di esempio, aggiunta di un file valido e di uno troppo pesante, cestino col focus che non si perde
+      ok('allegati: esempi (uno caricato, uno scartato col motivo)', await pg.evaluate(() => [...document.querySelectorAll('.lista-allegati .allegato')].map(li => [li.className.replace('allegato', '').trim(), li.querySelector('.allegato-info').textContent])), [['is-fatto', '1,2 MB · caricato'], ['is-errore', 'Formato non accettato: usa PDF, JPG o PNG']])
+      await pg.setInputFiles('#allegati', [{ name: 'bolletta.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(200 * 1024) }, { name: 'scansione.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(6 * 1024 * 1024) }])
+      await pg.waitForTimeout(1300)
+      ok('allegati: il valido carica (barra, poi «caricato»), il pesante è scartato col peso', await pg.evaluate(() => [...document.querySelectorAll('.lista-allegati .allegato')].slice(2).map(li => [li.className.replace('allegato', '').trim(), li.querySelector('.allegato-info').textContent])), [['is-fatto', '200 kB · caricato'], ['is-errore', 'Pesa 6,0 MB: il massimo è 5 MB']])
+      await pg.click('.lista-allegati .allegato:nth-child(2) .allegato-togli')
+      ok('allegati: il cestino toglie il file e il focus va al cestino accanto', await pg.evaluate(() => [document.querySelectorAll('.lista-allegati .allegato').length, document.activeElement.getAttribute('aria-label')]), [3, 'Togli bolletta.pdf'])
+      ok('allegati: «Scegli i file» è un bottone raggiungibile, il campo file no', await pg.evaluate(() => { const b = document.querySelector('[data-scegli-file]'), f = document.getElementById('allegati'); return [b.tagName, b.tabIndex, f.tabIndex, f.multiple] }), ['BUTTON', 0, -1, true])
       // orario: il campo apre il pannello degli orari; frecce, Invio sceglie; scritto a mano, i due punti li mette il campo
       await pg.locator('#ora-appuntamento').focus(); await pg.keyboard.press('ArrowDown')
       ok('orario: Freccia giù apre gli orari, focus sull’orario scelto', await pg.evaluate(() => { const d = document.querySelector('.orario'); return [d.hidden, document.activeElement.dataset.ora, d.querySelectorAll('.orario-ora.is-chiusa').length] }), [false, '10:30', 7])

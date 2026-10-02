@@ -604,6 +604,68 @@
   }
 
   /* ------------------------------------------------------------------------
+     Caricamento di più file [data-carica-multiplo]: area di trascinamento + «Scegli i file», e un box per file sotto
+     (nome, peso, barra mentre carica, esito, cestino). Controlli al momento dell'aggiunta: formato (accept del campo),
+     peso [data-max-mb], numero [data-max-file]. Qui il caricamento è simulato; in produzione la barra segue
+     l'avanzamento vero della richiesta. Ogni passaggio si annuncia ai lettori di schermo.
+     ------------------------------------------------------------------------ */
+  function iniziaCaricaMultiplo(fs) {
+    var inp = fs.querySelector('input[type=file]'), zona = fs.querySelector('.dragging-upload-percentage'), lista = fs.querySelector('.lista-allegati');
+    var maxFile = +fs.dataset.maxFile || 10, maxMb = +fs.dataset.maxMb || 5;
+    var ammessi = (inp.getAttribute('accept') || '').split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+    var peso = function (kb) { return kb < 1024 ? Math.max(1, Math.round(kb)) + ' kB' : (kb / 1024).toFixed(1).replace('.', ',') + ' MB'; };
+    var lenti = !window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function conta() { return $$('.allegato:not(.is-errore)', lista).length; }
+    function voce(nome, kb, errore) {
+      var li = document.createElement('li'); li.className = 'allegato'; var idI = id('allegato-info');
+      li.innerHTML = '<span class="icon allegato-tipo" aria-hidden="true"><svg focusable="false"><use href="' + SPRITE + '#076a-description-m"></use></svg></span>' +
+        '<span class="allegato-testi"><span class="allegato-nome"></span><span class="allegato-info" id="' + idI + '"></span>' +
+        '<span class="allegato-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span></span>' +
+        '<button type="button" class="btn btn-addon allegato-togli" aria-describedby="' + idI + '"><span class="icon" aria-hidden="true"><svg focusable="false"><use href="' + SPRITE + '#036a-delete-m"></use></svg></span></button>';
+      li.querySelector('.allegato-nome').textContent = nome;
+      li.querySelector('.allegato-barra').setAttribute('aria-label', 'Caricamento di ' + nome);
+      li.querySelector('.allegato-togli').setAttribute('aria-label', 'Togli ' + nome);
+      var info = li.querySelector('.allegato-info'), barra = li.querySelector('.allegato-barra'), riempi = barra.firstChild;
+      lista.appendChild(li);
+      if (errore) { li.classList.add('is-errore'); info.textContent = errore; barra.remove(); return li; }
+      li.classList.add('is-carica'); info.textContent = peso(kb) + ' · caricamento 0%';
+      var p = 0, t = setInterval(function () {
+        p = Math.min(100, p + 10); riempi.style.width = p + '%'; barra.setAttribute('aria-valuenow', p); info.textContent = peso(kb) + ' · caricamento ' + p + '%';
+        if (p === 100) { clearInterval(t); li.classList.remove('is-carica'); li.classList.add('is-fatto'); barra.remove(); info.textContent = peso(kb) + ' · caricato'; annuncia(nome + ' caricato'); }
+      }, lenti ? 80 : 1);
+      li._ferma = function () { clearInterval(t); };
+      return li;
+    }
+    function aggiungi(files) {
+      var aggiunti = 0;
+      Array.prototype.forEach.call(files, function (f) {
+        var est = '.' + (f.name.split('.').pop() || '').toLowerCase(), kb = f.size / 1024;
+        if (ammessi.length && ammessi.indexOf(est) < 0) voce(f.name, kb, 'Formato non accettato: usa PDF, JPG o PNG');
+        else if (kb > maxMb * 1024) voce(f.name, kb, 'Pesa ' + peso(kb) + ': il massimo è ' + maxMb + ' MB');
+        else if (conta() >= maxFile) voce(f.name, kb, 'Hai già ' + maxFile + ' file: togline uno per aggiungerlo');
+        else { voce(f.name, kb); aggiunti++; }
+      });
+      var err = files.length - aggiunti;
+      annuncia((aggiunti ? (aggiunti === 1 ? '1 file in caricamento' : aggiunti + ' file in caricamento') : '') + (err ? (aggiunti ? '; ' : '') + (err === 1 ? '1 file non aggiunto' : err + ' file non aggiunti') : ''));
+    }
+    fs.querySelector('[data-scegli-file]').addEventListener('click', function () { inp.click(); });
+    // svuotato al passo dopo: il JS del kit legge files[0] sullo stesso evento, e svuotandolo subito andrebbe in errore
+    inp.addEventListener('change', function () { if (inp.files.length) aggiungi(inp.files); setTimeout(function () { inp.value = ''; }, 0); });
+    ['dragenter', 'dragover'].forEach(function (ev) { zona.addEventListener(ev, function (e) { e.preventDefault(); zona.classList.add('is-sopra'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { zona.addEventListener(ev, function (e) { e.preventDefault(); if (ev === 'drop' || !zona.contains(e.relatedTarget)) zona.classList.remove('is-sopra'); }); });
+    zona.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files.length) aggiungi(e.dataTransfer.files); });
+    lista.addEventListener('click', function (e) {
+      var b = e.target.closest('.allegato-togli'); if (!b) return;
+      var li = b.closest('.allegato'), nome = li.querySelector('.allegato-nome').textContent, dopo = li.nextElementSibling || li.previousElementSibling;
+      if (li._ferma) li._ferma(); li.remove(); annuncia(nome + ' tolto');
+      // il focus non si perde: va al cestino accanto, o al bottone se la lista è vuota
+      (dopo ? dopo.querySelector('.allegato-togli') : fs.querySelector('[data-scegli-file]')).focus();
+    });
+    // file di esempio della pagina di prova (già caricati o già scartati)
+    try { JSON.parse(lista.dataset.fileDemo || '[]').forEach(function (f) { var li = voce(f.nome, f.kb, f.errore); if (!f.errore) { li._ferma(); li.classList.remove('is-carica'); li.classList.add('is-fatto'); var b = li.querySelector('.allegato-barra'); if (b) b.remove(); li.querySelector('.allegato-info').textContent = peso(f.kb) + ' · caricato'; } }); } catch (x) { /* niente esempi */ }
+  }
+
+  /* ------------------------------------------------------------------------
      Codice a caselle: una cifra per casella, il focus avanza da solo, Canc
      torna indietro, le frecce si muovono, incollare 6 cifre riempie tutto.
      L'SMS del telefono arriva sulla prima casella (autocomplete one-time-code)
@@ -1130,6 +1192,7 @@
     $$('input[data-autocomplete]').forEach(iniziaAutocomplete);
     $$('input[data-calendario]').forEach(iniziaCalendario);
     $$('input[data-orario]').forEach(iniziaOrario);
+    $$('[data-carica-multiplo]').forEach(iniziaCaricaMultiplo);
     $$('.input-group[data-otp]').forEach(iniziaOtp);
     $$('[data-codice-sconto]').forEach(iniziaSconto);
     $$('fieldset[data-chiudi-risposta]').forEach(iniziaRisposta);
