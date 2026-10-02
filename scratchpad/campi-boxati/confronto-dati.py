@@ -4,7 +4,11 @@ vere del kit (confronto-kit-vero.mjs + compone-kit-vero.py), lo scatto «nuova U
 (confronto-sezioni.mjs). Le misure vengono dal DOM (kit-pezzi/misure.json e la sonda sulla pagina del modulo).
 costruisci-modulo.py abbina ogni voce alla sezione col TITOLO (h2), non con la posizione.
 kit=False: nel kit non c'è niente da fotografare per quella sezione, si mostra solo il testo.
-Forma di ogni voce: <strong>tema</strong>: com'è nel KIT HTML attuale → com'è nella nuova UI."""
+Forma di ogni voce: <strong>tema</strong>: com'è nel KIT HTML attuale → com'è nella nuova UI.
+Le voci dei controlli del 02/10 hanno in più comune=[…] (in comune col kit) e consiglio=[…] (con le fonti linkate):
+costruisci-modulo.py li mostra come «In comune», «Differenze», «Consiglio»."""
+# link delle fonti nei consigli
+A = lambda url, t: '<a href="' + url + '" target="_blank" rel="noopener">' + t + '</a>'
 SEZIONI = [
  dict(titolo='Dati personali', kit=True, cambia=[
   "<strong>Campo</strong>: nel KIT HTML è una riga sotto il valore, alta 40, su fondo bianco, con l’etichetta che sale sopra la riga → un box alto 66, con bordo grigio su quattro lati, raggio 16 e fondo grigio chiarissimo; l’etichetta resta dentro il box e sale da 16 a 14 quando c’è un valore.",
@@ -21,6 +25,18 @@ SEZIONI = [
   "<strong>Prefisso con la bandiera</strong>: nel KIT HTML non c’è → tendina con la bandiera del paese e il prefisso, in un box largo 160 che tiene anche i prefissi a quattro cifre («+353», «+1268»).",
   "<strong>Prefisso fisso</strong> (+39): grigio prima del valore, sulla riga → dentro il box, sulla riga del valore.",
   "<strong>Attenzione</strong>: etichetta arancio con l’icona e riga arancio da 2; quell’arancio sul bianco fa 3,2:1 → bordo arancio e icona arancio, etichetta grigia; il messaggio sotto è in un arancio più scuro, a 5,2:1."]),
+ dict(titolo='Ricerca e indirizzo', kit=True, comune=[
+  "<strong>Chip dei filtri</strong>: lo stesso markup delle chip del KIT HTML, con la spunta della scelta multipla e la chip scelta piena di blu (misure del modulo: 48, raggio 8, testo da 16).",
+  "<strong>Periodo a chip</strong>: come nel pannello «Filtra» di conti, i periodi pronti sono chip a scelta singola.",
+  "<strong>Lente</strong>: la stessa icona dell’iconset del kit."], cambia=[
+  "<strong>Barra di ricerca</strong>: nel KIT HTML è una pillola alta 60, bianca, con l’etichetta nascosta e il testo segnaposto come unica scritta; il bottone tondo blu con la lente ha per nome un «title» e dentro l’icona c’è «Lorem ipsum» → box come gli altri campi, etichetta visibile che sale, lente a sinistra che indica, × per svuotare e «Cerca» scritto a destra; Invio cerca e un suggerimento scelto cerca subito.",
+  "<strong>Indirizzo</strong>: nel KIT HTML non c’è (il modulo del kit ha solo campi singoli) → si cerca l’indirizzo e la scelta compila Via e numero civico, CAP, Comune e Provincia, che restano modificabili; chi non lo trova usa «Inseriscilo a mano», che apre i campi vuoti.",
+  "<strong>CAP e Provincia</strong>: nel KIT HTML non ci sono → box corti; il CAP vuole 5 cifre, la provincia scritta per intero («Rieti») diventa la sigla; gli errori sotto il box, come gli altri campi.",
+  "<strong>Chip a scelta multipla</strong>: su cerca-mappa sono radio con un nome diverso ciascuna, in un gruppo dichiarato a scelta singola: una volta scelte non si tolgono più e il lettore di schermo sente tanti gruppi da un’opzione → checkbox in un gruppo con la legenda.",
+  "<strong>Filtri attivi</strong>: nel pannello di conti si applicano con «Applica e cerca» e a pannello chiuso non si vedono → si applicano subito, il numero dei movimenti si aggiorna e si annuncia; sopra l’elenco i filtri applicati come chip con la × e «Azzera filtri»."], consiglio=[
+  "Barra boxed con «Cerca» scritto: il nome del comando è la parola che si vede (" + A('https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html', 'WCAG 2.5.3') + "), senza «title» né testo segnaposto (" + A('https://carbondesignsystem.com/components/search/usage/', 'Carbon, Search') + ").",
+  "Indirizzo: ricerca più campi separati e modificabili, con la strada «a mano» sempre in vista (" + A('https://design-system.service.gov.uk/patterns/addresses/', 'GOV.UK, Addresses') + ").",
+  "Filtri: checkbox in un gruppo con la legenda (" + A('https://design-system.service.gov.uk/components/checkboxes/', 'GOV.UK, Checkboxes') + ") e filtri applicati come chip da togliere (" + A('https://design-patterns.service.justice.gov.uk/patterns/filter-a-list/', 'Ministry of Justice, Filter a list') + ")."]),
  dict(titolo='Pagamento', kit=True, cambia=[
   "<strong>Importi</strong>: nel KIT HTML il valore sta a sinistra, l’€ in fondo alla riga oppure prima del numero, e i centesimi in un secondo campo corto separato dalla virgola → valore allineato a destra con l’€ subito dopo, centesimi nello stesso box («50,00 €», «21,30 €»); lo stesso per «%».",
   "<strong>Euro e centesimi come due campi</strong>: due box affiancati con la virgola in mezzo e l’€ dopo; in errore, bordo rosso sui due box e messaggio sotto.",
@@ -36,6 +52,16 @@ SEZIONI = [
   "<strong>Ora</strong>: nel KIT HTML un campo per l’ora non c’è → orologio a sinistra e, toccando il campo, il pannello degli orari come il calendario: mattina e pomeriggio, ogni 15 minuti, quelli pieni barrati; si può anche scrivere l’ora in 24 ore (i due punti li mette il campo) e il campo dice se è fuori orario, fuori passo o già pieno.",
   "<strong>Peso e unità</strong>: nel KIT HTML un’unità è un testo fisso in fondo al campo, come l’€; una tendina per l’unità non c’è → due box affiancati, il peso e una tendina per l’unità.",
   "<strong>Note</strong>: area di testo col bordo grigio chiaro su quattro lati, raggio 8, etichetta sopra, nessun contatore → box come gli altri campi, raggio 16, etichetta dentro, e sotto il contatore che scala mentre si scrive («Hai ancora 200 caratteri»)."]),
+ dict(titolo='Quantità e scelte brevi', kit=True, comune=[
+  "<strong>Cursore</strong>: pomello tondo da 24 blu e pista sottile, come il cursore della vetrina del KIT HTML; è l’input nativo.",
+  "<strong>Segmentato</strong>: il markup delle chip del kit, con la scelta piena di blu e il testo bianco."], cambia=[
+  "<strong>Stepper − n +</strong>: nel KIT HTML non c’è; un numero si scrive in un campo → box con − e + ai lati del valore, frecce della tastiera come un controllo nativo, − spento al minimo e + al massimo; un valore fuori intervallo resta scritto e prende l’errore all’uscita («Al massimo 10 pezzi»).",
+  "<strong>Cursore</strong>: nel KIT HTML c’è solo in vetrina, con la bolla del valore sopra il pomello; il focus del pomello è spento (da tastiera non si vede dove si è) e la parte piena della pista è giusta solo da 0 a 100; due esempi su tre puntano a un elenco di tacche che non esiste → niente bolla: il valore sta in un campo collegato con l’€, cursore e campo si muovono insieme; focus ring sul pomello; minimo e massimo sotto la pista.",
+  "<strong>Controllo segmentato</strong>: nel KIT HTML c’è solo lo stile di una pillola azzurra, senza nessuna pagina che lo usi → una barra alta 48 con raggio 8, segmenti larghi uguali; è un gruppo di radio e cambia quale campo compilare (codice fiscale o partita IVA).",
+  "<strong>Hover della scelta fatta</strong>: nel KIT HTML la chip scelta schiarisce → #1456C0, lo stesso del bottone primario; vale per tutte le chip del modulo."], consiglio=[
+  "Stepper per piccole quantità, con le frecce della tastiera (" + A('https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/quantity-spinbutton/', 'W3C APG, Quantity Spin Button') + "); per intervalli ampi un campo o il cursore (" + A('https://carbondesignsystem.com/components/number-input/usage/', 'Carbon, Number input') + ").",
+  "Cursore sempre col campo collegato, per il valore preciso (" + A('https://carbondesignsystem.com/components/slider/usage/', 'Carbon, Slider') + ").",
+  "Segmentato per 2 o 3 opzioni brevi; con etichette lunghe o più opzioni, le chip (" + A('https://m3.material.io/components/segmented-buttons/overview', 'Material 3, Segmented buttons') + ")."]),
  dict(titolo='Profilo', kit=True, cambia=[
   "<strong>Chip</strong>, a scelta singola e multipla: alte 35, a pillola, testo da 14 → alte 48, raggio 8, testo da 16.",
   "<strong>Risposta singola</strong>: nel KIT HTML le chip restano tutte in vista → dopo la scelta resta solo la chip scelta, con la × per cambiarla, e sotto compare la domanda che ne dipende.",
@@ -45,6 +71,16 @@ SEZIONI = [
   "<strong>Periodi pronti a chip</strong>: nel KIT HTML stanno nel pannello che si apre con «Filtra», chip alte 35 a pillola → chip alte 48 con raggio 8.",
   "<strong>Dal e Al</strong>: nel KIT HTML sono due campi a riga con il calendario a destra e la nota «gg/mm/aaaa» sotto ciascuno, sempre in vista nel pannello del filtro → compaiono solo scegliendo «Altro periodo»: due box senza calendario, la data si scrive in cifre (le barre le mette il campo), una nota sola per i due.",
   "<strong>Errori del periodo</strong>: nel KIT HTML non ci sono → sul campo che sbaglia, con il messaggio sotto la riga: data che non esiste, dopo oggi, più indietro di 12 mesi, «Al» prima di «Dal»."]),
+ dict(titolo='Date: periodo e scadenza', kit=True, comune=[
+  "<strong>Dal e Al</strong>: due campi affiancati con la nota «gg/mm/aaaa», come nel filtro di bacheca.",
+  "<strong>Calendario</strong>: quello del modulo (stessi giorni, stessa tastiera), con in più la fascia del periodo."], cambia=[
+  "<strong>Apertura del calendario</strong>: in bacheca l’icona a destra è un link «Apri il calendario» che non apre niente → l’icona sta a sinistra e indica; toccando il box (o con Freccia giù) si apre un calendario solo per i due campi.",
+  "<strong>Due tocchi</strong>: nel KIT HTML non ci sono → il primo tocco fissa l’inizio, il secondo la fine; la fascia mostra il periodo e segue il puntatore; Esc o «Annulla» rimettono le date di prima.",
+  "<strong>Limiti ed errori</strong>: nel KIT HTML non ci sono → i giorni fuori dai limiti sono barrati e non si scelgono; il messaggio va sul campo che sbaglia (data che non esiste, dopo oggi, più di 12 mesi indietro, «Al» prima di «Dal») ed entra nel riepilogo in cima al modulo.",
+  "<strong>Rispetto ad «Altro periodo»</strong>: quello resta senza calendario (chi sceglie un periodo suo sa già le date); questo serve quando ci sono giorni non disponibili.",
+  "<strong>Scadenza della carta</strong>: nel KIT HTML non c’è un campo (la scadenza compare solo disegnata sull’illustrazione della carta) → due box Mese e Anno, come la data di nascita, con il completamento automatico del browser per le carte; l’errore va sul pezzo sbagliato, la carta scaduta su tutti e due."], consiglio=[
+  "Calendario a dialogo con la tastiera completa (" + A('https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/', 'W3C APG, Date Picker Dialog') + "); il periodo con inizio, fine e fascia (" + A('https://m3.material.io/components/date-pickers/overview', 'Material 3, Date pickers') + ").",
+  "Mese e anno in due box, senza salto automatico da un box all’altro (" + A('https://design-system.service.gov.uk/components/date-input/', 'GOV.UK, Date input') + "), come chiede la scadenza GOV.UK Pay (" + A('https://github.com/alphagov/pay-frontend/blob/master/app/views/charge.njk', 'pay-frontend') + ")."]),
  dict(titolo='Documenti e accesso', kit=True, cambia=[
   "<strong>Motivo da scrivere o scegliere dall’elenco</strong>: nel KIT HTML non c’è; c’è la tendina.",
   "<strong>Caricamento di un file</strong>: nel KIT HTML il campo ha la cartella a destra e accanto il bottone «Carica» → cartella a sinistra, nessun bottone (si tocca il box), e il cestino compare nel box solo quando un file è scelto.",
@@ -52,6 +88,16 @@ SEZIONI = [
   "<strong>Password</strong>: occhio a destra, riga sotto, nessun elenco di requisiti → occhio a destra nel box; sotto, i requisiti in box grigi che diventano verdi con la spunta mentre si scrive.",
   "<strong>Codice via SMS</strong>: nella vetrina del kit otto caselle a riga, larghe 32 e alte 40, con un trattino, e la nota sotto → caselle a box larghe 48 e alte 66, raggio 16 (qui sono sei); negli esiti, il messaggio colorato sopra la nota, come gli altri campi.",
   "<strong>Disabilitato</strong>: riga tratteggiata grigia, testo ed etichetta grigi → box grigio pieno senza bordo, testo grigio."]),
+ dict(titolo='Più scelte e codice', kit=True, comune=[
+  "<strong>Chip</strong>: le scelte fatte sono chip piene di blu con la ×, come la risposta che resta nella sezione Profilo.",
+  "<strong>Caselle del codice</strong>: le stesse del modulo, nate dal codice usa e getta della vetrina del KIT HTML."], cambia=[
+  "<strong>Selezione multipla da elenco</strong>: nel KIT HTML non c’è (l’unico elenco con suggerimenti, a scelta singola, è spento); con molte voci restano le chip a checkbox → campo con elenco filtrabile e caselle di spunta; le scelte diventano chip sotto il box, con la × e il contatore («3 scelti su 5»).",
+  "<strong>Massimo e obbligo</strong>: nel KIT HTML non ci sono → arrivati al massimo il campo va in attenzione e dice che cosa fare («togline uno»); se la scelta è obbligatoria, all’invio il campo prende l’errore e la voce entra nel riepilogo in cima al modulo.",
+  "<strong>Reinvio del codice</strong>: nel KIT HTML non c’è → sotto la nota «Non hai ricevuto il codice?» con l’attesa che scende (0:30), poi «Invialo di nuovo»; mentre invia, «Invio in corso…»; il codice scaduto è un’attenzione con «Invia un nuovo codice».",
+  "<strong>Caselle</strong>: nella vetrina del kit otto caselle a riga, 32 × 40 → sei caselle a box, 48 × 66.",
+  "<strong>Codice in un campo unico</strong> (prova): nel KIT HTML non c’è → un box solo, cifre spaziate; si incolla anche con spazi e trattini, e la lunghezza la controlla la validazione («Il codice ha 6 cifre: scrivile tutte, come nell’SMS»)."], consiglio=[
+  "Selezione multipla: le scelte fuori dal box, ognuna col suo bottone, e annunci espliciti (" + A('https://www.24a11y.com/2019/select-your-poison/', 'Sarah Higley, Select your poison') + "; " + A('https://carbondesignsystem.com/components/dropdown/usage/', 'Carbon, Dropdown') + "); da provare con i lettori di schermo.",
+  "Codice: il campo unico, che funziona anche senza JavaScript per il riempimento dall’SMS, per incollare e per il lettore di schermo (" + A('https://design-system.service.gov.uk/patterns/confirm-a-phone-number/', 'GOV.UK, Confirm a phone number') + "; " + A('https://web.dev/articles/sms-otp-form', 'web.dev, SMS OTP form') + ")."]),
  dict(titolo='Consensi e preferenze', kit=True, cambia=[
   "<strong>Messaggi</strong> grande, medio e piccolo: uguali al kit.",
   "<strong>Checkbox</strong>: uguali al kit. La domanda sopra è in semibold da 16.",

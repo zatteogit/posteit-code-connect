@@ -399,6 +399,23 @@ try {
         { cancella: 'rgb(238, 220, 0)', occhio: 'rgb(238, 220, 0)', cestino: 'rgb(238, 220, 0)', i: 'rgb(238, 220, 0)', piu: 'rgb(238, 220, 0)', xchip: 'rgb(238, 220, 0)', lente: 'rgb(255, 255, 255)', calendario: 'rgb(255, 255, 255)', elenco: 'rgb(255, 255, 255)' })
       else ok('nuovi colori chiaro (misura, da decidere): «i» e −/+ blu; ×, occhio, cestino, × dei filtri neutri come le indicative', fill,
         { cancella: 'rgb(26, 28, 30)', occhio: 'rgb(26, 28, 30)', cestino: 'rgb(26, 28, 30)', i: 'rgb(0, 71, 187)', piu: 'rgb(0, 71, 187)', xchip: 'rgb(26, 28, 30)', lente: 'rgb(26, 28, 30)', calendario: 'rgb(26, 28, 30)', elenco: 'rgb(26, 28, 30)' })
+      if (scuro) {
+        // nota del coordinatore (02/10): nessuna svg del modulo con fill scuro (r, g, b < 90) su un fondo scuro, bandiere escuse;
+        // controllo positivo: una svg scura messa apposta viene trovata
+        const svgScure = () => ev(p, () => {
+          const rgb = s => (s.match(/[\d.]+/g) || []).map(Number)
+          const scura = c => { const v = rgb(c); return v.length >= 3 && (v.length < 4 || v[3] > 0) && v[0] < 90 && v[1] < 90 && v[2] < 90 }
+          const fondo = e => { for (let x = e; x; x = x.parentElement) { const v = rgb(getComputedStyle(x).backgroundColor); if (v.length >= 3 && (v.length < 4 || v[3] > 0.5)) return v } return [255, 255, 255] }
+          const chiaro = v => 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] > 128   // icona scura su un fondo giallo o bianco: giusta
+          return [...document.querySelectorAll('.form-ui-boxed svg')].filter(x => !x.closest('svg.bandiera') && x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden' && scura(getComputedStyle(x).fill) && !chiaro(fondo(x)))
+            .map(x => { const c = x.closest('button, [id], .form-group'); return ((c && (c.getAttribute('aria-label') || c.id || c.className)) || '').toString().slice(0, 50) + ' ' + getComputedStyle(x).fill })
+        })
+        await ev(p, () => { const x = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); x.id = 'svg-prova'; x.setAttribute('style', 'fill:#1a1c1e;width:8px;height:8px'); document.querySelector('.form-ui-boxed .form-group-boxed').appendChild(x) })
+        const positivo = await svgScure()
+        await ev(p, () => document.getElementById('svg-prova').remove())
+        await p.click('#estero-prefisso'); await p.keyboard.press('Escape')   // la tendina custom con la voce scelta (icona nel box)
+        ok('nuovi colori scuro: nessuna svg del modulo scura su fondo scuro (bandiere escluse; controllo positivo trovato)', [positivo.length === 1 && /svg-prova|form-group/.test(positivo[0]), await svgScure()], [true, []])
+      }
       const chip = p.locator('label[for=filtro-bonifici] .lever'); await chip.hover(); await p.waitForTimeout(250)
       ok('nuovi hover ' + tema + ': chip scelta', await chip.evaluate(e => getComputedStyle(e).backgroundColor), scuro ? 'rgb(218, 201, 0)' : 'rgb(20, 86, 192)')
       const seg = p.locator('label[for=cliente-privato] .lever'); await seg.hover(); await p.waitForTimeout(250)

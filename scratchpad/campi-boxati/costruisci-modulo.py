@@ -60,6 +60,11 @@ html.tema-scuro .confronto-scatti img { border-color: #3d3f42; }
 .confronto-corpo h3 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; margin: 0 0 0.5rem; }
 .confronto-corpo ul { margin: 0 0 1rem; padding-left: 1.25rem; }
 .confronto-corpo li { margin-bottom: 0.25rem; }
+.confronto-corpo .confronto-differenze { color: #0047bb; }   /* DIFFERENZE in blu, tema in grassetto */
+.confronto-corpo a { color: #0047bb; text-decoration: underline; }
+.confronto-corpo a:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; }
+html.tema-scuro .confronto-corpo .confronto-differenze, html.tema-scuro .confronto-corpo a { color: #eedc00; }
+html.tema-scuro .confronto-corpo a:focus-visible { outline-color: #eedc00; }
 .confronto-scatti { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
 .confronto-scatti figure { margin: 0; }
 .confronto-scatti figcaption { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #5d5e61; margin-bottom: 0.25rem; }
@@ -79,7 +84,8 @@ def webp(f):
 conf = []
 for i, sz in enumerate(cd.SEZIONI):
     k = os.path.join(QUI_, 'scatti/confronto/kit-1024-%d.png' % i); n = os.path.join(QUI_, 'scatti/confronto/nuova-1024-%d.png' % i)
-    conf.append({'titolo': sz['titolo'], 'kit': webp(k) if sz['kit'] and os.path.exists(k) else '', 'nuova': webp(n) if os.path.exists(n) else '', 'cambia': sz['cambia']})
+    conf.append({'titolo': sz['titolo'], 'kit': webp(k) if sz['kit'] and os.path.exists(k) else '', 'nuova': webp(n) if os.path.exists(n) else '', 'cambia': sz['cambia'],
+                 'comune': sz.get('comune', []), 'consiglio': sz.get('consiglio', [])})
 # gli scatti sono numerati con la posizione della sezione (confronto-sezioni.mjs, confronto-kit-vero.mjs): si controlla
 # che la sezione i-esima del modulo abbia il titolo della voce i-esima, o gli scatti finirebbero sotto un'altra sezione
 titoli = [re.sub(r'<[^>]+>', '', t).strip() for t in re.findall(r'<div class="main-pills[^"]*">\s*<div class="main-pills-wrap">.*?<h2[^>]*>(.*?)</h2>', body, re.S)]
@@ -94,7 +100,12 @@ demo += """
     var h = s.querySelector('h2'), t = h ? h.textContent.trim() : '';
     var c = C.filter(function (x) { return x.titolo === t; })[0]; if (!c || !s.offsetHeight) return;
     var d = document.createElement('details'); d.className = 'confronto-sez';
-    d.innerHTML = '<summary>Confronto con il KIT HTML attuale</summary><div class="confronto-corpo"><h3>Che cosa cambia</h3><ul>' + c.cambia.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+    var ul = function (l) { return '<ul>' + l.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; };
+    // le voci dei controlli del 02/10: In comune / Differenze / Consiglio (con le fonti); le altre: Che cosa cambia
+    var testo = c.comune.length || c.consiglio.length
+      ? (c.comune.length ? '<h3>In comune</h3>' + ul(c.comune) : '') + '<h3 class="confronto-differenze">Differenze</h3>' + ul(c.cambia) + (c.consiglio.length ? '<h3>Consiglio</h3>' + ul(c.consiglio) : '')
+      : '<h3>Che cosa cambia</h3>' + ul(c.cambia);
+    d.innerHTML = '<summary>Confronto con il KIT HTML attuale</summary><div class="confronto-corpo">' + testo +
       '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML attuale · i pezzi equivalenti, dalle pagine del kit</figcaption><img alt="I pezzi equivalenti presi dalle pagine del KIT HTML" src="' + c.kit + '"></figure>' : '') +
       (c.nuova ? '<figure><figcaption>Nuova UI</figcaption><img alt="La sezione con la nuova UI" src="' + c.nuova + '"></figure>' : '') + '</div>' +
       '<p class="confronto-nota">Scatti a 1024 px. Lo scatto del KIT HTML mette in fila i pezzi equivalenti presi dalle pagine del kit, ognuno con la sua didascalia; i pezzi che il kit non ha sono nell’elenco, non nello scatto.</p></div>';
