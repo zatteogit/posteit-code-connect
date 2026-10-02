@@ -1467,6 +1467,557 @@
   ],
   "ok": true
  },
+ "320 periodo: la fascia resta nella griglia, nessuna mezza barra nel vuoto (classi degli estremi)": {
+  "v": {
+   "A inizio domenica (anteprima)": [
+    [],
+    false
+   ],
+   "B inizio domenica": [
+    [],
+    [
+     "",
+     "is-banda-fine"
+    ]
+   ],
+   "B fine lunedì": [
+    [],
+    [
+     "is-banda-inizio",
+     ""
+    ]
+   ],
+   "B un giorno solo": [
+    [],
+    [
+     "",
+     ""
+    ]
+   ],
+   "B più settimane": [
+    [],
+    [
+     "is-banda-inizio",
+     "is-banda-fine"
+    ]
+   ],
+   "B fine il 1° del mese dopo (ottobre)": [
+    [],
+    ""
+   ],
+   "B fine il 1° del mese dopo (settembre)": [
+    [],
+    "is-banda"
+   ]
+  },
+  "ok": true
+ },
+ "414 periodo: la fascia resta nella griglia, nessuna mezza barra nel vuoto (classi degli estremi)": {
+  "v": {
+   "A inizio domenica (anteprima)": [
+    [],
+    false
+   ],
+   "B inizio domenica": [
+    [],
+    [
+     "",
+     "is-banda-fine"
+    ]
+   ],
+   "B fine lunedì": [
+    [],
+    [
+     "is-banda-inizio",
+     ""
+    ]
+   ],
+   "B un giorno solo": [
+    [],
+    [
+     "",
+     ""
+    ]
+   ],
+   "B più settimane": [
+    [],
+    [
+     "is-banda-inizio",
+     "is-banda-fine"
+    ]
+   ],
+   "B fine il 1° del mese dopo (ottobre)": [
+    [],
+    ""
+   ],
+   "B fine il 1° del mese dopo (settembre)": [
+    [],
+    "is-banda"
+   ]
+  },
+  "ok": true
+ },
+ "1024 periodo: la fascia resta nella griglia, nessuna mezza barra nel vuoto (classi degli estremi)": {
+  "v": {
+   "A inizio domenica (anteprima)": [
+    [],
+    false
+   ],
+   "B inizio domenica": [
+    [],
+    [
+     "",
+     "is-banda-fine"
+    ]
+   ],
+   "B fine lunedì": [
+    [],
+    [
+     "is-banda-inizio",
+     ""
+    ]
+   ],
+   "B un giorno solo": [
+    [],
+    [
+     "",
+     ""
+    ]
+   ],
+   "B più settimane": [
+    [],
+    [
+     "is-banda-inizio",
+     "is-banda-fine"
+    ]
+   ],
+   "B fine il 1° del mese dopo (ottobre)": [
+    [],
+    ""
+   ],
+   "B fine il 1° del mese dopo (settembre)": [
+    [],
+    "is-banda"
+   ]
+  },
+  "ok": true
+ },
+ "1024 chiaro conferma: all’apertura «Annulla» secondario e «Conferma» primario, Conferma spento con aria-disabled (non disabled) e descritto dalla riga di stato": {
+  "v": [
+   [
+    "Annulla secondario",
+    "Conferma primario"
+   ],
+   [
+    "true",
+    false,
+    "Conferma",
+    true
+   ]
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: Conferma spento: al tocco resta aperto e la riga di stato spiega che cosa manca": {
+  "v": [
+   "Per confermare scegli il giorno di inizio e quello di fine",
+   false
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: primo tocco: inizio, campi non ancora scritti, Conferma spento": {
+  "v": [
+   "Inizio 6 settembre, scegli la fine",
+   "",
+   "",
+   false,
+   "true"
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: secondo tocco: il calendario RESTA APERTO, la riga di stato chiede la conferma, Conferma acceso, campi non scritti": {
+  "v": [
+   "Dal 6 settembre all’11 settembre 2026: conferma per applicare",
+   "",
+   "",
+   false,
+   "false"
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: la fascia del periodo resta nella griglia (inizio la domenica)": {
+  "v": [],
+  "ok": true
+ },
+ "1024 chiaro conferma: Tab intrappolato: il giro comprende Annulla e Conferma, da Conferma si torna in testa e indietro": {
+  "v": [
+   true,
+   true,
+   true,
+   "Conferma"
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: dopo il secondo tocco un nuovo tocco ricomincia: nuovo inizio, Conferma di nuovo spento": {
+  "v": [
+   "Inizio 15 settembre, scegli la fine",
+   "true"
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: Conferma scrive Dal e Al, chiude e rimette il focus sul campo da cui si è aperto": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true,
+   "pcc-dal"
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: Annulla chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: Esc chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: tocco fuori chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: da tastiera: Invio, frecce, Invio; il calendario resta aperto; Tab fino a Conferma e Invio applica, focus su «Al»": {
+  "v": [
+   true,
+   "20/09/2026",
+   "22/09/2026",
+   true,
+   "pcc-al"
+  ],
+  "ok": true
+ },
+ "1024 chiaro conferma: axe col calendario aperto e Conferma spento": {
+  "v": [],
+  "ok": true
+ },
+ "1024 scuro conferma: all’apertura «Annulla» secondario e «Conferma» primario, Conferma spento con aria-disabled (non disabled) e descritto dalla riga di stato": {
+  "v": [
+   [
+    "Annulla secondario",
+    "Conferma primario"
+   ],
+   [
+    "true",
+    false,
+    "Conferma",
+    true
+   ]
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: Conferma spento: al tocco resta aperto e la riga di stato spiega che cosa manca": {
+  "v": [
+   "Per confermare scegli il giorno di inizio e quello di fine",
+   false
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: primo tocco: inizio, campi non ancora scritti, Conferma spento": {
+  "v": [
+   "Inizio 6 settembre, scegli la fine",
+   "",
+   "",
+   false,
+   "true"
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: secondo tocco: il calendario RESTA APERTO, la riga di stato chiede la conferma, Conferma acceso, campi non scritti": {
+  "v": [
+   "Dal 6 settembre all’11 settembre 2026: conferma per applicare",
+   "",
+   "",
+   false,
+   "false"
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: la fascia del periodo resta nella griglia (inizio la domenica)": {
+  "v": [],
+  "ok": true
+ },
+ "1024 scuro conferma: Tab intrappolato: il giro comprende Annulla e Conferma, da Conferma si torna in testa e indietro": {
+  "v": [
+   true,
+   true,
+   true,
+   "Conferma"
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: dopo il secondo tocco un nuovo tocco ricomincia: nuovo inizio, Conferma di nuovo spento": {
+  "v": [
+   "Inizio 15 settembre, scegli la fine",
+   "true"
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: Conferma scrive Dal e Al, chiude e rimette il focus sul campo da cui si è aperto": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true,
+   "pcc-dal"
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: Annulla chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: Esc chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: tocco fuori chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "1024 scuro conferma: axe col calendario aperto e Conferma spento": {
+  "v": [],
+  "ok": true
+ },
+ "414 chiaro conferma: all’apertura «Annulla» secondario e «Conferma» primario, Conferma spento con aria-disabled (non disabled) e descritto dalla riga di stato": {
+  "v": [
+   [
+    "Annulla secondario",
+    "Conferma primario"
+   ],
+   [
+    "true",
+    false,
+    "Conferma",
+    true
+   ]
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: Conferma spento: al tocco resta aperto e la riga di stato spiega che cosa manca": {
+  "v": [
+   "Per confermare scegli il giorno di inizio e quello di fine",
+   false
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: primo tocco: inizio, campi non ancora scritti, Conferma spento": {
+  "v": [
+   "Inizio 6 settembre, scegli la fine",
+   "",
+   "",
+   false,
+   "true"
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: secondo tocco: il calendario RESTA APERTO, la riga di stato chiede la conferma, Conferma acceso, campi non scritti": {
+  "v": [
+   "Dal 6 settembre all’11 settembre 2026: conferma per applicare",
+   "",
+   "",
+   false,
+   "false"
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: la fascia del periodo resta nella griglia (inizio la domenica)": {
+  "v": [],
+  "ok": true
+ },
+ "414 chiaro conferma: Tab intrappolato: il giro comprende Annulla e Conferma, da Conferma si torna in testa e indietro": {
+  "v": [
+   true,
+   true,
+   true,
+   "Conferma"
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: dopo il secondo tocco un nuovo tocco ricomincia: nuovo inizio, Conferma di nuovo spento": {
+  "v": [
+   "Inizio 15 settembre, scegli la fine",
+   "true"
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: Conferma scrive Dal e Al, chiude e rimette il focus sul campo da cui si è aperto": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true,
+   "pcc-dal"
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: Annulla chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: Esc chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: tocco fuori chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: da tastiera: Invio, frecce, Invio; il calendario resta aperto; Tab fino a Conferma e Invio applica, focus su «Al»": {
+  "v": [
+   true,
+   "20/09/2026",
+   "22/09/2026",
+   true,
+   "pcc-al"
+  ],
+  "ok": true
+ },
+ "414 chiaro conferma: axe col calendario aperto e Conferma spento": {
+  "v": [],
+  "ok": true
+ },
+ "414 scuro conferma: all’apertura «Annulla» secondario e «Conferma» primario, Conferma spento con aria-disabled (non disabled) e descritto dalla riga di stato": {
+  "v": [
+   [
+    "Annulla secondario",
+    "Conferma primario"
+   ],
+   [
+    "true",
+    false,
+    "Conferma",
+    true
+   ]
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: Conferma spento: al tocco resta aperto e la riga di stato spiega che cosa manca": {
+  "v": [
+   "Per confermare scegli il giorno di inizio e quello di fine",
+   false
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: primo tocco: inizio, campi non ancora scritti, Conferma spento": {
+  "v": [
+   "Inizio 6 settembre, scegli la fine",
+   "",
+   "",
+   false,
+   "true"
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: secondo tocco: il calendario RESTA APERTO, la riga di stato chiede la conferma, Conferma acceso, campi non scritti": {
+  "v": [
+   "Dal 6 settembre all’11 settembre 2026: conferma per applicare",
+   "",
+   "",
+   false,
+   "false"
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: la fascia del periodo resta nella griglia (inizio la domenica)": {
+  "v": [],
+  "ok": true
+ },
+ "414 scuro conferma: Tab intrappolato: il giro comprende Annulla e Conferma, da Conferma si torna in testa e indietro": {
+  "v": [
+   true,
+   true,
+   true,
+   "Conferma"
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: dopo il secondo tocco un nuovo tocco ricomincia: nuovo inizio, Conferma di nuovo spento": {
+  "v": [
+   "Inizio 15 settembre, scegli la fine",
+   "true"
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: Conferma scrive Dal e Al, chiude e rimette il focus sul campo da cui si è aperto": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true,
+   "pcc-dal"
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: Annulla chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: Esc chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: tocco fuori chiude e lascia le date di prima": {
+  "v": [
+   "15/09/2026",
+   "20/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "414 scuro conferma: axe col calendario aperto e Conferma spento": {
+  "v": [],
+  "ok": true
+ },
  "nuovi axe 1024 chiaro: pagina intera": {
   "v": [],
   "ok": true

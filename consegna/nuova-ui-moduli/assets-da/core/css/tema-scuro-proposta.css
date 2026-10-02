@@ -481,8 +481,10 @@
 
   /* «Conferma» spento (prova con conferma): il primario spento sul calendario scuro, come i comandi spenti del tema */
   :scope .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true],
-  :scope .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:hover,
   :scope .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:active { background-color: #3d3f42; border-color: #3d3f42; color: #989b9f; }
+  @media (hover: hover) {
+    :scope .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:hover { background-color: #3d3f42; border-color: #3d3f42; color: #989b9f; }
+  }
 
   /* --- Più scelte e codice (02/10, nuovi/selezione) -------------------------------------------------------------------- */
   :scope .selezione-sezione .selezione-intro,

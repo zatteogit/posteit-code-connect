@@ -603,7 +603,7 @@ try {
         const aperto = !(await vals())[2]
         for (let i = 0; i < 6 && (await ev(p, () => document.activeElement.textContent)) !== 'Conferma'; i++) await p.keyboard.press('Tab')
         await p.keyboard.press('Enter')
-        ok(k + 'da tastiera: Invio, frecce, Invio; il calendario resta aperto; Tab fino a Conferma e Invio applica, focus su «Al»', [aperto, ...(await vals()), await ev(p, () => document.activeElement.id)], [true, '15/09/2026', '17/09/2026', true, 'pcc-al'])
+        ok(k + 'da tastiera: Invio, frecce, Invio; il calendario resta aperto; Tab fino a Conferma e Invio applica, focus su «Al»', [aperto, ...(await vals()), await ev(p, () => document.activeElement.id)], [true, '20/09/2026', '22/09/2026', true, 'pcc-al'])   // si apre sul 20 (il valore di «Al»)
       }
       if (process.env.AXE && existsSync(process.env.AXE)) {
         await p.click(B + ' .form-group:first-child .input-group'); await giorno(p, B, '2026-09-08')

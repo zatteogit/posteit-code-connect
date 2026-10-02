@@ -1702,9 +1702,11 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
    riga di stato spiega che cosa manca), con i colori del primario spento del kit (core.css:10341, #E2E2E6 / #909194). */
 .calendario-intervallo .calendario-piede { gap: 0.5rem; }
 .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true],
-.calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:hover,
 .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:active {
   background-color: #e2e2e6; border-color: #e2e2e6; color: #909194; cursor: not-allowed; text-decoration: none;
+}
+@media (hover: hover) {   /* spento: l'hover del primario non lo accende */
+  .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:hover { background-color: #e2e2e6; border-color: #e2e2e6; color: #909194; }
 }
 
 /* --- messaggi sotto la riga dei box (intervallo e scadenza): le regole di «Altro periodo» (.periodo-errore, sopra);
