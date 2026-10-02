@@ -320,6 +320,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 161 | 02/10 | Prefisso tagliato («+3…») | ✓ box del prefisso con bandiera a 160: «+353» e «+1268» stanno interi | — |
 | 162 | 02/10 | Prosegui col piano | ✓ in corso: Figma (orario, periodo, fondi, codice via SMS; matrice degli stati, stress di larghezza, tocco 48) | D |
 | 163 | 02/10 | Stepper numerico non valutato: censimento di tutti i controlli che mancano per un set completo | ◐ in corso (agente): KIT HTML, Figma, app, GOV.UK, USWDS, Material 3, Carbon, Atlassian, WAI-ARIA → `CENSIMENTO-CONTROLLI.md` | P1 |
+| 164 | 02/10 | Footer semplice senza «Crescere sostenibili» | ✓ la riga in fondo del kit (come cerca e assistenza), senza fascia logo/social e senza il marchio | — |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.
