@@ -26666,3 +26666,13 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   `elementFromPoint`, non guardando: a occhio le righe erano giuste.
 - Trovato di passaggio: l'anello `#E47701` fa 2,98:1 sul fondo pagina `#FDFDFD` (WCAG 1.4.11 chiede 3:1). Proposta per il
   kit intero: `#DA7201` (3,03–3,30:1). Non applicata al solo modulo: due arancioni di fuoco sarebbero peggio.
+- Indicazione di esperti di accessibilità riportata dall'utente: anello «dello stesso colore del fuoco, con un padding interno
+  di un paio di pixel». Verificata: coincide con Material (`width 3px`, `outward-offset 2px`) e risolve il 3:1 che
+  l'arancione manca quasi ovunque (2,98 pagina, 2,78 campo, 2,14 giallo, 2,65 blu). Il distacco trasparente però lascia il
+  blu invisibile sui fondi blu: aggiunto l'alone bianco nel distacco (W3C C40); la coppia bianco/`#0047BB` fa 8,02 (sotto i
+  9:1 della garanzia generale), quindi verificata sui 28 fondi di `core.css` (peggiore 3,15). Proposta in
+  `focus-ring-proposta.css`, spenta di default, accesa da un bottone nella pagina di prova. Caselle OTP a 8: con 4
+  l'anello sporgente invadeva la vicina.
+- ⚠ Due falsi negativi di metodo: lo stile iniettato in testa alla pagina perdeva contro i CSS del kit che nella pagina di
+  prova stanno nel corpo (a pari peso vince chi viene dopo), e la regola OTP perdeva contro lo stesso selettore di
+  `form-boxed.css`. *Una proposta in CSS si prova caricata dove andrà davvero: dopo tutto il resto.*

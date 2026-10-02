@@ -15,3 +15,12 @@ document.addEventListener('DOMContentLoaded', function () {
     box.focus(); box.scrollIntoView({ block: 'start' });
   });
 });
+// Interruttore della fascia: accende la proposta dell'anello di fuoco (blu, distacco 2) al posto di quello del kit.
+document.addEventListener('DOMContentLoaded', function () {
+  var b = document.querySelector('.fascia-anello'), l = document.getElementById('anello-proposta'); if (!b || !l) return;
+  b.addEventListener('click', function () {
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); l.media = on ? 'all' : 'not all';
+    b.querySelector('span').textContent = on ? 'proposta' : 'kit oggi';
+  });
+});

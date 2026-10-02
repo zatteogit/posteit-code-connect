@@ -21,8 +21,11 @@ body = body.replace('<script src="/data/js/kit.js"></script>', '').replace('<!--
 rel = lambda s: re.sub(r'(?<=["\'(\s,])/(assets-da|includes-da)/', r'\1/', s)
 links = [rel(l) for l in re.findall(r'<link[^>]+stylesheet[^>]*>', head)]
 body = rel(body).replace('<script src="assets-da/core/js/form-boxed.js"></script>', '<script src="assets-da/core/js/form-boxed.js" charset="utf-8"></script>')
+# proposta dell'anello di fuoco (02/10): caricata DOPO i CSS del kit, spenta di default, accesa dal bottone nella fascia
+links.append('<link rel="stylesheet" id="anello-proposta" href="assets-da/core/css/focus-ring-proposta.css" media="not all">')
 fascia = ('<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare '
-          'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a></div>')
+          'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a>'
+          '<button type="button" class="fascia-anello" aria-pressed="false">Anello di fuoco: <span>kit oggi</span></button></div>')
 stile = '''<style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }
@@ -35,6 +38,9 @@ header, .content { overflow-x: clip; }
 .fascia-prova strong { font-weight: 600; }
 .fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+.fascia-anello { font: inherit; color: var(--fascia-testo); background: transparent; border: 1px solid #9fc0ff; border-radius: 1rem; padding: 0.125rem 0.75rem; cursor: pointer; }
+.fascia-anello[aria-pressed=true] { background: #0047bb; border-color: #0047bb; }
+.fascia-anello:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
 </style>'''
 demo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modulo-invio-demo.js')).read()
 os.makedirs(D, exist_ok=True)

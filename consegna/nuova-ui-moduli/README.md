@@ -9,6 +9,7 @@ allo stesso percorso, e da lì il modulo è pronto.
 | `assets-da/core/js/form-boxed.js` | i comportamenti che il kit non ha (v. sotto); senza, il modulo resta compilabile e si invia | `assets-da/core/js/` |
 | `includes-da/object/pills-light-genericform-boxed.html` | il modulo completo, tutti gli elementi | `includes-da/object/` |
 | `pages/posteit-area/form-generic/form-boxed.shtml` | la pagina d’esempio, stesso guscio di `form-01.shtml` | `pages/posteit-area/form-generic/` |
+| `assets-da/core/css/focus-ring-proposta.css` | PROPOSTA per tutto il kit: anello blu con distacco (v. sotto); non incluso nel modulo | da decidere |
 | `verifica.mjs`, `verifica-js.mjs`, `*.json`, `scatti/` | le verifiche fatte nel kit (non vanno copiate) | — |
 
 ## Come si innesta
@@ -104,6 +105,44 @@ Fonti (verificate il 02/10):
   text 4 dp); material-web `tokens/_md-comp-filled-field.scss` (rientri 16, supporting text 4)
 - Government Digital Service, *govuk-frontend*: `components/input/_mixin.scss` (altezza 40), `objects/_form-group.mixin.scss`
   e `settings/_spacing.scss` (20 / 30) — https://github.com/alphagov/govuk-frontend
+
+## Anello di fuoco: proposta (02/10) — `focus-ring-proposta.css`
+
+Indicazione di esperti di accessibilità: anello dello stesso colore del fuoco, staccato di un paio di pixel. **Verificata e
+confermata, con un’aggiunta per i fondi scuri.** Il file è a parte, non incluso nel modulo: va deciso per tutto il kit.
+Nella pagina di prova si accende col bottone «Anello di fuoco» nella fascia in alto.
+
+| | kit oggi | proposta |
+|---|---|---|
+| colore | arancione `#E47701` | blu del fuoco `#0047BB` (lo stesso del bordo del campo a fuoco) |
+| spessore / distacco | 3 / 0 (attaccato) | 3 / **2** (come Material: `width 3px`, `outward-offset 2px`) |
+| contrasto sul fondo pagina `#FDFDFD` | **2,98:1** ✗ | 7,88:1 ✓ |
+| sul grigio del campo `#F5F5F7` | 2,78:1 ✗ | 7,36:1 ✓ |
+| sul giallo della navbar `#EEDC00` | 2,14:1 ✗ | 5,68:1 ✓ |
+| sul blu dei bottoni `#0047BB` | 2,65:1 ✗ | 1:1 → lo regge l’**alone bianco** di 2 px nel distacco (8,02:1) |
+| caselle OTP | 4 px fra l’una e l’altra | 8 px: l’anello sporge di 5 e altrimenti invade la casella vicina |
+
+Perché funziona:
+- **WCAG 2.2, 1.4.11 (AA) e 2.4.13 (AAA)** chiedono 3:1 fra l’indicatore e ciò che gli sta accanto: l’arancione oggi non ci
+  arriva quasi da nessuna parte, il blu sì su tutti i fondi chiari.
+- **Il distacco** separa l’anello dal bordo dell’elemento: su una scelta in box o un chip selezionati (bordo o fondo blu)
+  l’anello resta leggibile come «fuoco» e non come «bordo più spesso».
+- **L’alone bianco** è la tecnica W3C **C40** (indicatore a due colori): dove il blu non contrasta (fondi blu e scuri) lavora il
+  bianco. C40 garantisce ogni fondo con due colori a 9:1 fra loro; bianco e `#0047BB` fanno 8,02, quindi la garanzia l’ho
+  verificata sui **28 colori di fondo di `core.css`**: su ognuno almeno uno dei due arriva a 3:1 (peggiore 3,15 sul grigio
+  `#909194`). Se si vuole la garanzia generale, `#00297A` (blu «premuto» del kit) fa 13,14:1 col bianco.
+- **I campi box non hanno l’alone**: la loro ombra disegna già il bordo da 2 px del fuoco (e cambia colore con lo stato), e
+  stanno sempre su fondi chiari, dove il blu basta.
+
+Confronto sugli stessi dieci casi, con il fuoco da tastiera vero: `scatti/anello-kit-proposta.png`.
+
+⚠ Da decidere: la proposta cambia l’anello di **tutto** il sito (link, bottoni, menu), non solo dei moduli. Applicarla solo
+ai moduli darebbe due anelli diversi nella stessa pagina, che è peggio di uno solo al limite. E in Figma la property
+`Focus Ring` dei componenti disegna ancora l’arancione: va aggiornata insieme al kit.
+
+Fonti: W3C (2024), *WCAG 2.2*, SC 1.4.11 e 2.4.13 — https://www.w3.org/TR/WCAG22/ · W3C, *Technique C40: Creating a
+two-color focus indicator* — https://www.w3.org/WAI/WCAG22/Techniques/css/C40 · Google, material-web,
+`tokens/_md-comp-focus-ring.scss` (`width: 3px`, `outward-offset: 2px`) — https://github.com/material-components/material-web
 
 ## Verifica fatta (01/10)
 

@@ -5,6 +5,7 @@
 <link type="text/css" rel="stylesheet" href="assets-da/vendor/bootstrap/css/bootstrap.min.css">
 <link type="text/css" rel="stylesheet" href="assets-da/core/css/core.min.css">
 <link type="text/css" rel="stylesheet" href="assets-da/core/css/form-boxed.css">
+<link rel="stylesheet" id="anello-proposta" href="assets-da/core/css/focus-ring-proposta.css" media="not all">
 <style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }
@@ -17,8 +18,11 @@ header, .content { overflow-x: clip; }
 .fascia-prova strong { font-weight: 600; }
 .fascia-prova a { color: var(--fascia-link); text-decoration: underline; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+.fascia-anello { font: inherit; color: var(--fascia-testo); background: transparent; border: 1px solid #9fc0ff; border-radius: 1rem; padding: 0.125rem 0.75rem; cursor: pointer; }
+.fascia-anello[aria-pressed=true] { background: #0047bb; border-color: #0047bb; }
+.fascia-anello:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
 </style>
-<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a></div>
+<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a><button type="button" class="fascia-anello" aria-pressed="false">Anello di fuoco: <span>kit oggi</span></button></div>
 <nav id="skiplink" aria-label="Navigazione di pagina"><ul>
         <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
         principale</a></li>
@@ -1271,6 +1275,15 @@ document.addEventListener('DOMContentLoaded', function () {
       var r = document.getElementById('riepilogo-errori'); r.parentNode.insertBefore(box, r);
     }
     box.focus(); box.scrollIntoView({ block: 'start' });
+  });
+});
+// Interruttore della fascia: accende la proposta dell'anello di fuoco (blu, distacco 2) al posto di quello del kit.
+document.addEventListener('DOMContentLoaded', function () {
+  var b = document.querySelector('.fascia-anello'), l = document.getElementById('anello-proposta'); if (!b || !l) return;
+  b.addEventListener('click', function () {
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); l.media = on ? 'all' : 'not all';
+    b.querySelector('span').textContent = on ? 'proposta' : 'kit oggi';
   });
 });
 
