@@ -295,7 +295,7 @@ try {
     const a0 = await contaA()
     await p.click('label[for=filtro-carta]'); const a1 = await contaA()
     ok('nuovi filtri A: niente riga di chip applicate; scegliere una chip aggiorna il conteggio, «Azzera filtri» in vista', [a0[1], a0[2], a0[0] !== a1[0], a1[2]], [false, false, true, false])
-    ok('nuovi filtri A: la legenda dice quante se ne scelgono (spunta solo sulla scelta multipla)', await ev(p, A_ => [...document.querySelectorAll(A_ + ' legend')].map(l => l.textContent.trim()), A_), ['Tipo di movimento · anche più di uno', 'Periodo · uno solo'])
+    ok('nuovi filtri A: la legenda dice quante se ne scelgono (spunta solo sulla scelta multipla)', await ev(p, A_ => [...document.querySelectorAll(A_ + ' legend')].map(l => l.textContent.trim()), A_), ['Tipo di movimento · anche più di uno', 'Periodo · uno solo', 'Importo'])
     await p.click(A_ + ' .filtri-azzera')
     ok('nuovi filtri A: «Azzera filtri» toglie tutto, sparisce e il focus va al primo filtro', await ev(p, A_ => [document.querySelector(A_ + ' .filtri-azzera').hidden, document.activeElement.id, document.querySelectorAll(A_ + ' input:checked').length], A_), [true, 'filtro-bonifici', 1])
     // --- filtri B (prova): «Filtri (n)» apre il pannello, fuori le chip applicate rimovibili
@@ -610,6 +610,92 @@ try {
         await p.addScriptTag({ path: process.env.AXE })
         ok(k + 'axe col calendario aperto e Conferma spento', await ev(p, async () => (await axe.run(document.getElementById('pcc'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' '))), [])
         await p.keyboard.press('Escape')
+      }
+      await p.close()
+    }
+  }
+  {
+    // --- PATTERN ZENIT (02/10): scelta non disponibile col motivo, indirizzi salvati, importo Da/A, tessere dei filtri
+    const annuncio = p => ev(p, () => [...document.querySelectorAll('body > div.sr-only[role=status]')].map(d => d.textContent).join(' '))
+    for (const w of [1024, 414]) {
+      const p = await nuova(w), k = 'zenit ' + w + ' '
+      // 1a. tendina custom «Conto da addebitare»: la carta bloccata resta nell'elenco, col motivo letto, e non si sceglie
+      await p.waitForFunction(() => document.getElementById('conto-addebito').getAttribute('aria-busy') !== 'true', null, { timeout: 5000 })
+      await p.locator('#conto-addebito').focus(); await p.keyboard.press('ArrowDown')
+      for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowDown')
+      const voce = () => ev(p, () => { const t = document.getElementById('conto-addebito'), o = document.getElementById(t.getAttribute('aria-activedescendant')); if (!o) return null
+        const nome = o.getAttribute('aria-labelledby').split(' ').map(x => document.getElementById(x).textContent).join(' '), m = document.getElementById(o.getAttribute('aria-describedby'))
+        return [o.getAttribute('aria-disabled'), nome, m.textContent, m.offsetHeight > 0, getComputedStyle(m).color] })
+      ok(k + 'tendina: le frecce raggiungono la carta bloccata (APG listbox), aria-disabled, il motivo è un testo visibile collegato con aria-describedby', await voce(), ['true', 'Postepay Evolution •••• •••• •••• 1234', 'Bloccata', true, 'rgb(26, 28, 30)'])
+      await p.keyboard.press('Enter'); await p.waitForTimeout(150)
+      ok(k + 'tendina: Invio sulla voce non disponibile non la sceglie, l’elenco resta aperto e si annuncia il motivo', [await ev(p, () => [document.getElementById('conto-addebito').getAttribute('aria-expanded'), document.querySelector('input[name=conto-addebito]').value]), /non disponibile, bloccata/.test(await annuncio(p))], [['true', 'IT60X0542811101000000123456'], true])
+      if (w === 1024 && process.env.AXE && existsSync(process.env.AXE)) {
+        await p.addScriptTag({ path: process.env.AXE })
+        ok(k + 'axe con la tendina aperta sulla voce non disponibile', await ev(p, async () => (await axe.run(document.getElementById('conto-addebito').closest('.form-group'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' '))), [])
+      }
+      await p.keyboard.press('Tab')
+      ok(k + 'tendina: Tab su una voce non disponibile chiude senza cambiare il conto', await ev(p, () => [document.getElementById('conto-addebito').getAttribute('aria-expanded'), document.querySelector('input[name=conto-addebito]').value]), ['false', 'IT60X0542811101000000123456'])
+      await p.waitForTimeout(300); await p.click('#conto-addebito'); await p.click('.tendina-elenco:not([hidden]) [role=option][aria-disabled=true]', { force: true }); await p.waitForTimeout(300)
+      ok(k + 'tendina: il clic sulla voce non disponibile non la sceglie e non chiude', await ev(p, () => [document.getElementById('conto-addebito').getAttribute('aria-expanded'), document.querySelector('input[name=conto-addebito]').value]), ['true', 'IT60X0542811101000000123456'])
+      await p.keyboard.press('Escape')
+      // 1b. scelte in box: «Corriere espresso» non disponibile per questo indirizzo
+      ok(k + 'scelta in box non disponibile: aria-disabled (non disabled), motivo collegato, testi leggibili (non solo grigio)', await ev(p, () => { const i = document.getElementById('consegna-espresso'), m = document.getElementById('consegna-espresso-motivo'); return [i.getAttribute('aria-disabled'), i.disabled, i.getAttribute('aria-describedby').split(' ').includes(m.id), m.textContent, getComputedStyle(document.getElementById('consegna-espresso-etichetta')).color] }), ['true', false, true, 'Non disponibile per questo indirizzo', 'rgb(93, 94, 97)'])
+      await p.locator('#consegna-espresso').click({ force: true }); await p.waitForTimeout(150)
+      ok(k + 'scelta in box non disponibile: il clic non la sceglie (resta la scelta di prima) e si annuncia il motivo', [await ev(p, () => [document.getElementById('consegna-espresso').checked, document.getElementById('consegna-ufficio').checked]), /Corriere espresso: non disponibile, non disponibile per questo indirizzo/.test(await annuncio(p))], [[false, true], true])
+      await p.click('label[for=consegna-casa]'); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(100)
+      ok(k + 'scelta in box non disponibile: la freccia ci arriva (il lettore di schermo la legge) ma non la sceglie', await ev(p, () => [document.activeElement.id, document.getElementById('consegna-espresso').checked, document.getElementById('consegna-casa').checked]), ['consegna-espresso', false, true])
+      // 2. indirizzi salvati con «Un altro indirizzo»
+      const ind = () => ev(p, () => { const b = document.getElementById('consegna-altro'); return [b.hidden, document.getElementById('consegna-altro-cerca').disabled, document.getElementById('consegna-altro-cerca').required, document.getElementById('consegna-altro-via').disabled, document.getElementById('consegna-altro-via').required] })
+      ok(k + 'indirizzi salvati: Casa (Preferito) scelta; «Un altro indirizzo» chiuso, i suoi campi spenti', [await ev(p, () => [document.getElementById('consegna-ind-casa').checked, document.getElementById('consegna-ind-altro').getAttribute('aria-controls'), document.querySelector('.indirizzi-salvati button, .indirizzi-salvati a.btn') === null || !!document.querySelector('.indirizzi-salvati .box-rack button') === false]), await ind()], [[true, 'consegna-altro', true], [true, true, false, true, false]])
+      ok(k + 'indirizzi salvati: badge testuali nell’etichetta (nel nome accessibile) e distinti', await ev(p, () => { const a = document.querySelector('#consegna-ind-casa-etichetta .tag'), b = document.querySelector('#consegna-ind-up-etichetta .tag'); return [a.textContent, b.textContent, getComputedStyle(a).backgroundColor !== getComputedStyle(b).backgroundColor, !!document.querySelector('.indirizzi-salvati .box-rack button')] }), ['Preferito', 'Consigliato', true, false])
+      await p.click('label[for=consegna-ind-altro]')
+      ok(k + 'indirizzi salvati: «Un altro indirizzo» apre la ricerca (richiesta); i campi restano chiusi finché non si cerca o si sceglie «a mano»', await ind(), [false, false, true, true, false])
+      await p.click('#consegna-altro .indirizzo-a-mano')
+      ok(k + 'indirizzi salvati: «Inseriscilo a mano» accende i campi, richiesti, col focus su Via', [...(await ind()), await ev(p, () => document.activeElement.id)], [false, false, false, false, true, 'consegna-altro-via'])
+      await p.click('label[for=consegna-ind-lavoro]')
+      ok(k + 'indirizzi salvati: scegliere un indirizzo salvato richiude e spegne i campi (non si inviano né si validano)', await ind(), [true, true, false, true, true])
+      // 3. importo Da / A nei filtri
+      const A_ = 'section.filtri:not(.filtri-a-pannello)'
+      const conta = () => ev(p, A_ => document.querySelector(A_ + ' [data-filtri-conteggio]').textContent, A_)
+      const c0 = await conta()
+      await p.fill('#filtri-importo-da', '100'); await p.locator('#filtri-importo-da').press('Tab')
+      const c1 = await conta()
+      ok(k + 'importo: «Da 100» filtra subito (all’uscita dal campo) e accende «Azzera filtri»', [c0 !== c1, await ev(p, A_ => document.querySelector(A_ + ' .filtri-azzera').hidden, A_)], [true, false])
+      await p.fill('#filtri-importo-a', '50'); await p.locator('#filtri-importo-a').press('Tab')
+      const err = () => ev(p, () => ['da', 'a'].map(x => { const c = document.getElementById('filtri-importo-' + x), g = c.closest('.form-group'); const m = (c.getAttribute('aria-describedby') || '').split(' ').map(i => document.getElementById(i)).filter(e => e && e.classList.contains('help-block'))[0]; return [g.classList.contains('has-error'), c.getAttribute('aria-invalid'), m ? m.textContent : null] }))
+      ok(k + 'importo: «A» sotto «Da» → errore sul campo che sbaglia (A), non su Da', await err(), [[false, null, null], [true, 'true', 'L’importo massimo deve essere almeno 100 €']])
+      ok(k + 'importo: con «A» sbagliato il filtro tiene solo «Da» (il conteggio non cambia)', await conta(), c1)
+      if (w === 1024) {
+        await p.click('button[type=submit]'); await p.waitForTimeout(150)
+        ok(k + 'importo: all’invio l’errore è nel riepilogo e porta al campo «A»', await ev(p, () => { const a = document.querySelector('#riepilogo-errori a[href="#filtri-importo-a"]'); return a && a.textContent }), 'L’importo massimo deve essere almeno 100 €')
+      }
+      await p.fill('#filtri-importo-a', '200'); await p.locator('#filtri-importo-a').press('Tab'); await p.waitForTimeout(250)
+      ok(k + 'importo: corretto «A», l’errore sparisce (anche dal riepilogo) e il filtro usa tutti e due', [await err(), await ev(p, () => !document.querySelector('#riepilogo-errori a[href="#filtri-importo-a"]')), (await conta()) !== c1], [[[false, null, null], [false, null, null]], true, true])
+      await p.fill('#filtri-importo-da', 'cento'); await p.locator('#filtri-importo-da').press('Tab')
+      ok(k + 'importo: lettere al posto delle cifre → errore su «Da» con l’esempio', (await err())[0], [true, 'true', 'Scrivi l’importo in cifre, per esempio 50 o 50,50'])
+      await p.click(A_ + ' .filtri-azzera')
+      ok(k + 'importo: «Azzera filtri» svuota anche Da e A e toglie l’errore', await ev(p, () => [document.getElementById('filtri-importo-da').value, document.getElementById('filtri-importo-a').value, !!document.querySelector('.form-importo-intervallo .has-error')]), ['', '', false])
+      ok(k + 'importo: Da e A affiancati, alti 66, larghi al massimo 200', await ev(p, () => { const r = ['da', 'a'].map(x => document.getElementById('filtri-importo-' + x).closest('.form-group').querySelector('.input-group').getBoundingClientRect()); return [Math.round(r[0].top) === Math.round(r[1].top), Math.round(r[0].height), r.every(x => x.width <= 200.5)] }), [true, 66, true])
+      // 4. tessere a icona come primo livello dei filtri (prova B)
+      const B_ = 'section.filtri-a-pannello'
+      await p.click(B_ + ' [data-filtri-apri]')
+      ok(k + 'tessere: primo livello del pannello (prima delle chip e dell’importo), ' + (w < 768 ? 'due' : 'tre') + ' per riga, alte almeno 48, icona di tipo nascosta al lettore', await ev(p, () => { const pn = document.getElementById('pfb-pannello'), fs = [...pn.querySelectorAll(':scope > fieldset')].map(f => f.querySelector('legend').firstChild.textContent.trim()); const t = [...pn.querySelectorAll('.box-tessera')].map(x => x.getBoundingClientRect()); return [fs, new Set(t.map(r => Math.round(r.top))).size, t.every(r => r.height >= 48), [...pn.querySelectorAll('.tessera-icona')].every(s => s.getAttribute('aria-hidden') === 'true')] }), [['Prodotto', 'Tipo di movimento', 'Periodo', 'Importo'], w < 768 ? 2 : 1, true, true])
+      await p.locator('#pfb-prodotto-conto').focus(); await p.keyboard.press('Space')
+      const sp = () => ev(p, () => { const l = document.querySelector('label[for=pfb-prodotto-conto]'), a = getComputedStyle(l, '::after'), b = getComputedStyle(l, '::before'), r = l.getBoundingClientRect(), box = l.closest('.box-rack').getBoundingClientRect(); return [document.getElementById('pfb-prodotto-conto').checked, a.backgroundColor, b.borderRightColor, Math.round(box.right - (r.left + parseFloat(a.left) + 18)) <= 20] })
+      ok(k + 'tessere: Spazio da tastiera la sceglie; casella piena blu con la spunta bianca, in alto a destra', await sp(), [true, 'rgb(0, 71, 187)', 'rgb(255, 255, 255)', true])
+      ok(k + 'tessere: la scelta filtra e diventa una chip applicata («Conto BancoPosta» con la ×), il comando conta 3', await ev(p, B_ => [[...document.querySelectorAll(B_ + ' .filtro-applicato')].map(b => b.textContent.trim()), document.querySelector(B_ + ' [data-filtri-quanti-bottone]').textContent], B_), [['Conto BancoPosta', 'Bonifici', 'Bollettini'], '(3)'])
+      await p.keyboard.press('Space')
+      ok(k + 'tessere: di nuovo Spazio la toglie', await ev(p, () => document.getElementById('pfb-prodotto-conto').checked), false)
+      await p.fill('#pfb-importo-da', '1000'); await p.locator('#pfb-importo-da').press('Tab')
+      ok(k + 'tessere e importo nel pannello: l’intervallo diventa una chip applicata («Importo da 1.000 €»)', await ev(p, B_ => [...document.querySelectorAll(B_ + ' .filtro-applicato')].map(b => b.textContent.trim()), B_), ['Bonifici', 'Bollettini', 'Importo da 1.000 €'])
+      await p.click(B_ + ' .filtro-applicato[data-per=pfb-importo-da]')
+      ok(k + 'la × della chip «Importo» svuota Da e A', await ev(p, () => document.getElementById('pfb-importo-da').value), '')
+      if (process.env.AXE && existsSync(process.env.AXE)) for (const scuro of [false, true]) {
+        await ev(p, s => document.documentElement.classList.toggle('tema-scuro', s), scuro)
+        if (!(await ev(p, () => !!window.axe))) await p.addScriptTag({ path: process.env.AXE })
+        ok(k + 'axe ' + (scuro ? 'scuro' : 'chiaro') + ' coi pezzi Zenit aperti (indirizzo nuovo, pannello con tessere, errore d’importo)', await ev(p, async () => {
+          document.querySelector('label[for=consegna-ind-altro]').click()
+          return (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' ')) }), [])
       }
       await p.close()
     }
