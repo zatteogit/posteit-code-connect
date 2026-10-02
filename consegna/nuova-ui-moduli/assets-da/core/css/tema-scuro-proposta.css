@@ -105,7 +105,13 @@
   :scope .form-group-boxed .icon svg,
   :scope .form-group-boxed .btn.btn-addon .icon,
   :scope .form-group-boxed .btn-addon-elenco .icon svg,
-  :scope .form-group-boxed .tendina-icona { fill: #ffffff; color: #ffffff; }
+  :scope .form-group-boxed .tendina-icona,
+  :scope .form-group-boxed > .tendina-custom.form-control .tendina-icona { fill: #ffffff; color: #ffffff; }   /* la seconda batte la regola chiara (4 classi): senza, l'icona della voce scelta restava #1A1C1E sul box scuro */
+  /* icone COMANDO (si cliccano: × che svuota, occhio, cestino): il colore d'interazione, come la «i» e − e + dello
+     stepper; restano bianche le icone che indicano e la freccia di «Elenco» e delle tendine (neutra per scelta) */
+  :scope .form-group-boxed .btn.btn-addon:not(.btn-addon-elenco) .icon,
+  :scope .form-group-boxed .btn.btn-addon:not(.btn-addon-elenco) .icon svg,
+  :scope .allegato .allegato-togli { fill: #eedc00; color: #eedc00; }
   :scope .form-group-boxed .btn-addon-text,
   :scope .form-group-boxed .btn-addon-text:hover,
   :scope .form-group-boxed .btn.btn-addon.btn-addon-elenco,
@@ -126,7 +132,7 @@
     :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .select-wrapper > .form-control:hover:not(:focus),
     :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-group:hover:not(:focus-within),
     :scope .form-otp-boxed .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #c6c6c9 !important; }
-    :scope .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.12); }
+    :scope .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(238, 220, 0, 0.12); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.12); }   /* disco nel colore dell'icona */
   }
 
   /* focus: come l'app, bordo e etichetta gialli */
@@ -147,7 +153,7 @@
   :scope .form-group-boxed.has-error label.control-label, :scope .form-fieldset-boxed > legend.ha-errore,
   :scope .form-group-boxed.has-error .help-block, :scope .form-fieldset-boxed.has-error .help-block, :scope .form-fieldset-boxed.has-error > legend,
   :scope .form-otp-boxed .form-group.has-error > .help-block, :scope .form-group-boxed .note.note-errore,
-  :scope .form-ui-boxed .form-check > .help-block, :scope .form-fieldset-boxed > .help-block.periodo-errore,
+  :scope .form-ui-boxed .form-check > .help-block, :scope .form-fieldset-boxed > .help-block:is(.periodo-errore, .date-errore),
   :scope .container-toggles.toggles-boxed .toggles > .toggles-errore { color: #f2a6a6; }   /* come l'app: anche l'etichetta prende la tinta dell'errore */
   :scope .form-group-boxed.has-success label.control-label, :scope .form-group.form-group-boxed.has-success > .label-like,
   :scope .form-group-boxed.has-success .help-block, :scope .form-group-boxed .help-block.help-block-success,
@@ -230,7 +236,7 @@
   :scope .orario-ora:focus-visible:not(.focus-mouse) { outline-color: #eedc00; }
   @media (hover: hover) {
     :scope .orario-ora:not(.is-chiusa):not([aria-pressed=true]):hover,
-    :scope .calendario-giorno:hover:not([aria-selected=true], [aria-disabled=true]) { background: #3d3f42; }
+    :scope td:not([aria-selected=true]) > .calendario-giorno:hover:not([aria-disabled=true]) { background: #3d3f42; }   /* lo scelto resta pieno */
   }
 
   /* --- caricamento di file ------------------------------------------------------------------------------------------- */
@@ -249,8 +255,7 @@
   :scope .allegato.is-errore .allegato-info, :scope .allegato.is-errore .allegato-tipo { color: #f2a6a6; }
   :scope .allegato-barra { background: #3d3f42; }
   :scope .allegato-barra > span { background: #eedc00; }
-  :scope .allegato .allegato-togli { color: #ffffff; }
-  @media (hover: hover) { :scope .allegato .allegato-togli:hover { background: rgba(255, 255, 255, 0.12); } }
+  @media (hover: hover) { :scope .allegato .allegato-togli:hover { background: rgba(238, 220, 0, 0.12); } }   /* il cestino è giallo (comandi, sopra) */
 
   /* --- scelte: caselle, radio, scelte in box, chip, interruttori --------------------------------------------------------- */
   /* caselle e radio del kit: contorno #989B9F (come il bordo dei box dell'app, 5,43:1), scelta gialla con la spunta scura
@@ -293,7 +298,8 @@
   @media (hover: hover) {
     :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever,
     :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input[type=radio]:not(:checked, :disabled) + .lever { background-color: rgba(238, 220, 0, 0.14); color: #eedc00; border-color: #eedc00; }
-    :scope .switch input:checked + span.lever:hover { background-color: #dac900; border-color: #dac900; color: #1a1c1e; }   /* yellow/80 del kit */
+    :scope .switch input:checked + span.lever:hover,
+    :is(:scope .form-ui-boxed, .form-ui-boxed :scope) label.switch:hover > input:is([type=radio], [type=checkbox]):checked:not(:disabled) + .lever { background-color: #dac900; border-color: #dac900; color: #1a1c1e; }   /* yellow/80 del kit (la regola chiara è più specifica) */
   }
   @media (hover: none) { :scope .switch input:not(:checked) + span.lever:hover { background-color: transparent; color: #eedc00; } }
   /* risposta chiusa (la chip scelta che resta, con la ×): come una chip scelta, gialla col testo scuro (12,1:1) */
@@ -387,4 +393,98 @@
   :scope img[src*="input-state-warning"] { content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='13' viewBox='0 0 18 13'><g fill='none' fill-rule='evenodd'><rect width='18' height='13' fill='%23FFB95C' rx='6.5'/><rect width='1.5' height='5' x='8.25' y='2' fill='%231A1C1E'/><rect width='1.5' height='2' x='8.25' y='9' fill='%231A1C1E'/></g></svg>"); }
   :scope .object-state.state-warning::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='13' viewBox='0 0 18 13'><g fill='none' fill-rule='evenodd'><rect width='18' height='13' fill='%23FFB95C' rx='6.5'/><rect width='1.5' height='5' x='8.25' y='2' fill='%231A1C1E'/><rect width='1.5' height='2' x='8.25' y='9' fill='%231A1C1E'/></g></svg>"); }
 
+  /* --- Ricerca e indirizzo (02/10, nuovi/ricerca) ---------------------------------------------------------------------- */
+  :scope .ricerca-esito { color: #989b9f; }
+  :scope .form-indirizzo .indirizzo-a-mano,
+  :scope .filtri .filtri-azzera { color: #eedc00; }
+  :scope .form-indirizzo .indirizzo-a-mano:focus-visible,
+  :scope .filtri .filtri-azzera:focus-visible,
+  :scope .filtri .filtro-applicato:focus-visible { outline-color: #eedc00; }
+  :scope .filtri .filtri-titolo,
+  :scope .filtri .filtri-applicati-titolo,
+  :scope .filtri .filtri-conteggio,
+  :scope .filtri .filtri-risultato-testo,
+  :scope .filtri .filtri-risultato-importo { color: #ffffff; }
+  :scope .filtri .filtro-applicato { border-color: #989b9f; color: #ffffff; }
+  :scope .filtri .filtro-applicato-x { fill: #eedc00; }   /* la × è il comando: colore d'interazione (il testo resta bianco) */
+  :scope .filtri .filtri-risultato-data { color: #989b9f; }
+  :scope .filtri .filtri-risultato-importo.is-entrata { color: #7dd9a0; }
+  :scope .filtri .filtri-risultati,
+  :scope .filtri .filtri-risultati > li { border-color: #3d3f42; }
+  @media (hover: hover) {
+    :scope .filtri .filtro-applicato:hover { background: #3d3f42; border-color: #ffffff; }
+  }
+
+  /* --- Quantità e scelte brevi (02/10, nuovi/numeri) ------------------------------------------------------------------- */
+  /* stepper: comandi gialli come l'interazione dell'app, disco giallo al 10% */
+  .form-group-stepper .stepper-comando { color: #eedc00; }                                   /* 8,98:1 sul box */
+  /* le icone nel box sono bianche (:scope .form-group-boxed .icon svg): − e + sono comandi, gialli */
+  .form-group.form-group-stepper .stepper-comando .icon svg { fill: currentColor; color: inherit; }
+  .form-group-stepper .stepper-comando[aria-disabled="true"],
+  .form-group-stepper .stepper-comando:disabled { color: #6f7175; }                           /* spento: non è un controllo */
+  @media (hover: hover) {
+    .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):hover .icon {
+      background-color: rgba(238, 220, 0, 0.1); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.1);
+    }
+  }
+  .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):active .icon {
+    background-color: rgba(238, 220, 0, 0.16); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.16);
+  }
+  .form-group-boxed.disabled.form-group-stepper > .input-group > .form-control { color: #989b9f; -webkit-text-fill-color: #989b9f; }
+
+  /* cursore: pista #989B9F (5,43:1 sulla superficie), parte piena e pomello gialli */
+  .cursore-boxed .cursore-range::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, #eedc00 0 var(--pieno), #989b9f var(--pieno) 100%);
+  }
+  .cursore-boxed .cursore-range::-moz-range-track { background: #989b9f; }
+  .cursore-boxed .cursore-range::-moz-range-progress { background: #eedc00; }
+  .cursore-boxed .cursore-range::-webkit-slider-thumb { background: #eedc00; }
+  .cursore-boxed .cursore-range::-moz-range-thumb { background: #eedc00; }
+  @media (hover: hover) {
+    .cursore-boxed .cursore-range:hover::-webkit-slider-thumb { box-shadow: 0 0 0 0.75rem rgba(238, 220, 0, 0.12); }
+    .cursore-boxed .cursore-range:hover::-moz-range-thumb { box-shadow: 0 0 0 0.75rem rgba(238, 220, 0, 0.12); }
+  }
+  .cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-webkit-slider-thumb { box-shadow: 0 0 0 2px #252628, 0 0 0 5px #eedc00; }
+  .cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-moz-range-thumb { box-shadow: 0 0 0 2px #252628, 0 0 0 5px #eedc00; }
+  .cursore-boxed .cursore-limiti,
+  .cursore-boxed > .note { color: #989b9f; }
+
+  /* segmentato: i colori e l'hover sono quelli delle chip scure (sezione «chip» sopra) */
+
+  /* --- Date: periodo e scadenza (02/10, nuovi/date) -------------------------------------------------------------------- */
+  :scope .calendario-intervallo .intervallo-stato { color: #c6c6c9; }   /* come la legenda del calendario: 7,6:1 sul box */
+  /* fascia: la voce attiva dell'app (#3D3F42); inizio e fine gialli col testo scuro (regola del modulo) */
+  :scope .calendario-intervallo td.is-banda { background: #3d3f42; }
+  :scope .calendario-intervallo td.is-banda-inizio { background: linear-gradient(to right, transparent 50%, #3d3f42 50%); }
+  :scope .calendario-intervallo td.is-banda-fine { background: linear-gradient(to left, transparent 50%, #3d3f42 50%); }
+  :scope .calendario-intervallo .calendario-giorno.is-anteprima-fine { box-shadow: inset 0 0 0 2px #eedc00; }
+  @media (hover: hover) {   /* l'hover dei giorni fuori dalla fascia è quello del calendario del modulo */
+    :scope .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { background: none; box-shadow: inset 0 0 0 2px #eedc00; }
+  }
+
+  /* --- Più scelte e codice (02/10, nuovi/selezione) -------------------------------------------------------------------- */
+  :scope .selezione-sezione .selezione-intro,
+  :scope .selezione-sezione .prova-titolo { color: #989b9f; }
+  :scope .selezione-sezione .selezione-titolo { color: #ffffff; }
+
+  /* elenco: voce attiva #3D3F42 col filetto giallo (come l'autocomplete scuro); le scelte non cambiano il fondo */
+  :scope .autocomplete-elenco.scelta-elenco [role=option][aria-selected=true] { background: none; box-shadow: none; }
+  :scope .autocomplete-elenco.scelta-elenco [role=option].is-attiva { background: #3d3f42; box-shadow: inset 3px 0 0 #eedc00; }
+  :scope .autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true] { color: #989b9f; }
+  :scope .scelta-segno { border-color: #eedc00; }
+  :scope [aria-selected=true] > .scelta-segno { background: #eedc00; }
+  :scope [aria-selected=true] > .scelta-segno::after { border-color: #1a1c1e; }
+  :scope [aria-disabled=true] > .scelta-segno { border-color: #5d5e61; }
+  @media (hover: hover) { :scope .autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true]:hover { background: none; } }
+  :scope .scelta-conta { color: #ffffff; }
+  :scope .scelta-chip .risposta-chiusa.is-spenta { background: #3d3f42; color: #c6c6c9; }
+  :scope .form-group-scelta.disabled .scelta-conta,
+  :scope .form-group-scelta.disabled .btn-addon-elenco,
+  :scope .form-group-scelta.disabled .btn-addon-elenco .apri-elenco-testo { color: #989b9f; }   /* 5,43:1 sulla superficie */
+
+  :scope .otp-reinvio p { color: #989b9f; }
+  :scope .otp-reinvio-conto { color: #ffffff; }
+  :scope .otp-reinvio-invia { color: #eedc00; }
+  :scope .otp-reinvio-invia[aria-disabled=true] { color: #989b9f; }
+  :scope .otp-reinvio-invia:focus-visible:not(.focus-mouse) { outline-color: #eedc00; }
 }
