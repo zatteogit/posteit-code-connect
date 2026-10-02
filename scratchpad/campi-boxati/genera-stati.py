@@ -50,7 +50,7 @@ def tendina_sistema(id_, lab, val='', esito=None, msg='', nota='', dis=False):
                   f'<select class="form-control" id="{id_}"{attr}>\n' + '\n'.join(opz) + f'\n</select>\n</div>\n{s}')
 
 def area(id_, lab, val=''):
-    return gruppo('', f'{etichetta(id_, lab)}\n<textarea class="form-control" rows="3" id="{id_}" aria-describedby="{id_}-nota" data-contatore="200" data-contatore-nota="{id_}-nota">{val}</textarea>\n'
+    return gruppo('', f'{etichetta(id_, lab)}\n<textarea class="form-control" rows="4" id="{id_}" aria-describedby="{id_}-nota" data-contatore="200" data-contatore-nota="{id_}-nota">{val}</textarea>\n'
                   f'<small class="note" id="{id_}-nota">Al massimo 200 caratteri</small>')
 
 def data(id_, lab, val='', esito=None, msg=''):
