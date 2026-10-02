@@ -366,6 +366,62 @@
   ],
   "ok": true
  },
+ "skeleton: il conto arriva dopo, intanto aria-busy e nessuna apertura": {
+  "v": [
+   false,
+   null
+  ],
+  "ok": true
+ },
+ "ricerca su servizio: riga «Cerco…» con l’anello, poi le voci": {
+  "v": [
+   true,
+   0
+  ],
+  "ok": true
+ },
+ "ricerca su servizio: dopo l’attesa le voci": {
+  "v": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "interruttore: scatta subito e mostra l’attesa": {
+  "v": [
+   true,
+   true,
+   "true"
+  ],
+  "ok": true
+ },
+ "interruttore: errore → torna indietro col messaggio": {
+  "v": [
+   false,
+   "true",
+   "Non siamo riusciti a salvare: riprova"
+  ],
+  "ok": true
+ },
+ "interruttore: riprova → salvato": {
+  "v": [
+   true,
+   true,
+   "Salvato"
+  ],
+  "ok": true
+ },
+ "file: il cestino compare con un file": {
+  "v": true,
+  "ok": true
+ },
+ "file: il cestino toglie il file e sparisce": {
+  "v": [
+   0,
+   "none"
+  ],
+  "ok": true
+ },
  "valido: cambiando il valore si tolgono conferma e icona": {
   "v": [
    false,

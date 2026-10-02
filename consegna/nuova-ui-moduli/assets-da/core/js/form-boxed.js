@@ -282,7 +282,7 @@
     c.setAttribute('role', 'combobox'); c.setAttribute('aria-autocomplete', senzaFiltro ? 'none' : 'list');
     c.setAttribute('aria-expanded', 'false'); c.setAttribute('aria-controls', lista.id); c.setAttribute('autocomplete', 'off');
     var stato = document.createElement('span'); stato.className = 'sr-only'; stato.setAttribute('aria-live', 'polite'); lista.insertAdjacentElement('afterend', stato);
-    var attiva = -1, trovate = [], max = +(c.dataset.autocompleteMax || 8), timer;
+    var attiva = -1, trovate = [], max = +(c.dataset.autocompleteMax || 8), timer, timerAttesa, attesa = +(c.dataset.autocompleteAttesa || 0);
 
     function apri() { lista.hidden = false; c.setAttribute('aria-expanded', 'true'); }
     function chiudi() { lista.hidden = true; c.setAttribute('aria-expanded', 'false'); c.removeAttribute('aria-activedescendant'); attiva = -1; }
@@ -300,6 +300,19 @@
       if (elencoIntero) q = '';
       else if (senzaFiltro) { chiudi(); return; }   // senza filtro l'elenco si apre solo con la freccia o Freccia giù
       else if (q.length < 2) { chiudi(); stato.textContent = ''; return; }
+      // Ricerca su un servizio [data-autocomplete-attesa="ms"]: la lista si apre subito con la riga «Cerco…» e l'anello,
+      // poi arrivano le voci. Il lettore di schermo sente «Ricerca in corso» e poi il numero di risultati.
+      if (attesa && !elencoIntero) {
+        trovate = [];
+        lista.innerHTML = '<li class="autocomplete-attesa" aria-hidden="true"><span class="attesa-anello"></span>' + (c.dataset.autocompleteAttesaTesto || 'Cerco…') + '</li>';
+        apri(); stato.textContent = 'Ricerca in corso';
+        clearTimeout(timerAttesa); timerAttesa = setTimeout(function () { disegna(q); }, attesa);
+        return;
+      }
+      disegna(q);
+    }
+    function disegna(q) {
+      lista.innerHTML = ''; attiva = -1;
       trovate = q ? voci.filter(function (v) { return normalizza(v).indexOf(q) === 0; })
         .concat(voci.filter(function (v) { var n = normalizza(v); return n.indexOf(q) > 0; })).slice(0, max) : voci.slice();
       trovate.forEach(function (v, k) {
@@ -333,7 +346,7 @@
       else if (e.key === 'Escape') { if (!lista.hidden) { e.preventDefault(); chiudi(); } else if (c.value) { e.preventDefault(); c.value = ''; mostraCancella(); } }
       else if (e.key === 'Tab') { chiudi(); }
     });
-    c.addEventListener('blur', function () { setTimeout(chiudi, 150); });
+    c.addEventListener('blur', function () { clearTimeout(timerAttesa); setTimeout(chiudi, 150); });
     // la freccia in coda (campi misti): apre l'elenco intero; non è una fermata di Tab, il focus resta nel campo
     var freccia = c.closest('.form-group').querySelector('[data-apri-elenco]');
     if (freccia) {
@@ -763,8 +776,9 @@
     function apri() { lista.hidden = false; t.setAttribute('aria-expanded', 'true'); evidenzia(scelta); }
     function chiudi() { lista.hidden = true; t.setAttribute('aria-expanded', 'false'); t.removeAttribute('aria-activedescendant'); }
     function scegli(k) { scelta = k; mostra(); t.dispatchEvent(new Event('change', { bubbles: true })); }
-    t.addEventListener('click', function () { if (lista.hidden) apri(); else chiudi(); });
+    t.addEventListener('click', function () { if (t.getAttribute('aria-disabled') === 'true') return; if (lista.hidden) apri(); else chiudi(); });
     t.addEventListener('keydown', function (e) {
+      if (t.getAttribute('aria-disabled') === 'true' && e.key !== 'Tab') { e.preventDefault(); return; }
       var k = e.key, aperta = !lista.hidden;
       if (!aperta && (k === 'Enter' || k === ' ' || k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); apri(); return; }
       if (aperta) {
@@ -869,6 +883,59 @@
     });
   }
 
+  /* Dati che arrivano dal profilo [data-carica="ms"]: skeleton nel box (etichetta vera, barra grigia che pulsa piano),
+     aria-busy e aria-disabled finché non arrivano; la nota dice che cosa si sta caricando. */
+  function iniziaCarica(t) {
+    var g = t.closest('.form-group'), nota = document.getElementById((t.getAttribute('aria-describedby') || '').split(' ')[0]);
+    var base = nota ? nota.textContent : '';
+    g.classList.add('is-caricamento'); t.setAttribute('aria-busy', 'true'); t.setAttribute('aria-disabled', 'true');
+    if (nota && t.dataset.caricaTesto) nota.textContent = t.dataset.caricaTesto;
+    setTimeout(function () {
+      g.classList.remove('is-caricamento'); t.removeAttribute('aria-busy'); t.removeAttribute('aria-disabled');
+      if (nota) nota.textContent = base;
+    }, +t.dataset.carica || 1000);
+  }
+
+  /* Interruttore che salva subito [data-salva-subito] — modello ottimista: scatta al tocco, l'anello nel pomello e la
+     nota «Salvataggio…» dicono che sta salvando; riuscito, «Salvato» per un attimo; fallito, torna indietro e sotto
+     compare il messaggio d'errore. data-salva-prova="errore-una-volta" simula un errore al primo tentativo. */
+  function iniziaSalvaSubito(inp) {
+    var lab = inp.closest('label'), g = inp.closest('.toggles'), desc = lab.querySelector('.toggles-description'), tentativi = 0;
+    if (!desc) { desc = document.createElement('span'); desc.className = 'toggles-description'; desc.id = id('salva'); lab.appendChild(desc);
+      inp.setAttribute('aria-describedby', ((inp.getAttribute('aria-describedby') || '') + ' ' + desc.id).trim()); }
+    var base = desc.textContent, err = null, tornaBase;
+    inp.addEventListener('click', function (e) { if (g.classList.contains('is-attesa')) e.preventDefault(); });
+    inp.addEventListener('change', function () {
+      var nuovo = inp.checked; tentativi++; clearTimeout(tornaBase);
+      if (err) { err.remove(); err = null; inp.removeAttribute('aria-invalid'); }
+      g.classList.add('is-attesa'); inp.setAttribute('aria-busy', 'true'); desc.textContent = 'Salvataggio…';
+      setTimeout(function () {
+        g.classList.remove('is-attesa'); inp.removeAttribute('aria-busy');
+        if (inp.dataset.salvaProva === 'errore-una-volta' && tentativi === 1) {
+          inp.checked = !nuovo; desc.textContent = base;
+          err = document.createElement('span'); err.className = 'help-block toggles-errore'; err.id = id('salva-errore');
+          err.textContent = 'Non siamo riusciti a salvare: riprova'; g.appendChild(err);
+          inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', ((inp.getAttribute('aria-describedby') || '') + ' ' + err.id).trim());
+          annuncia('Non siamo riusciti a salvare: riprova');
+        } else {
+          desc.textContent = 'Salvato'; g.classList.add('is-salvato'); annuncia('Salvato');
+          tornaBase = setTimeout(function () { desc.textContent = base; g.classList.remove('is-salvato'); }, 2500);
+        }
+      }, 800);
+    });
+  }
+
+  // Caricamento file: il cestino (comando sul valore, a destra) compare con un file scelto e lo toglie.
+  function iniziaTogliFile(b) {
+    var f = document.getElementById(b.dataset.togliFile), g = f.closest('.form-group'), nome = g.querySelector('.input-upload .form-control[aria-hidden]');
+    function aggiorna() { g.classList.toggle('is-pieno', !!(f.files && f.files.length)); }
+    f.addEventListener('change', aggiorna); aggiorna();
+    b.addEventListener('click', function () {
+      f.value = ''; if (nome) nome.value = ''; aggiorna();
+      fuocoSenzaAnello(f); annuncia('File tolto');   // niente evento change: il JS del kit legge files[0] e andrebbe in errore
+    });
+  }
+
   function avvia() {
     $$('form[data-valida]').forEach(iniziaValidazione);
     $$('textarea[data-contatore]').forEach(iniziaContatore);
@@ -877,6 +944,9 @@
     $$('.input-group[data-otp]').forEach(iniziaOtp);
     $$('[data-codice-sconto]').forEach(iniziaSconto);
     $$('fieldset[data-chiudi-risposta]').forEach(iniziaRisposta);
+    $$('[data-carica]').forEach(iniziaCarica);
+    $$('input[data-salva-subito]').forEach(iniziaSalvaSubito);
+    $$('[data-togli-file]').forEach(iniziaTogliFile);
     $$('[data-tendina]').forEach(iniziaTendina);
     $$('input[data-iban]').forEach(iniziaIban);
     $$('input[data-requisiti]').forEach(iniziaRequisiti);

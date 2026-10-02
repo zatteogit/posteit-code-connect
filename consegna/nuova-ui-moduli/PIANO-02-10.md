@@ -276,7 +276,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 123f | 02/10 | «Deve avere» come oggi | ✓ | — |
 | 123g | 02/10 | Via la × dai piccoli | ✓ | — |
 | 123h | 02/10 | Nota sul text-transform | ✓ | — |
-| 123i | 02/10 | Stati di caricamento asincrono (toggle, autocomplete, skeleton) | ○ | P2 (prossimo) |
+| 123i | 02/10 | Stati di caricamento asincrono (toggle, autocomplete, skeleton) | ✓ HTML (scelte: ottimista, riga «Cerco…», skeleton) · ○ Figma | D |
 | 123j | 02/10 | Errori e warning: hint singolo o doppio | ✓ (OTP ancora no) | P2 |
 | 123k | 02/10 | UX/UI dei campi congelati | ✓ HTML · ○ Figma | D |
 | 124 | 02/10 | Microinterazioni curate maniacalmente | ○ | P2 |
@@ -294,10 +294,12 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 135 | 02/10 | Procedi | ✓ | — |
 | 136 | 02/10 | Le prove «i» dentro/fuori vanno fatte | ✓ HTML e C12 | D (M9) |
 | 137 | 02/10 | Icona cliccabile o indicativa, con l'aspetto | ✓ README · ○ guida Figma | D |
-| 138 | 02/10 | Etichetta «Elenco» sulla freccia dei campi misti (facoltativa) | ✓ (sul Paese; da estendere al Motivo?) | — |
+| 138 | 02/10 | Etichetta «Elenco» sulla freccia dei campi misti (facoltativa) | ✓ Paese e Motivo | — |
 | 139 | 02/10 | Togliere mostra/nascondi con la parola | ✓ | — |
 | 140 | 02/10 | Cartella a destra? A sinistra indica, a destra si clicca | ✓ | — |
 | 141 | 02/10 | Tabella dei messaggi con le fasi | ✓ questa | — |
+| 142 | 02/10 | Domande con le opzioni dove serve | ✓ | regola |
+| 143 | 02/10 | Risposte: interruttore ottimista, «Cerco…», skeleton, «Elenco» anche sul Motivo, **cestino** (non la ×) per togliere il file | ✓ HTML · ○ Figma | D |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.

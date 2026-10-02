@@ -105,6 +105,7 @@ try {
       await pg.click('.box-messages-dismiss'); ok('×: messaggio tolto, fuoco sul titolo della sezione', await pg.evaluate(() => [!document.querySelector('.box-messages-dismiss'), document.activeElement.tagName, document.activeElement.textContent.trim()]))
       // 9-ter. pezzi del 02/10
       await pg.fill('#ufficio', ''); await pg.locator('#ufficio').focus(); await pg.keyboard.type('rie'); await pg.waitForTimeout(250)
+      await pg.waitForTimeout(900)   // la ricerca simula un servizio: prima la riga «Cerco…»
       ok('ricerca: suggerimenti sul campo di ricerca', await pg.evaluate(() => { const c = document.getElementById('ufficio'); const l = document.getElementById(c.getAttribute('aria-controls')); return [c.getAttribute('role'), c.getAttribute('aria-expanded'), l.querySelectorAll('[role=option]').length > 0] }), ['combobox', 'true', true])
       await pg.keyboard.press('Escape')
       await pg.click('[data-mostra-password="password-ripeti"]')
@@ -154,6 +155,23 @@ try {
         ok('prova «i» ' + k.toUpperCase() + ': apre la spiegazione sotto il campo, aria-expanded', await pg.evaluate(k => { const b = document.querySelector('[aria-controls=prova-i-' + k + '-aiuto]'), t = document.getElementById('prova-i-' + k + '-aiuto'), c = document.getElementById('prova-i-' + k); return [b.getAttribute('aria-expanded'), !t.hidden, t.getBoundingClientRect().top >= c.getBoundingClientRect().bottom, b.getBoundingClientRect().width >= 24] }, k), ['true', true, true, true])
         await pg.click('[aria-controls=prova-i-' + k + '-aiuto]')
       }
+      // caricamento asincrono
+      ok('skeleton: il conto arriva dopo, intanto aria-busy e nessuna apertura', await pg.evaluate(() => { const t = document.getElementById('conto-addebito'); return [t.closest('.form-group').classList.contains('is-caricamento'), t.getAttribute('aria-busy')] }), [false, null])
+      await pg.fill('#ufficio', ''); await pg.click('#ufficio'); await pg.keyboard.type('ri'); await pg.waitForTimeout(100)
+      ok('ricerca su servizio: riga «Cerco…» con l’anello, poi le voci', await pg.evaluate(() => { const l = document.getElementById(document.getElementById('ufficio').getAttribute('aria-controls')); return [!!l.querySelector('.autocomplete-attesa .attesa-anello'), l.querySelectorAll('[role=option]').length] }), [true, 0])
+      await pg.waitForTimeout(900)
+      ok('ricerca su servizio: dopo l’attesa le voci', await pg.evaluate(() => { const l = document.getElementById(document.getElementById('ufficio').getAttribute('aria-controls')); return [!l.querySelector('.autocomplete-attesa'), l.querySelectorAll('[role=option]').length > 0] }), [true, true])
+      await pg.keyboard.press('Escape')
+      await pg.click('label[for=notifiche-email]'); await pg.waitForTimeout(100)
+      ok('interruttore: scatta subito e mostra l’attesa', await pg.evaluate(() => { const i = document.getElementById('notifiche-email'); return [i.checked, i.closest('.toggles').classList.contains('is-attesa'), i.getAttribute('aria-busy')] }), [true, true, 'true'])
+      await pg.waitForTimeout(900)
+      ok('interruttore: errore → torna indietro col messaggio', await pg.evaluate(() => { const i = document.getElementById('notifiche-email'); return [i.checked, i.getAttribute('aria-invalid'), i.closest('.toggles').querySelector('.toggles-errore')?.textContent] }), [false, 'true', 'Non siamo riusciti a salvare: riprova'])
+      await pg.click('label[for=notifiche-email]'); await pg.waitForTimeout(1000)
+      ok('interruttore: riprova → salvato', await pg.evaluate(() => { const i = document.getElementById('notifiche-email'); return [i.checked, !i.closest('.toggles').querySelector('.toggles-errore'), i.closest('label').querySelector('.toggles-description').textContent] }), [true, true, 'Salvato'])
+      await pg.setInputFiles('#documento', { name: 'carta.pdf', mimeType: 'application/pdf', buffer: Buffer.from('x') })
+      ok('file: il cestino compare con un file', await pg.evaluate(() => getComputedStyle(document.querySelector('.input-upload-togli')).display !== 'none'), true)
+      await pg.click('[data-togli-file]')
+      ok('file: il cestino toglie il file e sparisce', await pg.evaluate(() => [document.getElementById('documento').files.length, getComputedStyle(document.querySelector('.input-upload-togli')).display]), [0, 'none'])
       // 9-bis. il valido si toglie quando il valore cambia
       await pg.fill('#email', 'altro@esempio.it')
       ok('valido: cambiando il valore si tolgono conferma e icona', await pg.evaluate(() => { const g = document.getElementById('email').closest('.form-group'); return [g.classList.contains('has-success'), !!g.querySelector('.help-block-success'), !!g.querySelector('label .icon')] }), [false, false, false])

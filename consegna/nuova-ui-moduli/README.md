@@ -324,3 +324,17 @@ invio) arriva alla conferma su desktop e su mobile. Script in `scratchpad/campi-
 - **Validazione lato server**: lo script aiuta, ma il controllo vero resta del servizio.
 - **Prove con i lettori di schermo veri**: axe e le prove da tastiera non le sostituiscono.
 - **Elenco dei comuni completo**: qui ci sono 30 voci di esempio; in produzione l’elenco ISTAT o un servizio.
+
+## Stati di caricamento asincrono (02/10 notte, scelte di Matteo)
+
+Il kit non ha né spinner né skeleton: la grammatica è nuova e minima. **Anello** 16, tratto 2, traccia `#C6C6C9`, arco
+`#0047BB`; **skeleton** `#F0F0F3` (il grigio di superficie del kit) con un'onda lenta. Con `prefers-reduced-motion`
+l'anello gira più piano e lo skeleton sta fermo.
+
+| caso | comportamento | per il lettore di schermo |
+|---|---|---|
+| interruttore che salva subito (notifiche) | **ottimista**: scatta al tocco, nel pomello l'anello, la nota dice «Salvataggio…»; riuscito, «Salvato» in verde per 2,5 s; fallito, torna indietro e sotto «Non siamo riusciti a salvare: riprova» | `aria-busy` durante, annuncio «Salvato» o l'errore, `aria-invalid` sull'interruttore |
+| autocomplete su un servizio (ufficio) | la lista si apre subito con la riga «Cerco gli uffici…» e l'anello, poi arrivano le voci | «Ricerca in corso», poi il numero di risultati |
+| dati dal profilo (conto da addebitare) | skeleton nel box: etichetta vera, barra al posto del valore, niente freccia; non si apre finché non arrivano; la nota dice «Carichiamo i tuoi conti» | `aria-busy` e `aria-disabled` finché non arrivano |
+| caricamento file | con un file scelto compare a destra il **cestino** «Togli il file» (comando sul valore) | annuncio «File tolto», il focus torna alla scelta del file |
+| codice sconto | «Verifica…» sul comando e nella nota (c'era già) | `aria-busy` sul gruppo |

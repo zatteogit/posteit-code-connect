@@ -1135,3 +1135,44 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group.form-group-boxed .input-upload:has(> .input-group > .input-group-addon:first-child) label.control-label { left: calc(3.5rem + 1px) !important; }
 .form-group.form-group-boxed .input-upload:has(> .input-group > .input-group-addon:first-child) label.control-label::after { left: calc(-3.5rem - 1px); }
 .form-group-boxed > .input-upload > .input-group > .input-group-addon:first-child { padding: 0 0 0 1rem; align-items: center; }
+
+/* --- caricamento asincrono (02/10 notte) ------------------------------------------------------------
+   Il kit non ha né spinner né skeleton: grammatica minima nuova. L'anello è 16, tratto 2, traccia #C6C6C9 e arco
+   #0047BB (i colori del controllo e del focus); lo skeleton è #F0F0F3, il grigio di superficie del kit
+   (color/display/surface/grey). Con prefers-reduced-motion l'anello gira più piano e lo skeleton sta fermo. */
+@keyframes attesa-giro { to { transform: rotate(360deg); } }
+@keyframes scheletro-onda { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.attesa-anello { display: inline-block; flex: 0 0 auto; width: 1rem; height: 1rem; border: 2px solid #c6c6c9; border-top-color: #0047bb;
+  border-radius: 50%; box-sizing: border-box; animation: attesa-giro .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .attesa-anello { animation-duration: 2.4s; } }
+
+/* autocomplete che cerca: la riga «Cerco…» al posto delle voci */
+.autocomplete-elenco .autocomplete-attesa { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.75rem 1rem;
+  color: #5d5e61; cursor: default; }
+
+/* interruttore che salva: il pomello diventa un anello che gira, nel colore del pomello */
+.container-toggles.toggles-boxed .toggles.is-attesa label { cursor: progress; }
+.container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox] + .lever::after {
+  background: transparent; border: 2px solid #5D5E61; border-top-color: transparent; box-sizing: border-box; animation: attesa-giro .8s linear infinite; }
+.container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox]:checked + .lever::after { border-color: #fff; border-top-color: transparent; }
+.container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox]:checked + .lever::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox] + .lever::after { animation-duration: 2.4s; } }
+.container-toggles.toggles-boxed .toggles.is-salvato .toggles-description { color: #006d36; }
+.container-toggles.toggles-boxed .toggles > .toggles-errore { display: block; margin: 0.25rem 0 0 2.25rem; font-size: 0.875rem; line-height: 1.25rem; color: #ba1b1b; }
+
+/* skeleton nel box: etichetta vera, il valore è una barra che pulsa; la freccia non c'è finché non si può aprire */
+.form-group-boxed.is-caricamento > .tendina-custom.form-control { position: relative; background-image: none; cursor: progress; }
+.form-group-boxed.is-caricamento > .tendina-custom.form-control > * { visibility: hidden; }
+.form-group-boxed.is-caricamento > .tendina-custom.form-control::after {
+  content: ""; position: absolute; left: calc(1rem + 1px); bottom: 0.875rem; width: min(60%, 14rem); height: 1rem; border-radius: 0.25rem;
+  background: linear-gradient(90deg, #f0f0f3 0%, #e2e2e6 50%, #f0f0f3 100%); background-size: 200% 100%; animation: scheletro-onda 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .form-group-boxed.is-caricamento > .tendina-custom.form-control::after { animation: none; background: #e2e2e6; } }
+/* durante lo skeleton l'etichetta sta a sinistra (non c'è ancora l'icona della voce) */
+.form-group.form-group-boxed.is-caricamento:has(> .tendina-custom) label.control-label.stable:not(.x) { left: calc(1rem + 1px) !important; }
+
+/* caricamento file: il cestino a destra solo con un file scelto, sopra l'area che apre la scelta */
+.form-group-boxed > .input-upload .input-upload-togli { position: relative; z-index: 3; padding: 0 1rem 0 0.5rem; }
+.form-group-boxed:not(.is-pieno) > .input-upload .input-upload-togli { display: none !important; }
+/* l'area che apre la scelta (label::after, stesa sul box) si ferma prima del cestino: senza, lo copre e il cestino non
+   si clicca (trovato dal test). clip-path ritaglia anche l'area cliccabile. */
+.form-group-boxed.is-pieno > .input-upload label.control-label::after { clip-path: inset(0 3.5rem 0 0); }

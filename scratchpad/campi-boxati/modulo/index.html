@@ -589,7 +589,7 @@ header, .content { overflow-x: clip; }
                     <label class="control-label stable" id="conto-addebito-etichetta">Conto da addebitare</label>
                     <div class="form-control tendina-custom" role="combobox" tabindex="0" id="conto-addebito"
                         aria-labelledby="conto-addebito-etichetta conto-addebito" aria-haspopup="listbox" aria-expanded="false" aria-describedby="conto-addebito-nota"
-                        data-tendina="conto-addebito-voci" data-valore="IT60X0542811101000000123456"></div>
+                        data-tendina="conto-addebito-voci" data-valore="IT60X0542811101000000123456" data-carica="1500" data-carica-testo="Carichiamo i tuoi conti"></div>
                     <input type="hidden" name="conto-addebito" value="IT60X0542811101000000123456">
                     <small class="note" id="conto-addebito-nota">Saldo aggiornato a oggi</small>
                     <script type="application/json" id="conto-addebito-voci">[{"v": "IT60X0542811101000000123456", "testo": "Conto BancoPosta Click", "breve": "BancoPosta Click · •••• 3456", "dettaglio": "IT60 X054 2811 1010 0000 0123 456", "extra": "1.250,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "IT02L0760103200001010987812", "testo": "Conto BancoPosta Più", "breve": "BancoPosta Più · •••• 7812", "dettaglio": "IT02 L076 0103 2000 0101 0987 812", "extra": "3.400,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "LIB0045", "testo": "Libretto Smart", "breve": "Libretto Smart · •••• 0045", "dettaglio": "Libretto nominativo ordinario", "extra": "860,00 €", "icona": "048a-savings-m"}]</script>
@@ -705,7 +705,7 @@ header, .content { overflow-x: clip; }
                                 </svg>
                             </span>
                         </div>
-                        <input type="search" class="form-control" id="ufficio" placeholder="" enterkeyhint="search"
+                        <input type="search" class="form-control" id="ufficio" placeholder="" enterkeyhint="search" data-autocomplete-attesa="700" data-autocomplete-attesa-testo="Cerco gli uffici…"
                             data-autocomplete="uffici-rieti" aria-describedby="ufficio-nota">
                         <div class="input-group-addon">
                             <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca">
@@ -948,7 +948,8 @@ header, .content { overflow-x: clip; }
                         <input type="text" class="form-control" id="motivo" placeholder="" data-autocomplete="motivi"
                             data-autocomplete-filtro="no" aria-describedby="motivo-nota">
                         <div class="input-group-addon">
-                            <button type="button" class="btn btn-addon" data-apri-elenco tabindex="-1" aria-label="Mostra i motivi più frequenti">
+                            <button type="button" class="btn btn-addon btn-addon-elenco" data-apri-elenco tabindex="-1">
+                                <span class="apri-elenco-testo">Elenco</span><span class="sr-only"> dei motivi più frequenti</span>
                                 <span class="icon" aria-hidden="true">
                                     <svg focusable="false">
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"
@@ -981,6 +982,14 @@ header, .content { overflow-x: clip; }
                             </div>
                             <input type="text" value="" aria-label="Seleziona il file" placeholder="Seleziona il file" id="documento-nome"
                                 class="form-control" tabindex="-1" aria-hidden="true">
+                            <!-- comando sul valore (a destra): compare solo con un file scelto; il cestino toglie il file -->
+                            <div class="input-group-addon input-upload-togli">
+                                <button type="button" class="btn btn-addon" data-togli-file="documento" aria-label="Togli il file">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false"><use xlink:href="assets-da/core/img/iconset/sprite.svg#036a-delete-m" href="assets-da/core/img/iconset/sprite.svg#036a-delete-m"></use></svg>
+                                    </span>
+                                </button>
+                            </div>
                         </div>
                         <input type="file" class="form-control" id="documento" accept=".pdf,.jpg,.png" aria-describedby="documento-nota">
                     </div>
@@ -1178,20 +1187,22 @@ header, .content { overflow-x: clip; }
                         <label id="consenso-offerte-etichetta" class="control-label" for="consenso-offerte">Voglio ricevere offerte (facoltativo)</label>
                     </div>
                 </fieldset>
-                <!-- Interruttore: solo per ciò che vale subito, non per ciò che si conferma con «Conferma» -->
+                <!-- Interruttore: solo per ciò che vale subito, non per ciò che si conferma con «Conferma». Salva da solo (modello ottimista:
+                     scatta subito, l’anello nel pomello dice che sta salvando; se il server dice no torna indietro col messaggio).
+                     «Notifiche via email» simula un errore al primo tentativo. -->
                 <fieldset class="form-choices">
                     <legend>Notifiche</legend>
                     <div class="container-toggles toggles-boxed">
                         <div class="toggles">
                             <label for="notifiche-app">
-                                <input type="checkbox" id="notifiche-app" checked aria-describedby="notifiche-app-nota">
+                                <input type="checkbox" id="notifiche-app" checked aria-describedby="notifiche-app-nota" data-salva-subito>
                                 <span class="lever"></span> Notifiche sull’app
                                 <span class="toggles-description" id="notifiche-app-nota">Si attivano subito</span>
                             </label>
                         </div>
                         <div class="toggles">
                             <label for="notifiche-email">
-                                <input type="checkbox" id="notifiche-email">
+                                <input type="checkbox" id="notifiche-email" data-salva-subito data-salva-prova="errore-una-volta">
                                 <span class="lever"></span> Notifiche via email
                             </label>
                         </div>
