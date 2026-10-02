@@ -919,14 +919,9 @@
      "nome": "chip scelta (singola)",
      "famiglia": "chip",
      "tema": "chiaro",
-     "cambia": [
-      "span.lever textDecorationLine: none → underline",
-      "span.lever textDecorationThickness: auto → 2px"
-     ],
-     "segnale": [
-      "sottolineatura"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 8.02,
      "iconaHover": null,
      "a": "ok",
@@ -970,14 +965,9 @@
      "nome": "segmento scelto",
      "famiglia": "chip",
      "tema": "chiaro",
-     "cambia": [
-      "span.lever textDecorationLine: none → underline",
-      "span.lever textDecorationThickness: auto → 2px"
-     ],
-     "segnale": [
-      "sottolineatura"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 8.02,
      "iconaHover": null,
      "a": "ok",
@@ -2316,14 +2306,9 @@
      "nome": "chip scelta (singola)",
      "famiglia": "chip",
      "tema": "scuro",
-     "cambia": [
-      "span.lever textDecorationLine: none → underline",
-      "span.lever textDecorationThickness: auto → 2px"
-     ],
-     "segnale": [
-      "sottolineatura"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 12.1,
      "iconaHover": null,
      "a": "ok",
@@ -2367,14 +2352,9 @@
      "nome": "segmento scelto",
      "famiglia": "chip",
      "tema": "scuro",
-     "cambia": [
-      "span.lever textDecorationLine: none → underline",
-      "span.lever textDecorationThickness: auto → 2px"
-     ],
-     "segnale": [
-      "sottolineatura"
-     ],
-     "c": "ok",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
      "testoHover": 12.1,
      "iconaHover": null,
      "a": "ok",

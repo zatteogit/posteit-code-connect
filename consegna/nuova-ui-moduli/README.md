@@ -244,6 +244,50 @@ centrata nella riga da 44, riempita `#F2F8FF` (token `color/interaction/default/
 verso l’interno; il cerchio d’hover e quello della fine in anteprima sono 44, riempiti `#F2F8FF` con stroke 2 INSIDE
 `#0047BB`. In scuro: fascia `#3D3F42`, filo `#DAC900`, cerchio `#3D3F42` con stroke `#EEDC00`.*
 
+## Calendario del periodo: conferma per chiudere, e la fascia ai bordi della riga (02/10 sera)
+
+Richiesta dell’utente: «fare versione con conferma per chiudere». **Il default non cambia** (A, nella sezione «Date:
+periodo e scadenza»: il secondo tocco scrive Dal e Al e chiude). La versione B è in «Prove da decidere · calendario del
+periodo, con conferma» (`#pcc`), accesa da `data-intervallo-conferma` sul fieldset, stesso blocco `Date_` di
+`form-boxed.js`:
+
+- il primo tocco fissa l’inizio, il secondo la fine e **il calendario resta aperto**; la riga di stato (che è anche
+  l’annuncio) dice «Dal 6 settembre all’11 settembre 2026: conferma per applicare»; un nuovo tocco ricomincia dall’inizio;
+- in fondo, a destra, «Annulla» (secondario) e «Conferma» (primario); «Conferma» è spento con `aria-disabled="true"`
+  (non `disabled`: resta nel giro del Tab, e al tocco la riga di stato dice che cosa manca) e ha `aria-describedby` sulla
+  riga di stato;
+- «Conferma» scrive Dal e Al, chiude e rimette il focus sul campo da cui si è aperto; «Annulla», Esc e il tocco fuori
+  lasciano le date di prima (in B i campi non si scrivono finché non si conferma);
+- tastiera W3C APG invariata; il Tab resta nel dialogo e comprende i due bottoni.
+
+Pro e contro, consiglio (B per il periodo, A per la data singola) e fonti stanno nella voce di confronto delle due
+sezioni. Scatti: `scatti/calendario-conferma-<414|1024>-<chiaro|scuro>.png` (periodo 6–11 settembre, inizio di domenica).
+
+**Difetti corretti nel calendario, per A e B.**
+
+- *La mezza fascia che finiva nel vuoto.* Con l’inizio la domenica (ultima colonna) la mezza barra a destra del cerchio
+  andava fino al bordo della cella: a xs, dove la cella è più larga del cerchio (53 contro 40 a 414), sporgeva di 6,5 px
+  oltre il cerchio verso il bordo del pannello, senza nulla da collegare; a 1024 ne restava il filo sopra e sotto. Ora la
+  mezza barra si disegna solo se nella stessa riga c’è il giorno accanto: niente mezza barra per l’inizio la domenica o
+  l’ultimo del mese, né per la fine il lunedì o il primo del mese. Le celle in mezzo restano piene e si fermano al bordo
+  della cella: la riga dopo (7–10) parte dal bordo della prima cella, che coincide col bordo interno del pannello
+  (padding 8 a xs, 12 da sm), mai oltre. Verificato a 320, 414 e 1024 su inizio la domenica, fine il lunedì, un giorno
+  solo, più settimane e fine il 1° del mese dopo (`verifica-js.mjs`, «periodo: la fascia resta nella griglia»).
+- *I fili e il cerchio.* Il filo da 1 px corre sotto il cerchio dell’estremo, che è pieno: tocca il bordo del cerchio
+  senza attraversarlo (scatto a ×4).
+- *Il doppio contorno sull’11* non è una somma di regole: è **la fine in anteprima** (cerchio `#F2F8FF` con contorno
+  interno blu 2, una regola sola, `box-shadow` inset). Da tastiera il giorno ha in più il focus ring del calendario
+  (3 px, fuori dal cerchio): è voluto, ed è l’unico caso in cui i contorni sono due.
+
+**Per Figma** (da riportare così): *variante «con conferma» del calendario del periodo: stesso pannello (bianco, bordo
+1 `#909194`, raggio 16, padding 8 a xs e 12 da sm, ombra 0 4 16 al 12%); sotto la griglia, 8 di stacco, una riga
+allineata a destra con «Annulla» (bottone xs secondario: alto 36, padding 2/20, raggio pieno, bordo 1 `#0047BB`, testo
+14/30 semibold `#0047BB` su bianco) e, 8 più a destra, «Conferma» (bottone xs primario, stesse misure, fondo `#0047BB`,
+testo bianco); «Conferma» spento: fondo e bordo `#E2E2E6`, testo `#909194` (il primario spento del kit). Il bordo destro
+di «Conferma» e il fondo dei due bottoni stanno a 9 dal bordo del pannello a xs e a 13 da sm. In scuro: Annulla a
+contorno `#EEDC00`, Conferma `#EEDC00` col testo `#1A1C1E`, spento `#3D3F42` col testo `#989B9F`. La mezza fascia
+sotto inizio e fine c’è solo se il giorno accanto è nella stessa riga.*
+
 ## Filtri a chip: una strada sola (02/10 sera)
 
 Rilievo dell’utente: le chip scelte e la riga «Filtri applicati: 2» con le chip rimovibili dicevano la stessa cosa due
