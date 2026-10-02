@@ -29,6 +29,15 @@
   "v": true,
   "ok": true
  },
+ "correzione: la voce esce dal riepilogo e il conteggio scende": {
+  "v": [
+   true,
+   4,
+   "Controlla 4 campi",
+   true
+  ],
+  "ok": true
+ },
  "1024 autocomplete: elenco aperto con voci": {
   "v": [
    "Rieti",

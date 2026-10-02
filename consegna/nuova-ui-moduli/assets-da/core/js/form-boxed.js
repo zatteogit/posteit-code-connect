@@ -165,11 +165,34 @@
     // un modulo che arriva con errori già segnati (la risposta del server a un invio) conta come inviato:
     // correggendo un campo, l'errore deve sparire all'uscita, non al prossimo «Conferma»
     var inviato = !!form.querySelector('[aria-invalid="true"], .has-error');
+    if (riepilogo) $$('li > a[href^="#"]', riepilogo).forEach(function (a) {   // voci scritte dal server: stessa forma
+      if (!a.parentNode.querySelector('.riepilogo-freccia')) a.parentNode.replaceWith(voceRiepilogo(a.getAttribute('href').slice(1), a.textContent));
+    });
     function valuta(c) {
       var fs = c.closest('.form-fieldset-boxed[data-gruppo-richiesto]');
       var m = fs ? controllaGruppo(fs) || controlla(c) : controlla(c);
       if (m) mettiErrore(c, m); else togliErrore(c);
+      if (!m) togliDalRiepilogo(fs ? $$('input', fs)[0] : c);
       return m;
+    }
+    // Riepilogo: una voce per errore, la freccia al posto del pallino (sta nella colonna dell'icona del titolo).
+    function voceRiepilogo(idCampo, testo) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + idCampo; a.textContent = testo;
+      li.innerHTML = '<svg class="riepilogo-freccia" aria-hidden="true" focusable="false"><use href="' + SPRITE + '#001b-arrow-forward-m"></use></svg>';
+      li.appendChild(a); return li;
+    }
+    function contaRiepilogo() {
+      var titolo = riepilogo.querySelector('[data-riepilogo-titolo]'), n = $$('li', riepilogo).length;
+      if (titolo) titolo.textContent = n === 1 ? 'Controlla 1 campo' : 'Controlla ' + n + ' campi';
+      return n;
+    }
+    // Corretto un campo, la sua voce esce dal riepilogo e il conteggio scende; all'ultima il riepilogo si chiude.
+    function togliDalRiepilogo(c) {
+      if (!riepilogo || riepilogo.hidden || !c || !c.id) return;
+      var a = riepilogo.querySelector('a[href="#' + c.id + '"]'); if (!a) return;
+      a.closest('li').remove();
+      if (!contaRiepilogo()) { riepilogo.hidden = true; annuncia('Tutti i campi sono a posto'); }
     }
     form.addEventListener('submit', function (e) {
       inviato = true;
@@ -189,11 +212,8 @@
       lista.innerHTML = '';
       if (!errori.length) { riepilogo.hidden = true; return; }        // nessun errore: il modulo si invia
       e.preventDefault();
-      errori.forEach(function (x) {
-        var li = document.createElement('li'), a = document.createElement('a');
-        a.href = '#' + x.campo.id; a.textContent = x.testo; li.appendChild(a); lista.appendChild(li);
-      });
-      if (titolo) titolo.textContent = errori.length === 1 ? 'Controlla 1 campo' : 'Controlla ' + errori.length + ' campi';
+      errori.forEach(function (x) { lista.appendChild(voceRiepilogo(x.campo.id, x.testo)); });
+      contaRiepilogo();
       riepilogo.hidden = false;
       riepilogo.focus();
       riepilogo.scrollIntoView({ block: 'start' });

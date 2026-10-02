@@ -45,6 +45,7 @@ try {
       // 3. correggere toglie l'errore all'uscita
       await pg.fill('#cognome', 'Rossi'); await pg.keyboard.press('Tab')
       ok('correzione: errore tolto', await pg.evaluate(() => !document.getElementById('cognome').closest('.form-group').classList.contains('has-error') && !document.getElementById('cognome').hasAttribute('aria-invalid')), true)
+      ok('correzione: la voce esce dal riepilogo e il conteggio scende', await pg.evaluate(() => [!document.querySelector('#riepilogo-errori a[href="#cognome"]'), document.querySelectorAll('#riepilogo-errori li').length, document.querySelector('[data-riepilogo-titolo]').textContent, document.querySelectorAll('#riepilogo-errori li .riepilogo-freccia').length === document.querySelectorAll('#riepilogo-errori li').length]), [true, r.voci.length - 1, (r.voci.length - 1 === 1 ? 'Controlla 1 campo' : 'Controlla ' + (r.voci.length - 1) + ' campi'), true])
     }
     // 4. autocomplete
     await pg.fill('#comune', ''); await pg.click('#comune'); await pg.keyboard.type('ri', { delay: 30 })
