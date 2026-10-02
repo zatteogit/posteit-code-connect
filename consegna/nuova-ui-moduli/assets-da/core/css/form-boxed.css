@@ -890,3 +890,13 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   .form-group-boxed .input-group-addon > .btn-addon:hover,
   .form-ui-boxed .box-messages-dismiss:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); border-radius: 50%; }
 }
+
+/* --- fuoco: 2 px di blu su ogni box (02/10) ------------------------------------- */
+/* Rilievo dell'utente sull'OTP. Misurato: campo semplice 3 px (il kit porta il bordo a 2 al fuoco e l'ombra interna ne
+   aggiunge 1), box con addon 2, casella OTP 1 (il kit annulla l'ombra al fuoco con !important). Ovunque 2: bordo 1 +
+   ombra interna 1, come il box con addon. Il bordo resta a 1 anche al fuoco, così il testo non si sposta di 1 px. */
+.form-group-boxed > .form-control:focus,
+.form-group-boxed > .select-wrapper > .form-control:focus { border-width: 1px !important; }
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus { border-width: 1px !important; box-shadow: inset 0 0 0 1px #0047bb !important; }
+.form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control:focus { box-shadow: inset 0 0 0 1px #df7400 !important; }
+.form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control:focus { box-shadow: inset 0 0 0 1px #ba1b1b !important; }

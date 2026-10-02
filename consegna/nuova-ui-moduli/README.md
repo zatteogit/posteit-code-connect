@@ -106,6 +106,14 @@ Fonti (verificate il 02/10):
 - Government Digital Service, *govuk-frontend*: `components/input/_mixin.scss` (altezza 40), `objects/_form-group.mixin.scss`
   e `settings/_spacing.scss` (20 / 30) — https://github.com/alphagov/govuk-frontend
 
+## Bordo al fuoco: 2 px ovunque (02/10)
+
+Rilievo dell’utente sulla casella OTP attiva. Misurato in pixel: campo semplice **3 px** (il kit porta il bordo a 2 al fuoco
+e l’ombra interna ne aggiunge 1), box con addon 2, casella OTP **1** (il kit annulla l’ombra al fuoco con `!important`). Ora
+2 px su tutti — campo, tendina, area di testo, data, box con addon, OTP — e in ogni esito (errore, attenzione, valido): bordo
+1 + ombra interna 1. Il bordo resta a 1 anche al fuoco, così il testo non si sposta di 1 px. In Figma era già 2
+(`stroke/strong`): era l’HTML a non seguirlo.
+
 ## Segno sul pomello dell’interruttore (02/10)
 
 Rilievo dell’utente: «le check dentro i toggle hanno un aspetto strano». Misurato a 8×: la spunta ereditava dal kit il

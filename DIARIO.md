@@ -26705,3 +26705,9 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   sottile da icona) mentre l'HTML applicava C. Allineato a C clonando i glifi dal disegno C della tavola di prova (che
   porta i legami di colore); le 5 istanze restano alte 28. Rigenerati e ricaricati i due scatti della tavola «interazione»
   che contenevano l'interruttore.
+- Rilievo dell'utente: «il selected di OTP non dovrebbe avere bordo più spesso?». Sì, e il difetto era doppio: misurati in
+  pixel i box a fuoco erano **3** (campo semplice: bordo del kit a 2 + ombra 1), **2** (box con addon) e **1** (OTP: il kit
+  annulla l'ombra al fuoco con `!important`). Ora 2 su nove tipi di box e in ogni esito; il bordo resta a 1 al fuoco, quindi
+  il testo non salta di 1 px. Figma era già a 2 (`stroke/strong`). ⚠ *Lo spessore non si legge dal CSS calcolato — bordo e
+  ombra si sommano e le regole del kit con `!important` ne annullano una metà: si conta in pixel* (`spessore2.mjs`).
+  Riaggiornato lo scatto dell'anello nella tavola «interazione».
