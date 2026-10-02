@@ -712,3 +712,13 @@ c'è, si mette al posto del segnaposto.
 
 ✅ **Chiusa il 28/09 notte** (commento dell'utente, «usa quella del paesaggio»): l'anatomia usa la foto del paesaggio che il
 componente ha già nella sua main (`cards-picture-mosaic-04a`), schiarita come le altre foto delle anatomie. Il segnaposto è tolto.
+
+## §15 — Bandiere dei paesi per la tendina dei prefissi (02/10)
+
+La library illustrazioni e icone ha **una bandiera sola**, `Bandiere/Italia` (cercate per nome: Francia, Germania, Svizzera,
+Austria, Belgio non esistono). La tendina custom dei prefissi (WIP, `casistiche · C15`) le usa nell'elenco: Italia è
+l'istanza remota, le altre il segnaposto dichiarato `dettaglio/000a-placeholder-c`, col nome del nodo
+`Bandiere/<paese> → segnaposto (manca in libreria)`. Nell'HTML della prova sono disegnate a bande in SVG da `form-boxed.js`
+(solo per far vedere la resa). **Richiesta**: un set `Bandiere/*` 24 × 16 almeno per i paesi UE e i primi paesi di
+provenienza (Albania, Marocco, Romania, Ucraina, Cina, Filippine, India, Brasile, Perù, Moldavia, Tunisia), col bordo grigio
+da 1 per le bandiere chiare.

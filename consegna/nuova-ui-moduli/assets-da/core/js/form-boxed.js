@@ -683,13 +683,22 @@
       '<rect x=".5" y=".5" width="23" height="15" fill="none" stroke="#c6c6c9"/></svg>';
   }
   function iniziaTendina(t) {
-    var voci = JSON.parse(document.getElementById(t.dataset.tendina).textContent);
+    // voci: { v: valore, testo, dettaglio?, iso? (bandiera), icona? (id dello sprite) }. Per i prefissi «testo» è il paese.
+    var voci = JSON.parse(document.getElementById(t.dataset.tendina).textContent).map(function (v) { if (!v.testo) v.testo = v.paese || v.v; return v; });
+    var mostraValore = t.dataset.tendinaMostra === 'valore';   // nel box il valore (prefisso) invece del testo
     var g = t.closest('.form-group'), nascosto = g.querySelector('input[type=hidden]');
     var lista = document.createElement('ul'); lista.id = id('tendina'); lista.className = 'autocomplete-elenco tendina-elenco';
     lista.setAttribute('role', 'listbox'); lista.setAttribute('aria-labelledby', (g.querySelector('label') || {}).id || ''); lista.hidden = true; lista.tabIndex = -1;
+    function media(v) {
+      if (v.iso) return bandiera(v.iso);
+      if (v.icona) return '<svg class="tendina-icona" aria-hidden="true" focusable="false"><use href="' + SPRITE + '#' + v.icona + '"></use></svg>';
+      return '';
+    }
     voci.forEach(function (v, k) {
       var li = document.createElement('li'); li.id = lista.id + '-' + k; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
-      li.innerHTML = bandiera(v.iso) + '<span class="tendina-paese">' + v.paese + '</span><span class="tendina-codice">' + v.v + '</span>';
+      li.innerHTML = media(v) + '<span class="tendina-testo"><span class="tendina-titolo">' + v.testo + '</span>' +
+        (v.dettaglio ? '<span class="tendina-dettaglio">' + v.dettaglio + '</span>' : '') + '</span>' +
+        (mostraValore ? '<span class="tendina-codice">' + v.v + '</span>' : (v.extra ? '<span class="tendina-codice">' + v.extra + '</span>' : ''));
       li.addEventListener('mousedown', function (e) { e.preventDefault(); });
       li.addEventListener('click', function () { scegli(k); chiudi(); fuocoSenzaAnello(t); });
       lista.appendChild(li);
@@ -698,7 +707,8 @@
     var scelta = Math.max(0, voci.findIndex(function (v) { return v.v === (t.dataset.valore || nascosto.value); })), attiva = scelta, cerca = '', timer;
     function mostra() {
       var v = voci[scelta];
-      t.innerHTML = bandiera(v.iso) + '<span class="tendina-valore">' + v.v + '</span><span class="sr-only"> ' + v.paese + '</span>';
+      t.innerHTML = media(v) + '<span class="tendina-valore">' + (mostraValore ? v.v : (v.breve || v.testo)) + '</span>' +
+        '<span class="sr-only"> ' + (mostraValore ? v.testo : (v.dettaglio || '')) + '</span>';
       nascosto.value = v.v;
       $$('[role=option]', lista).forEach(function (o, k) { o.setAttribute('aria-selected', k === scelta ? 'true' : 'false'); o.classList.toggle('is-scelta', k === scelta); });
     }
@@ -723,15 +733,23 @@
         else if (k === 'Escape') { e.preventDefault(); chiudi(); }
         else if (k === 'Tab') { scegli(attiva); chiudi(); }
       }
-      if (k.length === 1 && k !== ' ') {   // scrivere salta al paese
+      if (k.length === 1 && k !== ' ') {   // scrivere salta alla voce che comincia così
         cerca += normalizza(k); clearTimeout(timer); timer = setTimeout(function () { cerca = ''; }, 600);
-        var i = voci.findIndex(function (v) { return normalizza(v.paese).indexOf(cerca) === 0; });
+        var i = voci.findIndex(function (v) { return normalizza(v.testo).indexOf(cerca) === 0; });
         if (i >= 0) { if (!aperta) apri(); evidenzia(i); }
       }
     });
     t.addEventListener('blur', function () { setTimeout(chiudi, 150); });
     mostra();
   }
+
+  // Aiuto sotto il campo (W3C APG Disclosure): il link apre e chiude la spiegazione, che resta nel flusso della pagina.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.aiuto-campo'); if (!b) return;
+    var t = document.getElementById(b.getAttribute('aria-controls')); if (!t) return;
+    var apri = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', apri ? 'true' : 'false'); t.hidden = !apri;
+  });
 
   function avvia() {
     $$('form[data-valida]').forEach(iniziaValidazione);

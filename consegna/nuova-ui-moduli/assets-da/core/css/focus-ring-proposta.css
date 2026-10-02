@@ -54,7 +54,8 @@ a.stretched-link:focus-visible::after,
 .form-group-boxed > .input-group:has(input[type=time].form-control:focus:not(.focus-mouse)),
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:focus-visible:not(.focus-mouse) + .lever,
 .calendario-nav:focus-visible:not(.focus-mouse),
-.form-group-boxed > .tendina-custom.form-control:focus-visible:not(.focus-mouse) {
+.form-group-boxed > .tendina-custom.form-control:focus-visible:not(.focus-mouse),
+.form-group-boxed > .aiuto-campo:focus-visible {
   outline-color: var(--focus-ring);
   outline-width: 3px;
   outline-style: solid;

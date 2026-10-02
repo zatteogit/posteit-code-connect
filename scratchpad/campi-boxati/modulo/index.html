@@ -401,7 +401,7 @@ header, .content { overflow-x: clip; }
                             <label class="control-label stable" id="estero-prefisso-etichetta">Prefisso</label>
                             <div class="form-control tendina-custom" role="combobox" tabindex="0" id="estero-prefisso"
                                 aria-labelledby="estero-prefisso-etichetta estero-prefisso" aria-haspopup="listbox" aria-expanded="false"
-                                data-tendina="prefissi" data-valore="+33"></div>
+                                data-tendina="prefissi" data-tendina-mostra="valore" data-valore="+33"></div>
                             <input type="hidden" name="estero-prefisso" value="+33">
                             <script type="application/json" id="prefissi">[{"iso": "it", "paese": "Italia", "v": "+39"}, {"iso": "at", "paese": "Austria", "v": "+43"}, {"iso": "be", "paese": "Belgio", "v": "+32"}, {"iso": "fr", "paese": "Francia", "v": "+33"}, {"iso": "de", "paese": "Germania", "v": "+49"}, {"iso": "ie", "paese": "Irlanda", "v": "+353"}, {"iso": "pl", "paese": "Polonia", "v": "+48"}, {"iso": "ro", "paese": "Romania", "v": "+40"}, {"iso": "es", "paese": "Spagna", "v": "+34"}, {"iso": "ch", "paese": "Svizzera", "v": "+41"}, {"iso": "ua", "paese": "Ucraina", "v": "+380"}]</script>
                         </div>
@@ -507,6 +507,10 @@ header, .content { overflow-x: clip; }
                             autocomplete="off" spellcheck="false" aria-describedby="iban-nota">
                     </div>
                     <small class="note" id="iban-nota">25 caratteri dopo IT, senza spazi</small>
+                    <!-- Aiuto fuori dal box (consiglio del 02/10): nota sempre visibile e, se serve di più, un link sotto il campo che
+                         apre la spiegazione (W3C APG Disclosure). Niente «i» cliccabile dentro il box. -->
+                    <button type="button" class="aiuto-campo" aria-expanded="false" aria-controls="iban-aiuto">Dove trovo l’IBAN?</button>
+                    <div class="aiuto-testo" id="iban-aiuto" hidden>Nell’app BancoPosta, in Conto &gt; Dettagli del conto, o in alto nell’estratto conto. Comincia con IT e ha 27 caratteri.</div>
                 </div>
             </div>
             <div class="col-sm-6">
@@ -553,6 +557,34 @@ header, .content { overflow-x: clip; }
                         </div>
                     </div>
                 </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Tendina custom con un’icona per voce: stesso comportamento della tendina dei prefissi (W3C APG Select-Only Combobox). -->
+                <div class="form-group form-group-abs form-group-boxed form-group-tendina">
+                    <label class="control-label stable" id="pagamento-etichetta">Come vuoi pagare</label>
+                    <div class="form-control tendina-custom" role="combobox" tabindex="0" id="pagamento"
+                        aria-labelledby="pagamento-etichetta pagamento" aria-haspopup="listbox" aria-expanded="false" aria-describedby="pagamento-nota"
+                        data-tendina="pagamento-voci" data-valore="carta"></div>
+                    <input type="hidden" name="pagamento" value="carta">
+                    <small class="note" id="pagamento-nota">Le voci hanno un’icona: la tendina di sistema non la mostra</small>
+                    <script type="application/json" id="pagamento-voci">[{"v": "carta", "testo": "Carta di credito o di debito", "icona": "066a-credit-card-m"}, {"v": "conto", "testo": "Conto BancoPosta", "icona": "029a-local-postal-office-m"}, {"v": "libretto", "testo": "Libretto di risparmio", "icona": "048a-savings-m"}, {"v": "bonifico", "testo": "Bonifico", "icona": "069a-euro-symbol-m"}]</script>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Tendina custom con dati ricchi: nell’elenco titolo, dettaglio e saldo; nel box il titolo corto con le ultime 4 cifre. -->
+                <div class="form-group form-group-abs form-group-boxed form-group-tendina">
+                    <label class="control-label stable" id="conto-addebito-etichetta">Conto da addebitare</label>
+                    <div class="form-control tendina-custom" role="combobox" tabindex="0" id="conto-addebito"
+                        aria-labelledby="conto-addebito-etichetta conto-addebito" aria-haspopup="listbox" aria-expanded="false" aria-describedby="conto-addebito-nota"
+                        data-tendina="conto-addebito-voci" data-valore="IT60X0542811101000000123456"></div>
+                    <input type="hidden" name="conto-addebito" value="IT60X0542811101000000123456">
+                    <small class="note" id="conto-addebito-nota">Saldo aggiornato a oggi</small>
+                    <script type="application/json" id="conto-addebito-voci">[{"v": "IT60X0542811101000000123456", "testo": "Conto BancoPosta Click", "breve": "BancoPosta Click · •••• 3456", "dettaglio": "IT60 X054 2811 1010 0000 0123 456", "extra": "1.250,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "IT02L0760103200001010987812", "testo": "Conto BancoPosta Più", "breve": "BancoPosta Più · •••• 7812", "dettaglio": "IT02 L076 0103 2000 0101 0987 812", "extra": "3.400,00 €", "icona": "015a-account-balance-wallet-m"}, {"v": "LIB0045", "testo": "Libretto Smart", "breve": "Libretto Smart · •••• 0045", "dettaglio": "Libretto nominativo ordinario", "extra": "860,00 €", "icona": "048a-savings-m"}]</script>
+                </div>
             </div>
         </div>
         <div class="row">

@@ -141,6 +141,38 @@ pagina e sulla card (`scatti/prova-fondo-campi-414.png`, `-1024.png`), misurando
 se ne stacca di più. WCAG 1.4.11 chiede il 3:1 al bordo verso l’esterno (3,10 sul fondo pagina, 3,15 sulla card), che non
 cambia. In Figma è un gradino nuovo della scala neutra (`color/neutral/98`), fra 97 e 99.
 
+## Icone nel campo: dove stanno e quando si cliccano (02/10, decisione con l'utente)
+
+| posizione | che cosa | cliccabile |
+|---|---|---|
+| in testa | icona di **tipo**: calendario, orologio, lente, bandiera, icona della voce scelta | **no** (`aria-hidden`); il tocco su tutto il box fa la cosa giusta (apre calendario, ora, tendina) |
+| in coda | **comandi sul valore**: ×, «Mostra», «Applica», la freccia dei campi misti, la cartella del caricamento | sì, ognuno col suo nome e un'area di 48 |
+| fuori dal box | **aiuto**: la nota sotto il campo, sempre visibile; se serve di più, un link sotto la nota che apre la spiegazione (disclosure) | sì |
+
+Non si prevedono due casi (icona in testa *o* in coda, «i» dentro *o* fuori): una regola sola. Scenari a confronto in Figma,
+`casistiche · C12`; nell'HTML l'esempio è il link «Dove trovo l'IBAN?». Fonti: GOV.UK Design System, *Text input* (hint text)
+e *Details*; W3C APG, *Disclosure*; H. Pickering, *Inclusive Components* — «Tooltips & Toggletips» (2017); WCAG 2.2, 1.3.1,
+2.5.8, 3.3.2.
+
+## Pezzi aggiunti il 02/10
+
+| pezzo | markup | JS |
+|---|---|---|
+| ricerca con suggerimenti | `input type=search` con `data-autocomplete`, lente in testa, × in coda | autocomplete esistente |
+| campo misto con autocomplete | `data-autocomplete` + `data-autocomplete-tutte`, `[data-apri-elenco]` in coda | la freccia apre l'elenco intero |
+| campo misto senza autocomplete | `data-autocomplete-filtro="no"` | testo libero; l'elenco si apre con la freccia o Freccia giù, non si filtra |
+| tendina custom (bandiera, icona, dati ricchi) | `[data-tendina]` (role=combobox) + JSON delle voci + input nascosto; `data-tendina-mostra="valore"` per i prefissi | W3C APG Select-Only Combobox |
+| orario | `input type=time` con l'orologio in testa | il clic sul box apre il selettore |
+| password con l'icona | `[data-mostra-password]` con l'occhio | cambia l'occhio e `aria-pressed`, il nome resta |
+| scelte in box a checkbox | `.box-rack` con `type=checkbox`; `.box-recommended` per l'evidenza | — |
+| domanda che si chiude sulla risposta (M17) | `fieldset[data-chiudi-risposta][data-dipende]` | chip scelta con la ×, frecce che non chiudono |
+| messaggi medio e piccolo con la × | `.box-messages-medium` / `-small` + `.box-messages-dismiss` | quello del grande |
+| aiuto sotto il campo | `.aiuto-campo` (aria-expanded) + `.aiuto-testo` | disclosure |
+| conferma del valido | `.help-block.help-block-success` sopra la nota | si toglie quando il valore cambia |
+
+Larghezze minime dei campi (stress sulla larghezza del campo, 120–560 px): campo con comando testuale 160; gruppi a più box
+200 (data 208, prefisso + numero 184); data e ora di sistema 140. Sotto, i box escono dal contenitore: non si usano.
+
 ## Hover (02/10)
 
 Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,

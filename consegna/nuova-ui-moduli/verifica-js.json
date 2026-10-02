@@ -240,6 +240,28 @@
   ],
   "ok": true
  },
+ "aiuto sotto il campo: il link apre la spiegazione": {
+  "v": [
+   "true",
+   false
+  ],
+  "ok": true
+ },
+ "tendina con dati ricchi: titolo e dettaglio nell’elenco, titolo corto nel box, valore al modulo": {
+  "v": [
+   3,
+   "BancoPosta Più · •••• 7812",
+   "IT02L0760103200001010987812"
+  ],
+  "ok": true
+ },
+ "tendina con icone: un’icona per voce e nel box": {
+  "v": [
+   4,
+   true
+  ],
+  "ok": true
+ },
  "valido: cambiando il valore si tolgono conferma e icona": {
   "v": [
    false,

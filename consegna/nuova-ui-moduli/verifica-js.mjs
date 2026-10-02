@@ -129,6 +129,11 @@ try {
       const mot1 = await pg.evaluate(() => document.getElementById('motivo').getAttribute('aria-expanded'))
       await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('Enter')
       ok('misto senza autocomplete: scrivere non apre l’elenco; Freccia giù lo apre intero; Invio sceglie', [mot1, await pg.evaluate(() => [document.getElementById('motivo').getAttribute('aria-autocomplete'), document.getElementById('motivo').value])], ['false', ['none', 'Rinnovo']])
+      await pg.click('.aiuto-campo')
+      ok('aiuto sotto il campo: il link apre la spiegazione', await pg.evaluate(() => [document.querySelector('.aiuto-campo').getAttribute('aria-expanded'), document.getElementById('iban-aiuto').hidden]), ['true', false])
+      await pg.locator('#conto-addebito').focus(); await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('Enter')
+      ok('tendina con dati ricchi: titolo e dettaglio nell’elenco, titolo corto nel box, valore al modulo', await pg.evaluate(() => { const t = document.getElementById('conto-addebito'); const l = document.getElementById(t.getAttribute('aria-controls')); return [l.querySelectorAll('.tendina-dettaglio').length, t.querySelector('.tendina-valore').textContent, document.querySelector('input[name=conto-addebito]').value] }), [3, 'BancoPosta Più · •••• 7812', 'IT02L0760103200001010987812'])
+      ok('tendina con icone: un’icona per voce e nel box', await pg.evaluate(() => { const t = document.getElementById('pagamento'); return [document.getElementById(t.getAttribute('aria-controls')).querySelectorAll('.tendina-icona').length, !!t.querySelector('.tendina-icona')] }), [4, true])
       // 9-bis. il valido si toglie quando il valore cambia
       await pg.fill('#email', 'altro@esempio.it')
       ok('valido: cambiando il valore si tolgono conferma e icona', await pg.evaluate(() => { const g = document.getElementById('email').closest('.form-group'); return [g.classList.contains('has-success'), !!g.querySelector('.help-block-success'), !!g.querySelector('label .icon')] }), [false, false, false])

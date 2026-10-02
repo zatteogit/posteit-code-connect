@@ -26711,3 +26711,30 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   il testo non salta di 1 px. Figma era già a 2 (`stroke/strong`). ⚠ *Lo spessore non si legge dal CSS calcolato — bordo e
   ombra si sommano e le regole del kit con `!important` ne annullano una metà: si conta in pixel* (`spessore2.mjs`).
   Riaggiornato lo scatto dell'anello nella tavola «interazione».
+
+## 02/10 (22) — Moduli: richieste a raffica dell'utente, HTML e Figma insieme
+
+- **«Non è kit oggi»**: le colonne che mostravano la nuova UI con le regole di oggi sono «regola attuale», quelle che
+  mostrano il kit vero «KIT HTML». Scatti di confronto rinominati (`focus-ring-attuale-proposta.png`, `hover-…`).
+  ⚠ La sostituzione dei termini («anello di fuoco» → «focus ring») ha toccato anche il **codice**: `--anello` era diventata
+  `--focus ring` (CSS rotto) e `const anello` in `verifica.mjs` un identificatore con lo spazio. *Una sostituzione di prosa su
+  file di codice va limitata ai commenti, e si verifica con `node --check` e una corsa.*
+- Focus ring blu attivo di default nella pagina (prima era opzionale: per questo l'utente vedeva ancora l'arancione);
+  in Figma i `focus-ring` dei sei set boxed sul token di proposta, staccati di 2.
+- Interruttore: 32 × 20 e poi **28 × 18** (alto come casella e radio, testo a 36 come loro), dopo il rilievo «allineare le
+  label»; tre varianti provate a 414 px.
+- Fondo dei campi: `#FDFDFD` scartato (sparisce sul fondo pagina), scelto **`#F7F7F9`** misurando ΔE00 su pagina e card;
+  in Figma primitiva `color/gray/97-5` e semantico `color/interaction/default/surface/field` (⚠ `color/gray/98` esisteva già,
+  `#FAFAFA`: non toccato).
+- Campi validi: conferma verde (`validation-text` in Figma, `.help-block-success` in HTML) sopra la nota grigia.
+- Stress sulla **larghezza del campo** (non della finestra): `stress-campi.mjs`, 20 tipi × 8 larghezze × 3 stati; corretti
+  etichetta sotto «Applica»/«Mostra», etichetta del caricamento fuori dal box, data di sistema, gruppi a più box (che a capo
+  lasciavano la virgola orfana: ora cedono fino a una minima). Allineamento delle righe: `allineamento-righe.mjs`, e le righe
+  da 3–4 colonne divise in coppie (il CSS non sa chi sta accanto a chi in una riga che va a capo).
+- Casi nuovi nell'HTML e in `casistiche` (C8–C15): ricerca con suggerimenti, campi misti con e senza autocomplete, orario,
+  password con l'icona, icone nel campo (scenari e consiglio, decisione: una regola sola), scelte in box a checkbox ed
+  evidenziate, messaggi con la ×, tendina custom con bandiera, icona e dati ricchi. M17 e M22 uniti nella tavola di confronto.
+  ⚠ `toggle-boxed-group`: titolo lungo + tag «Consigliato» non va a capo, il tag esce dal box (da segnalare sul componente).
+- Pagina WIP riordinata in sei sezioni (componenti, guida e casi, interazione, confronti, prove da decidere, schermate e
+  stress), controllo di sovrapposizione a zero.
+- Artefatto: contenuto cifrato con password (`proteggi.py`, AES-GCM + PBKDF2); la password non sta nel repo.
