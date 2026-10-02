@@ -101,10 +101,9 @@ demo += """
     var c = C.filter(function (x) { return x.titolo === t; })[0]; if (!c || !s.offsetHeight) return;
     var d = document.createElement('details'); d.className = 'confronto-sez';
     var ul = function (l) { return '<ul>' + l.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; };
-    // le voci dei controlli del 02/10: In comune / Differenze / Consiglio (con le fonti); le altre: Che cosa cambia
-    var testo = c.comune.length || c.consiglio.length
-      ? (c.comune.length ? '<h3>In comune</h3>' + ul(c.comune) : '') + '<h3 class="confronto-differenze">Differenze</h3>' + ul(c.cambia) + (c.consiglio.length ? '<h3>Consiglio</h3>' + ul(c.consiglio) : '')
-      : '<h3>Che cosa cambia</h3>' + ul(c.cambia);
+    // In comune / Differenze / Consiglio (con le fonti linkate), lo stesso formato per ogni sezione
+    var testo = (c.comune.length ? '<h3>In comune</h3>' + ul(c.comune) : '') + '<h3 class="confronto-differenze">Differenze</h3>' + ul(c.cambia) +
+      (c.consiglio.length ? '<h3>Consiglio</h3>' + ul(c.consiglio) : '');
     d.innerHTML = '<summary>Confronto con il KIT HTML attuale</summary><div class="confronto-corpo">' + testo +
       '<div class="confronto-scatti">' + (c.kit ? '<figure><figcaption>KIT HTML attuale · i pezzi equivalenti, dalle pagine del kit</figcaption><img alt="I pezzi equivalenti presi dalle pagine del KIT HTML" src="' + c.kit + '"></figure>' : '') +
       (c.nuova ? '<figure><figcaption>Nuova UI</figcaption><img alt="La sezione con la nuova UI" src="' + c.nuova + '"></figure>' : '') + '</div>' +
