@@ -878,8 +878,24 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   .form-ui-boxed label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever { background-color: #F2F8FF; color: #0047BB; border-color: #0047BB; }
   /* comandi a icona (× che svuota, calendario, × del messaggio): non cambiavano affatto — l'icona ha un colore suo.
      Strato di stato all'8% del testo, tondo da 40 (24 di icona + 8 per lato), come le icone di Material. */
-  .form-group-boxed .input-group-addon > .btn-addon:hover,
-  .form-ui-boxed .box-messages-dismiss:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); border-radius: 50%; }
+  .form-group-boxed .input-group-addon > .btn-addon:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); border-radius: 50%; }
+  /* × del messaggio (02/10 sera, rilievo dell'utente): il grigio all'8% su un fondo colorato sporcava il colore del messaggio.
+     Il disco prende la TINTA DELLO STATO al 12% (il bordo del kit: info #0047BB, successo #006D36, attenzione #DF7400,
+     errore #BA1B1B) e la × diventa di quella tinta: si legge come parte del messaggio, non come una macchia. */
+  .form-ui-boxed .box-messages-dismiss:hover { --tinta: #1a1c1e; color: var(--tinta);
+    background-color: color-mix(in srgb, var(--tinta) 12%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--tinta) 12%, transparent); border-radius: 50%; }
+  .form-ui-boxed .box-info > .box-messages-dismiss:hover { --tinta: #0047bb; }
+  .form-ui-boxed .box-success > .box-messages-dismiss:hover { --tinta: #006d36; }
+  .form-ui-boxed .box-warning > .box-messages-dismiss:hover { --tinta: #df7400; }
+  .form-ui-boxed .box-danger > .box-messages-dismiss:hover { --tinta: #ba1b1b; }
+  .form-ui-boxed .box-messages-dismiss:hover svg { fill: currentColor; }
+  /* link d'aiuto sotto il campo: come i link della proposta, la sottolineatura si ispessisce (il colore non cambia) */
+  .form-group-boxed > .aiuto-campo:hover { text-decoration-thickness: max(3px, .1875rem, .12em); }
+  /* interruttore: spento, binario e pomello scuriscono (#5D5E61 → #1A1C1E, come il bordo dei campi in hover);
+     acceso, il binario passa a #1456C0, lo stesso hover del bottone primario (bianco 6,73:1) */
+  .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:not(:checked) + .lever { box-shadow: inset 0 0 0 2px #1a1c1e; }
+  .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:not(:checked) + .lever::after { background: #1a1c1e; }
+  .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:checked + .lever { background: #1456c0; }
 }
 
 /* --- focus: 2 px di blu su ogni box (02/10) ------------------------------------- */
@@ -938,7 +954,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 
 /* ==========================================================================
    PEZZI NUOVI DEL 02/10: ricerca con suggerimenti, orario, scelte in box a checkbox, risposta chiusa (M17 + M22),
-   messaggio piccolo con la ×
+   messaggio medio con la ×
    ========================================================================== */
 
 /* --- campo di ricerca: la × è la nostra (data-cancella), non quella del browser -------------------- */
@@ -986,16 +1002,13 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .risposta-annulla:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
 @media (hover: hover) { .risposta-annulla:hover { background: rgba(255, 255, 255, 0.16); } }
 
-/* --- messaggio piccolo con la × (PROPOSTA: il kit non ce l'ha) ------------------------------------------ */
-.box-messages.box-messages-small:has(> .box-messages-dismiss) { padding-right: 3rem; }
-.box-messages.box-messages-small > .box-messages-dismiss { top: 50%; right: 0.75rem; transform: translateY(-50%); }
+/* il messaggio piccolo resta SENZA la × (02/10 sera: con la × non regge, si toglie); la × resta su grande e medio */
 .form-ui-boxed .container-switch[hidden], .form-ui-boxed .row[hidden] { display: none; }
-.box-messages.box-messages-small > .box-messages-dismiss .icon { padding-top: 0 !important; display: block; }
 
 /* --- tendina custom (prefisso con le bandiere) e campi misti scrittura/tendina ----------------------- */
 /* Il box è quello della tendina di sistema: stessa freccia del kit in coda, sulla riga del valore. */
 .form-group-boxed > .tendina-custom.form-control {
-  display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding-right: 3.5rem;
+  display: flex; align-items: center; gap: 1rem; cursor: pointer; padding-right: 3.5rem;   /* 16 dopo l’icona, come nei campi con l’icona in testa */
   background-image: url("/assets-da/core/img/iconset/007a-expand-more-m.svg"); background-repeat: no-repeat;
   background-size: 1.5rem; background-position: right 1rem bottom 0.5rem;
   white-space: nowrap; overflow: hidden;
@@ -1005,7 +1018,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group-boxed > .tendina-custom.form-control:focus-visible:not(.focus-mouse) { outline: 3px solid #E47701; outline-offset: 0; }
 .form-group-boxed > .tendina-custom[aria-expanded=true] { background-image: url("/assets-da/core/img/iconset/007b-expand-less-m.svg"); }
 .tendina-elenco { min-width: 16rem; }   /* larga quanto il box; il prefisso, stretto, si allarga a 256 */
-.tendina-elenco [role=option] { display: flex; align-items: center; gap: 0.75rem; }
+.tendina-elenco [role=option] { display: flex; align-items: center; gap: 1rem; }   /* stesso stacco del box: icona e testo in colonna fra box ed elenco */
 .tendina-elenco .tendina-paese { flex: 1 1 auto; }
 .tendina-elenco .tendina-codice { color: #5d5e61; }
 .tendina-elenco [role=option].is-attiva { background: #f2f8ff; box-shadow: inset 3px 0 0 #0047bb; }
@@ -1026,6 +1039,15 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group-boxed > .tendina-custom.form-control .tendina-icona { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; fill: #1a1c1e; color: #1a1c1e; }
 .form-group-boxed > .tendina-custom.form-control .tendina-valore { overflow: hidden; text-overflow: ellipsis; }
 .tendina-elenco .tendina-icona { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; fill: #1a1c1e; color: #1a1c1e; }
+/* mini illustrazione della carta (payments-*.png, 53 × 36): scatola fissa 36 × 24 così i testi restano allineati anche
+   con le immagini che hanno un altro rapporto (bp 48 × 32, ppevo 42 × 28) */
+.tendina-carta { flex: 0 0 auto; width: 2.25rem; height: 1.5rem; object-fit: contain; }
+/* con l'icona, la bandiera o la carta in testa l'etichetta parte dove parte il valore, come nei campi con l'icona.
+   Eccezione: il PREFISSO (data-tendina-mostra=valore) è stretto come il prefisso testuale: etichetta a sinistra e stacco 8,
+   o a 414 il «+33» si tronca. */
+.form-group-boxed > .tendina-custom.form-control[data-tendina-mostra=valore] { gap: 0.5rem; }
+.form-group.form-group-boxed:has(> .tendina-custom:not([data-tendina-mostra=valore]) :is(.tendina-icona, .bandiera)) label.control-label.stable { left: calc(3.5rem + 1px) !important; }   /* 1 + 16 + 24 + 16 */
+.form-group.form-group-boxed:has(> .tendina-custom .tendina-carta) label.control-label.stable { left: calc(4.25rem + 1px) !important; }   /* 1 + 16 + 36 + 16 */
 .tendina-elenco .tendina-testo { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
 .tendina-elenco .tendina-dettaglio { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
 .tendina-elenco [role=option].is-scelta .tendina-titolo { font-weight: 600; }
@@ -1034,15 +1056,11 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 
 /* --- maiuscolo sui codici e requisiti della password (02/10) ------------------------------------- */
 .form-group-boxed input[data-maiuscolo] { text-transform: uppercase; }   /* nessun lampo minuscolo prima del JS */
-.form-group-boxed > .requisiti { list-style: none; margin: 0.25rem 0 0; padding: 0 calc(1rem + 1px); font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
-.form-group-boxed > .requisiti li { position: relative; padding-left: 1.5rem; margin: 0 0 0.25rem; }
-.form-group-boxed > .requisiti li::before {   /* da fare: cerchio vuoto */
-  content: ""; position: absolute; left: 0; top: 0.125rem; width: 1rem; height: 1rem; border: 2px solid #909194; border-radius: 50%; box-sizing: border-box;
+/* requisiti della password: i «box rack small» del kit (box-grey / box-green + object-state), uno per riga sotto il campo */
+.form-group-boxed > .requisiti { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.form-group-boxed > .requisiti li { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {   /* il passaggio grigio → verde si vede, non scatta */
+  .form-group-boxed > .requisiti .box-rack { transition: background-color .2s ease-out; }
+  .form-group-boxed > .requisiti .object-state::after { animation: requisito-fatto .2s ease-out; }
 }
-.form-group-boxed > .requisiti li.is-fatto { color: #006d36; }
-.form-group-boxed > .requisiti li.is-fatto::before { border-color: #006d36; background: #006d36; }
-.form-group-boxed > .requisiti li.is-fatto::after {   /* fatto: la spunta bianca nel cerchio */
-  content: ""; position: absolute; left: 0.3125rem; top: 0.3125rem; width: 0.3125rem; height: 0.5rem;
-  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(40deg); box-sizing: border-box;
-}
-@media (prefers-reduced-motion: no-preference) { .form-group-boxed > .requisiti li::before { transition: background-color .15s, border-color .15s; } }
+@keyframes requisito-fatto { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }

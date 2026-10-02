@@ -1,0 +1,100 @@
+[
+ [
+  "× messaggio grande",
+  "backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "cursor pointer",
+  "box 24×24"
+ ],
+ [
+  "× messaggio medio",
+  "backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "cursor pointer",
+  "box 24×24"
+ ],
+ [
+  "link d’aiuto",
+  "NESSUN CAMBIO",
+  "cursor pointer",
+  "box 158×44"
+ ],
+ [
+  "Mostra (testo)",
+  "textDecorationLine: none → underline",
+  "cursor pointer",
+  "box 54×24"
+ ],
+ [
+  "occhio (icona)",
+  "color: rgb(255, 255, 255) → rgb(51, 51, 51) · backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "cursor pointer",
+  "box 26×26"
+ ],
+ [
+  "Applica",
+  "textDecorationLine: none → underline",
+  "cursor pointer",
+  "box 58×24"
+ ],
+ [
+  "× cancella ricerca",
+  "ERRORE locator.scrollIntoViewIfNeeded: Timeout 29987.672ms exceeded.\nCall log:\n\u001b[2m  - "
+ ],
+ [
+  "freccia apri elenco",
+  "color: rgb(255, 255, 255) → rgb(51, 51, 51) · borderTopColor: rgb(255, 255, 255) → rgb(51, 51, 51) · boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px",
+  "cursor pointer",
+  "box 24×24"
+ ],
+ [
+  "tendina custom",
+  "borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+  "cursor pointer",
+  "box 140×66"
+ ],
+ [
+  "campo di testo",
+  "NESSUN CAMBIO",
+  "cursor text",
+  "box 436×66"
+ ],
+ [
+  "tendina di sistema",
+  "borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+  "cursor pointer",
+  "box 436×66"
+ ],
+ [
+  "interruttore",
+  "NESSUN CAMBIO",
+  "cursor pointer",
+  "box 165×48"
+ ],
+ [
+  "checkbox",
+  "ERRORE locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('"
+ ],
+ [
+  "scelta in box",
+  "NESSUN CAMBIO",
+  "cursor auto",
+  "box 896×96"
+ ],
+ [
+  "chip selettore",
+  "NESSUN CAMBIO",
+  "cursor pointer",
+  "box 68×48"
+ ],
+ [
+  "chip risposta chiusa",
+  "backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.16)",
+  "cursor pointer",
+  "box 40×40"
+ ],
+ [
+  "caricamento file",
+  "NESSUN CAMBIO",
+  "cursor auto",
+  "box 436×66"
+ ]
+]

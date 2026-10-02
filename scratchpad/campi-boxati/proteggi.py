@@ -56,9 +56,18 @@ async function apri(pw) {{
   const k = await crypto.subtle.deriveKey({{ name: 'PBKDF2', salt: b64(D.s), iterations: D.it, hash: 'SHA-256' }}, base, {{ name: 'AES-GCM', length: 256 }}, false, ['decrypt']);
   return new TextDecoder().decode(await crypto.subtle.decrypt({{ name: 'AES-GCM', iv: b64(D.iv) }}, k, b64(D.c)));
 }}
+// La password si chiede una volta sola: chi l'ha scritta giusta la ritrova nel proprio browser (localStorage).
+// In una finestra privata o con i dati del sito bloccati la richiede ogni volta.
+const CHIAVE = 'nuova-ui-moduli:pw';
+const leggi = () => {{ try {{ return localStorage.getItem(CHIAVE); }} catch (x) {{ return null; }} }};
+const salva = v => {{ try {{ v ? localStorage.setItem(CHIAVE, v) : localStorage.removeItem(CHIAVE); }} catch (x) {{}} }};
+const mostra = html => {{ document.open(); document.write(html); document.close(); }};
+(async () => {{ const pw = leggi(); if (!pw) return;
+  try {{ mostra(await apri(pw)); }} catch (x) {{ salva(null); }} }})();
 document.getElementById('sblocca').addEventListener('submit', async e => {{
   e.preventDefault(); const err = document.getElementById('errore'); err.textContent = '';
-  try {{ const html = await apri(document.getElementById('pw').value); document.open(); document.write(html); document.close(); }}
+  const pw = document.getElementById('pw').value;
+  try {{ const html = await apri(pw); salva(pw); mostra(html); }}
   catch (x) {{ err.textContent = 'Password non corretta'; document.getElementById('pw').select(); }}
 }});
 </script>

@@ -682,8 +682,10 @@
     return '<svg class="bandiera" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false">' + r +
       '<rect x=".5" y=".5" width="23" height="15" fill="none" stroke="#c6c6c9"/></svg>';
   }
+  var CARTE = BASE + 'app/generic/img/';   // le mini illustrazioni delle carte del kit (53 × 36, @2x)
   function iniziaTendina(t) {
-    // voci: { v: valore, testo, dettaglio?, iso? (bandiera), icona? (id dello sprite) }. Per i prefissi «testo» è il paese.
+    // voci: { v: valore, testo, dettaglio?, iso? (bandiera), icona? (id dello sprite), carta? (mini illustrazione
+    // payments-<carta>.png del kit) }. Per i prefissi «testo» è il paese.
     var voci = JSON.parse(document.getElementById(t.dataset.tendina).textContent).map(function (v) { if (!v.testo) v.testo = v.paese || v.v; return v; });
     var mostraValore = t.dataset.tendinaMostra === 'valore';   // nel box il valore (prefisso) invece del testo
     var g = t.closest('.form-group'), nascosto = g.querySelector('input[type=hidden]');
@@ -692,6 +694,7 @@
     function media(v) {
       if (v.iso) return bandiera(v.iso);
       if (v.icona) return '<svg class="tendina-icona" aria-hidden="true" focusable="false"><use href="' + SPRITE + '#' + v.icona + '"></use></svg>';
+      if (v.carta) return '<img class="tendina-carta" alt="" src="' + CARTE + 'payments-' + v.carta + '.png" srcset="' + CARTE + 'payments-' + v.carta + '@2x.png 2x">';
       return '';
     }
     voci.forEach(function (v, k) {
@@ -779,6 +782,7 @@
   function iniziaIban(c) {
     var paese = c.dataset.iban, L = IBAN_LUNGHEZZE[paese] || 25;
     var nota = document.getElementById((c.getAttribute('aria-describedby') || '').split(' ')[0]);
+    if (nota && nota.querySelector('.nota-conta')) nota = nota.querySelector('.nota-conta');   // il resto della nota (es. «anche in minuscolo») resta
     var base = nota ? nota.textContent : '', esito = '';
     c.addEventListener('input', function () {
       var p = c.selectionStart, v = c.value, senza = v.replace(/\s+/g, '');
@@ -799,18 +803,29 @@
   function iniziaRequisiti(c) {
     var lista = document.getElementById(c.dataset.requisiti); if (!lista) return;
     var voci = $$('li[data-regola]', lista), tutti = false;
-    voci.forEach(function (li) { var s = document.createElement('span'); s.className = 'sr-only stato'; s.textContent = ': da fare'; li.appendChild(s); });
+    voci.forEach(function (li) {   // testo nascosto come nel kit: «Criterio di sicurezza (non) soddisfatto: »
+      var t = li.querySelector('.fs-small') || li, s = document.createElement('span');
+      s.className = 'sr-only stato'; s.textContent = 'Criterio di sicurezza non soddisfatto: '; t.insertBefore(s, t.firstChild);
+    });
     function prova(regola, v) {
       var p = regola.split(':');
-      if (p[0] === 'lunghezza') return v.length >= +p[1];
+      if (p[0] === 'lunghezza') { var m = p[1].split('-'); return v.length >= +m[0] && (!m[1] || v.length <= +m[1]); }
       if (p[0] === 'maiuscola') return /[A-ZÀ-Ý]/.test(v);
+      if (p[0] === 'minuscola') return /[a-zß-ÿ]/.test(v);
       if (p[0] === 'numero') return /\d/.test(v);
       return false;
     }
     c.addEventListener('input', function () {
       var ok = 0;
-      voci.forEach(function (li) { var f = prova(li.dataset.regola, c.value); li.classList.toggle('is-fatto', f); li.querySelector('.stato').textContent = f ? ': fatto' : ': da fare'; if (f) ok++; });
-      var ora = ok === voci.length; if (ora && !tutti) annuncia('La password rispetta tutti i requisiti'); tutti = ora;
+      voci.forEach(function (li) {
+        var f = prova(li.dataset.regola, c.value), box = li.querySelector('.box-rack'), stato = box && box.querySelector('.box-heading > div');
+        li.classList.toggle('is-fatto', f);
+        if (box) { box.classList.toggle('box-green', f); box.classList.toggle('box-grey', !f); }
+        if (stato) { stato.classList.toggle('object-state', f); stato.classList.toggle('state-success', f); }
+        li.querySelector('.stato').textContent = f ? 'Criterio di sicurezza soddisfatto: ' : 'Criterio di sicurezza non soddisfatto: ';
+        if (f) ok++;
+      });
+      var ora = ok === voci.length; if (ora && !tutti) annuncia('La password rispetta tutti i criteri'); tutti = ora;
     });
   }
 

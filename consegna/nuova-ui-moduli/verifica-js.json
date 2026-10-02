@@ -133,7 +133,7 @@
    "Rimuovi",
    true,
    true,
-   "Sconto del 10% applicato | rgb(0, 109, 54) | Lo trovi nell’email di benvenuto | rgb(93, 94, 97)"
+   "Sconto del 10% applicato | rgb(0, 109, 54) | Lo trovi nell’email di benvenuto. Puoi scrivere anche in minuscolo | rgb(93, 94, 97)"
   ],
   "ok": true
  },
@@ -267,9 +267,10 @@
   ],
   "ok": true
  },
- "tendina con icone: un’icona per voce e nel box": {
+ "tendina con le carte: illustrazione caricata per voce e nel box": {
   "v": [
-   4,
+   6,
+   true,
    true
   ],
   "ok": true
@@ -277,7 +278,7 @@
  "IBAN: maiuscolo mentre si scrive, la nota conta, nessun errore a metà": {
   "v": [
    "60X0542811",
-   "10 di 25 caratteri dopo IT",
+   "10 di 25 caratteri dopo IT. Puoi scrivere anche in minuscolo",
    false
   ],
   "ok": true
@@ -298,15 +299,16 @@
   ],
   "ok": true
  },
- "password: requisiti che si spuntano mentre si scrive": {
+ "password: criteri che si spuntano mentre si scrive (box grigio → verde come nel kit)": {
   "v": [
+   true,
    true,
    false,
    true
   ],
   "ok": true
  },
- "password: tutti i requisiti": {
+ "password: tutti i criteri, testo nascosto «soddisfatto»": {
   "v": true,
   "ok": true
  },

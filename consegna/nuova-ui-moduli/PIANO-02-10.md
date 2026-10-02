@@ -83,3 +83,33 @@ chiuderlo. Le decisioni aperte sono in fondo: vanno prese prima dei passi che le
 3. **Maiuscolo**: solo sui codici (IBAN, codice fiscale, codici sconto, targhe) o anche altrove? Consiglio solo sui codici.
 4. Già aperte da prima, per il gruppo di design: focus ring blu, hover, raggio 16, fondo dei campi, interruttore 28 × 18,
    piccolo con la ×.
+
+## 5. Richieste del 02/10 sera (seconda tornata) — in coda al piano, con priorità
+
+Stato del passo C al momento della richiesta: fatti in Figma `option_boxed` (voce: testo, icona, bandiera, dati ricchi;
+state default|hover|active|empty × selected), `listbox_boxed` (slot Items), `select_boxed` con icona o bandiera in testa,
+`requirement_boxed` (todo|done) e il caso C16; le otto liste disegnate a mano sono ora istanze. Non fatti: asse
+`control` su `toggle-boxed-group` e × sul piccolo, perché stanno su page di libreria fuori dal WIP (il secondo ora cade, v. 2).
+
+| prio | richiesta | che cosa faccio | dove |
+|---|---|---|---|
+| P1 | password dell’artefatto solo la prima volta | lo sblocco ricorda la password nel browser di chi apre (localStorage, con try/catch: in privato la richiede) | `proteggi.py` |
+| P1 | togliere la × dai messaggi piccoli | via da HTML e da C14; resta sul medio | HTML, Figma C14, README |
+| P1 | nota sul text-transform | la nota del campo dice «Scrivi pure in minuscolo: lo trasformiamo in maiuscolo» | HTML, Figma C16, guida |
+| P1 | «Deve avere» più simile a oggi | misuro come il kit rende oggi i requisiti della password e ci riallineo lista e componente | HTML, `requirement_boxed`, C16 |
+| P1 | tavole Figma asciugate: solo ciò che serve al gruppo di design per valutare | via da Figma le righe per chi scrive l’HTML (FATTIBILITÀ, classi, attributi, JS, file): restano nell’artefatto e nel README. In tavola restano la scelta, quando si usa, il comportamento visibile e l’accessibilità in una riga; le fonti in breve | Figma (casistiche, guida, confronti), artefatto |
+| P1 | riepilogo errori in alto: link agli errori più eleganti | proposta di forma (elenco più leggibile, ancore che portano al campo e al focus, conteggio nel titolo) con alternative, sul modello GOV.UK Error summary | HTML, Figma |
+| P1 | hover curati ovunque (es. la × dei messaggi) | censimento degli hover di ogni pezzo interattivo nuovo o toccato (×, link d’aiuto, chip, voci di lista, bottoni nel box, interruttore, calendario): ognuno con un hover coerente con la proposta, solo su `(hover: hover)` | HTML, Figma (varianti hover) |
+| P1 | check aspetto interruttore in HTML | scatti a 414 e 1440, confronto con Figma 28 × 18 | HTML |
+| P1 | icone in tendina: mini illustrazioni delle carte di pagamento | al posto delle icone di linea, gli asset `Payment Icon` della libreria | HTML (stessi file), Figma C15 |
+| P2 | errori e warning: hint singolo o doppio come per il valido | messaggio di errore/attenzione + nota grigia che resta; property sulle varianti error e warning | HTML, set boxed, anatomia |
+| P2 | campi «congelati» (codice sconto applicato) | rivedere la UX/UI: stato, azione per modificare/togliere, lettura per AT; proposta con alternative | HTML, Figma, guida |
+| P2 | stati di caricamento asincrono | interruttore in attesa, autocomplete che cerca, skeleton di campi e liste; `aria-busy` e annunci | HTML, Figma (componenti + caso) |
+| P2 | tutti gli stati e le varianti in HTML, pre e post compilazione dove serve | matrice componente × stato; sezione «stati» nella pagina di prova (es. tendina ricca con autocomplete, vuota e compilata) | HTML |
+| P2 | microinterazioni e animazioni curate in ogni pezzo, dove servono | censimento pezzo per pezzo (apertura elenchi, voce attiva, spunta dei requisiti, chip che si chiude, conferma del valido, caricamento, interruttore, calendario): durata e curva dal repertorio di Foundations (≤ 0,5 s per le risposte), niente movimento se `prefers-reduced-motion`; specifica motion in Figma accanto al componente | HTML, Figma (motion), README |
+| P2 | artefatto: confronto prima/dopo su ogni sezione dove serve | per ogni sezione della pagina di prova, accanto alla proposta la regola attuale (KIT HTML) quando la differenza è visibile; dove non c’è un «prima» si dice | artefatto |
+| P2 | modo chiaro, modo scuro e «chiaro su fondi colorati» | censimento dei fondi del kit su cui un modulo può stare (bianco, grigio, azzurro, giallo, blu/scuro); ogni pezzo provato su ciascuno: contrasto di bordo, testo, focus ring e hover (WCAG 1.4.3 e 1.4.11); il modo scuro esiste solo se il kit lo prevede, altrimenti si dice e si propone | HTML, artefatto, Figma (tavola di prova) |
+| P3 | resto del passo C, poi D, E, F | come sopra | — |
+
+Ordine: prima i P1 (sono correzioni a cose già visibili), poi i P2 in quest’ordine (errori/warning → congelati → caricamento →
+matrice stati → microinterazioni, che si fanno sull’insieme completo degli stati), poi D, E, F. Ogni giro aggiorna questa tabella.

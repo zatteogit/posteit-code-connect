@@ -166,7 +166,7 @@ e *Details*; W3C APG, *Disclosure*; H. Pickering, *Inclusive Components* — «T
 | password con l'icona | `[data-mostra-password]` con l'occhio | cambia l'occhio e `aria-pressed`, il nome resta |
 | scelte in box a checkbox | `.box-rack` con `type=checkbox`; `.box-recommended` per l'evidenza | — |
 | domanda che si chiude sulla risposta (M17) | `fieldset[data-chiudi-risposta][data-dipende]` | chip scelta con la ×, frecce che non chiudono |
-| messaggi medio e piccolo con la × | `.box-messages-medium` / `-small` + `.box-messages-dismiss` | quello del grande |
+| messaggio medio con la × (il piccolo resta senza: con la × non regge, decisione del 02/10 sera) | `.box-messages-medium` + `.box-messages-dismiss` | quello del grande |
 | aiuto sotto il campo | `.aiuto-campo` (aria-expanded) + `.aiuto-testo` | disclosure |
 | conferma del valido | `.help-block.help-block-success` sopra la nota | si toglie quando il valore cambia |
 

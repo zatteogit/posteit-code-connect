@@ -56,6 +56,9 @@ open(D + '/prova.html', 'w', encoding='utf8').write('<!doctype html><html lang="
 tutto = '\n'.join(links) + body
 refs = set(re.findall(r'(?:src|href|xlink:href)="(assets-da/[^"#?]+)', tutto)) | set(re.findall(r"url\(['\"]?(assets-da/[^'\")?#]+)", tutto))
 for s in re.findall(r'srcset="([^"]+)"', tutto): refs |= set(re.findall(r'(assets-da/\S+)', s))
+# immagini che il JS compone a runtime (le carte della tendina): il grep sull'HTML non le vede
+for c in set(re.findall(r'"carta": "([\w-]+)"', body)):
+    refs |= {f'assets-da/app/generic/img/payments-{c}.png', f'assets-da/app/generic/img/payments-{c}@2x.png'}
 mancanti, n = [], 0
 def copia(r, sorgente):
     global n

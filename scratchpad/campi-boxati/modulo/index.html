@@ -220,8 +220,9 @@ header, .content { overflow-x: clip; }
                         Codice fiscale</label>
                     <input type="text" class="form-control" id="codice-fiscale" placeholder="" value="RSSMRA80A01H50"
                         maxlength="16" autocomplete="off" spellcheck="false" autocapitalize="characters" data-maiuscolo required data-lunghezza="16"
-                        data-errore-lunghezza="Il codice fiscale deve avere 16 caratteri" aria-invalid="true" aria-describedby="codice-fiscale-errore">
+                        data-errore-lunghezza="Il codice fiscale deve avere 16 caratteri" aria-invalid="true" aria-describedby="codice-fiscale-errore codice-fiscale-nota">
                     <span class="help-block" id="codice-fiscale-errore">Il codice fiscale deve avere 16 caratteri</span>
+                    <small class="note" id="codice-fiscale-nota">Puoi scrivere anche in minuscolo</small>
                 </div>
             </div>
             <div class="col-sm-6">
@@ -509,7 +510,7 @@ header, .content { overflow-x: clip; }
                     </div>
                     <!-- Feedback mentre si scrive: la nota conta i caratteri; a IBAN completo il controllo delle cifre (mod 97) dice
                          subito se torna (verde) o no (rosso). Prima di completarlo, nessun errore. Maiuscolo automatico; gli spazi si tolgono. -->
-                    <small class="note" id="iban-nota">25 caratteri dopo IT</small>
+                    <small class="note" id="iban-nota"><span class="nota-conta">25 caratteri dopo IT</span>. Puoi scrivere anche in minuscolo</small>
                     <!-- Aiuto fuori dal box (consiglio del 02/10): nota sempre visibile e, se serve di più, un link sotto il campo che
                          apre la spiegazione (W3C APG Disclosure). Niente «i» cliccabile dentro il box. -->
                     <button type="button" class="aiuto-campo" aria-expanded="false" aria-controls="iban-aiuto">Dove trovo l’IBAN?</button>
@@ -527,7 +528,7 @@ header, .content { overflow-x: clip; }
                                 data-codice-sconto="codice-sconto-nota" data-codici-validi="BENVENUTO10">Applica</button>
                         </div>
                     </div>
-                    <small class="note" id="codice-sconto-nota" aria-live="polite">Lo trovi nell’email di benvenuto</small>
+                    <small class="note" id="codice-sconto-nota" aria-live="polite">Lo trovi nell’email di benvenuto. Puoi scrivere anche in minuscolo</small>
                 </div>
             </div>
         </div>
@@ -564,15 +565,15 @@ header, .content { overflow-x: clip; }
         </div>
         <div class="row">
             <div class="col-sm-6">
-                <!-- Tendina custom con un’icona per voce: stesso comportamento della tendina dei prefissi (W3C APG Select-Only Combobox). -->
+                <!-- Tendina custom con la mini illustrazione della carta per voce (payments-*.png del kit): stesso comportamento della tendina dei prefissi (W3C APG Select-Only Combobox). -->
                 <div class="form-group form-group-abs form-group-boxed form-group-tendina">
                     <label class="control-label stable" id="pagamento-etichetta">Come vuoi pagare</label>
                     <div class="form-control tendina-custom" role="combobox" tabindex="0" id="pagamento"
                         aria-labelledby="pagamento-etichetta pagamento" aria-haspopup="listbox" aria-expanded="false" aria-describedby="pagamento-nota"
-                        data-tendina="pagamento-voci" data-valore="carta"></div>
-                    <input type="hidden" name="pagamento" value="carta">
-                    <small class="note" id="pagamento-nota">Le voci hanno un’icona: la tendina di sistema non la mostra</small>
-                    <script type="application/json" id="pagamento-voci">[{"v": "carta", "testo": "Carta di credito o di debito", "icona": "066a-credit-card-m"}, {"v": "conto", "testo": "Conto BancoPosta", "icona": "029a-local-postal-office-m"}, {"v": "libretto", "testo": "Libretto di risparmio", "icona": "048a-savings-m"}, {"v": "bonifico", "testo": "Bonifico", "icona": "069a-euro-symbol-m"}]</script>
+                        data-tendina="pagamento-voci" data-valore="postepay-evolution"></div>
+                    <input type="hidden" name="pagamento" value="postepay-evolution">
+                    <small class="note" id="pagamento-nota">Le carte che accettiamo</small>
+                    <script type="application/json" id="pagamento-voci">[{"v": "postepay-evolution", "testo": "Postepay Evolution", "carta": "ppevo"}, {"v": "bancoposta", "testo": "Carta BancoPosta", "carta": "bp"}, {"v": "visa", "testo": "Visa", "carta": "visa"}, {"v": "mastercard", "testo": "Mastercard", "carta": "mastercard"}, {"v": "maestro", "testo": "Maestro", "carta": "maestro"}, {"v": "vpay", "testo": "V Pay", "carta": "vpay"}]</script>
                 </div>
             </div>
         </div>
@@ -990,11 +991,30 @@ header, .content { overflow-x: clip; }
                         </div>
                     </div>
                     <small class="note" id="password-nota">Deve avere:</small>
-                    <!-- Feedback mentre si scrive: i requisiti si spuntano uno alla volta (testo e segno, non solo colore). -->
+                    <!-- Feedback mentre si scrive: i criteri sono i «box rack small» del kit (grigio = da fare, verde con la spunta =
+                         fatto, ui-elements-form). Il JS cambia box-grey/box-green e object-state; lo stato si legge anche nel testo
+                         nascosto («Criterio soddisfatto»), e quando sono tutti fatti c’è un solo annuncio. -->
                     <ul class="requisiti" id="password-requisiti">
-                        <li data-regola="lunghezza:8">almeno 8 caratteri</li>
-                        <li data-regola="maiuscola">una lettera maiuscola</li>
-                        <li data-regola="numero">un numero</li>
+                        <li data-regola="lunghezza:8-16">
+                            <div class="box-rack box-small box-grey m-0"><div class="box-heading"><div>
+                                <span class="fs-small">Lunghezza da 8 a 16 caratteri</span>
+                            </div></div></div>
+                        </li>
+                        <li data-regola="minuscola">
+                            <div class="box-rack box-small box-grey m-0"><div class="box-heading"><div>
+                                <span class="fs-small">Almeno un carattere minuscolo [a-z]</span>
+                            </div></div></div>
+                        </li>
+                        <li data-regola="maiuscola">
+                            <div class="box-rack box-small box-grey m-0"><div class="box-heading"><div>
+                                <span class="fs-small">Almeno un carattere maiuscolo [A-Z]</span>
+                            </div></div></div>
+                        </li>
+                        <li data-regola="numero">
+                            <div class="box-rack box-small box-grey m-0"><div class="box-heading"><div>
+                                <span class="fs-small">Almeno un carattere numerico [0-9]</span>
+                            </div></div></div>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -1126,14 +1146,6 @@ header, .content { overflow-x: clip; }
                         </span>
                         <p>Preferenze salvate</p>
                     </div>
-                    <button type="button" class="close box-messages-dismiss" aria-label="Chiudi il messaggio">
-                        <span class="icon pt-1" aria-hidden="true">
-                            <svg focusable="false">
-                                <use xlink:href="assets-da/core/img/iconset/sprite.svg#009a-close-m"
-                                    href="assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
-                            </svg>
-                        </span>
-                    </button>
                 </div>
             </div>
         </div>
