@@ -366,6 +366,24 @@
   ],
   "ok": true
  },
+ "ricca: scrivendo il nome trova la voce con titolo e dettaglio": {
+  "v": [
+   1,
+   "Conto BancoPosta Click",
+   true
+  ],
+  "ok": true
+ },
+ "ricca: scrivendo le cifre dell’IBAN trova il conto": {
+  "v": [
+   "Conto BancoPosta Più"
+  ],
+  "ok": true
+ },
+ "ricca: la scelta scrive il titolo nel campo": {
+  "v": "Conto BancoPosta Più",
+  "ok": true
+ },
  "skeleton: il conto arriva dopo, intanto aria-busy e nessuna apertura": {
   "v": [
    false,

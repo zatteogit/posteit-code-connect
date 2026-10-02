@@ -1176,3 +1176,11 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 /* l'area che apre la scelta (label::after, stesa sul box) si ferma prima del cestino: senza, lo copre e il cestino non
    si clicca (trovato dal test). clip-path ritaglia anche l'area cliccabile. */
 .form-group-boxed.is-pieno > .input-upload label.control-label::after { clip-path: inset(0 3.5rem 0 0); }
+
+/* tendina vuota (segnaposto) e autocomplete con voci ricche (titolo + dettaglio) */
+.form-group-boxed > .tendina-custom .tendina-segnaposto { color: #5d5e61; }
+.autocomplete-elenco [role=option].autocomplete-ricca { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.autocomplete-elenco .autocomplete-ricca .tendina-dettaglio { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+/* sezione «Stati dei campi» */
+.stati-campi .stati-intro { margin: 0 0 1rem; color: #5d5e61; }
+.stati-campi .stati-titolo { margin: 2rem 0 1rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }

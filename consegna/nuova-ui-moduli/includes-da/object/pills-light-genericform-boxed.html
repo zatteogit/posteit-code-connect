@@ -1109,3 +1109,377 @@
         </div>
     </div>
 </div>
+
+<!-- STATI:INIZIO — generato da scratchpad/campi-boxati/genera-stati.py, non modificare a mano -->
+<!-- ===================== 8. Stati dei campi: prima e dopo la compilazione ===================== -->
+<div class="main-pills main-pills-xs-basic separator stati-campi">
+<div class="main-pills-wrap">
+<div class="row"><div class="col-sm-12"><h2 class="area-heading mt-sm-0">Stati dei campi</h2>
+<p class="stati-intro">Ogni pezzo nei suoi stati: vuoto e compilato, gli esiti (ognuno col suo messaggio e la nota che resta), disabilitato e sola lettura dove servono. Il focus, l’hover e l’attesa si provano nel modulo sopra.</p></div></div>
+<script type="application/json" id="conti-ricchi">[{"testo": "Conto BancoPosta Click", "dettaglio": "IT60 X054 2811 1010 0000 0123 456"}, {"testo": "Conto BancoPosta Più", "dettaglio": "IT02 L076 0103 2000 0101 0987 812"}, {"testo": "Libretto Smart", "dettaglio": "Libretto nominativo ordinario · 0045"}, {"testo": "Postepay Evolution", "dettaglio": "IT11 Z360 8105 1382 0000 0000 001"}]</script>
+<h3 class="stati-titolo">Campo di testo</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuoto</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-t1">Nome</label>
+<input type="text" class="form-control" id="st-t1" placeholder="" value="">
+
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilato</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-t2">Nome</label>
+<input type="text" class="form-control" id="st-t2" placeholder="" value="Mario">
+
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">errore · messaggio + nota</p>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label" for="st-t3"><span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Codice fiscale</label>
+<input type="text" class="form-control" id="st-t3" placeholder="" value="RSSMRA80A01H50" aria-invalid="true" aria-describedby="st-t3-esito st-t3-nota">
+<span class="help-block" id="st-t3-esito">Il codice fiscale deve avere 16 caratteri</span>
+<small class="note" id="st-t3-nota">Puoi scrivere anche in minuscolo</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">attenzione · messaggio + nota</p>
+<div class="form-group form-group-abs form-group-boxed has-warning">
+<label class="control-label" for="st-t4"><span class="icon"><img src="/assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span> Telefono fisso</label>
+<input type="text" class="form-control" id="st-t4" placeholder="" value="0746 12" aria-describedby="st-t4-esito st-t4-nota">
+<span class="help-block" id="st-t4-esito">Il numero sembra incompleto: controllalo</span>
+<small class="note" id="st-t4-nota">Con il prefisso della città</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">valido · conferma + nota</p>
+<div class="form-group form-group-abs form-group-boxed has-success">
+<label class="control-label" for="st-t5"><span class="icon"><img src="/assets-da/app/generic/img/input-state-success.svg" alt="Valido:"></span> Email</label>
+<input type="text" class="form-control" id="st-t5" placeholder="" value="mario.rossi@esempio.it" aria-describedby="st-t5-esito st-t5-nota">
+<span class="help-block help-block-success" id="st-t5-esito">Indirizzo verificato</span>
+<small class="note" id="st-t5-nota">Ti mandiamo qui le ricevute</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">disabilitato</p>
+<div class="form-group form-group-abs form-group-boxed disabled">
+<label class="control-label" for="st-t6">Codice cliente</label>
+<input type="text" class="form-control" id="st-t6" placeholder="" value="" disabled aria-describedby="st-t6-nota">
+<small class="note" id="st-t6-nota">Lo assegniamo noi dopo l’invio</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">sola lettura</p>
+<div class="form-group form-group-abs form-group-boxed">
+<span class="label-like control-label stable" id="st-t7-etichetta">Cittadinanza</span>
+<p class="form-control-static" aria-describedby="st-t7-etichetta st-t7-nota">Italiana</p>
+<small class="note" id="st-t7-nota">Dal tuo profilo</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Tendina di sistema</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuota</p>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label class="control-label stable" for="st-s1">Provincia</label>
+<select class="form-control" id="st-s1">
+<option value="">Scegli la provincia</option>
+<option value="RI">Rieti</option>
+<option value="RM">Roma</option>
+<option value="TR">Terni</option>
+</select>
+</div>
+
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilata</p>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="select-wrapper">
+<label class="control-label stable" for="st-s2">Provincia</label>
+<select class="form-control" id="st-s2">
+<option value="">Scegli la provincia</option>
+<option value="RI" selected>Rieti</option>
+<option value="RM">Roma</option>
+<option value="TR">Terni</option>
+</select>
+</div>
+
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">errore</p>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<div class="select-wrapper">
+<label class="control-label stable" for="st-s3"><span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Provincia</label>
+<select class="form-control" id="st-s3" aria-invalid="true" aria-describedby="st-s3-esito">
+<option value="">Scegli la provincia</option>
+<option value="RI">Rieti</option>
+<option value="RM">Roma</option>
+<option value="TR">Terni</option>
+</select>
+</div>
+<span class="help-block" id="st-s3-esito">Scegli la provincia</span>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">disabilitata</p>
+<div class="form-group form-group-abs form-group-boxed disabled">
+<div class="select-wrapper">
+<label class="control-label stable" for="st-s4">Provincia</label>
+<select class="form-control" id="st-s4" disabled>
+<option value="">Scegli la provincia</option>
+<option value="RI" selected>Rieti</option>
+<option value="RM">Roma</option>
+<option value="TR">Terni</option>
+</select>
+</div>
+
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Tendina custom (con la carta)</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuota</p>
+<div class="form-group form-group-abs form-group-boxed form-group-tendina">
+<label class="control-label stable" id="st-c1-etichetta">Come vuoi pagare</label>
+<div class="form-control tendina-custom" role="combobox" tabindex="0" id="st-c1" aria-labelledby="st-c1-etichetta st-c1" aria-haspopup="listbox" aria-expanded="false" aria-describedby="st-c1-nota" data-tendina="pagamento-voci" data-valore="" data-segnaposto="Scegli la carta"></div>
+<input type="hidden" name="st-c1" value="">
+<small class="note" id="st-c1-nota">Le carte che accettiamo</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilata</p>
+<div class="form-group form-group-abs form-group-boxed form-group-tendina">
+<label class="control-label stable" id="st-c2-etichetta">Come vuoi pagare</label>
+<div class="form-control tendina-custom" role="combobox" tabindex="0" id="st-c2" aria-labelledby="st-c2-etichetta st-c2" aria-haspopup="listbox" aria-expanded="false" aria-describedby="st-c2-nota" data-tendina="pagamento-voci" data-valore="visa" data-segnaposto="Scegli la carta"></div>
+<input type="hidden" name="st-c2" value="visa">
+<small class="note" id="st-c2-nota">Le carte che accettiamo</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Tendina ricca con autocomplete</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuota · scrivendo si filtra su nome e IBAN</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-r1">Conto da accreditare</label>
+<div class="input-group">
+<input type="text" class="form-control" id="st-r1" placeholder="" value="" data-autocomplete="conti-ricchi" data-autocomplete-tutte aria-describedby="st-r1-nota">
+<div class="input-group-addon"><button type="button" class="btn btn-addon btn-addon-elenco" data-apri-elenco tabindex="-1"><span class="apri-elenco-testo">Elenco</span><span class="sr-only"> dei conti</span><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m" href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use></svg></span></button></div>
+</div>
+<small class="note" id="st-r1-nota">Scrivi il nome o le cifre dell’IBAN</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilata</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-r2">Conto da accreditare</label>
+<div class="input-group">
+<input type="text" class="form-control" id="st-r2" placeholder="" value="Conto BancoPosta Più" data-autocomplete="conti-ricchi" data-autocomplete-tutte aria-describedby="st-r2-nota">
+<div class="input-group-addon"><button type="button" class="btn btn-addon btn-addon-elenco" data-apri-elenco tabindex="-1"><span class="apri-elenco-testo">Elenco</span><span class="sr-only"> dei conti</span><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m" href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use></svg></span></button></div>
+</div>
+<small class="note" id="st-r2-nota">Scrivi il nome o le cifre dell’IBAN</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Campo misto (scrivi o scegli)</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuoto</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-m1">Motivo della richiesta</label>
+<div class="input-group">
+<input type="text" class="form-control" id="st-m1" placeholder="" value="" data-autocomplete="motivi" data-autocomplete-filtro="no" aria-describedby="st-m1-nota">
+<div class="input-group-addon"><button type="button" class="btn btn-addon btn-addon-elenco" data-apri-elenco tabindex="-1"><span class="apri-elenco-testo">Elenco</span><span class="sr-only"> dei motivi più frequenti</span><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m" href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use></svg></span></button></div>
+</div>
+<small class="note" id="st-m1-nota">Scrivi il motivo o scegli dall’elenco</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilato</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-m2">Motivo della richiesta</label>
+<div class="input-group">
+<input type="text" class="form-control" id="st-m2" placeholder="" value="Rinnovo" data-autocomplete="motivi" data-autocomplete-filtro="no" aria-describedby="st-m2-nota">
+<div class="input-group-addon"><button type="button" class="btn btn-addon btn-addon-elenco" data-apri-elenco tabindex="-1"><span class="apri-elenco-testo">Elenco</span><span class="sr-only"> dei motivi più frequenti</span><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m" href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use></svg></span></button></div>
+</div>
+<small class="note" id="st-m2-nota">Scrivi il motivo o scegli dall’elenco</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Ricerca con suggerimenti</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuota</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-q1">Ufficio postale</label>
+<div class="input-group">
+<div class="input-group-addon" aria-hidden="true"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m" href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use></svg></span></div>
+<input type="search" class="form-control" id="st-q1" placeholder="" value="" data-autocomplete="uffici-rieti" data-autocomplete-attesa="700" data-autocomplete-attesa-testo="Cerco gli uffici…" aria-describedby="st-q1-nota">
+<div class="input-group-addon"><button type="button" class="btn btn-addon" data-cancella aria-label="Cancella la ricerca" hidden><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m" href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use></svg></span></button></div>
+</div>
+<small class="note" id="st-q1-nota">Scrivi via, comune o CAP e scegli fra gli uffici suggeriti</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilata</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-q2">Ufficio postale</label>
+<div class="input-group">
+<div class="input-group-addon" aria-hidden="true"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m" href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use></svg></span></div>
+<input type="search" class="form-control" id="st-q2" placeholder="" value="Rieti Centro, via Garibaldi 1" data-autocomplete="uffici-rieti" data-autocomplete-attesa="700" data-autocomplete-attesa-testo="Cerco gli uffici…" aria-describedby="st-q2-nota">
+<div class="input-group-addon"><button type="button" class="btn btn-addon" data-cancella aria-label="Cancella la ricerca" hidden><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m" href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use></svg></span></button></div>
+</div>
+<small class="note" id="st-q2-nota">Scrivi via, comune o CAP e scegli fra gli uffici suggeriti</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Data</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuota</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label stable" for="st-d1">Data di ritiro</label>
+<div class="input-group">
+<div class="input-group-addon" aria-hidden="true"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m" href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use></svg></span></div>
+<input type="date" class="form-control" id="st-d1" value="" min="2026-10-02" max="2026-10-30" aria-describedby="st-d1-nota">
+</div>
+<small class="note" id="st-d1-nota">Dal 2 al 30 ottobre</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilata</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label stable" for="st-d2">Data di ritiro</label>
+<div class="input-group">
+<div class="input-group-addon" aria-hidden="true"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m" href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use></svg></span></div>
+<input type="date" class="form-control" id="st-d2" value="2026-10-06" min="2026-10-02" max="2026-10-30" aria-describedby="st-d2-nota">
+</div>
+<small class="note" id="st-d2-nota">Dal 2 al 30 ottobre</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">errore</p>
+<div class="form-group form-group-abs form-group-boxed has-error">
+<label class="control-label stable" for="st-d3"><span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span> Data di ritiro</label>
+<div class="input-group">
+<div class="input-group-addon" aria-hidden="true"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m" href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use></svg></span></div>
+<input type="date" class="form-control" id="st-d3" value="2026-11-12" min="2026-10-02" max="2026-10-30" aria-describedby="st-d3-esito st-d3-nota" aria-invalid="true">
+</div>
+<span class="help-block" id="st-d3-esito">Scegli una data entro il 30 ottobre</span>
+<small class="note" id="st-d3-nota">Dal 2 al 30 ottobre</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Area di testo</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuota</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-a1">Note per l’ufficio</label>
+<textarea class="form-control" rows="3" id="st-a1" aria-describedby="st-a1-nota" data-contatore="200" data-contatore-nota="st-a1-nota"></textarea>
+<small class="note" id="st-a1-nota">Al massimo 200 caratteri</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilata</p>
+<div class="form-group form-group-abs form-group-boxed">
+<label class="control-label" for="st-a2">Note per l’ufficio</label>
+<textarea class="form-control" rows="3" id="st-a2" aria-describedby="st-a2-nota" data-contatore="200" data-contatore-nota="st-a2-nota">Passo dopo le 17, grazie.</textarea>
+<small class="note" id="st-a2-nota">Al massimo 200 caratteri</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Caricamento file</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuoto</p>
+<div class="form-group form-group-abs form-group-boxed">
+<div class="input-upload">
+<label class="control-label stable" for="st-f1"><span>Documento d’identità</span></label>
+<div class="input-group">
+<div class="input-group-addon" aria-hidden="true"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#022a-folder-open-m" href="/assets-da/core/img/iconset/sprite.svg#022a-folder-open-m"></use></svg></span></div>
+<input type="text" value="" aria-label="Seleziona il file" placeholder="Seleziona il file" id="st-f1-nome" class="form-control" tabindex="-1" aria-hidden="true">
+<div class="input-group-addon input-upload-togli"><button type="button" class="btn btn-addon" data-togli-file="st-f1" aria-label="Togli il file"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#036a-delete-m" href="/assets-da/core/img/iconset/sprite.svg#036a-delete-m"></use></svg></span></button></div>
+</div>
+<input type="file" class="form-control" id="st-f1" accept=".pdf,.jpg,.png" aria-describedby="st-f1-nota">
+</div>
+<small class="note" id="st-f1-nota">PDF, JPG o PNG, al massimo 5 MB</small>
+</div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">con il file · il cestino lo toglie</p>
+<div class="form-group form-group-abs form-group-boxed is-pieno">
+<div class="input-upload">
+<label class="control-label stable" for="st-f2"><span>Documento d’identità</span></label>
+<div class="input-group">
+<div class="input-group-addon" aria-hidden="true"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#022a-folder-open-m" href="/assets-da/core/img/iconset/sprite.svg#022a-folder-open-m"></use></svg></span></div>
+<input type="text" value="carta-identita.pdf" aria-label="Seleziona il file" placeholder="Seleziona il file" id="st-f2-nome" class="form-control" tabindex="-1" aria-hidden="true">
+<div class="input-group-addon input-upload-togli"><button type="button" class="btn btn-addon" data-togli-file="st-f2" aria-label="Togli il file"><span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#036a-delete-m" href="/assets-da/core/img/iconset/sprite.svg#036a-delete-m"></use></svg></span></button></div>
+</div>
+<input type="file" class="form-control" id="st-f2" accept=".pdf,.jpg,.png" aria-describedby="st-f2-nota">
+</div>
+<small class="note" id="st-f2-nota">PDF, JPG o PNG, al massimo 5 MB</small>
+</div>
+</div>
+</div>
+<h3 class="stati-titolo">Codice usa e getta</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">vuoto</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset><div class="form-group">
+<legend class="label-like stable" id="st-o1-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="st-o1-legenda" data-otp>
+<label class="sr-only" for="st-o1-1">Cifra 1 di 6</label><input type="text" class="form-control" id="st-o1-1" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o1-2">Cifra 2 di 6</label><input type="text" class="form-control" id="st-o1-2" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o1-3">Cifra 3 di 6</label><input type="text" class="form-control" id="st-o1-3" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o1-4">Cifra 4 di 6</label><input type="text" class="form-control" id="st-o1-4" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o1-5">Cifra 5 di 6</label><input type="text" class="form-control" id="st-o1-5" placeholder="" maxlength="1" inputmode="numeric" value="">
+<label class="sr-only" for="st-o1-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o1-6" placeholder="" maxlength="1" inputmode="numeric" value="">
+</div>
+
+<small class="note">Ti è arrivato un SMS con 6 cifre</small>
+</div></fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">compilato</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset><div class="form-group">
+<legend class="label-like stable" id="st-o2-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="st-o2-legenda" data-otp>
+<label class="sr-only" for="st-o2-1">Cifra 1 di 6</label><input type="text" class="form-control" id="st-o2-1" placeholder="" maxlength="1" inputmode="numeric" value="4">
+<label class="sr-only" for="st-o2-2">Cifra 2 di 6</label><input type="text" class="form-control" id="st-o2-2" placeholder="" maxlength="1" inputmode="numeric" value="8">
+<label class="sr-only" for="st-o2-3">Cifra 3 di 6</label><input type="text" class="form-control" id="st-o2-3" placeholder="" maxlength="1" inputmode="numeric" value="2">
+<label class="sr-only" for="st-o2-4">Cifra 4 di 6</label><input type="text" class="form-control" id="st-o2-4" placeholder="" maxlength="1" inputmode="numeric" value="9">
+<label class="sr-only" for="st-o2-5">Cifra 5 di 6</label><input type="text" class="form-control" id="st-o2-5" placeholder="" maxlength="1" inputmode="numeric" value="1">
+<label class="sr-only" for="st-o2-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o2-6" placeholder="" maxlength="1" inputmode="numeric" value="3">
+</div>
+
+<small class="note">Ti è arrivato un SMS con 6 cifre</small>
+</div></fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">errore</p>
+<div class="form-inline form-otp form-otp-boxed has-error"><fieldset><div class="form-group">
+<legend class="label-like stable" id="st-o3-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="st-o3-legenda" data-otp>
+<label class="sr-only" for="st-o3-1">Cifra 1 di 6</label><input type="text" class="form-control" id="st-o3-1" placeholder="" maxlength="1" inputmode="numeric" value="4" aria-invalid="true">
+<label class="sr-only" for="st-o3-2">Cifra 2 di 6</label><input type="text" class="form-control" id="st-o3-2" placeholder="" maxlength="1" inputmode="numeric" value="8" aria-invalid="true">
+<label class="sr-only" for="st-o3-3">Cifra 3 di 6</label><input type="text" class="form-control" id="st-o3-3" placeholder="" maxlength="1" inputmode="numeric" value="2" aria-invalid="true">
+<label class="sr-only" for="st-o3-4">Cifra 4 di 6</label><input type="text" class="form-control" id="st-o3-4" placeholder="" maxlength="1" inputmode="numeric" value="9" aria-invalid="true">
+<label class="sr-only" for="st-o3-5">Cifra 5 di 6</label><input type="text" class="form-control" id="st-o3-5" placeholder="" maxlength="1" inputmode="numeric" value="1" aria-invalid="true">
+<label class="sr-only" for="st-o3-6">Cifra 6 di 6</label><input type="text" class="form-control" id="st-o3-6" placeholder="" maxlength="1" inputmode="numeric" value="0" aria-invalid="true">
+</div>
+<span class="help-block" id="st-o3-esito">Il codice non è corretto: controlla l’SMS</span>
+<small class="note">Ti è arrivato un SMS con 6 cifre</small>
+</div></fieldset></div>
+</div>
+</div>
+</div>
+</div>
+<!-- STATI:FINE -->

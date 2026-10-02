@@ -3,7 +3,7 @@
     python3 scratchpad/campi-boxati/pagina.py
 
 Converte il markdown del documento (titoli, paragrafi, tabelle, elenchi, codice), aggiunge un esemplare dal vivo
-del campo boxed (riposo, fuoco, compilato, errore, prefisso a tendina) e il foglio di studio intero da copiare.
+del campo boxed (riposo, focus, compilato, errore, prefisso a tendina) e il foglio di studio intero da copiare.
 """
 import html, os, re
 

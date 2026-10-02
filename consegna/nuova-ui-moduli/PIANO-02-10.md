@@ -154,7 +154,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 15 | 01/10 | Nessuna decisione: documentazione completa + approfondimento per chi adegua il kit | ✓ (si aggiorna) | E |
 | 16 | 01/10 | Mancano casistiche di input e combinazioni | ✓ | — |
 | 17 | 01/10 | Gli stress test di zoom sono fatti bene? | ✓ | — |
-| 18 | 01/10 | Documentare TUTTE le modifiche rispetto al kit, anche layout e non-input | ◐ INVENTARIO va aggiornato coi pezzi del 02/10 | E |
+| 18 | 01/10 | Documentare TUTTE le modifiche rispetto al kit, anche layout e non-input | ✓ INVENTARIO §Q (29 voci del 02/10) | E |
 | 19 | 01/10 | Su che file lavori? | ✓ | — |
 | 20 | 01/10 | Non cambiare il kit: solo studio e indicazioni | ✓ | regola |
 | 21 | 01/10 | Il branch è giusto, procedi | ✓ | — |
@@ -242,9 +242,9 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 100 | 02/10 | Tutto anche su Figma | ◐ continuo | C, D |
 | 101 | 02/10 | Spunta dei toggle strana | ✓ | — |
 | 102 | 02/10 | OTP selected con bordo più spesso | ✓ | — |
-| 103 | 02/10 | Non «kit oggi»; calendario a sinistra non cliccabile; ordine in Figma | ✓ (INVENTARIO e pagina.html ancora da ripulire) | E |
+| 103 | 02/10 | Non «kit oggi»; calendario a sinistra non cliccabile; ordine in Figma | ✓ (resta `docs/campi-boxati-adeguamento-kit.md`, sorgente di pagina.html) | E |
 | 104 | 02/10 | Toggle leggibile su mobile; vecchio focus ring nell'HTML | ✓ | — |
-| 105 | 02/10 | «focus ring», non «anello di fuoco» | ✓ (INVENTARIO, pagina.html da ripulire) | E |
+| 105 | 02/10 | «focus ring», non «anello di fuoco» | ✓ (resta `docs/campi-boxati-adeguamento-kit.md` e i commenti di `boxed.css`) | E |
 | 106 | 02/10 | Campi a tutte le larghezze | ✓ HTML · ○ scatti in Figma | P2 (§6) |
 | 107 | 02/10 | Password sull'artefatto | ✓ | — |
 | 108 | 02/10 | Larghezza del campo, non breakpoint | ✓ HTML · ○ Figma | P2 (§6) |
@@ -271,7 +271,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 123a | 02/10 | Ogni richiesta nel piano, con priorità; aggiornarmi | ✓ | regola |
 | 123b | 02/10 | Check aspetto toggle in HTML | ✓ | — |
 | 123c | 02/10 | Password solo la prima volta | ✓ | — |
-| 123d | 02/10 | Tutti gli stati/varianti in HTML, pre e post compilazione | ○ | P2 matrice stati |
+| 123d | 02/10 | Tutti gli stati/varianti in HTML, pre e post compilazione | ✓ sezione «Stati dei campi» (29 celle, 10 pezzi, generata da `genera-stati.py`), con la tendina ricca con autocomplete · ○ Figma | D |
 | 123e | 02/10 | Mini illustrazioni delle carte in tendina | ✓ | — |
 | 123f | 02/10 | «Deve avere» come oggi | ✓ | — |
 | 123g | 02/10 | Via la × dai piccoli | ✓ | — |
@@ -299,6 +299,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 140 | 02/10 | Cartella a destra? A sinistra indica, a destra si clicca | ✓ | — |
 | 141 | 02/10 | Tabella dei messaggi con le fasi | ✓ questa | — |
 | 142 | 02/10 | Domande con le opzioni dove serve | ✓ | regola |
+| 144 | 02/10 | Alla fine verifica di allineamento fra quanto fatto e scritto, Figma e kit | ○ | F |
 | 143 | 02/10 | Risposte: interruttore ottimista, «Cerco…», skeleton, «Elenco» anche sul Motivo, **cestino** (non la ×) per togliere il file | ✓ HTML · ○ Figma | D |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**

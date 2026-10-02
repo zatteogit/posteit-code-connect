@@ -90,7 +90,7 @@ try {
       await pg.click('#otp-1'); await pg.keyboard.type('4'); ok('OTP: una cifra → casella dopo', await att(), 'otp-2')
       await pg.keyboard.press('Backspace'); ok('OTP: Canc su vuota → casella prima', await att(), 'otp-1')
       await pg.evaluate(() => { const dt = new DataTransfer(); dt.setData('text', '123456'); document.getElementById('otp-1').dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })) })
-      ok('OTP: incollare 6 cifre riempie tutto', await pg.evaluate(() => [...document.querySelectorAll('[data-otp] input')].map(i => i.value).join('')), '123456')
+      ok('OTP: incollare 6 cifre riempie tutto', await pg.evaluate(() => [...document.getElementById('otp-1').closest('[data-otp]').querySelectorAll('input')].map(i => i.value).join('')), '123456')
       // 7. codice sconto
       await pg.click('[data-codice-sconto]'); await pg.waitForTimeout(900)
       ok('sconto valido: campo congelato (niente box, valore in sola lettura, esito verde, «Rimuovi» col focus)', await pg.evaluate(() => { const g = document.getElementById('codice-sconto').closest('.form-group'); return [g.classList.contains('is-congelato'), getComputedStyle(g.querySelector('.input-group')).display === 'none' && getComputedStyle(g.querySelector('label.control-label')).display === 'none', g.querySelector('.form-control-static .sconto-codice')?.textContent, g.querySelector('.help-block-success')?.textContent, document.activeElement.textContent, getComputedStyle(g.querySelector('.help-block-success')).color] }), [true, true, 'BENVENUTO10', 'Sconto del 10% applicato', 'Rimuovi', 'rgb(0, 109, 54)'])
@@ -155,6 +155,13 @@ try {
         ok('prova «i» ' + k.toUpperCase() + ': apre la spiegazione sotto il campo, aria-expanded', await pg.evaluate(k => { const b = document.querySelector('[aria-controls=prova-i-' + k + '-aiuto]'), t = document.getElementById('prova-i-' + k + '-aiuto'), c = document.getElementById('prova-i-' + k); return [b.getAttribute('aria-expanded'), !t.hidden, t.getBoundingClientRect().top >= c.getBoundingClientRect().bottom, b.getBoundingClientRect().width >= 24] }, k), ['true', true, true, true])
         await pg.click('[aria-controls=prova-i-' + k + '-aiuto]')
       }
+      // tendina ricca con autocomplete (sezione stati): filtra sul nome e sulle cifre dell'IBAN, mostra titolo + dettaglio
+      await pg.fill('#st-r1', ''); await pg.click('#st-r1'); await pg.keyboard.type('click')
+      ok('ricca: scrivendo il nome trova la voce con titolo e dettaglio', await pg.evaluate(() => { const l = document.getElementById(document.getElementById('st-r1').getAttribute('aria-controls')); const o = l.querySelector('[role=option]'); return [l.querySelectorAll('[role=option]').length, o.querySelector('.tendina-titolo').textContent, !!o.querySelector('.tendina-dettaglio')] }), [1, 'Conto BancoPosta Click', true])
+      await pg.fill('#st-r1', ''); await pg.keyboard.type('0987')
+      ok('ricca: scrivendo le cifre dell’IBAN trova il conto', await pg.evaluate(() => [...document.getElementById(document.getElementById('st-r1').getAttribute('aria-controls')).querySelectorAll('[role=option] .tendina-titolo')].map(t => t.textContent)), ['Conto BancoPosta Più'])
+      await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('Enter')
+      ok('ricca: la scelta scrive il titolo nel campo', await pg.evaluate(() => document.getElementById('st-r1').value), 'Conto BancoPosta Più')
       // caricamento asincrono
       ok('skeleton: il conto arriva dopo, intanto aria-busy e nessuna apertura', await pg.evaluate(() => { const t = document.getElementById('conto-addebito'); return [t.closest('.form-group').classList.contains('is-caricamento'), t.getAttribute('aria-busy')] }), [false, null])
       await pg.fill('#ufficio', ''); await pg.click('#ufficio'); await pg.keyboard.type('ri'); await pg.waitForTimeout(100)

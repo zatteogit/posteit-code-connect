@@ -1275,3 +1275,20 @@ pagina `#FDFDFD`, 2,83 sull'azzurro della fedbar `#F2F8FF`, **2,65 sul blu dei b
 della navbar `#EEDC00`**; supera la soglia solo su antracite (5,65) e blu scuro (4,34). Il criterio 1.4.11 (contrasto
 dei componenti non testuali) chiede 3:1: l'anello lo raggiunge per un soffio sul bianco e lo manca altrove. Lo spessore
 (3 px) è a posto. Proposta da discutere: un arancione più scuro, o un doppio anello (arancione + bianco interno).
+
+**Ri-misurato il 02/10** (nuova UI dei moduli, `consegna/nuova-ui-moduli/README.md`, «Dimensioni e spaziature»). Sul grigio del
+campo `#F7F7F9` il contrasto è **2,78:1**; la soglia di WCAG 2.2 1.4.11 (3:1) è mancata su fondo pagina e su campo, e tenuta solo
+sul bianco (3,03). **Proposta minima per il kit: `#DA7201`**, la stessa tinta scurita di poco, che arriva a 3,03–3,30:1 su tutti
+e quattro i fondi misurati. Va cambiata in tutto il kit o in nessun posto: due colori di
+focus ring nella stessa pagina sono peggio di uno al limite. In alternativa la nuova UI propone il **blu `#0047BB` con distacco di
+2 px** e alone bianco (tecnica W3C C40): 7,88:1 sul fondo pagina, 5,68 sul giallo della navbar, e l'alone regge i fondi blu e scuri
+(`focus-ring-proposta.css`, non inclusa nel modulo). Questa voce e §50 del 24/09 descrivono lo stesso difetto: vale la più recente.
+
+### §54 · `form-01.shtml` scorre in orizzontale di 6 px a 360 e 414 (02/10)
+
+`pages/posteit-area/form-generic/form-01.shtml`, finestra di **360 e 414 px**: la pagina scorre in orizzontale di **6 px**.
+A sbordare è l'**header**, una `.row` più larga del contenitore (la struttura di pagina, non il modulo): il difetto si presenta
+identico su `form-01.shtml` così com'è e sulla pagina con la nuova UI, che ha lo stesso guscio, quindi **non viene dai campi**.
+Misurato il 02/10 con la sonda della nuova UI (`consegna/nuova-ui-moduli/verifica.mjs`, `scrollWidth` contro `clientWidth` a 360
+e 414). Conseguenza: a larghezza mobile compare uno scroll orizzontale involontario (WCAG 1.4.10 chiede di non scorrere in due
+direzioni a 320 CSS px). Rimedio nel kit: individuare la `.row` dell'header che eccede il contenitore e riportarla dentro (causa esatta da misurare).

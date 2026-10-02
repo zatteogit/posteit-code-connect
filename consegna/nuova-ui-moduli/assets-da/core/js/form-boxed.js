@@ -293,7 +293,7 @@
       if (i >= 0) { c.setAttribute('aria-activedescendant', opz[i].id); opz[i].scrollIntoView({ block: 'nearest' }); }
       else c.removeAttribute('aria-activedescendant');
     }
-    function scegli(i) { if (i < 0 || !trovate[i]) return; c.value = trovate[i]; chiudi(); c.dispatchEvent(new Event('change', { bubbles: true })); mostraCancella(); }
+    function scegli(i) { if (i < 0 || !trovate[i]) return; c.value = typeof trovate[i] === 'string' ? trovate[i] : trovate[i].testo; chiudi(); c.dispatchEvent(new Event('change', { bubbles: true })); mostraCancella(); }
     function filtra(elencoIntero) {
       var q = normalizza(c.value.trim());
       lista.innerHTML = ''; attiva = -1;
@@ -313,15 +313,20 @@
     }
     function disegna(q) {
       lista.innerHTML = ''; attiva = -1;
-      trovate = q ? voci.filter(function (v) { return normalizza(v).indexOf(q) === 0; })
-        .concat(voci.filter(function (v) { var n = normalizza(v); return n.indexOf(q) > 0; })).slice(0, max) : voci.slice();
+      // voci semplici (stringhe) o ricche ({ testo, dettaglio }): si cerca su tutte e due le righe, si evidenzia il titolo
+      var T = function (v) { return typeof v === 'string' ? v : v.testo; }, D = function (v) { return typeof v === 'string' ? '' : (v.dettaglio || ''); };
+      trovate = q ? voci.filter(function (v) { return normalizza(T(v)).indexOf(q) === 0; })
+        .concat(voci.filter(function (v) { var n = normalizza(T(v)); return n.indexOf(q) > 0 || (n.indexOf(q) < 0 && normalizza(D(v)).replace(/\s/g, '').indexOf(q.replace(/\s/g, '')) >= 0); })).slice(0, max) : voci.slice();
       trovate.forEach(function (v, k) {
         var li = document.createElement('li'); li.id = lista.id + '-' + k; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
-        var n = normalizza(v), p = q ? n.indexOf(q) : 0;
+        var tt = T(v), n = normalizza(tt), p = q && n.indexOf(q) >= 0 ? n.indexOf(q) : 0, lq = q && n.indexOf(q) >= 0 ? q.length : 0;
         li.innerHTML = '';
-        li.appendChild(document.createTextNode(v.slice(0, p)));
-        var b = document.createElement('mark'); b.textContent = v.slice(p, p + q.length); li.appendChild(b);
-        li.appendChild(document.createTextNode(v.slice(p + q.length)));
+        var dove = li;
+        if (D(v)) { li.className = 'autocomplete-ricca'; dove = document.createElement('span'); dove.className = 'tendina-titolo'; li.appendChild(dove); }
+        dove.appendChild(document.createTextNode(tt.slice(0, p)));
+        var b = document.createElement('mark'); b.textContent = tt.slice(p, p + lq); dove.appendChild(b);
+        dove.appendChild(document.createTextNode(tt.slice(p + lq)));
+        if (D(v)) { var d = document.createElement('span'); d.className = 'tendina-dettaglio'; d.textContent = D(v); li.appendChild(d); }
         li.addEventListener('mousedown', function (e) { e.preventDefault(); });   // il focus resta nel campo
         li.addEventListener('click', function () { scegli(k); });
         lista.appendChild(li);
@@ -760,8 +765,11 @@
       lista.appendChild(li);
     });
     g.classList.add('form-group-autocomplete'); t.insertAdjacentElement('afterend', lista); t.setAttribute('aria-controls', lista.id);
-    var scelta = Math.max(0, voci.findIndex(function (v) { return v.v === (t.dataset.valore || nascosto.value); })), attiva = scelta, cerca = '', timer;
+    // tendina vuota: data-valore="" → nessuna voce scelta, nel box il segnaposto (data-segnaposto, «Scegli»)
+    var vuota = t.dataset.valore === '' && !nascosto.value;
+    var scelta = vuota ? -1 : Math.max(0, voci.findIndex(function (v) { return v.v === (t.dataset.valore || nascosto.value); })), attiva = Math.max(0, scelta), cerca = '', timer;
     function mostra() {
+      if (scelta < 0) { t.innerHTML = '<span class="tendina-valore tendina-segnaposto">' + (t.dataset.segnaposto || 'Scegli') + '</span>'; nascosto.value = ''; return; }
       var v = voci[scelta];
       t.innerHTML = media(v) + '<span class="tendina-valore">' + (mostraValore ? v.v : (v.breve || v.testo)) + '</span>' +
         '<span class="sr-only"> ' + (mostraValore ? v.testo : (v.dettaglio || '')) + '</span>';
@@ -773,7 +781,7 @@
       $$('[role=option]', lista).forEach(function (o, i) { o.classList.toggle('is-attiva', i === attiva); });
       t.setAttribute('aria-activedescendant', lista.id + '-' + attiva); lista.children[attiva].scrollIntoView({ block: 'nearest' });
     }
-    function apri() { lista.hidden = false; t.setAttribute('aria-expanded', 'true'); evidenzia(scelta); }
+    function apri() { lista.hidden = false; t.setAttribute('aria-expanded', 'true'); evidenzia(Math.max(0, scelta)); }
     function chiudi() { lista.hidden = true; t.setAttribute('aria-expanded', 'false'); t.removeAttribute('aria-activedescendant'); }
     function scegli(k) { scelta = k; mostra(); t.dispatchEvent(new Event('change', { bubbles: true })); }
     t.addEventListener('click', function () { if (t.getAttribute('aria-disabled') === 'true') return; if (lista.hidden) apri(); else chiudi(); });
@@ -928,7 +936,7 @@
   // Caricamento file: il cestino (comando sul valore, a destra) compare con un file scelto e lo toglie.
   function iniziaTogliFile(b) {
     var f = document.getElementById(b.dataset.togliFile), g = f.closest('.form-group'), nome = g.querySelector('.input-upload .form-control[aria-hidden]');
-    function aggiorna() { g.classList.toggle('is-pieno', !!(f.files && f.files.length)); }
+    function aggiorna() { g.classList.toggle('is-pieno', !!((f.files && f.files.length) || (nome && nome.value))); }
     f.addEventListener('change', aggiorna); aggiorna();
     b.addEventListener('click', function () {
       f.value = ''; if (nome) nome.value = ''; aggiorna();
