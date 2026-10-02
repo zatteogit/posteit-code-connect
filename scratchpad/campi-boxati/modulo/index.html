@@ -295,6 +295,29 @@ header, .content { overflow-x: clip; }
                     <script type="application/json" id="comuni-lazio">["Accumoli","Amatrice","Antrodoco","Borgorose","Cantalice","Cittaducale","Cittareale","Contigliano","Fara in Sabina","Greccio","Leonessa","Magliano Sabina","Poggio Mirteto","Rieti","Roma","Fiumicino","Guidonia Montecelio","Tivoli","Viterbo","Civitavecchia","Latina","Frosinone","Terni","Cassino","Formia","Anzio","Pomezia","Velletri","Aprilia","Montefiascone"]</script>
                 </div>
             </div>
+            <div class="col-sm-6">
+                <!-- Campo misto CON autocomplete: si scrive e l'elenco si filtra (come il comune), oppure si apre l'elenco intero
+                     con la freccia. La freccia non è una fermata di Tab (W3C APG Combobox): da tastiera si apre con Freccia giù. -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="paese-nascita">Paese di nascita</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="paese-nascita" placeholder="" autocomplete="country-name"
+                            data-autocomplete="paesi" data-autocomplete-tutte aria-describedby="paese-nascita-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-apri-elenco tabindex="-1" aria-label="Mostra tutti i paesi">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="paese-nascita-nota">Scrivi per filtrare o apri l’elenco</small>
+                    <script type="application/json" id="paesi">["Italia", "Albania", "Austria", "Belgio", "Brasile", "Cina", "Filippine", "Francia", "Germania", "India", "Marocco", "Moldavia", "Perù", "Polonia", "Regno Unito", "Romania", "Spagna", "Svizzera", "Tunisia", "Ucraina"]</script>
+                </div>
+            </div>
         </div>
         <div class="row">
             <div class="col-sm-12">
@@ -360,6 +383,31 @@ header, .content { overflow-x: clip; }
                             <input type="tel" class="form-control" id="cell-numero" placeholder="" value="333 1234567"
                                 autocomplete="tel-national" inputmode="tel" required
                                 data-errore-richiesto="Inserisci il numero di cellulare">
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Tendina custom (W3C APG «Select-Only Combobox»): come la tendina di sistema, ma ogni voce ha la bandiera e il
+                     nome del paese, e nel box restano bandiera e prefisso. Un input nascosto porta il valore al modulo. Tastiera:
+                     Invio, Spazio o le frecce aprono; le frecce scorrono; scrivere salta al paese che comincia così; Invio sceglie;
+                     Esc chiude senza scegliere. -->
+                <fieldset class="form-fieldset-boxed">
+                    <legend id="estero-legenda">Telefono di un altro paese (facoltativo)</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-prefix form-group-tendina">
+                            <label class="control-label stable" id="estero-prefisso-etichetta">Prefisso</label>
+                            <div class="form-control tendina-custom" role="combobox" tabindex="0" id="estero-prefisso"
+                                aria-labelledby="estero-prefisso-etichetta estero-prefisso" aria-haspopup="listbox" aria-expanded="false"
+                                data-tendina="prefissi" data-valore="+33"></div>
+                            <input type="hidden" name="estero-prefisso" value="+33">
+                            <script type="application/json" id="prefissi">[{"iso": "it", "paese": "Italia", "v": "+39"}, {"iso": "at", "paese": "Austria", "v": "+43"}, {"iso": "be", "paese": "Belgio", "v": "+32"}, {"iso": "fr", "paese": "Francia", "v": "+33"}, {"iso": "de", "paese": "Germania", "v": "+49"}, {"iso": "ie", "paese": "Irlanda", "v": "+353"}, {"iso": "pl", "paese": "Polonia", "v": "+48"}, {"iso": "ro", "paese": "Romania", "v": "+40"}, {"iso": "es", "paese": "Spagna", "v": "+34"}, {"iso": "ch", "paese": "Svizzera", "v": "+41"}, {"iso": "ua", "paese": "Ucraina", "v": "+380"}]</script>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="estero-numero">Numero</label>
+                            <input type="tel" class="form-control" id="estero-numero" placeholder="" autocomplete="tel-national" inputmode="tel">
                         </div>
                     </div>
                 </fieldset>
@@ -846,6 +894,32 @@ header, .content { overflow-x: clip; }
         <div class="row">
             <div class="col-sm-12">
                 <h2 class="area-heading mt-sm-0">Documenti e accesso</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Campo misto SENZA autocomplete: si scrive liberamente, oppure si sceglie una voce dall'elenco, che non si
+                     filtra mentre si scrive (aria-autocomplete="none"). Utile quando le voci sono pochi casi frequenti e il resto
+                     va scritto. -->
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="motivo">Motivo della richiesta</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="motivo" placeholder="" data-autocomplete="motivi"
+                            data-autocomplete-filtro="no" aria-describedby="motivo-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="btn btn-addon" data-apri-elenco tabindex="-1" aria-label="Mostra i motivi più frequenti">
+                                <span class="icon" aria-hidden="true">
+                                    <svg focusable="false">
+                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"
+                                            href="assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <small class="note" id="motivo-nota">Scrivilo o scegli fra i più frequenti</small>
+                    <script type="application/json" id="motivi">["Primo rilascio","Rinnovo","Smarrimento","Furto","Deterioramento"]</script>
+                </div>
             </div>
         </div>
         <div class="row">

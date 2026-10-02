@@ -200,6 +200,46 @@
   ],
   "ok": true
  },
+ "tendina custom: Invio apre, voce scelta evidenziata": {
+  "v": [
+   "true",
+   "Francia+33"
+  ],
+  "ok": true
+ },
+ "tendina custom: scrivere salta al paese, Invio sceglie e chiude, valore al modulo": {
+  "v": [
+   "false",
+   "+41 Svizzera",
+   "+41"
+  ],
+  "ok": true
+ },
+ "tendina custom: Esc chiude senza scegliere": {
+  "v": [
+   "false",
+   "+41"
+  ],
+  "ok": true
+ },
+ "misto con autocomplete: la freccia apre l’elenco intero, il focus resta nel campo": {
+  "v": [
+   "true",
+   20,
+   "paese-nascita"
+  ],
+  "ok": true
+ },
+ "misto senza autocomplete: scrivere non apre l’elenco; Freccia giù lo apre intero; Invio sceglie": {
+  "v": [
+   "false",
+   [
+    "none",
+    "Rinnovo"
+   ]
+  ],
+  "ok": true
+ },
  "valido: cambiando il valore si tolgono conferma e icona": {
   "v": [
    false,

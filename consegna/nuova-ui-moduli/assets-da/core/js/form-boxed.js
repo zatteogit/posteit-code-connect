@@ -258,7 +258,8 @@
     lista.hidden = true;
     box.insertAdjacentElement('afterend', lista);
     c.closest('.form-group').classList.add('form-group-autocomplete');
-    c.setAttribute('role', 'combobox'); c.setAttribute('aria-autocomplete', 'list');
+    var senzaFiltro = c.dataset.autocompleteFiltro === 'no', tutte = senzaFiltro || c.hasAttribute('data-autocomplete-tutte');
+    c.setAttribute('role', 'combobox'); c.setAttribute('aria-autocomplete', senzaFiltro ? 'none' : 'list');
     c.setAttribute('aria-expanded', 'false'); c.setAttribute('aria-controls', lista.id); c.setAttribute('autocomplete', 'off');
     var stato = document.createElement('span'); stato.className = 'sr-only'; stato.setAttribute('aria-live', 'polite'); lista.insertAdjacentElement('afterend', stato);
     var attiva = -1, trovate = [], max = +(c.dataset.autocompleteMax || 8), timer;
@@ -273,15 +274,17 @@
       else c.removeAttribute('aria-activedescendant');
     }
     function scegli(i) { if (i < 0 || !trovate[i]) return; c.value = trovate[i]; chiudi(); c.dispatchEvent(new Event('change', { bubbles: true })); mostraCancella(); }
-    function filtra() {
+    function filtra(elencoIntero) {
       var q = normalizza(c.value.trim());
       lista.innerHTML = ''; attiva = -1;
-      if (q.length < 2) { chiudi(); stato.textContent = ''; return; }
-      trovate = voci.filter(function (v) { return normalizza(v).indexOf(q) === 0; })
-        .concat(voci.filter(function (v) { var n = normalizza(v); return n.indexOf(q) > 0; })).slice(0, max);
+      if (elencoIntero) q = '';
+      else if (senzaFiltro) { chiudi(); return; }   // senza filtro l'elenco si apre solo con la freccia o Freccia giù
+      else if (q.length < 2) { chiudi(); stato.textContent = ''; return; }
+      trovate = q ? voci.filter(function (v) { return normalizza(v).indexOf(q) === 0; })
+        .concat(voci.filter(function (v) { var n = normalizza(v); return n.indexOf(q) > 0; })).slice(0, max) : voci.slice();
       trovate.forEach(function (v, k) {
         var li = document.createElement('li'); li.id = lista.id + '-' + k; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
-        var n = normalizza(v), p = n.indexOf(q);
+        var n = normalizza(v), p = q ? n.indexOf(q) : 0;
         li.innerHTML = '';
         li.appendChild(document.createTextNode(v.slice(0, p)));
         var b = document.createElement('mark'); b.textContent = v.slice(p, p + q.length); li.appendChild(b);
@@ -300,13 +303,27 @@
     c.addEventListener('input', function () { filtra(); mostraCancella(); });
     c.addEventListener('keydown', function (e) {
       var n = trovate.length;
-      if (e.key === 'ArrowDown') { e.preventDefault(); if (lista.hidden) filtra(); if (n) evidenzia(attiva < n - 1 ? attiva + 1 : 0); }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (lista.hidden) { filtra(tutte && (senzaFiltro || normalizza(c.value.trim()).length < 2)); n = trovate.length; if (e.altKey) return; }
+        if (n) evidenzia(attiva < n - 1 ? attiva + 1 : 0);
+      }
       else if (e.key === 'ArrowUp') { e.preventDefault(); if (n) evidenzia(attiva > 0 ? attiva - 1 : n - 1); }
       else if (e.key === 'Enter') { if (!lista.hidden && attiva >= 0) { e.preventDefault(); scegli(attiva); } }
       else if (e.key === 'Escape') { if (!lista.hidden) { e.preventDefault(); chiudi(); } else if (c.value) { e.preventDefault(); c.value = ''; mostraCancella(); } }
       else if (e.key === 'Tab') { chiudi(); }
     });
     c.addEventListener('blur', function () { setTimeout(chiudi, 150); });
+    // la freccia in coda (campi misti): apre l'elenco intero; non è una fermata di Tab, il focus resta nel campo
+    var freccia = c.closest('.form-group').querySelector('[data-apri-elenco]');
+    if (freccia) {
+      freccia.setAttribute('aria-controls', lista.id); freccia.setAttribute('aria-expanded', 'false');
+      freccia.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      freccia.addEventListener('click', function () {
+        if (lista.hidden) { filtra(true); freccia.setAttribute('aria-expanded', 'true'); } else { chiudi(); freccia.setAttribute('aria-expanded', 'false'); }
+        fuocoSenzaAnello(c);
+      });
+    }
     // «cancella»: compare quando il campo ha un valore
     var canc = c.closest('.form-group').querySelector('[data-cancella]');
     function mostraCancella() { if (canc) canc.hidden = !c.value; }
@@ -636,6 +653,86 @@
     x.addEventListener('click', riapri);
   }
 
+  /* ------------------------------------------------------------------------
+     Tendina custom (W3C APG «Select-Only Combobox»): [data-tendina] è il box
+     (role=combobox, tabindex=0); le voci vengono da un JSON {iso, paese, v}.
+     Nel box: bandiera + valore; nell'elenco: bandiera, paese e valore. Il valore
+     va al modulo con l'input nascosto accanto. Tastiera: Invio, Spazio, Freccia
+     giù/su aprono; frecce, Home, Fine scorrono; scrivere salta al paese che
+     comincia con quelle lettere; Invio o Spazio scelgono; Esc chiude senza
+     scegliere; Tab sceglie la voce evidenziata ed esce.
+     ------------------------------------------------------------------------ */
+  var BANDIERE = {   // bandiere a bande, disegnate qui: 24 × 16, bordo grigio per quelle chiare
+    it: ['v', '#009246', '#ffffff', '#ce2b37'], fr: ['v', '#0055a4', '#ffffff', '#ef4135'], be: ['v', '#000000', '#fdda24', '#ef3340'],
+    ro: ['v', '#002b7f', '#fcd116', '#ce1126'], ie: ['v', '#169b62', '#ffffff', '#ff883e'], de: ['h', '#000000', '#dd0000', '#ffce00'],
+    at: ['h', '#ed2939', '#ffffff', '#ed2939'], es: ['h', '#aa151b', '#f1bf00', '#aa151b'], pl: ['h', '#ffffff', '#dc143c'], ua: ['h', '#0057b7', '#ffd700'], ch: ['ch']
+  };
+  function bandiera(iso) {
+    var b = BANDIERE[iso] || ['h', '#c6c6c9'], r = '';
+    if (b[0] === 'ch') r = '<rect width="24" height="16" fill="#da291c"/><rect x="10" y="3" width="4" height="10" fill="#fff"/><rect x="7" y="6" width="10" height="4" fill="#fff"/>';
+    else {
+      var n = b.length - 1, pesi = iso === 'es' ? [1, 2, 1] : null, tot = pesi ? 4 : n, pos = 0;
+      for (var k = 0; k < n; k++) {
+        var p = pesi ? pesi[k] : 1;
+        r += b[0] === 'v' ? '<rect x="' + (24 * pos / tot) + '" width="' + (24 * p / tot) + '" height="16" fill="' + b[k + 1] + '"/>'
+          : '<rect y="' + (16 * pos / tot) + '" width="24" height="' + (16 * p / tot) + '" fill="' + b[k + 1] + '"/>';
+        pos += p;
+      }
+    }
+    return '<svg class="bandiera" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false">' + r +
+      '<rect x=".5" y=".5" width="23" height="15" fill="none" stroke="#c6c6c9"/></svg>';
+  }
+  function iniziaTendina(t) {
+    var voci = JSON.parse(document.getElementById(t.dataset.tendina).textContent);
+    var g = t.closest('.form-group'), nascosto = g.querySelector('input[type=hidden]');
+    var lista = document.createElement('ul'); lista.id = id('tendina'); lista.className = 'autocomplete-elenco tendina-elenco';
+    lista.setAttribute('role', 'listbox'); lista.setAttribute('aria-labelledby', (g.querySelector('label') || {}).id || ''); lista.hidden = true; lista.tabIndex = -1;
+    voci.forEach(function (v, k) {
+      var li = document.createElement('li'); li.id = lista.id + '-' + k; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      li.innerHTML = bandiera(v.iso) + '<span class="tendina-paese">' + v.paese + '</span><span class="tendina-codice">' + v.v + '</span>';
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      li.addEventListener('click', function () { scegli(k); chiudi(); fuocoSenzaAnello(t); });
+      lista.appendChild(li);
+    });
+    g.classList.add('form-group-autocomplete'); t.insertAdjacentElement('afterend', lista); t.setAttribute('aria-controls', lista.id);
+    var scelta = Math.max(0, voci.findIndex(function (v) { return v.v === (t.dataset.valore || nascosto.value); })), attiva = scelta, cerca = '', timer;
+    function mostra() {
+      var v = voci[scelta];
+      t.innerHTML = bandiera(v.iso) + '<span class="tendina-valore">' + v.v + '</span><span class="sr-only"> ' + v.paese + '</span>';
+      nascosto.value = v.v;
+      $$('[role=option]', lista).forEach(function (o, k) { o.setAttribute('aria-selected', k === scelta ? 'true' : 'false'); o.classList.toggle('is-scelta', k === scelta); });
+    }
+    function evidenzia(k) {
+      attiva = Math.max(0, Math.min(voci.length - 1, k));
+      $$('[role=option]', lista).forEach(function (o, i) { o.classList.toggle('is-attiva', i === attiva); });
+      t.setAttribute('aria-activedescendant', lista.id + '-' + attiva); lista.children[attiva].scrollIntoView({ block: 'nearest' });
+    }
+    function apri() { lista.hidden = false; t.setAttribute('aria-expanded', 'true'); evidenzia(scelta); }
+    function chiudi() { lista.hidden = true; t.setAttribute('aria-expanded', 'false'); t.removeAttribute('aria-activedescendant'); }
+    function scegli(k) { scelta = k; mostra(); t.dispatchEvent(new Event('change', { bubbles: true })); }
+    t.addEventListener('click', function () { if (lista.hidden) apri(); else chiudi(); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, aperta = !lista.hidden;
+      if (!aperta && (k === 'Enter' || k === ' ' || k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); apri(); return; }
+      if (aperta) {
+        if (k === 'ArrowDown') { e.preventDefault(); evidenzia(attiva + 1); }
+        else if (k === 'ArrowUp') { e.preventDefault(); if (e.altKey) { scegli(attiva); chiudi(); } else evidenzia(attiva - 1); }
+        else if (k === 'Home') { e.preventDefault(); evidenzia(0); }
+        else if (k === 'End') { e.preventDefault(); evidenzia(voci.length - 1); }
+        else if (k === 'Enter' || k === ' ') { e.preventDefault(); scegli(attiva); chiudi(); }
+        else if (k === 'Escape') { e.preventDefault(); chiudi(); }
+        else if (k === 'Tab') { scegli(attiva); chiudi(); }
+      }
+      if (k.length === 1 && k !== ' ') {   // scrivere salta al paese
+        cerca += normalizza(k); clearTimeout(timer); timer = setTimeout(function () { cerca = ''; }, 600);
+        var i = voci.findIndex(function (v) { return normalizza(v.paese).indexOf(cerca) === 0; });
+        if (i >= 0) { if (!aperta) apri(); evidenzia(i); }
+      }
+    });
+    t.addEventListener('blur', function () { setTimeout(chiudi, 150); });
+    mostra();
+  }
+
   function avvia() {
     $$('form[data-valida]').forEach(iniziaValidazione);
     $$('textarea[data-contatore]').forEach(iniziaContatore);
@@ -644,6 +741,7 @@
     $$('.input-group[data-otp]').forEach(iniziaOtp);
     $$('[data-codice-sconto]').forEach(iniziaSconto);
     $$('fieldset[data-chiudi-risposta]').forEach(iniziaRisposta);
+    $$('[data-tendina]').forEach(iniziaTendina);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();

@@ -991,3 +991,24 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .box-messages.box-messages-small > .box-messages-dismiss { top: 50%; right: 0.75rem; transform: translateY(-50%); }
 .form-ui-boxed .container-switch[hidden], .form-ui-boxed .row[hidden] { display: none; }
 .box-messages.box-messages-small > .box-messages-dismiss .icon { padding-top: 0 !important; display: block; }
+
+/* --- tendina custom (prefisso con le bandiere) e campi misti scrittura/tendina ----------------------- */
+/* Il box è quello della tendina di sistema: stessa freccia del kit in coda, sulla riga del valore. */
+.form-group-boxed > .tendina-custom.form-control {
+  display: flex; align-items: center; gap: 0.5rem; cursor: pointer; padding-right: 3.5rem;
+  background-image: url("/assets-da/core/img/iconset/007a-expand-more-m.svg"); background-repeat: no-repeat;
+  background-size: 1.5rem; background-position: right 1rem bottom 0.5rem;
+  white-space: nowrap; overflow: hidden;
+}
+.form-group-boxed > .tendina-custom.form-control .bandiera { flex: 0 0 auto; border-radius: 2px; }
+.form-group-boxed > .tendina-custom.form-control:focus { outline: none; border-color: #0047bb; box-shadow: inset 0 0 0 1px #0047bb; }
+.form-group-boxed > .tendina-custom.form-control:focus-visible:not(.focus-mouse) { outline: 3px solid #E47701; outline-offset: 0; }
+.form-group-boxed > .tendina-custom[aria-expanded=true] { background-image: url("/assets-da/core/img/iconset/007b-expand-less-m.svg"); }
+.tendina-elenco { min-width: 16rem; right: auto; }
+.tendina-elenco [role=option] { display: flex; align-items: center; gap: 0.75rem; }
+.tendina-elenco .tendina-paese { flex: 1 1 auto; }
+.tendina-elenco .tendina-codice { color: #5d5e61; }
+.tendina-elenco [role=option].is-attiva { background: #f2f8ff; box-shadow: inset 3px 0 0 #0047bb; }
+.tendina-elenco [role=option].is-scelta .tendina-paese { font-weight: 600; }
+/* la freccia dei campi misti: un comando sul valore, come la × */
+.form-group-boxed .btn.btn-addon[data-apri-elenco] { padding: 0; border: 0; background: none; height: auto; line-height: 1; }
