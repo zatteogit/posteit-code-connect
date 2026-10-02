@@ -239,6 +239,207 @@ try {
     }
     await pg.close()
   }
+  // ======================================================================================================
+  // 11. CONTROLLI DEL 02/10 (ricerca e indirizzo, quantità, date, più scelte e codice), sulla pagina integrata.
+  //     Pagine fresche: le prove sopra lasciano il modulo inviato. Asserzioni riprese dai prova.mjs delle consegne.
+  // ======================================================================================================
+  const URLP = 'http://localhost:8077/__form-boxed.html'
+  async function nuova(w = 1024, opz = {}) {
+    const p = await browser.newPage({ viewport: { width: w, height: 900 } })
+    p.on('pageerror', e => errori.push('nuovi ' + w + ' ' + e.message))
+    if (opz.orologio) await p.clock.install()
+    await p.goto(URLP, { waitUntil: 'networkidle' })
+    if (opz.scuro) await p.evaluate(() => document.documentElement.classList.add('tema-scuro'))
+    return p
+  }
+  const ev = (p, f, a) => p.evaluate(f, a)
+  {
+    const p = await nuova(1024)
+    // --- ricerca della pagina: Invio cerca e scrive l'esito, il modulo non parte
+    await p.locator('#ricerca-sito').fill('bollettino'); await p.locator('#ricerca-sito').press('Escape'); await p.locator('#ricerca-sito').press('Enter'); await p.waitForTimeout(150)
+    ok('nuovi ricerca: Invio cerca, l’esito sotto la barra, il modulo non si invia', await ev(p, () => [/risultat/.test(document.querySelector('[data-ricerca-pagina] .ricerca-esito').textContent), document.getElementById('riepilogo-errori').querySelectorAll('li').length]), [true, 2])
+    ok('nuovi ricerca: landmark search col nome, «Cerca» è un bottone col testo visibile', await ev(p, () => { const r = document.querySelector('[data-ricerca-pagina]'), b = r.querySelector('[data-ricerca-avvia]'); return [r.getAttribute('role'), r.getAttribute('aria-label'), b.tagName, b.textContent.trim()] }), ['search', 'Poste Italiane', 'BUTTON', 'Cerca'])
+    // --- indirizzo: chiuso a riposo, la scelta compila i campi, il focus resta nella ricerca
+    ok('nuovi indirizzo: a riposo i campi sono chiusi e spenti, la ricerca è richiesta', await ev(p, () => [document.getElementById('residenza-campi').hidden, document.getElementById('residenza-via').disabled, document.getElementById('residenza-cerca').required]), [true, true, true])
+    await p.locator('#residenza-cerca').focus(); await p.keyboard.type('garibaldi'); await p.waitForTimeout(900)
+    await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(150)
+    ok('nuovi indirizzo: la scelta compila Via, CAP, Comune, Provincia; il focus resta nella ricerca', await ev(p, () => [!document.getElementById('residenza-campi').hidden, ...['via', 'cap', 'comune', 'provincia'].map(k => document.getElementById('residenza-' + k).value), document.activeElement.id]), [true, 'Via Garibaldi 12', '02100', 'Rieti', 'RI', 'residenza-cerca'])
+    await p.locator('#spedizione-provincia').fill('Rieti'); await p.locator('#spedizione-provincia').press('Tab')
+    ok('nuovi indirizzo: la provincia scritta per intero diventa la sigla', await ev(p, () => document.getElementById('spedizione-provincia').value), 'RI')
+    // --- filtri a chip
+    const conta = () => ev(p, () => [document.querySelector('[data-filtri-conteggio]').textContent, document.querySelector('[data-filtri-quanti]').textContent])
+    const c0 = await conta()
+    await p.click('label[for=filtro-carta]'); const c1 = await conta()
+    ok('nuovi filtri: scegliere una chip aggiorna conteggio e filtri applicati', [c0[1], c1[1], c0[0] !== c1[0]], ['2', '3', true])
+    await p.locator('.filtro-applicato[data-per=filtro-bonifici]').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(700)
+    ok('nuovi filtri: la × toglie il filtro, il focus va alla chip che ne prende il posto, l’annuncio dice il conteggio', await ev(p, () => [document.getElementById('filtro-bonifici').checked, document.activeElement.getAttribute('aria-label'), document.querySelector('[data-filtri-annuncio]').textContent]).then(v => [v[0], /^Togli il filtro /.test(v[1]), /^Filtro Bonifici tolto\. /.test(v[2])]), [false, true, true])
+    await p.click('.filtri-azzera')
+    ok('nuovi filtri: «Azzera filtri» toglie tutto e il focus torna al primo filtro', await ev(p, () => [document.querySelector('.filtri-applicati').hidden, document.activeElement.id]), [true, 'filtro-bonifici'])
+    // --- stepper (APG spinbutton)
+    const st = () => ev(p, () => { const c = document.getElementById('quantita-buste'), g = c.closest('.form-group'); return [c.value, c.getAttribute('aria-valuenow'), g.querySelector('[data-stepper-meno]').getAttribute('aria-disabled'), g.querySelector('[data-stepper-piu]').getAttribute('aria-disabled')] })
+    ok('nuovi stepper: role=spinbutton, al minimo il − è spento', await st(), ['0', '0', 'true', 'false'])
+    await p.locator('#quantita-buste').focus(); await p.keyboard.press('ArrowUp'); await p.keyboard.press('PageUp')
+    ok('nuovi stepper: Freccia su +1, PagSu + un quinto dell’intervallo', await st(), ['3', '3', 'false', 'false'])
+    await p.keyboard.press('End'); ok('nuovi stepper: Fine al massimo, il + si spegne', await st(), ['10', '10', 'false', 'true'])
+    await p.click('.form-group:has(#quantita-buste) [data-stepper-meno]')
+    ok('nuovi stepper: il − toglie uno e il focus resta nel campo', [...await st(), await ev(p, () => document.activeElement.id)], ['9', '9', 'false', 'false', 'quantita-buste'])
+    await p.locator('#quantita-buste').fill('15'); await p.keyboard.press('Tab')
+    ok('nuovi stepper: 15 → errore all’uscita, col messaggio del campo e aria-valuetext', await ev(p, () => { const c = document.getElementById('quantita-buste'); return [c.getAttribute('aria-invalid'), (c.closest('.form-group').querySelector('.help-block') || {}).textContent, c.getAttribute('aria-valuetext')] }), ['true', 'Al massimo 10 pezzi', '15'])
+    await p.locator('#quantita-buste').focus(); await p.keyboard.press('ArrowDown')
+    ok('nuovi stepper: la freccia riporta nell’intervallo e l’errore sparisce', await ev(p, () => { const c = document.getElementById('quantita-buste'); return [c.value, c.getAttribute('aria-invalid'), !!c.closest('.form-group').querySelector('.help-block:not(.help-block-success)')] }), ['10', null, false])
+    // --- cursore con campo collegato
+    await p.locator('#rata-cursore').focus(); await p.keyboard.press('ArrowRight'); await p.keyboard.press('PageUp')
+    ok('nuovi cursore: frecce e PagSu muovono il cursore, il campo segue, aria-valuetext in euro', await ev(p, () => [document.getElementById('rata-cursore').value, document.getElementById('rata-importo').value, document.getElementById('rata-cursore').getAttribute('aria-valuetext')]), ['210', '210', '210 euro'])
+    await p.locator('#rata-importo').fill('300')
+    ok('nuovi cursore: scrivendo un valore ammesso il cursore lo segue e la pista si riempie', await ev(p, () => [document.getElementById('rata-cursore').value, document.getElementById('rata-cursore').style.getPropertyValue('--pieno')]).then(v => [v[0], Math.round(parseFloat(v[1]))]), ['300', 56])
+    await p.locator('#rata-importo').fill('600'); await p.keyboard.press('Tab')
+    ok('nuovi cursore: un valore oltre il massimo lascia il cursore dov’era e lo dice all’uscita', await ev(p, () => [document.getElementById('rata-cursore').value, document.getElementById('rata-importo').getAttribute('aria-invalid'), (document.getElementById('rata-importo').closest('.form-group').querySelector('.help-block') || {}).textContent]), ['300', 'true', 'Al massimo 500 €'])
+    // --- segmentato
+    await p.locator('#cliente-privato').focus(); await p.keyboard.press('ArrowRight')
+    ok('nuovi segmentato: le frecce scelgono «Azienda» e cambia il campo (l’altro è nascosto e spento)', await ev(p, () => [document.getElementById('cliente-azienda').checked, document.getElementById('campo-piva').hidden, document.getElementById('campo-cf').hidden, document.getElementById('intestatario-cf').disabled]), [true, false, true, true])
+    // --- intervallo: ARIA, due tocchi, Esc
+    ok('nuovi intervallo: un calendario per gruppo, dialog modale col nome della legenda, griglia a scelta multipla', await ev(p, () => { const d = document.querySelector('#estratto .calendario-intervallo'); return [d.getAttribute('role'), d.getAttribute('aria-modal'), d.hidden, document.getElementById(d.getAttribute('aria-labelledby').split(' ')[0]).textContent, d.querySelector('[role=grid]').getAttribute('aria-multiselectable')] }), ['dialog', 'true', true, 'Periodo dell’estratto conto', 'true'])
+    await p.click('#estratto .form-group:first-child .input-group')
+    const liberi = p.locator('#estratto .calendario-giorno:not(.is-chiusa)')
+    await p.click('#estratto [data-mese="-1"]'); await liberi.nth(4).click()
+    ok('nuovi intervallo: primo tocco = inizio, la riga di stato chiede la fine', await ev(p, () => [!!document.getElementById('estratto-dal').value, document.getElementById('estratto-al').value, document.querySelector('#estratto .intervallo-stato').textContent]).then(v => [v[0], v[1], /scegli la fine$/.test(v[2])]), [true, '', true])
+    await liberi.nth(10).hover(); await p.waitForTimeout(100)
+    ok('nuovi intervallo: in hover la fascia segue il puntatore (anteprima)', await ev(p, () => document.querySelectorAll('#estratto td.is-banda.is-anteprima').length), 5)
+    await liberi.nth(10).click()
+    ok('nuovi intervallo: secondo tocco = fine, il calendario si chiude, focus su «Al»', await ev(p, () => [!!document.getElementById('estratto-al').value, document.querySelector('#estratto .calendario-intervallo').hidden, document.activeElement.id]), [true, true, 'estratto-al'])
+    const prima = await ev(p, () => [document.getElementById('estratto-dal').value, document.getElementById('estratto-al').value])
+    await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.keyboard.press('Escape')
+    ok('nuovi intervallo: Esc chiude e rimette i valori di prima', await ev(p, () => [document.getElementById('estratto-dal').value, document.getElementById('estratto-al').value, document.querySelector('#estratto .calendario-intervallo').hidden]), [...prima, true])
+    // --- scadenza
+    await p.locator('#scadenza-m').fill('1'); await p.locator('#scadenza-a').focus()
+    ok('nuovi scadenza: il mese a una cifra prende lo zero', await ev(p, () => document.getElementById('scadenza-m').value), '01')
+    await p.locator('#scadenza-a').fill('2a8'); ok('nuovi scadenza: entrano solo cifre', await ev(p, () => document.getElementById('scadenza-a').value), '28')
+    // --- selezione multipla: ARIA, scelte, massimo
+    ok('nuovi selezione: combobox con listbox a scelta multipla, le checkbox restano a portare i valori', await ev(p, () => { const c = document.getElementById('sel-m1'), l = document.getElementById(c.getAttribute('aria-controls')); return [c.getAttribute('role'), l.getAttribute('aria-multiselectable'), document.querySelector('[data-scelta-id=sel-m1] fieldset').hidden] }), ['combobox', 'true', true])
+    await p.locator('#sel-m1').focus(); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter')
+    ok('nuovi selezione: Invio sceglie, l’elenco resta aperto, nasce la chip e il contatore', await ev(p, () => { const c = document.getElementById('sel-m1'), g = c.closest('.form-group'); return [c.getAttribute('aria-expanded'), g.querySelectorAll('.scelta-chip li').length, g.querySelector('.scelta-conta').textContent, document.getElementById('sel-m1-1').checked] }), ['true', 1, '1 scelto su 5', true])
+    for (let i = 0; i < 4; i++) { await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter') }
+    ok('nuovi selezione: arrivati a 5, «5 scelti, il massimo» e le altre voci spente', await ev(p, () => { const g = document.getElementById('sel-m1').closest('.form-group'); return [g.querySelector('.scelta-conta').textContent, g.querySelectorAll('[role=option][aria-disabled=true]').length] }), ['5 scelti, il massimo', 11])
+    await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter')
+    ok('nuovi selezione: la sesta mette il campo in attenzione e dice che cosa fare', await ev(p, () => { const g = document.getElementById('sel-m1').closest('.form-group'); return [g.classList.contains('has-warning'), (g.querySelector('.help-block') || {}).textContent] }).then(v => [v[0], /^Ne hai già scelti 5, il massimo: per aggiungere .*, togline uno$/.test(v[1])]), [true, true])
+    await p.keyboard.press('Escape'); await p.locator('.form-group:has(#sel-m1) .scelta-togli').nth(1).focus(); await p.keyboard.press('Enter')
+    ok('nuovi selezione: la × toglie la scelta, l’attenzione si chiude, il focus va alla × che prende il posto', await ev(p, () => { const g = document.getElementById('sel-m1').closest('.form-group'); return [g.querySelectorAll('.scelta-chip li').length, g.classList.contains('has-warning'), /^Togli /.test(document.activeElement.getAttribute('aria-label'))] }), [4, false, true])
+    await p.locator('#sel-m1').focus(); await p.keyboard.press('Backspace')
+    ok('nuovi selezione: Backspace nel campo vuoto toglie l’ultima scelta', await ev(p, () => document.getElementById('sel-m1').closest('.form-group').querySelectorAll('.scelta-chip li').length), 3)
+    // --- campo unico del codice: niente maxlength, si incolla con gli spazi, la lunghezza la dice la validazione
+    ok('nuovi codice unico: niente maxlength', await ev(p, () => document.getElementById('sel-pb').hasAttribute('maxlength')), false)
+    await ev(p, () => { const dt = new DataTransfer(); dt.setData('text', '482 913'); const c = document.getElementById('sel-pb'); c.focus(); c.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })) })
+    ok('nuovi codice unico: incollare «482 913» dà «482913»', await ev(p, () => document.getElementById('sel-pb').value), '482913')
+    await p.locator('#sel-pb').fill(''); await p.locator('#sel-pb').pressSequentially('48291')
+    await p.close()
+  }
+  {
+    // --- invio: i controlli che si validano da sé entrano nel riepilogo; il focusout del modulo non cancella più i loro errori
+    const p = await nuova(1024)
+    await p.locator('#sel-pb').fill('48291')
+    await p.click('label[for=periodo-altro-scelta]'); await p.fill('#periodo-al', '01/06/2026'); await p.dispatchEvent('#periodo-al', 'change')
+    await p.click('button[type=submit]'); await p.waitForTimeout(200)
+    const voci = await ev(p, () => [...document.querySelectorAll('#riepilogo-errori li a')].map(a => a.getAttribute('href') + ' ' + a.textContent))
+    const attese = ['#periodo-al La data di fine viene prima di quella di inizio', '#estratto-dal Inserisci la data di inizio', '#estratto-al Inserisci la data di fine', '#ricevute-al La data di fine viene prima di quella di inizio', '#scadenza-m Inserisci la data di scadenza della carta', '#sel-m1 Scegli almeno un servizio', '#sel-m3 Scegli almeno un servizio', '#sel-pb Il codice ha 6 cifre: scrivile tutte, come nell’SMS', '#quantita-cartoline Al massimo 10 pezzi']
+    ok('nuovi invio: le voci dei controlli nuovi nel riepilogo, col link al campo', attese.filter(a => !voci.includes(a)), [])
+    const ordine = await ev(p, () => { const a = [...document.querySelectorAll('#riepilogo-errori li a')].map(x => document.querySelector(x.getAttribute('href'))); return a.every((x, i) => !i || (a[i - 1].compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)) })
+    ok('nuovi invio: il riepilogo segue l’ordine della pagina', ordine, true)
+    ok('nuovi invio: la selezione obbligatoria vuota prende l’errore (esito, icona, aria-invalid)', await ev(p, () => { const c = document.getElementById('sel-m1'), g = c.closest('.form-group'); return [g.classList.contains('has-error'), c.getAttribute('aria-invalid'), (g.querySelector('.help-block') || {}).textContent, !!g.querySelector('label img[src*=error]')] }), [true, 'true', 'Scegli almeno un servizio', true])
+    for (const id of ['ricevute-al', 'periodo-al', 'quantita-cartoline', 'estratto-dal']) { await p.locator('#' + id).focus(); await p.keyboard.press('Tab'); await p.keyboard.press('Escape') }
+    await p.waitForTimeout(250)
+    ok('nuovi validazione propria: uscendo dai campi l’errore e la voce restano (prima il modulo li cancellava)', await ev(p, () => ['ricevute-al', 'periodo-al', 'quantita-cartoline', 'estratto-dal'].map(id => [document.getElementById(id).getAttribute('aria-invalid'), !!document.querySelector('#riepilogo-errori a[href="#' + id + '"]')])), [['true', true], ['true', true], ['true', true], ['true', true]])
+    await p.click('#riepilogo-errori a[href="#sel-m1"]')
+    ok('nuovi invio: la voce della selezione porta al campo con l’elenco', await ev(p, () => document.activeElement.id), 'sel-m1')
+    await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(250)
+    ok('nuovi selezione: scegliendo, l’errore si chiude e la voce esce dal riepilogo', await ev(p, () => [document.getElementById('sel-m1').closest('.form-group').classList.contains('has-error'), !!document.querySelector('#riepilogo-errori a[href="#sel-m1"]')]), [false, false])
+    await p.keyboard.press('Escape')
+    await p.locator('#quantita-cartoline').focus(); await p.keyboard.press('End'); await p.waitForTimeout(250)
+    ok('nuovi stepper: corretto con la tastiera, la voce esce dal riepilogo', await ev(p, () => [document.getElementById('quantita-cartoline').getAttribute('aria-invalid'), !!document.querySelector('#riepilogo-errori a[href="#quantita-cartoline"]')]), [null, false])
+    await p.fill('#periodo-al', '30/09/2026'); await p.dispatchEvent('#periodo-al', 'change'); await p.waitForTimeout(250)
+    ok('nuovi «Altro periodo»: corretto, l’errore e la voce se ne vanno', await ev(p, () => [document.getElementById('periodo-al').getAttribute('aria-invalid'), !!document.querySelector('#riepilogo-errori a[href="#periodo-al"]')]), [null, false])
+    await p.fill('#ricevute-al', '20/09/2026'); await p.dispatchEvent('#ricevute-al', 'change'); await p.waitForTimeout(250)
+    ok('nuovi intervallo: corretto, l’errore e la voce se ne vanno', await ev(p, () => [document.getElementById('ricevute-al').getAttribute('aria-invalid'), !!document.querySelector('#ricevute .date-errore'), !!document.querySelector('#riepilogo-errori a[href="#ricevute-al"]')]), [null, false, false])
+    if (process.env.AXE && existsSync(process.env.AXE)) {
+      await p.addScriptTag({ path: process.env.AXE })
+      ok('nuovi axe: pagina intera dopo l’invio', await ev(p, async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' '))), [])
+    }
+    await p.close()
+  }
+  {
+    // --- reinvio del codice con l'orologio finto: attesa, «Invialo di nuovo», invio, scadenza
+    const p = await nuova(1024, { orologio: true })
+    const r = (sel) => ev(p, (sel) => { const g = document.querySelector(sel).closest('.form-group'), r = g.querySelector('.otp-reinvio'); return { attesa: !r.querySelector('.otp-reinvio-attesa').hidden && r.querySelector('.otp-reinvio-attesa').textContent, invia: !r.querySelector('.otp-reinvio-invia').hidden && r.querySelector('.otp-reinvio-invia').textContent.trim(), warn: g.classList.contains('has-warning'), esito: (g.querySelector(':scope > .help-block') || {}).textContent || '' } }, sel)
+    ok('nuovi reinvio: in attesa il conto alla rovescia, niente bottone; il conto non è una regione live', [await r('#sel-pa-1'), await ev(p, () => !document.querySelector('.otp-reinvio-attesa').closest('[aria-live]') && !document.querySelector('.otp-reinvio-conto').hasAttribute('aria-live'))], [{ attesa: 'Puoi chiederne un altro tra 0:30', invia: false, warn: false, esito: '' }, true])
+    await p.clock.fastForward(12000); await p.waitForTimeout(100)
+    ok('nuovi reinvio: il conto scende', (await r('#sel-pa-1')).attesa, 'Puoi chiederne un altro tra 0:18')
+    await p.clock.fastForward(19000); await p.waitForTimeout(100)
+    ok('nuovi reinvio: finita l’attesa compare «Invialo di nuovo» (un bottone, non invia il modulo)', [(await r('#sel-pa-1')).invia, await ev(p, () => document.querySelector('.form-group:has(#sel-pa-1) .otp-reinvio-invia').type)], ['Invialo di nuovo', 'button'])
+    await p.locator('#sel-pa-1').fill('4')
+    await p.click('.form-group:has(#sel-pa-1) .otp-reinvio-invia')
+    ok('nuovi reinvio: durante l’invio «Invio in corso…», il bottone resta e si spegne', await ev(p, () => { const b = document.querySelector('.form-group:has(#sel-pa-1) .otp-reinvio-invia'); return [b.textContent.trim(), b.getAttribute('aria-disabled')] }), ['Invio in corso…', 'true'])
+    await p.clock.fastForward(1000); await p.waitForTimeout(100)
+    ok('nuovi reinvio: inviato, caselle svuotate, focus sulla prima, l’attesa riparte', [await r('#sel-pa-1'), await ev(p, () => [document.getElementById('sel-pa-1').value, document.activeElement.id, document.querySelector('.form-group:has(#sel-pa-1) .otp-reinvio-domanda').textContent])], [{ attesa: 'Puoi chiederne un altro tra 0:30', invia: false, warn: false, esito: '' }, ['', 'sel-pa-1', 'Ti abbiamo mandato un nuovo codice.']])
+    await p.clock.fastForward(301000); await p.waitForTimeout(100)
+    ok('nuovi reinvio: scaduti i 5 minuti, il gruppo va in attenzione con «Invia un nuovo codice»', await r('#sel-o1-1'), { attesa: false, invia: 'Invia un nuovo codice', warn: true, esito: 'Il codice è scaduto: chiedine uno nuovo' })
+    await p.close()
+  }
+  {
+    // --- colori: icone comando e indicative, hover della chip scelta e dei giorni, in chiaro e in scuro
+    for (const scuro of [false, true]) {
+      const p = await nuova(1024, { scuro })
+      const tema = scuro ? 'scuro' : 'chiaro'
+      await p.locator('#ricerca-glossario').scrollIntoViewIfNeeded()
+      const fill = await ev(p, () => {
+        const f = (sel) => { const e = document.querySelector(sel); return e ? getComputedStyle(e).fill : null }
+        document.querySelector('[data-cancella]').hidden = false
+        return { cancella: f('.form-group:has(#comune) [data-cancella] svg'), occhio: f('[data-mostra-password] svg'), cestino: f('[data-togli-file] svg'), i: f('.aiuto-icona svg'), piu: f('.form-group:has(#quantita-buste) [data-stepper-piu] svg'), xchip: f('.filtro-applicato-x'),
+          lente: f('.form-group:has(#residenza-cerca) .input-group-addon[aria-hidden] svg'), calendario: f('.form-group:has(#estratto-dal) .input-group-addon[aria-hidden] svg'), elenco: f('.form-group:has(#sel-m2) .btn-addon-elenco svg') }
+      })
+      if (scuro) ok('nuovi colori scuro: icone comando gialle (×, occhio, cestino, «i», −/+, × dei filtri), indicative ed «Elenco» bianche', fill,
+        { cancella: 'rgb(238, 220, 0)', occhio: 'rgb(238, 220, 0)', cestino: 'rgb(238, 220, 0)', i: 'rgb(238, 220, 0)', piu: 'rgb(238, 220, 0)', xchip: 'rgb(238, 220, 0)', lente: 'rgb(255, 255, 255)', calendario: 'rgb(255, 255, 255)', elenco: 'rgb(255, 255, 255)' })
+      else ok('nuovi colori chiaro (misura, da decidere): «i» e −/+ blu; ×, occhio, cestino, × dei filtri neutri come le indicative', fill,
+        { cancella: 'rgb(26, 28, 30)', occhio: 'rgb(26, 28, 30)', cestino: 'rgb(26, 28, 30)', i: 'rgb(0, 71, 187)', piu: 'rgb(0, 71, 187)', xchip: 'rgb(26, 28, 30)', lente: 'rgb(26, 28, 30)', calendario: 'rgb(26, 28, 30)', elenco: 'rgb(26, 28, 30)' })
+      const chip = p.locator('label[for=filtro-bonifici] .lever'); await chip.hover(); await p.waitForTimeout(250)
+      ok('nuovi hover ' + tema + ': chip scelta', await chip.evaluate(e => getComputedStyle(e).backgroundColor), scuro ? 'rgb(218, 201, 0)' : 'rgb(20, 86, 192)')
+      const seg = p.locator('label[for=cliente-privato] .lever'); await seg.hover(); await p.waitForTimeout(250)
+      ok('nuovi hover ' + tema + ': segmento scelto come la chip', await seg.evaluate(e => getComputedStyle(e).backgroundColor), scuro ? 'rgb(218, 201, 0)' : 'rgb(20, 86, 192)')
+      await p.click('#movimenti .form-group:first-child .input-group'); await p.waitForTimeout(200)   // si apre su luglio: il 1° è l'inizio
+      const gs = p.locator('#movimenti td[aria-selected=true] .calendario-giorno').first(); await gs.hover(); await p.waitForTimeout(200)
+      const scelto = await gs.evaluate(e => getComputedStyle(e).backgroundColor)
+      await p.click('#movimenti [data-mese="-1"]'); await p.waitForTimeout(150)   // giugno: fuori dalla fascia
+      const g = p.locator('#movimenti td:not(.is-banda):not([aria-selected=true]) .calendario-giorno:not(.is-chiusa)').nth(3); await g.hover(); await p.waitForTimeout(200)
+      const giorno = await g.evaluate(e => getComputedStyle(e).backgroundColor)
+      ok('nuovi hover ' + tema + ': giorno dell’intervallo come il calendario del modulo; l’estremo scelto resta pieno', [giorno, scelto], scuro ? ['rgb(61, 63, 66)', 'rgb(238, 220, 0)'] : ['rgb(245, 245, 247)', 'rgb(0, 71, 187)'])
+      await p.keyboard.press('Escape')
+      await p.close()
+    }
+  }
+  {
+    // --- axe sulla pagina intera, chiaro e scuro, 414 e 1024; nessuno sbordo nel contenuto; box allineati nelle righe
+    for (const w of [1024, 414]) for (const scuro of [false, true]) {
+      const p = await nuova(w, { scuro })
+      if (process.env.AXE && existsSync(process.env.AXE)) {
+        await p.addScriptTag({ path: process.env.AXE })
+        ok('nuovi axe ' + w + ' ' + (scuro ? 'scuro' : 'chiaro') + ': pagina intera', await ev(p, async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id + ' ×' + v.nodes.length + ': ' + v.nodes[0].target.join(' '))), [])
+      }
+      await p.close()
+    }
+    for (const w of [320, 414, 768, 1024, 1440]) {
+      const p = await nuova(w)
+      ok('nuovi sbordo ' + w + ': nessun elemento del modulo esce dalla pagina', await ev(p, () => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('#main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > W + 0.5 && getComputedStyle(e).visibility !== 'hidden' }).map(e => (e.id || e.className).toString().slice(0, 40)).slice(0, 5) }), [])
+      if (w >= 768) ok('nuovi allineamento ' + w + ': nelle righe a più colonne i box stanno allo stesso livello', await ev(p, () => {
+        const out = []
+        for (const row of document.querySelectorAll('#main .main-pills .row')) {
+          const cols = [...row.children].filter(c => /\bcol-/.test(c.className) && c.offsetHeight)
+          if (cols.length < 2) continue
+          const tops = cols.map(c => { const b = c.querySelector(':scope > .form-group-boxed > .input-group, :scope > .form-group-boxed > .form-control, :scope > .form-group-boxed > .select-wrapper > .form-control'); return b ? Math.round(b.getBoundingClientRect().top) : null }).filter(t => t !== null)
+          if (tops.length > 1 && new Set(cols.map(c => Math.round(c.getBoundingClientRect().top))).size === 1 && Math.max(...tops) - Math.min(...tops) > 1) out.push((row.closest('.main-pills').querySelector('h2') || {}).textContent + ': ' + tops.join('/'))
+        }
+        return out
+      }), [])
+      await p.close()
+    }
+  }
 } finally { await browser.close(); for (const f of tmp) rmSync(join(KIT, f), { force: true }) }
 esito['errori JavaScript'] = { v: errori, ok: errori.length === 0 }
 writeFileSync(join(QUI, 'verifica-js.json'), JSON.stringify(esito, null, 1))

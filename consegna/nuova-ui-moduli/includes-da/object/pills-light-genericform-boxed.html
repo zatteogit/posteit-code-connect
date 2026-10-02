@@ -281,6 +281,399 @@
     </div>
 </div>
 
+<!-- ===================== 2-bis. Ricerca e indirizzo (02/10, IN PROVA) ===================== -->
+<!-- Tre controlli: la barra di ricerca della pagina nel box dei campi, l'indirizzo cercato e scritto nei campi
+     (GOV.UK «Addresses»), i filtri a chip con i filtri applicati. Comportamento in form-boxed.js (blocco «Ricerca e indirizzo»: autocomplete, × che
+     svuota, validazione). Senza script: la ricerca resta un campo con «Cerca», l'indirizzo
+     mostra i soli campi, i filtri restano checkbox e radio che si inviano col modulo. -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Ricerca e indirizzo</h2>
+            </div>
+        </div>
+
+        <!-- 1. Barra di ricerca della pagina (nel kit: .form-searchbar, pillola alta 60 col bottone tondo blu).
+             Qui sta dentro il modulo, quindi è un <div role="search"> e «Cerca» è type="button"; nella pagina vera il
+             contenitore è <form role="search" action="…/cerca-risultati.shtml"> e «Cerca» è type="submit". -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ricerca-pagina" role="search" aria-label="Poste Italiane" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="ricerca-sito">Cerca in Poste Italiane</label>
+                        <div class="input-group">
+                            <!-- lente in testa: dice che è una ricerca, non si clicca -->
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="ricerca-sito" name="q" placeholder="" enterkeyhint="search"
+                                data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="input-group-addon">
+                                <button type="button" class="btn-addon-text ricerca-avvia" data-ricerca-avvia>Cerca</button>
+                            </div>
+                        </div>
+                        <script type="application/json" id="ricerche-poste">[
+                            {"testo": "Spedire un pacco", "dettaglio": "Spedizioni"},
+                            {"testo": "Seguire una spedizione", "dettaglio": "Spedizioni · codice di tracciamento"},
+                            {"testo": "Ritirare una raccomandata", "dettaglio": "Spedizioni · avviso di giacenza"},
+                            {"testo": "Cercare un ufficio postale", "dettaglio": "Uffici e orari"},
+                            {"testo": "Prenotare un appuntamento in ufficio", "dettaglio": "Uffici e orari"},
+                            {"testo": "Pagare un bollettino", "dettaglio": "Pagamenti"},
+                            {"testo": "Ricaricare la Postepay", "dettaglio": "Carte"},
+                            {"testo": "PosteID abilitato a SPID", "dettaglio": "Identità digitale"},
+                            {"testo": "Aprire un Conto BancoPosta", "dettaglio": "Conti"},
+                            {"testo": "Libretto Smart", "dettaglio": "Risparmio postale"},
+                            {"testo": "Buoni fruttiferi postali", "dettaglio": "Risparmio postale"},
+                            {"testo": "Pacco ordinario", "dettaglio": "Spedizioni · Italia"}
+                        ]</script>
+                    </div>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+        </div>
+        <!-- stato: compilato (la × compare, «Cerca» resta) -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ricerca-pagina" role="search" aria-label="Glossario" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="ricerca-glossario">Cerca nel glossario</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="ricerca-glossario" name="q" placeholder="" enterkeyhint="search"
+                                value="Libretto" data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="input-group-addon">
+                                <button type="button" class="btn-addon-text ricerca-avvia" data-ricerca-avvia>Cerca</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Indirizzo: ricerca + campi (GOV.UK «Addresses»). Senza script si vedono i soli campi; con lo script il
+             campo di ricerca compare in testa, i campi restano nascosti finché non si sceglie un indirizzo o si tocca
+             «Inseriscilo a mano». Le voci (fittizie) stanno nel JSON: titolo + dettaglio e i quattro campi. -->
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices form-indirizzo" data-indirizzo="indirizzi-esempio">
+                    <legend>Indirizzo di residenza</legend>
+                    <div class="form-group form-group-abs form-group-boxed indirizzo-cerca" hidden>
+                        <label class="control-label" for="residenza-cerca">Cerca l’indirizzo</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="residenza-cerca" placeholder="" enterkeyhint="search"
+                                data-autocomplete="indirizzi-esempio" data-autocomplete-attesa="600" data-autocomplete-attesa-testo="Cerco l’indirizzo…"
+                                data-errore-richiesto="Cerca l’indirizzo e sceglilo dall’elenco, oppure inseriscilo a mano"
+                                aria-describedby="residenza-cerca-nota">
+                            <div class="input-group-addon">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca dell’indirizzo">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <small class="note" id="residenza-cerca-nota">Scrivi la via, il numero civico o il CAP e scegli l’indirizzo</small>
+                        <button type="button" class="indirizzo-a-mano" aria-expanded="false" aria-controls="residenza-campi" hidden>Inseriscilo a mano</button>
+                    </div>
+                    <div class="indirizzo-campi" id="residenza-campi">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="residenza-via">Via e numero civico</label>
+                                    <input type="text" class="form-control" id="residenza-via" name="residenza-via" placeholder=""
+                                        autocomplete="address-line1" data-indirizzo-campo="via" required
+                                        data-errore-richiesto="Inserisci via e numero civico">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="residenza-cap">CAP</label>
+                                    <input type="text" class="form-control" id="residenza-cap" name="residenza-cap" placeholder=""
+                                        inputmode="numeric" maxlength="5" autocomplete="postal-code" data-indirizzo-campo="cap"
+                                        required pattern="[0-9]{5}" data-errore-richiesto="Inserisci il CAP"
+                                        data-errore-formato="Il CAP deve avere 5 cifre" aria-describedby="residenza-cap-nota">
+                                    <small class="note" id="residenza-cap-nota">5 cifre, per esempio 02100</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-5">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="residenza-comune">Comune</label>
+                                    <input type="text" class="form-control" id="residenza-comune" name="residenza-comune" placeholder=""
+                                        autocomplete="address-level2" data-indirizzo-campo="comune" required
+                                        data-errore-richiesto="Inserisci il comune">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="residenza-provincia">Provincia</label>
+                                    <input type="text" class="form-control" id="residenza-provincia" name="residenza-provincia" placeholder=""
+                                        autocomplete="address-level1" autocapitalize="characters" spellcheck="false" data-maiuscolo
+                                        data-indirizzo-campo="provincia" required data-errore-richiesto="Inserisci la sigla della provincia"
+                                        data-errore-formato="Scrivi la sigla della provincia, per esempio RI" aria-describedby="residenza-provincia-nota">
+                                    <small class="note" id="residenza-provincia-nota">Sigla, per esempio RI</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <script type="application/json" id="indirizzi-esempio">[
+                    {"testo": "Via Garibaldi 12", "dettaglio": "02100 Rieti RI", "via": "Via Garibaldi 12", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Via Garibaldi 12", "dettaglio": "02032 Fara in Sabina RI", "via": "Via Garibaldi 12", "cap": "02032", "comune": "Fara in Sabina", "provincia": "RI"},
+                    {"testo": "Via Garibaldi 21", "dettaglio": "02100 Rieti RI", "via": "Via Garibaldi 21", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Via Garibaldi 7", "dettaglio": "01100 Viterbo VT", "via": "Via Garibaldi 7", "cap": "01100", "comune": "Viterbo", "provincia": "VT"},
+                    {"testo": "Viale Maraini 12", "dettaglio": "02100 Rieti RI", "via": "Viale Maraini 12", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Piazza Mazzini 4", "dettaglio": "02100 Rieti RI", "via": "Piazza Mazzini 4", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Via Roma 3", "dettaglio": "02015 Cittaducale RI", "via": "Via Roma 3", "cap": "02015", "comune": "Cittaducale", "provincia": "RI"},
+                    {"testo": "Via Roma 45", "dettaglio": "01100 Viterbo VT", "via": "Via Roma 45", "cap": "01100", "comune": "Viterbo", "provincia": "VT"},
+                    {"testo": "Via Cavour 30", "dettaglio": "00184 Roma RM", "via": "Via Cavour 30", "cap": "00184", "comune": "Roma", "provincia": "RM"},
+                    {"testo": "Via dei Mille 7", "dettaglio": "00185 Roma RM", "via": "Via dei Mille 7", "cap": "00185", "comune": "Roma", "provincia": "RM"},
+                    {"testo": "Corso Tacito 101", "dettaglio": "05100 Terni TR", "via": "Corso Tacito 101", "cap": "05100", "comune": "Terni", "provincia": "TR"},
+                    {"testo": "Via Salaria 40", "dettaglio": "02100 Rieti RI", "via": "Via Salaria 40", "cap": "02100", "comune": "Rieti", "provincia": "RI"}
+                ]</script>
+            </div>
+        </div>
+        <!-- stato: compilato (i campi si vedono già: l'indirizzo viene dal profilo o da una scelta precedente) -->
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices form-indirizzo" data-indirizzo="indirizzi-esempio">
+                    <legend>Indirizzo di spedizione</legend>
+                    <div class="form-group form-group-abs form-group-boxed indirizzo-cerca" hidden>
+                        <label class="control-label" for="spedizione-cerca">Cerca un altro indirizzo</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="spedizione-cerca" placeholder="" enterkeyhint="search"
+                                data-autocomplete="indirizzi-esempio" data-autocomplete-attesa="600" data-autocomplete-attesa-testo="Cerco l’indirizzo…"
+                                data-errore-richiesto="Cerca l’indirizzo e sceglilo dall’elenco, oppure inseriscilo a mano"
+                                aria-describedby="spedizione-cerca-nota">
+                            <div class="input-group-addon">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca dell’indirizzo">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <small class="note" id="spedizione-cerca-nota">Scrivi la via, il numero civico o il CAP e scegli l’indirizzo</small>
+                        <button type="button" class="indirizzo-a-mano" aria-expanded="false" aria-controls="spedizione-campi" hidden>Inseriscilo a mano</button>
+                    </div>
+                    <div class="indirizzo-campi" id="spedizione-campi">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="spedizione-via">Via e numero civico</label>
+                                    <input type="text" class="form-control" id="spedizione-via" name="spedizione-via" placeholder=""
+                                        value="Viale Maraini 12" autocomplete="shipping address-line1" data-indirizzo-campo="via" required
+                                        data-errore-richiesto="Inserisci via e numero civico">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="spedizione-cap">CAP</label>
+                                    <input type="text" class="form-control" id="spedizione-cap" name="spedizione-cap" placeholder=""
+                                        value="02100" inputmode="numeric" maxlength="5" autocomplete="shipping postal-code" data-indirizzo-campo="cap"
+                                        required pattern="[0-9]{5}" data-errore-richiesto="Inserisci il CAP"
+                                        data-errore-formato="Il CAP deve avere 5 cifre" aria-describedby="spedizione-cap-nota">
+                                    <small class="note" id="spedizione-cap-nota">5 cifre, per esempio 02100</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-5">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="spedizione-comune">Comune</label>
+                                    <input type="text" class="form-control" id="spedizione-comune" name="spedizione-comune" placeholder=""
+                                        value="Rieti" autocomplete="shipping address-level2" data-indirizzo-campo="comune" required
+                                        data-errore-richiesto="Inserisci il comune">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="spedizione-provincia">Provincia</label>
+                                    <input type="text" class="form-control" id="spedizione-provincia" name="spedizione-provincia" placeholder=""
+                                        value="RI" autocomplete="shipping address-level1" autocapitalize="characters" spellcheck="false" data-maiuscolo
+                                        data-indirizzo-campo="provincia" required data-errore-richiesto="Inserisci la sigla della provincia"
+                                        data-errore-formato="Scrivi la sigla della provincia, per esempio RI" aria-describedby="spedizione-provincia-nota">
+                                    <small class="note" id="spedizione-provincia-nota">Sigla, per esempio RI</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <!-- stato: errore (risposta del server: CAP di 4 cifre; esito sopra la nota) -->
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices form-indirizzo" data-indirizzo="indirizzi-esempio">
+                    <legend>Indirizzo di fatturazione</legend>
+                    <div class="indirizzo-campi" id="fatturazione-campi">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="fatturazione-via">Via e numero civico</label>
+                                    <input type="text" class="form-control" id="fatturazione-via" name="fatturazione-via" placeholder=""
+                                        value="Via Cavour 30" autocomplete="billing address-line1" data-indirizzo-campo="via" required
+                                        data-errore-richiesto="Inserisci via e numero civico">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short has-error">
+                                    <label class="control-label" for="fatturazione-cap">
+                                        <span class="icon">
+                                            <img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:">
+                                        </span>
+                                        CAP</label>
+                                    <input type="text" class="form-control" id="fatturazione-cap" name="fatturazione-cap" placeholder=""
+                                        value="0184" inputmode="numeric" maxlength="5" autocomplete="billing postal-code" data-indirizzo-campo="cap"
+                                        required pattern="[0-9]{5}" data-errore-richiesto="Inserisci il CAP"
+                                        data-errore-formato="Il CAP deve avere 5 cifre" aria-invalid="true"
+                                        aria-describedby="fatturazione-cap-errore fatturazione-cap-nota">
+                                    <span class="help-block" id="fatturazione-cap-errore">Il CAP deve avere 5 cifre</span>
+                                    <small class="note" id="fatturazione-cap-nota">5 cifre, per esempio 02100</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-5">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="fatturazione-comune">Comune</label>
+                                    <input type="text" class="form-control" id="fatturazione-comune" name="fatturazione-comune" placeholder=""
+                                        value="Roma" autocomplete="billing address-level2" data-indirizzo-campo="comune" required
+                                        data-errore-richiesto="Inserisci il comune">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="fatturazione-provincia">Provincia</label>
+                                    <input type="text" class="form-control" id="fatturazione-provincia" name="fatturazione-provincia" placeholder=""
+                                        value="RM" autocomplete="billing address-level1" autocapitalize="characters" spellcheck="false" data-maiuscolo
+                                        data-indirizzo-campo="provincia" required data-errore-richiesto="Inserisci la sigla della provincia"
+                                        data-errore-formato="Scrivi la sigla della provincia, per esempio RI" aria-describedby="fatturazione-provincia-nota">
+                                    <small class="note" id="fatturazione-provincia-nota">Sigla, per esempio RI</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <!-- 3. Filtri di ricerca a chip (nel kit: #collapseFilter di conti e carte, chip radio con un name diverso per
+             ciascuna in cerca-mappa). Tipo: checkbox (scelta multipla); periodo: radio (una scelta, «Ultimi 3 mesi» di
+             partenza). Sotto: il conteggio dei risultati annunciato, i filtri applicati rimovibili con la ×, «Azzera filtri». -->
+        <div class="row">
+            <div class="col-sm-12">
+                <section class="filtri" data-filtri="movimenti-esempio" data-filtri-oggi="2026-10-02" aria-labelledby="filtri-titolo">
+                    <h3 class="filtri-titolo" id="filtri-titolo">Movimenti del conto</h3>
+                    <fieldset class="form-choices">
+                        <legend>Tipo di movimento</legend>
+                        <div class="container-switch switch-boxed">
+                            <ul class="list-inline-basic mt-0">
+                                <li><label class="relative switch" for="filtro-bonifici"><input type="checkbox" name="filtri-tipo" value="bonifico" id="filtro-bonifici" checked><span class="lever">Bonifici</span></label></li>
+                                <li><label class="relative switch" for="filtro-carta"><input type="checkbox" name="filtri-tipo" value="carta" id="filtro-carta"><span class="lever">Pagamenti con carta</span></label></li>
+                                <li><label class="relative switch" for="filtro-bollettini"><input type="checkbox" name="filtri-tipo" value="bollettino" id="filtro-bollettini" checked><span class="lever">Bollettini</span></label></li>
+                                <li><label class="relative switch" for="filtro-ricariche"><input type="checkbox" name="filtri-tipo" value="ricarica" id="filtro-ricariche"><span class="lever">Ricariche</span></label></li>
+                                <li><label class="relative switch" for="filtro-prelievi"><input type="checkbox" name="filtri-tipo" value="prelievo" id="filtro-prelievi"><span class="lever">Prelievi</span></label></li>
+                            </ul>
+                        </div>
+                    </fieldset>
+                    <fieldset class="form-choices">
+                        <legend>Periodo</legend>
+                        <div class="container-switch switch-boxed">
+                            <ul class="list-inline-basic mt-0">
+                                <li><label class="relative switch" for="filtri-periodo-7"><input type="radio" name="filtri-periodo" value="7" id="filtri-periodo-7"><span class="lever">Ultimi 7 giorni</span></label></li>
+                                <li><label class="relative switch" for="filtri-periodo-30"><input type="radio" name="filtri-periodo" value="30" id="filtri-periodo-30"><span class="lever">Ultimo mese</span></label></li>
+                                <li><label class="relative switch" for="filtri-periodo-90"><input type="radio" name="filtri-periodo" value="90" id="filtri-periodo-90" checked data-filtro-partenza><span class="lever">Ultimi 3 mesi</span></label></li>
+                            </ul>
+                        </div>
+                    </fieldset>
+                    <div class="filtri-applicati" hidden>
+                        <h4 class="filtri-applicati-titolo" id="filtri-applicati-titolo">Filtri applicati: <span data-filtri-quanti>0</span></h4>
+                        <ul class="filtri-applicati-elenco" aria-labelledby="filtri-applicati-titolo"></ul>
+                        <button type="button" class="filtri-azzera">Azzera filtri</button>
+                    </div>
+                    <p class="filtri-conteggio" data-filtri-conteggio></p>
+                    <p class="sr-only" role="status" data-filtri-annuncio></p>
+                    <ul class="filtri-risultati" aria-labelledby="filtri-titolo"></ul>
+                    <script type="application/json" id="movimenti-esempio">[
+                        {"data": "2026-10-01", "tipo": "carta", "testo": "Pagamento con carta · Supermercato, Rieti", "importo": -46.30},
+                        {"data": "2026-09-30", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di settembre", "importo": 1850.00},
+                        {"data": "2026-09-29", "tipo": "bollettino", "testo": "Bollettino · TARI Comune di Rieti", "importo": -128.00},
+                        {"data": "2026-09-27", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -50.00},
+                        {"data": "2026-09-24", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Rieti Centro", "importo": -100.00},
+                        {"data": "2026-09-18", "tipo": "carta", "testo": "Pagamento con carta · Farmacia, Rieti", "importo": -12.90},
+                        {"data": "2026-09-10", "tipo": "bonifico", "testo": "Bonifico in uscita · Affitto di ottobre", "importo": -550.00},
+                        {"data": "2026-09-03", "tipo": "bollettino", "testo": "Bollettino · Fornitura luce", "importo": -64.20},
+                        {"data": "2026-08-25", "tipo": "carta", "testo": "Pagamento con carta · Carburante", "importo": -60.00},
+                        {"data": "2026-08-12", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -25.00},
+                        {"data": "2026-07-31", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di luglio", "importo": 1850.00},
+                        {"data": "2026-07-15", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Cittaducale", "importo": -200.00},
+                        {"data": "2026-07-04", "tipo": "bollettino", "testo": "Bollettino · Fornitura gas", "importo": -88.40},
+                        {"data": "2026-06-05", "tipo": "bollettino", "testo": "Bollettino · Tassa automobilistica", "importo": -214.60}
+                    ]</script>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ===================== 3. Pagamento ===================== -->
 <div class="main-pills main-pills-xs-basic separator">
     <div class="main-pills-wrap">
@@ -649,6 +1042,202 @@
     </div>
 </div>
 
+<!-- ===================== 4-a. Quantità e scelte brevi (02/10, IN PROVA) =====================
+     Tre controlli: stepper numerico, cursore con campo collegato, controllo segmentato (decisioni in nuovi/numeri/NOTE.md).
+     Comportamento in form-boxed.js (si accende da data-stepper, data-cursore, data-segmentato); stepper e cursore si
+     validano da sé (data-validazione-propria).
+     Senza lo script i campi restano compilabili e i radio si scelgono; mancano i tasti − e +, la sincronia del
+     cursore e lo scambio dei campi sotto il segmentato (si vedono entrambi i campi, e si compila quello che serve). -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Quantità e scelte brevi</h2>
+            </div>
+        </div>
+
+        <!-- Stepper numerico: campo di testo con tastiera numerica (W3C APG, «Quantity Spin Button»): role=spinbutton,
+             frecce su/giù, PagSu/PagGiù, Home/Fine. I bottoni − e + stanno fuori dalla sequenza del Tab (le frecce fanno
+             la stessa cosa) e annunciano il valore nell'output. Al minimo il − si spegne, al massimo il +. -->
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper" data-stepper data-validazione-propria>
+                    <label class="control-label stable" for="quantita-buste">Quantità di buste</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="quantita-buste">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="quantita-buste" name="quantita-buste" value="0"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"
+                            data-errore-max="Al massimo 10 pezzi" data-errore-min="Almeno 0 pezzi"
+                            data-errore-cifre="Scrivi un numero da 0 a 10" aria-describedby="quantita-buste-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="quantita-buste">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <small class="note" id="quantita-buste-nota">Buste preaffrancate A4, da 0 a 10</small>
+                    <output class="sr-only" data-stepper-annuncio></output>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Errore: il valore scritto supera il massimo. L'esito dice che cosa fare, la nota resta. -->
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper has-error" data-stepper data-validazione-propria>
+                    <label class="control-label stable" for="quantita-cartoline">
+                        <span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>
+                        Quantità di cartoline</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="quantita-cartoline">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="quantita-cartoline" name="quantita-cartoline" value="12"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="1" aria-valuemax="10" aria-valuetext="12" aria-invalid="true"
+                            data-errore-max="Al massimo 10 pezzi" data-errore-min="Almeno 1 pezzo"
+                            aria-describedby="quantita-cartoline-errore quantita-cartoline-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="quantita-cartoline" aria-disabled="true">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <span class="help-block" id="quantita-cartoline-errore">Al massimo 10 pezzi</span>
+                    <small class="note" id="quantita-cartoline-nota">Cartoline del Giubileo, da 1 a 10 per ordine</small>
+                    <output class="sr-only" data-stepper-annuncio></output>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Valido: la conferma verde sopra, la nota grigia resta -->
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper has-success" data-stepper data-validazione-propria>
+                    <label class="control-label stable" for="pacchi-ritiro">
+                        <span class="icon"><img src="/assets-da/app/generic/img/input-state-success.svg" alt="Valido:"></span>
+                        Pacchi da ritirare</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="pacchi-ritiro">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="pacchi-ritiro" name="pacchi-ritiro" value="2"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="1" aria-valuemax="5" aria-valuenow="2"
+                            data-errore-max="Al massimo 5 pacchi" data-errore-min="Almeno 1 pacco"
+                            data-errore-cifre="Scrivi un numero da 1 a 5"
+                            aria-describedby="pacchi-ritiro-esito pacchi-ritiro-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="pacchi-ritiro">
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <span class="help-block help-block-success" id="pacchi-ritiro-esito">Pronti all’ufficio di Rieti Centro</span>
+                    <small class="note" id="pacchi-ritiro-nota">Da 1 a 5 con una sola delega</small>
+                    <output class="sr-only" data-stepper-annuncio></output>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <!-- Disabilitato: fondo pieno, niente bordo, − e + spenti. La nota dice perché. -->
+                <div class="form-group form-group-abs form-group-boxed form-group-short form-group-stepper disabled" data-stepper data-validazione-propria>
+                    <label class="control-label stable" for="copie-ricevuta">Copie della ricevuta</label>
+                    <div class="input-group">
+                        <button type="button" class="stepper-comando" data-stepper-meno tabindex="-1"
+                            aria-label="Diminuisci quantità" aria-controls="copie-ricevuta" disabled>
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m" href="/assets-da/core/img/iconset/sprite.svg#020a-minus-m"></use></svg></span>
+                        </button>
+                        <input type="text" class="form-control" id="copie-ricevuta" name="copie-ricevuta" value="1"
+                            role="spinbutton" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" disabled
+                            aria-describedby="copie-ricevuta-nota">
+                        <button type="button" class="stepper-comando" data-stepper-piu tabindex="-1"
+                            aria-label="Aumenta quantità" aria-controls="copie-ricevuta" disabled>
+                            <span class="icon" aria-hidden="true"><svg focusable="false"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m" href="/assets-da/core/img/iconset/sprite.svg#019a-plus-m"></use></svg></span>
+                        </button>
+                    </div>
+                    <small class="note" id="copie-ricevuta-nota">Con il pagamento in carta la copia è una sola</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cursore con campo collegato: il cursore per la stima veloce, il campo per il valore preciso. Si muovono
+             insieme. Il cursore è l'input range nativo (W3C APG Slider: frecce, PagSu/PagGiù, Home/Fine); il campo è un
+             campo boxed con il suffisso € fisso. -->
+        <div class="row">
+            <div class="col-sm-12 col-md-8">
+                <fieldset class="form-choices cursore-boxed" data-cursore data-validazione-propria aria-describedby="rata-nota">
+                    <legend id="rata-legenda">Importo della rata</legend>
+                    <div class="cursore-riga">
+                        <div class="cursore-pista">
+                            <input type="range" class="cursore-range" id="rata-cursore" min="50" max="500" step="10" value="150"
+                                aria-labelledby="rata-legenda" aria-valuetext="150 euro" data-passo-grande="50">
+                            <div class="cursore-limiti" aria-hidden="true">
+                                <span>50 €</span>
+                                <span>500 €</span>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-numeric cursore-campo">
+                            <label class="control-label stable" for="rata-importo">Importo</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="rata-importo" name="rata-importo" value="150"
+                                    inputmode="numeric" autocomplete="off" spellcheck="false"
+                                    data-errore-cifre="Scrivi un importo da 50 a 500 €">
+                                <div class="input-group-addon">€</div>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="rata-nota">Da 50 a 500 € al mese, a passi di 10 €</small>
+                </fieldset>
+            </div>
+        </div>
+
+        <!-- Controllo segmentato: due o tre scelte brevi su una barra sola. È un gruppo di radio (W3C APG Radio Group),
+             non una tablist: la scelta è un DATO che si invia («tipo di cliente») e cambia quali campi compilare, non la
+             vista della pagina. Stesso markup delle chip del kit (.container-switch › label.switch › radio + .lever). -->
+        <div class="row">
+            <div class="col-sm-6">
+                <fieldset class="form-choices" data-segmentato>
+                    <legend>Intestatario della spedizione</legend>
+                    <div class="container-switch switch-boxed switch-segmentato">
+                        <ul class="list-inline-basic mt-0">
+                            <li>
+                                <label class="relative switch" for="cliente-privato">
+                                    <input type="radio" name="tipo-cliente" id="cliente-privato" value="privato" checked data-mostra="campo-cf">
+                                    <span class="lever">Privato</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="relative switch" for="cliente-azienda">
+                                    <input type="radio" name="tipo-cliente" id="cliente-azienda" value="azienda" data-mostra="campo-piva">
+                                    <span class="lever">Azienda</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group form-group-abs form-group-boxed" id="campo-cf" data-segmentato-pannello>
+                    <label class="control-label" for="intestatario-cf">Codice fiscale</label>
+                    <input type="text" class="form-control" id="intestatario-cf" name="intestatario-cf" placeholder=""
+                        maxlength="16" autocomplete="off" spellcheck="false" autocapitalize="characters" data-maiuscolo
+                        data-lunghezza="16" data-errore-lunghezza="Il codice fiscale deve avere 16 caratteri"
+                        aria-describedby="intestatario-cf-nota">
+                    <small class="note" id="intestatario-cf-nota">16 caratteri, lo trovi sulla tessera sanitaria</small>
+                </div>
+                <div class="form-group form-group-abs form-group-boxed" id="campo-piva" data-segmentato-pannello>
+                    <label class="control-label" for="intestatario-piva">Partita IVA</label>
+                    <input type="text" class="form-control" id="intestatario-piva" name="intestatario-piva" placeholder=""
+                        maxlength="11" inputmode="numeric" autocomplete="off" spellcheck="false"
+                        data-lunghezza="11" data-errore-lunghezza="La partita IVA deve avere 11 cifre"
+                        aria-describedby="intestatario-piva-nota">
+                    <small class="note" id="intestatario-piva-nota">11 cifre, senza il prefisso IT</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ===================== 4-bis. Profilo: selettore che si chiude sulla risposta (M17 + M22) ===================== -->
 <div class="main-pills main-pills-xs-basic separator">
     <div class="main-pills-wrap">
@@ -827,7 +1416,7 @@
         </div>
         <div class="row" id="periodo-altro" hidden>
             <div class="col-sm-6">
-                <fieldset class="form-fieldset-boxed">
+                <fieldset class="form-fieldset-boxed" data-validazione-propria>
                     <legend>Altro periodo</legend>
                     <div class="form-boxed-row">
                         <div class="form-group form-group-abs form-group-boxed">
@@ -840,6 +1429,269 @@
                         </div>
                     </div>
                     <small class="note" id="periodo-nota">gg/mm/aaaa, al massimo 12 mesi indietro</small>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 4-quater. Date: periodo e scadenza (02/10, IN PROVA) ===================== -->
+<!-- 1. Intervallo di date con UN calendario: i due campi Dal e Al restano scrivibili in cifre (gg/mm/aaaa, le barre le
+        mette il campo); toccando uno dei due box, o con Freccia giù, si apre un solo calendario: il primo tocco fissa
+        l'inizio, il secondo la fine. Limiti dal fieldset (data-intervallo="oggi-12m/oggi"): i giorni fuori sono barrati.
+     2. Mese e anno (scadenza della carta): due box come la data di nascita, autocomplete cc-exp-month / cc-exp-year.
+     Comportamento in form-boxed.js (blocco «Date»); si validano da sé (data-validazione-propria). -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Date: periodo e scadenza</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Intervallo vuoto, richiesto: un calendario, due tocchi -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="estratto" data-intervallo="oggi-12m/oggi" data-validazione-propria
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo dell’estratto conto</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="estratto-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="estratto-dal" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio required data-errore-richiesto="Inserisci la data di inizio" aria-describedby="estratto-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="estratto-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="estratto-al" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine required data-errore-richiesto="Inserisci la data di fine" aria-describedby="estratto-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="estratto-nota">gg/mm/aaaa, al massimo 12 mesi indietro<span class="sr-only">. Freccia giù apre il calendario</span></small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Intervallo compilato -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="movimenti" data-intervallo="oggi-12m/oggi" data-validazione-propria
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo dei movimenti</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="movimenti-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="movimenti-dal" placeholder="" value="01/07/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio aria-describedby="movimenti-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="movimenti-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="movimenti-al" placeholder="" value="30/09/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine aria-describedby="movimenti-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="movimenti-nota">gg/mm/aaaa, al massimo 12 mesi indietro<span class="sr-only">. Freccia giù apre il calendario</span></small>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Errore: «Al» prima di «Dal» (risposta del server: lo script lo rilegge dai valori) -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="ricevute" data-intervallo="oggi-12m/oggi" data-validazione-propria
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo delle ricevute</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="ricevute-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="ricevute-dal" placeholder="" value="15/09/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio aria-describedby="ricevute-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed has-error">
+                            <label class="control-label" for="ricevute-al"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="ricevute-al" placeholder="" value="01/09/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine aria-invalid="true" aria-describedby="ricevute-errore-ordine ricevute-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="help-block date-errore" id="ricevute-errore-ordine">La data di fine viene prima di quella di inizio</span>
+                    <small class="note" id="ricevute-nota">gg/mm/aaaa, al massimo 12 mesi indietro<span class="sr-only">. Freccia giù apre il calendario</span></small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Disabilitato: si sceglie dopo il conto -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="spese" data-intervallo="oggi-12m/oggi" data-validazione-propria
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo delle spese</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed disabled">
+                            <label class="control-label" for="spese-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="spese-dal" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio disabled aria-describedby="spese-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed disabled">
+                            <label class="control-label" for="spese-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="spese-al" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine disabled aria-describedby="spese-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="spese-nota">Scegli prima il conto</small>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Mese e anno vuoti, richiesti -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza" data-scadenza data-validazione-propria>
+                    <legend>Scadenza della carta</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-m">Mese</label>
+                            <input type="text" class="form-control" id="scadenza-m" placeholder="" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese required data-errore-richiesto="Inserisci la data di scadenza della carta" aria-describedby="scadenza-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-a">Anno</label>
+                            <input type="text" class="form-control" id="scadenza-a" placeholder="" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno required aria-describedby="scadenza-nota">
+                        </div>
+                    </div>
+                    <small class="note" id="scadenza-nota">Come sulla carta, per esempio 08 28</small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Compilato -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza-pp" data-scadenza data-validazione-propria>
+                    <legend>Scadenza della carta Postepay</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-pp-m">Mese</label>
+                            <input type="text" class="form-control" id="scadenza-pp-m" placeholder="" value="08" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese aria-describedby="scadenza-pp-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-pp-a">Anno</label>
+                            <input type="text" class="form-control" id="scadenza-pp-a" placeholder="" value="28" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno aria-describedby="scadenza-pp-nota">
+                        </div>
+                    </div>
+                    <small class="note" id="scadenza-pp-nota">Come sulla carta, per esempio 08 28</small>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Errore: mese che non esiste -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza-cc" data-scadenza data-validazione-propria>
+                    <legend>Scadenza della carta di credito</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4 has-error">
+                            <label class="control-label" for="scadenza-cc-m"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Mese</label>
+                            <input type="text" class="form-control" id="scadenza-cc-m" placeholder="" value="13" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese aria-invalid="true" aria-describedby="scadenza-cc-errore-mese scadenza-cc-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-cc-a">Anno</label>
+                            <input type="text" class="form-control" id="scadenza-cc-a" placeholder="" value="27" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno aria-describedby="scadenza-cc-nota">
+                        </div>
+                    </div>
+                    <span class="help-block date-errore" id="scadenza-cc-errore-mese">Il mese deve essere un numero da 1 a 12</span>
+                    <small class="note" id="scadenza-cc-nota">Come sulla carta, per esempio 08 28</small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Errore: carta scaduta (oggi è ottobre 2026) -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza-bp" data-scadenza data-validazione-propria>
+                    <legend>Scadenza della carta BancoPosta</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4 has-error">
+                            <label class="control-label" for="scadenza-bp-m"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Mese</label>
+                            <input type="text" class="form-control" id="scadenza-bp-m" placeholder="" value="09" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese aria-invalid="true" aria-describedby="scadenza-bp-errore-scaduta scadenza-bp-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4 has-error">
+                            <label class="control-label" for="scadenza-bp-a"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Anno</label>
+                            <input type="text" class="form-control" id="scadenza-bp-a" placeholder="" value="26" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno aria-invalid="true" aria-describedby="scadenza-bp-errore-scaduta scadenza-bp-nota">
+                        </div>
+                    </div>
+                    <span class="help-block date-errore" id="scadenza-bp-errore-scaduta">La carta è scaduta a settembre 2026: usa un’altra carta</span>
+                    <small class="note" id="scadenza-bp-nota">Come sulla carta, per esempio 08 28</small>
                 </fieldset>
             </div>
         </div>
@@ -1045,6 +1897,308 @@
             </div>
         </div>
     </div>
+</div>
+
+<!-- ===================== 5-bis. Più scelte e codice (02/10, IN PROVA) =====================
+     1. Selezione multipla da elenco con le scelte come chip (W3C APG Combobox, listbox aria-multiselectable).
+        Il markup di partenza è un gruppo di chip a checkbox del modulo (.container-switch.switch-boxed): senza
+        JavaScript si sceglie lì e il modulo si invia; con script.js diventa il campo con l'elenco, e le
+        checkbox restano nascoste a portare i valori all'invio.
+     2. Codice via SMS: «Invialo di nuovo» con l'attesa, codice scaduto. Senza JavaScript il bottone invia
+        il modulo (name="azione" value="reinvia-codice"): il servizio rimanda il codice.
+     3. Prova da decidere: lo stesso codice in un campo unico (nuovi/selezione/NOTE.md).
+     Comportamento in form-boxed.js (blocco «Più scelte e codice»); la selezione multipla si valida da sé. -->
+<div class="main-pills main-pills-xs-basic separator selezione-sezione">
+<div class="main-pills-wrap">
+<div class="row"><div class="col-sm-12"><h2 class="area-heading mt-sm-0">Più scelte e codice</h2>
+<p class="selezione-intro">Una scelta multipla da un elenco lungo, con le scelte come chip, e il codice via SMS con il reinvio e la scadenza. In fondo, la prova del codice in un campo unico accanto alle caselle.</p></div></div>
+<h3 class="selezione-titolo">Selezione multipla da elenco</h3>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">vuoto, obbligatorio · si scrive o si apre l’elenco</p>
+<div class="scelta-multipla" data-scelta-multipla data-validazione-propria data-scelta-id="sel-m1" data-scelta-richiesta="Scegli almeno un servizio" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m1-1"><input type="checkbox" name="servizi-interesse" value="conto" id="sel-m1-1"><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m1-2"><input type="checkbox" name="servizi-interesse" value="libretto" id="sel-m1-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m1-3"><input type="checkbox" name="servizi-interesse" value="buoni" id="sel-m1-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m1-4"><input type="checkbox" name="servizi-interesse" value="postepay" id="sel-m1-4"><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m1-5"><input type="checkbox" name="servizi-interesse" value="credito" id="sel-m1-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m1-6"><input type="checkbox" name="servizi-interesse" value="prestiti" id="sel-m1-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m1-7"><input type="checkbox" name="servizi-interesse" value="mutui" id="sel-m1-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m1-8"><input type="checkbox" name="servizi-interesse" value="casa" id="sel-m1-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m1-9"><input type="checkbox" name="servizi-interesse" value="salute" id="sel-m1-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m1-10"><input type="checkbox" name="servizi-interesse" value="investimenti" id="sel-m1-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m1-11"><input type="checkbox" name="servizi-interesse" value="pacchi" id="sel-m1-11"><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m1-12"><input type="checkbox" name="servizi-interesse" value="raccomandate" id="sel-m1-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m1-13"><input type="checkbox" name="servizi-interesse" value="bollettini" id="sel-m1-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m1-14"><input type="checkbox" name="servizi-interesse" value="posteid" id="sel-m1-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m1-15"><input type="checkbox" name="servizi-interesse" value="mobile" id="sel-m1-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m1-16"><input type="checkbox" name="servizi-interesse" value="energia" id="sel-m1-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">compilato · 3 scelte</p>
+<div class="scelta-multipla" data-scelta-multipla data-validazione-propria data-scelta-id="sel-m2" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m2-1"><input type="checkbox" name="servizi-interesse" value="conto" id="sel-m2-1" checked><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m2-2"><input type="checkbox" name="servizi-interesse" value="libretto" id="sel-m2-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m2-3"><input type="checkbox" name="servizi-interesse" value="buoni" id="sel-m2-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m2-4"><input type="checkbox" name="servizi-interesse" value="postepay" id="sel-m2-4" checked><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m2-5"><input type="checkbox" name="servizi-interesse" value="credito" id="sel-m2-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m2-6"><input type="checkbox" name="servizi-interesse" value="prestiti" id="sel-m2-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m2-7"><input type="checkbox" name="servizi-interesse" value="mutui" id="sel-m2-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m2-8"><input type="checkbox" name="servizi-interesse" value="casa" id="sel-m2-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m2-9"><input type="checkbox" name="servizi-interesse" value="salute" id="sel-m2-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m2-10"><input type="checkbox" name="servizi-interesse" value="investimenti" id="sel-m2-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m2-11"><input type="checkbox" name="servizi-interesse" value="pacchi" id="sel-m2-11" checked><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m2-12"><input type="checkbox" name="servizi-interesse" value="raccomandate" id="sel-m2-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m2-13"><input type="checkbox" name="servizi-interesse" value="bollettini" id="sel-m2-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m2-14"><input type="checkbox" name="servizi-interesse" value="posteid" id="sel-m2-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m2-15"><input type="checkbox" name="servizi-interesse" value="mobile" id="sel-m2-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m2-16"><input type="checkbox" name="servizi-interesse" value="energia" id="sel-m2-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">errore · esito + nota</p>
+<div class="scelta-multipla has-error" data-scelta-multipla data-validazione-propria data-scelta-id="sel-m3" data-scelta-richiesta="Scegli almeno un servizio" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend><span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m3-1"><input type="checkbox" name="servizi-interesse" value="conto" id="sel-m3-1"><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m3-2"><input type="checkbox" name="servizi-interesse" value="libretto" id="sel-m3-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m3-3"><input type="checkbox" name="servizi-interesse" value="buoni" id="sel-m3-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m3-4"><input type="checkbox" name="servizi-interesse" value="postepay" id="sel-m3-4"><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m3-5"><input type="checkbox" name="servizi-interesse" value="credito" id="sel-m3-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m3-6"><input type="checkbox" name="servizi-interesse" value="prestiti" id="sel-m3-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m3-7"><input type="checkbox" name="servizi-interesse" value="mutui" id="sel-m3-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m3-8"><input type="checkbox" name="servizi-interesse" value="casa" id="sel-m3-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m3-9"><input type="checkbox" name="servizi-interesse" value="salute" id="sel-m3-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m3-10"><input type="checkbox" name="servizi-interesse" value="investimenti" id="sel-m3-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m3-11"><input type="checkbox" name="servizi-interesse" value="pacchi" id="sel-m3-11"><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m3-12"><input type="checkbox" name="servizi-interesse" value="raccomandate" id="sel-m3-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m3-13"><input type="checkbox" name="servizi-interesse" value="bollettini" id="sel-m3-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m3-14"><input type="checkbox" name="servizi-interesse" value="posteid" id="sel-m3-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m3-15"><input type="checkbox" name="servizi-interesse" value="mobile" id="sel-m3-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m3-16"><input type="checkbox" name="servizi-interesse" value="energia" id="sel-m3-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<span class="help-block">Scegli almeno un servizio</span>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">attenzione · il massimo è raggiunto</p>
+<div class="scelta-multipla has-warning" data-scelta-multipla data-validazione-propria data-scelta-id="sel-m4" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices">
+<legend><span class="icon"><img src="/assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m4-1"><input type="checkbox" name="servizi-interesse" value="conto" id="sel-m4-1" checked><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m4-2"><input type="checkbox" name="servizi-interesse" value="libretto" id="sel-m4-2" checked><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m4-3"><input type="checkbox" name="servizi-interesse" value="buoni" id="sel-m4-3" checked><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m4-4"><input type="checkbox" name="servizi-interesse" value="postepay" id="sel-m4-4" checked><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m4-5"><input type="checkbox" name="servizi-interesse" value="credito" id="sel-m4-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m4-6"><input type="checkbox" name="servizi-interesse" value="prestiti" id="sel-m4-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m4-7"><input type="checkbox" name="servizi-interesse" value="mutui" id="sel-m4-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m4-8"><input type="checkbox" name="servizi-interesse" value="casa" id="sel-m4-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m4-9"><input type="checkbox" name="servizi-interesse" value="salute" id="sel-m4-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m4-10"><input type="checkbox" name="servizi-interesse" value="investimenti" id="sel-m4-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m4-11"><input type="checkbox" name="servizi-interesse" value="pacchi" id="sel-m4-11" checked><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m4-12"><input type="checkbox" name="servizi-interesse" value="raccomandate" id="sel-m4-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m4-13"><input type="checkbox" name="servizi-interesse" value="bollettini" id="sel-m4-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m4-14"><input type="checkbox" name="servizi-interesse" value="posteid" id="sel-m4-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m4-15"><input type="checkbox" name="servizi-interesse" value="mobile" id="sel-m4-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m4-16"><input type="checkbox" name="servizi-interesse" value="energia" id="sel-m4-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<span class="help-block">Ne hai già scelti 5, il massimo: per aggiungerne un altro, togline uno</span>
+<small class="note">Scrivi o apri l’elenco. Puoi sceglierne fino a 5</small>
+</fieldset>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">disabilitato</p>
+<div class="scelta-multipla" data-scelta-multipla data-validazione-propria data-scelta-id="sel-m5" data-scelta-max="5" data-scelta-nessuna="Nessun servizio scelto" data-scelta-elenco="dei servizi">
+<fieldset class="form-choices" disabled>
+<legend>Servizi che ti interessano</legend>
+<div class="container-switch switch-boxed">
+<ul class="list-inline-basic mt-0">
+<li><label class="relative switch" for="sel-m5-1"><input type="checkbox" name="servizi-interesse" value="conto" id="sel-m5-1" checked><span class="lever">Conto BancoPosta</span></label></li>
+<li><label class="relative switch" for="sel-m5-2"><input type="checkbox" name="servizi-interesse" value="libretto" id="sel-m5-2"><span class="lever">Libretto di risparmio</span></label></li>
+<li><label class="relative switch" for="sel-m5-3"><input type="checkbox" name="servizi-interesse" value="buoni" id="sel-m5-3"><span class="lever">Buoni fruttiferi postali</span></label></li>
+<li><label class="relative switch" for="sel-m5-4"><input type="checkbox" name="servizi-interesse" value="postepay" id="sel-m5-4"><span class="lever">Carta Postepay</span></label></li>
+<li><label class="relative switch" for="sel-m5-5"><input type="checkbox" name="servizi-interesse" value="credito" id="sel-m5-5"><span class="lever">Carta di credito</span></label></li>
+<li><label class="relative switch" for="sel-m5-6"><input type="checkbox" name="servizi-interesse" value="prestiti" id="sel-m5-6"><span class="lever">Prestiti personali</span></label></li>
+<li><label class="relative switch" for="sel-m5-7"><input type="checkbox" name="servizi-interesse" value="mutui" id="sel-m5-7"><span class="lever">Mutui</span></label></li>
+<li><label class="relative switch" for="sel-m5-8"><input type="checkbox" name="servizi-interesse" value="casa" id="sel-m5-8"><span class="lever">Assicurazione casa</span></label></li>
+<li><label class="relative switch" for="sel-m5-9"><input type="checkbox" name="servizi-interesse" value="salute" id="sel-m5-9"><span class="lever">Assicurazione salute</span></label></li>
+<li><label class="relative switch" for="sel-m5-10"><input type="checkbox" name="servizi-interesse" value="investimenti" id="sel-m5-10"><span class="lever">Investimenti</span></label></li>
+<li><label class="relative switch" for="sel-m5-11"><input type="checkbox" name="servizi-interesse" value="pacchi" id="sel-m5-11" checked><span class="lever">Spedizioni di pacchi</span></label></li>
+<li><label class="relative switch" for="sel-m5-12"><input type="checkbox" name="servizi-interesse" value="raccomandate" id="sel-m5-12"><span class="lever">Raccomandate online</span></label></li>
+<li><label class="relative switch" for="sel-m5-13"><input type="checkbox" name="servizi-interesse" value="bollettini" id="sel-m5-13"><span class="lever">Pagamento di bollettini</span></label></li>
+<li><label class="relative switch" for="sel-m5-14"><input type="checkbox" name="servizi-interesse" value="posteid" id="sel-m5-14"><span class="lever">Identità digitale PosteID</span></label></li>
+<li><label class="relative switch" for="sel-m5-15"><input type="checkbox" name="servizi-interesse" value="mobile" id="sel-m5-15"><span class="lever">Telefonia PosteMobile</span></label></li>
+<li><label class="relative switch" for="sel-m5-16"><input type="checkbox" name="servizi-interesse" value="energia" id="sel-m5-16"><span class="lever">Luce e gas Poste Energia</span></label></li>
+</ul>
+</div>
+<small class="note">Li scegli dopo aver confermato l’indirizzo</small>
+</fieldset>
+</div>
+</div>
+</div>
+<h3 class="selezione-titolo">Codice via SMS: reinvio e scadenza</h3>
+<div class="row">
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">in attesa · dal vivo (il codice scade dopo 5 minuti)</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group">
+<legend class="label-like stable" id="sel-o1-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-o1-legenda" data-otp>
+<label class="sr-only" for="sel-o1-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-o1-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-o1-2" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-o1-3" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-o1-4" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-o1-5" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+<label class="sr-only" for="sel-o1-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-o1-6" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o1-nota">
+</div>
+<small class="note" id="sel-o1-nota">Ti abbiamo mandato un SMS al numero •••• 4321. Il codice vale 5 minuti</small>
+<div class="otp-reinvio" data-otp-attesa="30" data-otp-scadenza="300">
+<p class="otp-reinvio-domanda" id="sel-o1-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-o1-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">dopo l’attesa · si può chiedere</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group">
+<legend class="label-like stable" id="sel-o2-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-o2-legenda" data-otp>
+<label class="sr-only" for="sel-o2-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-o2-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="4" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-o2-2" placeholder="" maxlength="1" inputmode="numeric" value="8" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-o2-3" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-o2-4" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-o2-5" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+<label class="sr-only" for="sel-o2-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-o2-6" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-o2-nota">
+</div>
+<small class="note" id="sel-o2-nota">Ti abbiamo mandato un SMS al numero •••• 4321</small>
+<div class="otp-reinvio" data-otp-attesa="0">
+<p class="otp-reinvio-domanda" id="sel-o2-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-o2-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+<div class="col-sm-6 col-lg-4">
+<p class="prova-titolo">attenzione · codice scaduto</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group has-warning">
+<legend class="label-like stable" id="sel-o3-legenda"><span class="icon"><img src="/assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span>Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-o3-legenda" data-otp>
+<label class="sr-only" for="sel-o3-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-o3-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="4" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-o3-2" placeholder="" maxlength="1" inputmode="numeric" value="8" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-o3-3" placeholder="" maxlength="1" inputmode="numeric" value="2" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-o3-4" placeholder="" maxlength="1" inputmode="numeric" value="9" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-o3-5" placeholder="" maxlength="1" inputmode="numeric" value="1" aria-describedby="sel-o3-esito sel-o3-nota">
+<label class="sr-only" for="sel-o3-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-o3-6" placeholder="" maxlength="1" inputmode="numeric" value="3" aria-describedby="sel-o3-esito sel-o3-nota">
+</div>
+<span class="help-block" id="sel-o3-esito">Il codice è scaduto: chiedine uno nuovo</span>
+<small class="note" id="sel-o3-nota">Il codice vale 5 minuti</small>
+<div class="otp-reinvio" data-otp-attesa="0" data-otp-stato="scaduto">
+<p class="otp-reinvio-domanda" id="sel-o3-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-o3-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+</div>
+<h3 class="selezione-titolo">Prova da decidere · il codice in caselle o in un campo unico</h3>
+<p class="selezione-intro">Stesso codice, stesso reinvio. Le caselle sono quelle del modulo; il campo unico è il pattern di GOV.UK. Pro e contro nel confronto con il KIT HTML attuale.</p>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">A · sei caselle (nel modulo oggi)</p>
+<div class="form-inline form-otp form-otp-boxed"><fieldset>
+<div class="form-group">
+<legend class="label-like stable" id="sel-pa-legenda">Codice ricevuto via SMS</legend>
+<div class="input-group input-group-otp" role="group" aria-labelledby="sel-pa-legenda" data-otp>
+<label class="sr-only" for="sel-pa-1">Cifra 1 di 6</label><input type="text" class="form-control" id="sel-pa-1" placeholder="" maxlength="1" inputmode="numeric" autocomplete="one-time-code" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-2">Cifra 2 di 6</label><input type="text" class="form-control" id="sel-pa-2" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-3">Cifra 3 di 6</label><input type="text" class="form-control" id="sel-pa-3" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-4">Cifra 4 di 6</label><input type="text" class="form-control" id="sel-pa-4" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-5">Cifra 5 di 6</label><input type="text" class="form-control" id="sel-pa-5" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+<label class="sr-only" for="sel-pa-6">Cifra 6 di 6</label><input type="text" class="form-control" id="sel-pa-6" placeholder="" maxlength="1" inputmode="numeric" value="" aria-describedby="sel-pa-nota">
+</div>
+<small class="note" id="sel-pa-nota">Ti abbiamo mandato un SMS al numero •••• 4321</small>
+<div class="otp-reinvio" data-otp-attesa="30">
+<p class="otp-reinvio-domanda" id="sel-pa-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pa-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</fieldset></div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">B · un campo unico</p>
+<div class="form-group form-group-abs form-group-boxed form-group-otp-unico">
+<label class="control-label" for="sel-pb">Codice ricevuto via SMS</label>
+<input type="text" class="form-control" id="sel-pb" name="codice" placeholder="" value="" inputmode="numeric" autocomplete="one-time-code" data-lunghezza="6" data-errore-lunghezza="Il codice ha 6 cifre: scrivile tutte, come nell’SMS" spellcheck="false" data-otp-unico aria-describedby="sel-pb-nota">
+<small class="note" id="sel-pb-nota">Ti abbiamo mandato un SMS al numero •••• 4321</small>
+<div class="otp-reinvio" data-otp-attesa="30">
+<p class="otp-reinvio-domanda" id="sel-pb-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pb-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<p class="prova-titolo">B · errore · esito + nota</p>
+<div class="form-group form-group-abs form-group-boxed form-group-otp-unico has-error">
+<label class="control-label" for="sel-pb2"><span class="icon"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Codice ricevuto via SMS</label>
+<input type="text" class="form-control" id="sel-pb2" name="codice" placeholder="" value="482910" inputmode="numeric" autocomplete="one-time-code" data-lunghezza="6" data-errore-lunghezza="Il codice ha 6 cifre: scrivile tutte, come nell’SMS" spellcheck="false" data-otp-unico aria-describedby="sel-pb2-esito sel-pb2-nota" aria-invalid="true">
+<span class="help-block" id="sel-pb2-esito">Il codice non è corretto: controlla l’SMS</span>
+<small class="note" id="sel-pb2-nota">Tentativo 2 di 3</small>
+<div class="otp-reinvio" data-otp-attesa="0">
+<p class="otp-reinvio-domanda" id="sel-pb2-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pb2-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</div>
+<div class="col-sm-6">
+<p class="prova-titolo">B · attenzione · codice scaduto</p>
+<div class="form-group form-group-abs form-group-boxed form-group-otp-unico has-warning">
+<label class="control-label" for="sel-pb3"><span class="icon"><img src="/assets-da/app/generic/img/input-state-warning.svg" alt="Attenzione:"></span>Codice ricevuto via SMS</label>
+<input type="text" class="form-control" id="sel-pb3" name="codice" placeholder="" value="482913" inputmode="numeric" autocomplete="one-time-code" data-lunghezza="6" data-errore-lunghezza="Il codice ha 6 cifre: scrivile tutte, come nell’SMS" spellcheck="false" data-otp-unico aria-describedby="sel-pb3-esito sel-pb3-nota">
+<span class="help-block" id="sel-pb3-esito">Il codice è scaduto: chiedine uno nuovo</span>
+<small class="note" id="sel-pb3-nota">Il codice vale 5 minuti</small>
+<div class="otp-reinvio" data-otp-attesa="0" data-otp-stato="scaduto">
+<p class="otp-reinvio-domanda" id="sel-pb3-domanda">Non hai ricevuto il codice?</p>
+<button type="submit" class="otp-reinvio-invia" name="azione" value="reinvia-codice" formnovalidate aria-describedby="sel-pb3-domanda">Invialo di nuovo</button>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 
 <!-- ===================== 6. Consensi e preferenze ===================== -->

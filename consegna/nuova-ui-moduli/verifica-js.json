@@ -7,14 +7,25 @@
   "v": [
    "#cognome Inserisci il cognome",
    "#codice-fiscale Il codice fiscale deve avere 16 caratteri",
+   "#residenza-cerca Cerca l’indirizzo e sceglilo dall’elenco, oppure inseriscilo a mano",
+   "#fatturazione-cap Il CAP deve avere 5 cifre",
    "#importo-euro Inserisci l’importo da versare",
    "#appuntamento Scegli la data dell’appuntamento",
+   "#quantita-cartoline Al massimo 10 pezzi",
+   "#estratto-dal Inserisci la data di inizio",
+   "#estratto-al Inserisci la data di fine",
+   "#ricevute-al La data di fine viene prima di quella di inizio",
+   "#scadenza-m Inserisci la data di scadenza della carta",
+   "#scadenza-cc-m Il mese deve essere un numero da 1 a 12",
+   "#scadenza-bp-m La carta è scaduta a settembre 2026: usa un’altra carta",
+   "#sel-m1 Scegli almeno un servizio",
+   "#sel-m3 Scegli almeno un servizio",
    "#consenso-condizioni Accetta le condizioni per continuare"
   ],
   "ok": true
  },
  "invio: titolo": {
-  "v": "Controlla 5 campi",
+  "v": "Controlla 16 campi",
   "ok": true
  },
  "axe dopo l’invio": {
@@ -32,8 +43,8 @@
  "correzione: la voce esce dal riepilogo e il conteggio scende": {
   "v": [
    true,
-   4,
-   "Controlla 4 campi",
+   15,
+   "Controlla 15 campi",
    true
   ],
   "ok": true
@@ -684,6 +695,486 @@
    true,
    true
   ],
+  "ok": true
+ },
+ "nuovi ricerca: Invio cerca, l’esito sotto la barra, il modulo non si invia": {
+  "v": [
+   true,
+   2
+  ],
+  "ok": true
+ },
+ "nuovi ricerca: landmark search col nome, «Cerca» è un bottone col testo visibile": {
+  "v": [
+   "search",
+   "Poste Italiane",
+   "BUTTON",
+   "Cerca"
+  ],
+  "ok": true
+ },
+ "nuovi indirizzo: a riposo i campi sono chiusi e spenti, la ricerca è richiesta": {
+  "v": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "nuovi indirizzo: la scelta compila Via, CAP, Comune, Provincia; il focus resta nella ricerca": {
+  "v": [
+   true,
+   "Via Garibaldi 12",
+   "02100",
+   "Rieti",
+   "RI",
+   "residenza-cerca"
+  ],
+  "ok": true
+ },
+ "nuovi indirizzo: la provincia scritta per intero diventa la sigla": {
+  "v": "RI",
+  "ok": true
+ },
+ "nuovi filtri: scegliere una chip aggiorna conteggio e filtri applicati": {
+  "v": [
+   "2",
+   "3",
+   true
+  ],
+  "ok": true
+ },
+ "nuovi filtri: la × toglie il filtro, il focus va alla chip che ne prende il posto, l’annuncio dice il conteggio": {
+  "v": [
+   false,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "nuovi filtri: «Azzera filtri» toglie tutto e il focus torna al primo filtro": {
+  "v": [
+   true,
+   "filtro-bonifici"
+  ],
+  "ok": true
+ },
+ "nuovi stepper: role=spinbutton, al minimo il − è spento": {
+  "v": [
+   "0",
+   "0",
+   "true",
+   "false"
+  ],
+  "ok": true
+ },
+ "nuovi stepper: Freccia su +1, PagSu + un quinto dell’intervallo": {
+  "v": [
+   "3",
+   "3",
+   "false",
+   "false"
+  ],
+  "ok": true
+ },
+ "nuovi stepper: Fine al massimo, il + si spegne": {
+  "v": [
+   "10",
+   "10",
+   "false",
+   "true"
+  ],
+  "ok": true
+ },
+ "nuovi stepper: il − toglie uno e il focus resta nel campo": {
+  "v": [
+   "9",
+   "9",
+   "false",
+   "false",
+   "quantita-buste"
+  ],
+  "ok": true
+ },
+ "nuovi stepper: 15 → errore all’uscita, col messaggio del campo e aria-valuetext": {
+  "v": [
+   "true",
+   "Al massimo 10 pezzi",
+   "15"
+  ],
+  "ok": true
+ },
+ "nuovi stepper: la freccia riporta nell’intervallo e l’errore sparisce": {
+  "v": [
+   "10",
+   null,
+   false
+  ],
+  "ok": true
+ },
+ "nuovi cursore: frecce e PagSu muovono il cursore, il campo segue, aria-valuetext in euro": {
+  "v": [
+   "210",
+   "210",
+   "210 euro"
+  ],
+  "ok": true
+ },
+ "nuovi cursore: scrivendo un valore ammesso il cursore lo segue e la pista si riempie": {
+  "v": [
+   "300",
+   56
+  ],
+  "ok": true
+ },
+ "nuovi cursore: un valore oltre il massimo lascia il cursore dov’era e lo dice all’uscita": {
+  "v": [
+   "300",
+   "true",
+   "Al massimo 500 €"
+  ],
+  "ok": true
+ },
+ "nuovi segmentato: le frecce scelgono «Azienda» e cambia il campo (l’altro è nascosto e spento)": {
+  "v": [
+   true,
+   false,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "nuovi intervallo: un calendario per gruppo, dialog modale col nome della legenda, griglia a scelta multipla": {
+  "v": [
+   "dialog",
+   "true",
+   true,
+   "Periodo dell’estratto conto",
+   "true"
+  ],
+  "ok": true
+ },
+ "nuovi intervallo: primo tocco = inizio, la riga di stato chiede la fine": {
+  "v": [
+   true,
+   "",
+   true
+  ],
+  "ok": true
+ },
+ "nuovi intervallo: in hover la fascia segue il puntatore (anteprima)": {
+  "v": 5,
+  "ok": true
+ },
+ "nuovi intervallo: secondo tocco = fine, il calendario si chiude, focus su «Al»": {
+  "v": [
+   true,
+   true,
+   "estratto-al"
+  ],
+  "ok": true
+ },
+ "nuovi intervallo: Esc chiude e rimette i valori di prima": {
+  "v": [
+   "05/09/2026",
+   "11/09/2026",
+   true
+  ],
+  "ok": true
+ },
+ "nuovi scadenza: il mese a una cifra prende lo zero": {
+  "v": "01",
+  "ok": true
+ },
+ "nuovi scadenza: entrano solo cifre": {
+  "v": "28",
+  "ok": true
+ },
+ "nuovi selezione: combobox con listbox a scelta multipla, le checkbox restano a portare i valori": {
+  "v": [
+   "combobox",
+   "true",
+   true
+  ],
+  "ok": true
+ },
+ "nuovi selezione: Invio sceglie, l’elenco resta aperto, nasce la chip e il contatore": {
+  "v": [
+   "true",
+   1,
+   "1 scelto su 5",
+   true
+  ],
+  "ok": true
+ },
+ "nuovi selezione: arrivati a 5, «5 scelti, il massimo» e le altre voci spente": {
+  "v": [
+   "5 scelti, il massimo",
+   11
+  ],
+  "ok": true
+ },
+ "nuovi selezione: la sesta mette il campo in attenzione e dice che cosa fare": {
+  "v": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "nuovi selezione: la × toglie la scelta, l’attenzione si chiude, il focus va alla × che prende il posto": {
+  "v": [
+   4,
+   false,
+   true
+  ],
+  "ok": true
+ },
+ "nuovi selezione: Backspace nel campo vuoto toglie l’ultima scelta": {
+  "v": 3,
+  "ok": true
+ },
+ "nuovi codice unico: niente maxlength": {
+  "v": false,
+  "ok": true
+ },
+ "nuovi codice unico: incollare «482 913» dà «482913»": {
+  "v": "482913",
+  "ok": true
+ },
+ "nuovi invio: le voci dei controlli nuovi nel riepilogo, col link al campo": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi invio: il riepilogo segue l’ordine della pagina": {
+  "v": true,
+  "ok": true
+ },
+ "nuovi invio: la selezione obbligatoria vuota prende l’errore (esito, icona, aria-invalid)": {
+  "v": [
+   true,
+   "true",
+   "Scegli almeno un servizio",
+   true
+  ],
+  "ok": true
+ },
+ "nuovi validazione propria: uscendo dai campi l’errore e la voce restano (prima il modulo li cancellava)": {
+  "v": [
+   [
+    "true",
+    true
+   ],
+   [
+    "true",
+    true
+   ],
+   [
+    "true",
+    true
+   ],
+   [
+    "true",
+    true
+   ]
+  ],
+  "ok": true
+ },
+ "nuovi invio: la voce della selezione porta al campo con l’elenco": {
+  "v": "sel-m1",
+  "ok": true
+ },
+ "nuovi selezione: scegliendo, l’errore si chiude e la voce esce dal riepilogo": {
+  "v": [
+   false,
+   false
+  ],
+  "ok": true
+ },
+ "nuovi stepper: corretto con la tastiera, la voce esce dal riepilogo": {
+  "v": [
+   null,
+   false
+  ],
+  "ok": true
+ },
+ "nuovi «Altro periodo»: corretto, l’errore e la voce se ne vanno": {
+  "v": [
+   null,
+   false
+  ],
+  "ok": true
+ },
+ "nuovi intervallo: corretto, l’errore e la voce se ne vanno": {
+  "v": [
+   null,
+   false,
+   false
+  ],
+  "ok": true
+ },
+ "nuovi axe: pagina intera dopo l’invio": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi reinvio: in attesa il conto alla rovescia, niente bottone; il conto non è una regione live": {
+  "v": [
+   {
+    "attesa": "Puoi chiederne un altro tra 0:30",
+    "invia": false,
+    "warn": false,
+    "esito": ""
+   },
+   true
+  ],
+  "ok": true
+ },
+ "nuovi reinvio: il conto scende": {
+  "v": "Puoi chiederne un altro tra 0:18",
+  "ok": true
+ },
+ "nuovi reinvio: finita l’attesa compare «Invialo di nuovo» (un bottone, non invia il modulo)": {
+  "v": [
+   "Invialo di nuovo",
+   "button"
+  ],
+  "ok": true
+ },
+ "nuovi reinvio: durante l’invio «Invio in corso…», il bottone resta e si spegne": {
+  "v": [
+   "Invio in corso…",
+   "true"
+  ],
+  "ok": true
+ },
+ "nuovi reinvio: inviato, caselle svuotate, focus sulla prima, l’attesa riparte": {
+  "v": [
+   {
+    "attesa": "Puoi chiederne un altro tra 0:30",
+    "invia": false,
+    "warn": false,
+    "esito": ""
+   },
+   [
+    "",
+    "sel-pa-1",
+    "Ti abbiamo mandato un nuovo codice."
+   ]
+  ],
+  "ok": true
+ },
+ "nuovi reinvio: scaduti i 5 minuti, il gruppo va in attenzione con «Invia un nuovo codice»": {
+  "v": {
+   "attesa": false,
+   "invia": "Invia un nuovo codice",
+   "warn": true,
+   "esito": "Il codice è scaduto: chiedine uno nuovo"
+  },
+  "ok": true
+ },
+ "nuovi colori chiaro (misura, da decidere): «i» e −/+ blu; ×, occhio, cestino, × dei filtri neutri come le indicative": {
+  "v": {
+   "cancella": "rgb(26, 28, 30)",
+   "occhio": "rgb(26, 28, 30)",
+   "cestino": "rgb(26, 28, 30)",
+   "i": "rgb(0, 71, 187)",
+   "piu": "rgb(0, 71, 187)",
+   "xchip": "rgb(26, 28, 30)",
+   "lente": "rgb(26, 28, 30)",
+   "calendario": "rgb(26, 28, 30)",
+   "elenco": "rgb(26, 28, 30)"
+  },
+  "ok": true
+ },
+ "nuovi hover chiaro: chip scelta": {
+  "v": "rgb(20, 86, 192)",
+  "ok": true
+ },
+ "nuovi hover chiaro: segmento scelto come la chip": {
+  "v": "rgb(20, 86, 192)",
+  "ok": true
+ },
+ "nuovi hover chiaro: giorno dell’intervallo come il calendario del modulo; l’estremo scelto resta pieno": {
+  "v": [
+   "rgb(245, 245, 247)",
+   "rgb(0, 71, 187)"
+  ],
+  "ok": true
+ },
+ "nuovi colori scuro: icone comando gialle (×, occhio, cestino, «i», −/+, × dei filtri), indicative ed «Elenco» bianche": {
+  "v": {
+   "cancella": "rgb(238, 220, 0)",
+   "occhio": "rgb(238, 220, 0)",
+   "cestino": "rgb(238, 220, 0)",
+   "i": "rgb(238, 220, 0)",
+   "piu": "rgb(238, 220, 0)",
+   "xchip": "rgb(238, 220, 0)",
+   "lente": "rgb(255, 255, 255)",
+   "calendario": "rgb(255, 255, 255)",
+   "elenco": "rgb(255, 255, 255)"
+  },
+  "ok": true
+ },
+ "nuovi hover scuro: chip scelta": {
+  "v": "rgb(218, 201, 0)",
+  "ok": true
+ },
+ "nuovi hover scuro: segmento scelto come la chip": {
+  "v": "rgb(218, 201, 0)",
+  "ok": true
+ },
+ "nuovi hover scuro: giorno dell’intervallo come il calendario del modulo; l’estremo scelto resta pieno": {
+  "v": [
+   "rgb(61, 63, 66)",
+   "rgb(238, 220, 0)"
+  ],
+  "ok": true
+ },
+ "nuovi axe 1024 chiaro: pagina intera": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi axe 1024 scuro: pagina intera": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi axe 414 chiaro: pagina intera": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi axe 414 scuro: pagina intera": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi sbordo 320: nessun elemento del modulo esce dalla pagina": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi sbordo 414: nessun elemento del modulo esce dalla pagina": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi sbordo 768: nessun elemento del modulo esce dalla pagina": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi allineamento 768: nelle righe a più colonne i box stanno allo stesso livello": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi sbordo 1024: nessun elemento del modulo esce dalla pagina": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi allineamento 1024: nelle righe a più colonne i box stanno allo stesso livello": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi sbordo 1440: nessun elemento del modulo esce dalla pagina": {
+  "v": [],
+  "ok": true
+ },
+ "nuovi allineamento 1440: nelle righe a più colonne i box stanno allo stesso livello": {
+  "v": [],
   "ok": true
  },
  "errori JavaScript": {

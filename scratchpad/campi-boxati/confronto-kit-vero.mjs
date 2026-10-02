@@ -40,7 +40,12 @@ const PEZZI = [
     ['Prefisso a tendina', ui, '.form-group-abs:has(#phone01a)'],
     ['Prefisso a tendina in attenzione', ui, '.form-group-abs:has(#phoneuff01a)'],
   ],
-  /* 2 Pagamento */ [
+  /* 2 Ricerca e indirizzo (02/10): l'indirizzo nel kit non c'è (lo dice il testo) */ [
+    ['Barra di ricerca', 'cerca-mappa', '.form-searchbar'],
+    ['Filtri a chip (radio con un nome diverso ciascuna)', 'cerca-mappa', 'fieldset[role=radiogroup] .container-switch'],
+    ['Filtri dei movimenti, pannello aperto', 'conti', '#collapseFilter', { prep: apri('collapseFilter') }],
+  ],
+  /* 3 Pagamento */ [
     ['Importo con l’euro in coda', ui, '.form-group-abs:has(#\\30 04a)'],
     ['Importo con i centesimi', ui, '.form-group-abs:has(#\\30 05a)'],
     ['Campo con la «i»', ui, '.form-group-abs:has(#datex-01-02)'],
@@ -50,7 +55,7 @@ const PEZZI = [
     ['Tendina', ui, '.form-group-abs:has(#select-010)'],
     ['Checkbox', ui, '.form-group:has(#checkbox1)'],
   ],
-  /* 3 Ritiro */ [
+  /* 4 Ritiro */ [
     ['Data con calendario', ui, '.form-group-abs:has(#\\30 06)'],
     ['Chip a scelta singola', ui, '.container-switch:has(input[type=radio])'],
     ['Ricerca', 'cerca-spedizioni', '.form-searchbar'],
@@ -58,17 +63,23 @@ const PEZZI = [
     ['Importo con l’unità in coda', ui, '.form-group-abs:has(#\\30 04a)'],
     ['Area di testo', ui, '.form-group-abs:has(#campo-textarea-01)'],
   ],
-  /* 4 Profilo */ [
+  /* 5 Quantità e scelte brevi (02/10): stepper e segmentato nel kit non ci sono */ [
+    ['Cursore (range slider, vetrina)', ui, '.container-range-slider'],
+  ],
+  /* 6 Profilo */ [
     ['Chip a scelta singola', ui, '.container-switch:has(input[type=radio])'],
     ['Chip a scelta multipla', ui, '.container-switch:has(input[type=checkbox])'],
     ['Radio in linea', 'form-privacy', '.form-group:has(input[type=radio])'],
     ['Scelte quadrate', ui, '.row.gx-3:has(.square-control)'],
   ],
-  /* 5 Movimenti da scaricare */ [
+  /* 7 Movimenti da scaricare */ [
     ['Periodi a chip, filtro aperto', 'conti', '#collapseFilter .container-switch', { prep: apri('collapseFilter') }],
     ['Dal e Al, filtro aperto', 'bacheca', '#collapseExample .row', { prep: apri('collapseExample') }],
   ],
-  /* 6 Documenti e accesso */ [
+  /* 8 Date: periodo e scadenza (02/10): la scadenza della carta nel kit non c'è */ [
+    ['Dal e Al con l’icona del calendario, filtro aperto', 'bacheca', '#collapseExample .row', { prep: apri('collapseExample') }],
+  ],
+  /* 9 Documenti e accesso */ [
     ['Tendina', ui, '.form-group-abs:has(#select-010)'],
     ['Caricamento file col bottone', ui, '.input-upload', { riga: true }],
     ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
@@ -78,18 +89,22 @@ const PEZZI = [
     ['Codice usa e getta', ui, '.form-otp'],
     ['Disabilitato', ui, '.form-group-abs.disabled:has(#\\30 07)'],
   ],
-  /* 7 Consensi e preferenze */ [
+  /* 10 Più scelte e codice (02/10): selezione multipla da elenco, reinvio e campo unico nel kit non ci sono */ [
+    ['Chip a scelta multipla', ui, '.container-switch:has(input[type=checkbox])'],
+    ['Codice usa e getta (vetrina, senza reinvio)', ui, '.form-otp'],
+  ],
+  /* 11 Consensi e preferenze */ [
     ['Messaggio grande', ui, '.box-messages-large.box-info'],
     ['Messaggio medio', ui, '.box-messages-medium.box-info'],
     ['Messaggio piccolo', ui, '.box-messages-small.box-success'],
     ['Checkbox', 'form-privacy', '.form-group:has(input[type=checkbox])'],
     ['Interruttori', ui, '.container-toggles'],
   ],
-  /* 8 Prove da decidere */ [
+  /* 12 Prove da decidere */ [
     ['Campo con la «i»', ui, '.form-group-abs:has(#datex-01-02)'],
     ['Campo con la «i», popover aperto', ui, '.form-group-abs:has(#datex-01-02)', { clic: '#datex-01-02 ~ .input-group-addon button', popover: true }],
   ],
-  /* 9 Stati dei campi */ [
+  /* 13 Stati dei campi */ [
     ['Campo di testo: vuoto, errore, attenzione, valido, sola lettura', ui, '.form-group-abs:has(#\\30 01b)', { riga: true }],
     ['Disabilitato', ui, '.form-group-abs:has(#\\30 07)'],
     ['Tendina: vuota, disabilitata, errore', ui, '.form-group-abs:has(#select-010)', { riga: true }],
@@ -99,7 +114,7 @@ const PEZZI = [
     ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
     ['Codice usa e getta: vuoto, valido', ui, '.form-otp', { riga: true }],
   ],
-  /* 10 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
+  /* 14 Campi su fondi diversi: nel kit non c'è un confronto da fotografare (testo solo) */ [],
 ]
 
 const slug = new Set(PEZZI.flat().map(p => p[1]))
