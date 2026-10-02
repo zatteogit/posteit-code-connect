@@ -1204,3 +1204,30 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 /* periodo: l'errore di «Al» sotto la riga, rosso come gli altri messaggi d'errore; la legenda resta nera */
 .form-fieldset-boxed > .help-block.periodo-errore { color: #ba1b1b; margin-bottom: 0; }   /* stessa posizione della nota del gruppo */
 .form-fieldset-boxed > .periodo-errore + .note { margin-top: 0.25rem; }
+
+/* --- microinterazioni (02/10 notte) -----------------------------------------------------------------
+   Durate e curve dal repertorio di Foundations: risposte ≤ 0,2 s, ease-out in entrata (chi entra rallenta arrivando),
+   niente movimento per chi lo chiede al sistema. Si anima solo ciò che cambia sotto gli occhi della persona: elenchi e
+   pannelli che si aprono, messaggi che compaiono, stati che passano; mai il layout intorno (niente altezze animate). */
+@keyframes mi-apre { from { opacity: 0; transform: translateY(-0.25rem); } to { opacity: 1; transform: none; } }
+@keyframes mi-compare { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mi-scala { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* elenchi e pannelli: aprono scendendo di 4 px, 150 ms */
+  .autocomplete-elenco:not([hidden]) { animation: mi-apre .15s ease-out; }
+  .calendario:not([hidden]) { animation: mi-scala .15s ease-out; transform-origin: top left; }   /* il calendario cresce dal campo */
+  .form-group-boxed > .aiuto-testo:not([hidden]), #periodo-altro:not([hidden]) { animation: mi-apre .2s ease-out; }
+  /* messaggi sotto i campi e sotto l'interruttore: compaiono in dissolvenza, 150 ms (il posto è già loro: niente salto) */
+  .form-group-boxed > .help-block, .form-fieldset-boxed > .help-block, .container-toggles .toggles-errore { animation: mi-compare .15s ease-out; }
+  /* campo congelato: il valore in sola lettura compare al posto del box */
+  .form-group-boxed.is-congelato > .label-like, .form-group-boxed.is-congelato > .sconto-applicato { animation: mi-compare .2s ease-out; }
+  /* stati che passano: niente scatti di colore */
+  .form-group-boxed .input-group-addon > .btn-addon, .aiuto-icona, .form-ui-boxed .box-messages-dismiss { transition: background-color .1s ease-out, box-shadow .1s ease-out, color .1s ease-out; }
+  .form-ui-boxed .box-rack .box-wrap::before { transition: border-color .15s ease-out, border-width .15s ease-out, background-color .15s ease-out; }
+  .container-switch.switch-boxed .switch input + span.lever { transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out; }
+  .autocomplete-elenco [role=option], .calendario-giorno { transition: background-color .1s ease-out; }
+  .container-toggles .toggles-description { transition: color .2s ease-out; }
+  /* voce del riepilogo che esce quando il campo è corretto */
+  [data-riepilogo-errori] .box-body li { transition: opacity .15s ease-out; }
+  [data-riepilogo-errori] .box-body li.esce { opacity: 0; }
+}

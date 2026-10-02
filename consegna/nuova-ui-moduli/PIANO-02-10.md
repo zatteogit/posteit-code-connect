@@ -159,7 +159,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 20 | 01/10 | Non cambiare il kit: solo studio e indicazioni | ✓ | regola |
 | 21 | 01/10 | Il branch è giusto, procedi | ✓ | — |
 | 22 | 01/10 | OTP: niente varianti per cifre, uno slot con regole | ✓ | — |
-| 23 | 01/10 | Motion e animazioni nelle specifiche | ◐ fatto il 01/10; i pezzi del 02/10 no | P2 microinterazioni |
+| 23 | 01/10 | Motion e animazioni nelle specifiche | ◐ HTML: fatto anche sui pezzi del 02/10 · ○ specifica motion Figma | P2 microinterazioni |
 | 24 | 01/10 | Non vedo modifiche sul branch | ✓ | — |
 | 25 | 01/10 | Lavora solo nella page WIP | ✓ | regola |
 | 26 | 01/10 | Tieni le 8 caselle | ✓ | — |
@@ -194,7 +194,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 55 | 01/10 | Formato netto (DIFFERENZE in blu, tema in grassetto) | ✓ | regola |
 | 56 | 01/10 | «scatola» → box | ✓ | regola |
 | 57 | 01/10 | Residui; «,00€» fisso non si capisce; fonti ai consigli; altri miglioramenti | ✓ | — |
-| 58 | 01/10 | Animazione al focus e durante la digitazione | ◐ | P2 microinterazioni |
+| 58 | 01/10 | Animazione al focus e durante la digitazione | ◐ HTML ✓ (bordo, scelte in box, interruttore, voci) · ○ Figma | P2 microinterazioni |
 | 59 | 01/10 | Due casi: «,00€» forzato e centesimi separati | ✓ | — |
 | 60 | 01/10 | Il tratteggio funziona per il disabled? | ✓ | D |
 | 61 | 01/10 | Oggi non ci sono i boxed: la soluzione che convince di più; «,00» in altro colore? | ✓ | — |
@@ -279,7 +279,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 123i | 02/10 | Stati di caricamento asincrono (toggle, autocomplete, skeleton) | ✓ HTML (scelte: ottimista, riga «Cerco…», skeleton) · ○ Figma | D |
 | 123j | 02/10 | Errori e warning: hint singolo o doppio | ✓ (OTP ancora no) | P2 |
 | 123k | 02/10 | UX/UI dei campi congelati | ✓ HTML · ○ Figma | D |
-| 124 | 02/10 | Microinterazioni curate maniacalmente | ○ | P2 |
+| 124 | 02/10 | Microinterazioni curate maniacalmente | ◐ HTML ✓: apertura elenchi e calendario, aiuto, messaggi, campo congelato, transizioni di hover e di stato, uscita delle voci del riepilogo; tutto ≤ 0,2 s ease-out, fermo con `prefers-reduced-motion` · ○ specifica motion Figma | P2 |
 | 125 | 02/10 | Occhio agli hover (× dei messaggi) | ✓ HTML: censimento di 31 pezzi, regola per famiglia (README) · ○ Figma | D |
 | 126 | 02/10 | In tavola solo ciò che serve al gruppo; HTML nell'artefatto | ◐ casistiche e confronti asciugati; testo HTML ancora da portare nell'artefatto | P1 → P2 artefatto |
 | 127a | 02/10 | Confronto in ogni sezione dell'artefatto | ○ | P2 |
@@ -305,6 +305,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.
 - **INVENTARIO di tutte le differenze** (18): non ha i pezzi del 02/10 (tendina custom, campi misti, congelato, cartella in testa, «i», requisiti come box rack, attenzione #A85700, riepilogo errori) → E.
+- **Casi C17–C20 in Figma** (campo congelato, stati di caricamento, riepilogo errori, hover per famiglia): ✓ nella tavola «casistiche», page WIP.
 - **Stati hover in Figma** (99, 132): le varianti hover dei componenti nuovi e dei comandi nel box non ci sono → D.
 - **OTP con doppio messaggio** (123j) → P2.
 - **Campo congelato, riepilogo errori e prove «i» nelle tavole Figma** (123k, 129, 136, 137) → D.

@@ -45,6 +45,7 @@ try {
       // 3. correggere toglie l'errore all'uscita
       await pg.fill('#cognome', 'Rossi'); await pg.keyboard.press('Tab')
       ok('correzione: errore tolto', await pg.evaluate(() => !document.getElementById('cognome').closest('.form-group').classList.contains('has-error') && !document.getElementById('cognome').hasAttribute('aria-invalid')), true)
+      await pg.waitForTimeout(250)   // la voce sfuma 150 ms prima di uscire
       ok('correzione: la voce esce dal riepilogo e il conteggio scende', await pg.evaluate(() => [!document.querySelector('#riepilogo-errori a[href="#cognome"]'), document.querySelectorAll('#riepilogo-errori li').length, document.querySelector('[data-riepilogo-titolo]').textContent, document.querySelectorAll('#riepilogo-errori li .riepilogo-freccia').length === document.querySelectorAll('#riepilogo-errori li').length]), [true, r.voci.length - 1, (r.voci.length - 1 === 1 ? 'Controlla 1 campo' : 'Controlla ' + (r.voci.length - 1) + ' campi'), true])
     }
     // 4. autocomplete
@@ -118,6 +119,7 @@ try {
       await pg.click('fieldset[data-chiudi-risposta] .risposta-annulla >> nth=0')
       ok('risposta: la × riapre, svuota e nasconde la domanda dipendente, focus sulla prima opzione', await pg.evaluate(() => [document.querySelector('fieldset[data-chiudi-risposta] .container-switch').hidden, [...document.querySelectorAll('input[name=professione]')].some(x => x.checked), document.getElementById('anni-domanda').hidden, document.getElementById('anni-2').checked, document.activeElement.id]), [false, false, true, false, 'professione-1'])
       await pg.click('.box-rack:has(#servizio-assicurazione)')
+      await pg.waitForTimeout(250)   // il bordo passa in 150 ms
       ok('scelta in box a checkbox: bordo blu da 2 e fondo azzurro', await pg.evaluate(() => { const r = document.getElementById('servizio-assicurazione').closest('.box-rack'); const b = getComputedStyle(r.querySelector('.box-wrap'), '::before'); return [document.getElementById('servizio-assicurazione').checked, getComputedStyle(r).backgroundColor, b.borderTopWidth, b.borderTopColor] }), [true, 'rgb(242, 248, 255)', '2px', 'rgb(0, 71, 187)'])
       // 9-quater. tendina custom e campi misti
       await pg.locator('#estero-prefisso').focus(); await pg.keyboard.press('Enter')

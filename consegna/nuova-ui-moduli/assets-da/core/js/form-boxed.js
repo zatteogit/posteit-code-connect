@@ -191,8 +191,9 @@
     function togliDalRiepilogo(c) {
       if (!riepilogo || riepilogo.hidden || !c || !c.id) return;
       var a = riepilogo.querySelector('a[href="#' + c.id + '"]'); if (!a) return;
-      a.closest('li').remove();
-      if (!contaRiepilogo()) { riepilogo.hidden = true; annuncia('Tutti i campi sono a posto'); }
+      var li = a.closest('li'), fermo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function via() { li.remove(); if (!contaRiepilogo()) { riepilogo.hidden = true; annuncia('Tutti i campi sono a posto'); } }
+      if (fermo) via(); else { li.classList.add('esce'); setTimeout(via, 150); }   // la voce sfuma prima di uscire
     }
     form.addEventListener('submit', function (e) {
       inviato = true;
