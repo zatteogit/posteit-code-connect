@@ -722,3 +722,16 @@ l'istanza remota, le altre il segnaposto dichiarato `dettaglio/000a-placeholder-
 (solo per far vedere la resa). **Richiesta**: un set `Bandiere/*` 24 × 16 almeno per i paesi UE e i primi paesi di
 provenienza (Albania, Marocco, Romania, Ucraina, Cina, Filippine, India, Brasile, Perù, Moldavia, Tunisia), col bordo grigio
 da 1 per le bandiere chiare.
+
+## §23 — Mini illustrazioni delle carte Postepay Evolution e BancoPosta (02/10 sera)
+
+La tendina «Come vuoi pagare» della nuova UI dei moduli usa le mini illustrazioni delle carte del kit
+(`assets-da/app/generic/img/payments-*.png`, 53 × 36, @2x). In libreria il set `Carte/Circuiti` ha Mastercard, Maestro,
+Visa, Visa Electron e V Pay (48 × 32), ma **non** ha:
+
+- `payments-ppevo` — Postepay Evolution (42 × 28 nel kit);
+- `payments-bp` — carta BancoPosta (48 × 32 nel kit);
+- `payments-PagaPp` — in Figma c'è solo come componente **locale** su `toggle-boxed-group`, non in libreria.
+
+In Figma (WIP, caso C15) stanno come `dettaglio/000a-placeholder-c` 36 × 24 col nome
+`payments-<nome> (…) → segnaposto (manca in libreria)`. Si chiede di aggiungerle a `Carte/Circuiti`, stessa scatola 48 × 32.
