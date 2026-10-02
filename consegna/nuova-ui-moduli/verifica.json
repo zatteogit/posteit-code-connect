@@ -2,14 +2,7 @@
  "360": {
   "campi": 136,
   "prob": [
-   "scroll orizzontale 366",
-   "residenza-via box alto 0.0",
-   "residenza-cap box alto 0.0",
-   "residenza-comune box alto 0.0",
-   "residenza-provincia box alto 0.0",
-   "intestatario-piva box alto 0.0",
-   "periodo-dal box alto 0.0",
-   "periodo-al box alto 0.0"
+   "scroll orizzontale 366"
   ],
   "allin": {
    "switch": 48,
@@ -20,14 +13,7 @@
  "414": {
   "campi": 136,
   "prob": [
-   "scroll orizzontale 420",
-   "residenza-via box alto 0.0",
-   "residenza-cap box alto 0.0",
-   "residenza-comune box alto 0.0",
-   "residenza-provincia box alto 0.0",
-   "intestatario-piva box alto 0.0",
-   "periodo-dal box alto 0.0",
-   "periodo-al box alto 0.0"
+   "scroll orizzontale 420"
   ],
   "allin": {
    "switch": 48,
@@ -37,15 +23,7 @@
  },
  "768": {
   "campi": 136,
-  "prob": [
-   "residenza-via box alto 0.0",
-   "residenza-cap box alto 0.0",
-   "residenza-comune box alto 0.0",
-   "residenza-provincia box alto 0.0",
-   "intestatario-piva box alto 0.0",
-   "periodo-dal box alto 0.0",
-   "periodo-al box alto 0.0"
-  ],
+  "prob": [],
   "allin": {
    "switch": 85,
    "checkbox": 85
@@ -54,15 +32,7 @@
  },
  "1024": {
   "campi": 136,
-  "prob": [
-   "residenza-via box alto 0.0",
-   "residenza-cap box alto 0.0",
-   "residenza-comune box alto 0.0",
-   "residenza-provincia box alto 0.0",
-   "intestatario-piva box alto 0.0",
-   "periodo-dal box alto 0.0",
-   "periodo-al box alto 0.0"
-  ],
+  "prob": [],
   "allin": {
    "switch": 103,
    "checkbox": 103
@@ -71,15 +41,7 @@
  },
  "1440": {
   "campi": 136,
-  "prob": [
-   "residenza-via box alto 0.0",
-   "residenza-cap box alto 0.0",
-   "residenza-comune box alto 0.0",
-   "residenza-provincia box alto 0.0",
-   "intestatario-piva box alto 0.0",
-   "periodo-dal box alto 0.0",
-   "periodo-al box alto 0.0"
-  ],
+  "prob": [],
   "allin": {
    "switch": 308,
    "checkbox": 308
