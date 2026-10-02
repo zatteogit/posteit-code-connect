@@ -66,6 +66,45 @@ Tutto il resto è il markup che il kit usa oggi.
 | icona di stato nell’etichetta | 20 × 14,4, la misura del kit | 20 nel kit; nella prima versione boxed era scesa a 14 |
 | hint ed errori sotto il campo | a 17 dal bordo, allineati a etichetta e valore (Material: `supporting-text-leading-space` = `leading-space` = 16) | a filo del bordo |
 
+## Dimensioni e spaziature: il calcolo (02/10)
+
+Riferimento: lo standard **più severo** fra quelli verificati sulle fonti primarie (elenco in fondo alla sezione).
+Area di tocco: **48 × 48** (Material/Android), sopra i 44 di WCAG 2.2 AAA e di Apple; 24 è il minimo AA.
+
+| misura | valore | perché | stato |
+|---|---:|---|---|
+| altezza del campo | **66** = 1 + 8 + 20 + 4 + 24 + 8 + 1 | ≥ 48 su tutto il box; Material fa 56 con l’etichetta a 12/16, qui l’etichetta è 14/20 per leggibilità e i 10 in più sono quelli | invariato |
+| valore nel campo | 16/24 | sotto 16 Safari su iOS ingrandisce la pagina al fuoco (fonte secondaria: Apple non lo documenta) | invariato |
+| box → hint | 8 | Material usa 4; 8 tiene l’hint col suo campo (8 contro i 24 dal campo dopo: 1 a 3) | invariato |
+| campo → campo | 24 | GOV.UK 20 mobile / 30 desktop; il kit oggi ~26; 24 è il gradino della scala più vicino | invariato |
+| comandi nel campo (×, calendario, «Applica», «Mostra») | area **48 × 64** | erano 24 × 24: AA sì, AAA e Apple no | **corretto** (area invisibile, disegno uguale) |
+| × del messaggio | area **48 × 48** | era 24 × 24 | **corretto** |
+| checkbox, radio, interruttori | area **48** di altezza, larga quanto l’etichetta | erano 28 | **corretto** |
+| passo fra le righe di scelta | **48** (28 di riga + 20) | con aree da 48 un passo minore le sovrappone; era 38 | **corretto** (visibile) |
+| titolo del gruppo → opzioni | **8** | era 16 sul gruppo in riga e 8 sugli altri | **corretto** (visibile) |
+| chip | 48 di altezza, 8 fra l’uno e l’altro | già a 48 | invariato |
+| caselle OTP | 48 × 66, 4 fra l’una e l’altra | ogni casella è già ≥ 48: lo spazio fra i bersagli non serve | invariato |
+| bottoni | 52 | ≥ 48 | invariato |
+
+L’area dei checkbox e degli interruttori finisce col testo, non a fondo riga: un interruttore agisce subito, e un tocco
+involontario mentre si scorre col dito ha effetto. Le scelte in box invece rispondono su tutto il box (sono pannelli).
+
+**Da segnalare al kit, non nel pacchetto:** l’anello di fuoco `#E47701` fa 3,03:1 sul bianco ma **2,98:1** sul fondo
+pagina `#FDFDFD` e 2,78:1 sul grigio del campo: sotto il 3:1 di WCAG 1.4.11 (AA) per un soffio. `#DA7201`, la stessa
+tinta scurita di poco, arriva a 3,03–3,30:1 su tutti e quattro i fondi. Va cambiato in tutto il kit o in nessun posto:
+due arancioni di fuoco sarebbero peggio di uno al limite. Il bordo del campo `#909194` fa 3,10:1 sul fondo pagina: passa.
+
+Fonti (verificate il 02/10):
+- W3C (2024), *WCAG 2.2*, SC 2.5.8 (AA, 24 × 24), 2.5.5 (AAA, 44 × 44), 2.4.13, 1.4.11 — https://www.w3.org/TR/WCAG22/
+- Apple, *Human Interface Guidelines — Buttons* («a hit region of at least 44x44 pt») e *Accessibility* —
+  https://developer.apple.com/design/human-interface-guidelines/buttons
+- Google, *Android accessibility* («touch targets at least 48 dp, even if this extends past the UI element visual») —
+  https://developer.android.com/design/ui/mobile/guides/foundations/accessibility
+- Google, AndroidX Compose Material 3, `TextFieldDefaults.kt` (`MinHeight = 56.dp`), `TextFieldImpl.kt` (supporting
+  text 4 dp); material-web `tokens/_md-comp-filled-field.scss` (rientri 16, supporting text 4)
+- Government Digital Service, *govuk-frontend*: `components/input/_mixin.scss` (altezza 40), `objects/_form-group.mixin.scss`
+  e `settings/_spacing.scss` (20 / 30) — https://github.com/alphagov/govuk-frontend
+
 ## Verifica fatta (01/10)
 
 Nel kit vero (file temporanei `__*`, nessun file del kit toccato), `verifica.mjs`:

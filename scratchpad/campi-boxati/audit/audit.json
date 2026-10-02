@@ -61,18 +61,18 @@
    "BUTTON.close box-messages-dismiss → campo:3px rgb(228, 119, 1)",
    "consenso-condizioni → campo:5px rgb(16, 16, 16) | label:3px rgb(228, 119, 1)",
    "consenso-offerte → campo:5px rgb(16, 16, 16) | label:3px rgb(228, 119, 1)",
-   "notifiche-app → campo:5px rgb(16, 16, 16) | lever:3px rgb(228, 119, 1) [FUORI SCHERMO]",
-   "notifiche-email → campo:5px rgb(16, 16, 16) | lever:3px rgb(228, 119, 1) [FUORI SCHERMO]",
+   "notifiche-app → campo:5px rgb(16, 16, 16) | lever:3px rgb(228, 119, 1)",
+   "notifiche-email → campo:5px rgb(16, 16, 16) | lever:3px rgb(228, 119, 1)",
    "BUTTON.btn btn-primary btn-xs-expand → campo:3px rgb(228, 119, 1)"
   ],
   "file": {
    "etichetta": "NON si apre",
    "centro": "si apre",
-   "icona": "NON si apre"
+   "icona": "si apre"
   },
   "calendario": {
    "apertura": "aperto 192,51 334×402 viewport 1280 fuoco 2026-10-02",
-   "anello": "BUTTON.calendario-giorno focus-mouse → NESSUN ANELLO [rgba(0, 0, 0, 0) solid 3px fv=false] (focus-mouse)",
+   "anello": "BUTTON.calendario-giorno is-oggi focus-m → NESSUN ANELLO [rgba(0, 0, 0, 0) solid 3px fv=false] (focus-mouse)",
    "scelta": "08/10/2026 aperto=false btn btn-addon focus-mouse"
   },
   "otp": [
@@ -155,8 +155,8 @@
    "BUTTON.close box-messages-dismiss → campo:3px rgb(228, 119, 1)",
    "consenso-condizioni → campo:5px rgb(229, 151, 0) | label:3px rgb(228, 119, 1)",
    "consenso-offerte → campo:5px rgb(229, 151, 0) | label:3px rgb(228, 119, 1)",
-   "notifiche-app → campo:5px rgb(229, 151, 0) | lever:3px rgb(228, 119, 1) [FUORI SCHERMO]",
-   "notifiche-email → campo:5px rgb(229, 151, 0) | lever:3px rgb(228, 119, 1) [FUORI SCHERMO]",
+   "notifiche-app → campo:5px rgb(229, 151, 0) | lever:3px rgb(228, 119, 1)",
+   "notifiche-email → campo:5px rgb(229, 151, 0) | lever:3px rgb(228, 119, 1)",
    "BUTTON.btn btn-primary btn-xs-expand → campo:3px rgb(228, 119, 1)"
   ],
   "file": {
@@ -165,8 +165,8 @@
    "icona": "si apre"
   },
   "calendario": {
-   "apertura": "aperto 12,106 366×374 viewport 390 fuoco 2026-10-02",
-   "anello": "BUTTON.calendario-giorno focus-mouse → NESSUN ANELLO [rgba(0, 0, 0, 0) solid 3px fv=false] (focus-mouse)",
+   "apertura": "aperto 12,173 366×374 viewport 390 fuoco 2026-10-02",
+   "anello": "BUTTON.calendario-giorno is-oggi focus-m → NESSUN ANELLO [rgba(0, 0, 0, 0) solid 3px fv=false] (focus-mouse)",
    "scelta": "08/10/2026 aperto=false btn btn-addon focus-mouse"
   },
   "otp": [

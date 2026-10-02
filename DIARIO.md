@@ -26652,3 +26652,17 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   ed etichette conservate, icona e azione a 45 col valore; due istanze strette crescono di 20 (l'hint va a capo, come
   nell'HTML); due tavole dell'azione (hover, premuto) avevano perso l'allineamento al cambio di stato del bottone e sono
   state riscritte.
+
+### 02/10 (21) — Dimensioni e spaziature «secondo i più alti standard»
+
+- Richiesta dell'utente. Fonti verificate da un agente sulle primarie (WCAG 2.2, Apple HIG via feed JSON, Android/AndroidX,
+  material-web, govuk-frontend); la soglia dei 16px di iOS resta **fonte secondaria**. Scelto lo standard più severo:
+  area di tocco 48. Misurato lo stato (`scratchpad/campi-boxati/aree.mjs`, `passi.mjs`): campo 66, box→hint 8, campo→campo
+  24 (in linea con GOV.UK 20/30 e col kit ~26) — invariati; comandi nel campo e × del messaggio 24 × 24, righe di scelta 28
+  con passo 38, titolo→opzioni 16 su un gruppo e 8 sugli altri — corretti. Aree invisibili (pseudo-elemento sull'addon,
+  input già invisibile del kit steso sull'etichetta), passo delle scelte 48, titolo→opzioni 8.
+- ⚠ **La riga del checkbox era 38, non 28**: l'etichetta `inline-block` si portava dietro lo spazio della riga di testo e 4
+  di margine. Con quello spazio l'area da 48 sporgeva di 10 su quella della riga sotto. Trovato misurando le aree con
+  `elementFromPoint`, non guardando: a occhio le righe erano giuste.
+- Trovato di passaggio: l'anello `#E47701` fa 2,98:1 sul fondo pagina `#FDFDFD` (WCAG 1.4.11 chiede 3:1). Proposta per il
+  kit intero: `#DA7201` (3,03–3,30:1). Non applicata al solo modulo: due arancioni di fuoco sarebbero peggio.

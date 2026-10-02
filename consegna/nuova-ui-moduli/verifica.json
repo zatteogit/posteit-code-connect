@@ -8,7 +8,7 @@
    "switch": 48,
    "checkbox": 48
   },
-  "h": 4852
+  "h": 4854
  },
  "414": {
   "campi": 26,
@@ -19,7 +19,7 @@
    "switch": 48,
    "checkbox": 48
   },
-  "h": 4784
+  "h": 4786
  },
  "768": {
   "campi": 26,
@@ -28,7 +28,7 @@
    "switch": 85,
    "checkbox": 85
   },
-  "h": 3514
+  "h": 3526
  },
  "1024": {
   "campi": 26,
@@ -37,7 +37,7 @@
    "switch": 103,
    "checkbox": 103
   },
-  "h": 3542
+  "h": 3554
  },
  "1440": {
   "campi": 26,
@@ -46,7 +46,7 @@
    "switch": 308,
    "checkbox": 308
   },
-  "h": 3542
+  "h": 3554
  },
  "fuoco": [
   "clic nome nessun anello",

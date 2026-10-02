@@ -823,3 +823,37 @@ td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #f
 .form-otp-boxed .note, .form-otp-boxed .help-block {
   padding-left: calc(1rem + 1px); padding-right: calc(1rem + 1px);
 }
+
+/* --- aree di tocco a 48 (02/10) ------------------------------------------------- */
+/* Lo standard più severo fra quelli verificati: 48 × 48 (Material / Android: «touch targets at least 48 dp, even if
+   this extends past the UI element visual»); sopra WCAG 2.2 2.5.5 AAA (44 × 44) e Apple HIG (44 × 44 pt). Si allarga
+   l'area, non il disegno: icone, testi e caselle restano dove sono.
+   1. Comandi in coda al campo (×, calendario, «Applica», «Mostra»): l'area è tutto l'addon, alta quanto il box (64) e
+      larga almeno 48 — l'icona da 24 più i 16 di rientro più 8 verso il testo. */
+.form-group-boxed > .input-group > .input-group-addon:last-child { position: relative; z-index: 3; }   /* sopra input (2, Bootstrap) ed etichetta */
+.form-group-boxed > .input-group > .input-group-addon:last-child > :is(button, .btn) { position: static; }
+.form-group-boxed > .input-group > .input-group-addon:last-child > :is(button, .btn)::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; left: -0.5rem;
+}
+/* 2. La × del messaggio: 24 di disegno, 48 di area. */
+.form-ui-boxed .box-messages-dismiss::after { content: ""; position: absolute; inset: -0.75rem; }
+.form-ui-boxed .box-messages-dismiss:not([style*="position"]) { position: absolute; }
+/* 3. Checkbox, radio e interruttori: la riga è 28, l'area 48 (10 sopra e 10 sotto), larga quanto l'etichetta. L'input,
+   già invisibile nel kit, si stende sull'area; glifi e anello restano sull'etichetta. */
+.form-ui-boxed .form-check:not(.form-boxed) { width: fit-content; }
+/* l'etichetta inline-block si portava dietro lo spazio della riga di testo e 4 di margine: la .form-check era 38 per
+   una riga di 28. Senza, riga = etichetta, e area (riga + 20) e passo (riga + 20) tornano esatti a 48. */
+.form-ui-boxed .form-check:not(.form-boxed) > label.control-label { vertical-align: top; margin-bottom: 0; }
+.form-ui-boxed .form-check:not(.form-boxed) > input:is([type=checkbox], [type=radio]) {
+  left: 0; top: -0.625rem; width: 100%; height: calc(100% + 1.25rem); margin: 0; z-index: 2; cursor: pointer;
+}
+.form-ui-boxed .toggles > label { position: relative; width: fit-content; }
+.form-ui-boxed .toggles > label > input[type=checkbox] {
+  position: absolute; left: 0; top: -0.625rem; width: 100%; height: calc(100% + 1.25rem); margin: 0; z-index: 2; cursor: pointer; opacity: 0;
+}
+/* 4. Passo delle righe di scelta impilate: 48 (28 di riga + 20), così le aree da 48 non si sovrappongono. Era 38. */
+.form-ui-boxed fieldset > .form-check:not(.form-boxed) + .form-check:not(.form-boxed) { margin-top: 1.25rem; }
+.form-ui-boxed fieldset > .form-check:not(.form-boxed) { margin-bottom: 0; }
+/* 5. Titolo del gruppo → prime opzioni: 8 per tutti (era 16 sul gruppo in riga, 8 sugli altri). */
+form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { margin-top: 0; }
+.container-toggles.toggles-boxed .toggles { margin-bottom: 1.25rem; }   /* passo 48: vedi «aree di tocco a 48» */
