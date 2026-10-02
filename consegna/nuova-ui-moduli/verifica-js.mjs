@@ -93,8 +93,10 @@ try {
       ok('OTP: incollare 6 cifre riempie tutto', await pg.evaluate(() => [...document.querySelectorAll('[data-otp] input')].map(i => i.value).join('')), '123456')
       // 7. codice sconto
       await pg.click('[data-codice-sconto]'); await pg.waitForTimeout(900)
-      ok('sconto valido: «Rimuovi», stato valido, sola lettura, conferma verde + nota grigia', await pg.evaluate(() => [document.querySelector('[data-codice-sconto]').textContent, document.getElementById('codice-sconto').closest('.form-group').classList.contains('has-success'), document.getElementById('codice-sconto').readOnly, [document.querySelector('.form-group:has(#codice-sconto) .help-block-success')?.textContent, getComputedStyle(document.querySelector('.form-group:has(#codice-sconto) .help-block-success')).color, document.getElementById('codice-sconto-nota').textContent, getComputedStyle(document.getElementById('codice-sconto-nota')).color].join(' | ')]))
-      await pg.click('[data-codice-sconto]'); await pg.fill('#codice-sconto', 'SBAGLIATO'); await pg.click('[data-codice-sconto]'); await pg.waitForTimeout(900)
+      ok('sconto valido: campo congelato (niente box, valore in sola lettura, esito verde, «Rimuovi» col focus)', await pg.evaluate(() => { const g = document.getElementById('codice-sconto').closest('.form-group'); return [g.classList.contains('is-congelato'), getComputedStyle(g.querySelector('.input-group')).display === 'none' && getComputedStyle(g.querySelector('label.control-label')).display === 'none', g.querySelector('.form-control-static .sconto-codice')?.textContent, g.querySelector('.help-block-success')?.textContent, document.activeElement.textContent, getComputedStyle(g.querySelector('.help-block-success')).color] }), [true, true, 'BENVENUTO10', 'Sconto del 10% applicato', 'Rimuovi', 'rgb(0, 109, 54)'])
+      await pg.keyboard.press('Enter')
+      ok('sconto: «Rimuovi» riapre il campo vuoto col focus dentro', await pg.evaluate(() => { const g = document.getElementById('codice-sconto').closest('.form-group'); return [g.classList.contains('is-congelato'), !!g.querySelector('.form-control-static'), document.getElementById('codice-sconto').value, document.activeElement.id] }), [false, false, '', 'codice-sconto'])
+      await pg.fill('#codice-sconto', 'SBAGLIATO'); await pg.click('[data-codice-sconto]'); await pg.waitForTimeout(900)
       ok('sconto sbagliato: errore', await pg.evaluate(() => [document.getElementById('codice-sconto').closest('.form-group').classList.contains('has-error'), (document.querySelector('#codice-sconto ~ .help-block') || document.getElementById('codice-sconto').closest('.form-group').querySelector('.help-block') || {}).textContent]))
       // 8. contatore
       await pg.fill('#note-ritiro', 'x'.repeat(210)); await pg.waitForTimeout(1200)
@@ -146,6 +148,11 @@ try {
       ok('password: criteri che si spuntano mentre si scrive (box grigio → verde come nel kit)', await pg.evaluate(() => [...document.querySelectorAll('#password-requisiti li')].map(li => li.classList.contains('is-fatto') && li.querySelector('.box-rack').classList.contains('box-green') && !!li.querySelector('.object-state.state-success'))), [true, true, false, true])
       await pg.locator('#password').type('X')
       ok('password: tutti i criteri, testo nascosto «soddisfatto»', await pg.evaluate(() => [...document.querySelectorAll('#password-requisiti li')].every(li => li.classList.contains('is-fatto') && /^Criterio di sicurezza soddisfatto/.test(li.querySelector('.stato').textContent))), true)
+      for (const k of ['a', 'b', 'c']) {
+        await pg.click('[aria-controls=prova-i-' + k + '-aiuto]')
+        ok('prova «i» ' + k.toUpperCase() + ': apre la spiegazione sotto il campo, aria-expanded', await pg.evaluate(k => { const b = document.querySelector('[aria-controls=prova-i-' + k + '-aiuto]'), t = document.getElementById('prova-i-' + k + '-aiuto'), c = document.getElementById('prova-i-' + k); return [b.getAttribute('aria-expanded'), !t.hidden, t.getBoundingClientRect().top >= c.getBoundingClientRect().bottom, b.getBoundingClientRect().width >= 24] }, k), ['true', true, true, true])
+        await pg.click('[aria-controls=prova-i-' + k + '-aiuto]')
+      }
       // 9-bis. il valido si toglie quando il valore cambia
       await pg.fill('#email', 'altro@esempio.it')
       ok('valido: cambiando il valore si tolgono conferma e icona', await pg.evaluate(() => { const g = document.getElementById('email').closest('.form-group'); return [g.classList.contains('has-success'), !!g.querySelector('.help-block-success'), !!g.querySelector('label .icon')] }), [false, false, false])

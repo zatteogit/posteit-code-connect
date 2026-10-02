@@ -137,12 +137,23 @@
   "v": "123456",
   "ok": true
  },
- "sconto valido: «Rimuovi», stato valido, sola lettura, conferma verde + nota grigia": {
+ "sconto valido: campo congelato (niente box, valore in sola lettura, esito verde, «Rimuovi» col focus)": {
   "v": [
+   true,
+   true,
+   "BENVENUTO10",
+   "Sconto del 10% applicato",
    "Rimuovi",
-   true,
-   true,
-   "Sconto del 10% applicato | rgb(0, 109, 54) | Lo trovi nell’email di benvenuto. Puoi scrivere anche in minuscolo | rgb(93, 94, 97)"
+   "rgb(0, 109, 54)"
+  ],
+  "ok": true
+ },
+ "sconto: «Rimuovi» riapre il campo vuoto col focus dentro": {
+  "v": [
+   false,
+   false,
+   "",
+   "codice-sconto"
   ],
   "ok": true
  },
@@ -319,6 +330,33 @@
  },
  "password: tutti i criteri, testo nascosto «soddisfatto»": {
   "v": true,
+  "ok": true
+ },
+ "prova «i» A: apre la spiegazione sotto il campo, aria-expanded": {
+  "v": [
+   "true",
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "prova «i» B: apre la spiegazione sotto il campo, aria-expanded": {
+  "v": [
+   "true",
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "prova «i» C: apre la spiegazione sotto il campo, aria-expanded": {
+  "v": [
+   "true",
+   true,
+   true,
+   true
+  ],
   "ok": true
  },
  "valido: cambiando il valore si tolgono conferma e icona": {

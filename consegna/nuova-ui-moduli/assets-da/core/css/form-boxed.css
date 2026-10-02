@@ -1083,3 +1083,39 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-ui-boxed [data-riepilogo-errori] .riepilogo-freccia { position: absolute; left: -2rem; top: 0.5rem; width: 1rem; height: 1rem; fill: #ba1b1b; }
 .form-ui-boxed [data-riepilogo-errori] .box-body li > a { color: #1a1c1e; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
 @media (hover: hover) { .form-ui-boxed [data-riepilogo-errori] .box-body li > a:hover { text-decoration-thickness: max(3px, .1875rem, .12em); } }
+
+/* --- campo congelato (02/10 sera): il codice sconto applicato -------------------------------------
+   Grammatica del kit per un valore che non si modifica (.label-like + .form-control-static, come «Cittadinanza»):
+   niente box. «Rimuovi» sta sulla riga del valore, a destra come l'«Applica» che sostituisce; area di tocco 44. */
+.form-group.form-group-boxed.is-congelato { padding-top: 0; }
+.form-group.form-group-boxed.is-congelato > .congelato-nascosto { display: none !important; }   /* il kit forza il display di box ed etichetta */
+.form-group.form-group-boxed > .label-like > .label-like-stato { display: inline-block; width: 1.25rem; height: auto; margin-right: 0.25rem; vertical-align: -0.125rem; }
+.form-group.form-group-boxed.has-success > .label-like { color: #006d36; }
+.form-group.form-group-boxed > .form-control-static.sconto-applicato {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-right: calc(1rem + 1px);
+}
+.sconto-applicato .sconto-codice { font-weight: 600; letter-spacing: 0.02em; }
+.sconto-applicato .sconto-rimuovi { position: relative; min-height: 1.5rem; padding: 0; border: 0; background: none;
+  color: #0047bb; font-size: 1rem; line-height: 1.5rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.1875rem; cursor: pointer; }
+.sconto-applicato .sconto-rimuovi::after { content: ""; position: absolute; inset: -0.625rem -0.5rem; }   /* 44 di tocco */
+@media (hover: hover) { .sconto-applicato .sconto-rimuovi:hover { text-decoration-thickness: max(3px, .1875rem, .12em); } }
+
+/* --- prove della «i» (02/10 sera) e regola delle icone ---------------------------------------------
+   Icona INDICATIVA (di tipo: calendario, orologio, lente, bandiera): neutra #5D5E61, niente hover, niente focus, aria-hidden.
+   Icona COMANDO (cliccabile: «i», occhio, ×, freccia): colore d'interazione #0047BB, hover a disco, focus ring, area 48,
+   nome accessibile. Il colore è il segnale principale: blu = si tocca. */
+.prove-da-decidere .prova-titolo { margin: 0 0 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #0047bb; }
+.aiuto-icona { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem;
+  padding: 0; border: 0; background: none; color: #0047bb; cursor: pointer; border-radius: 50%; }
+.aiuto-icona svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.aiuto-icona::after { content: ""; position: absolute; inset: -0.75rem; }   /* 48 di tocco */
+.aiuto-icona[aria-expanded=true] { background-color: rgba(0, 71, 187, 0.12); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.12); }
+@media (hover: hover) { .aiuto-icona:hover { background-color: rgba(0, 71, 187, 0.12); box-shadow: 0 0 0 0.5rem rgba(0, 71, 187, 0.12); } }
+.aiuto-icona:focus-visible { outline: 3px solid #0047bb; outline-offset: 0.625rem; }
+.form-group-boxed .input-group-addon:has(> .aiuto-icona) { padding-right: 1rem; }
+/* B: la «i» sta fuori dal box, a destra, centrata sul box; la nota e la spiegazione restano sotto il box */
+.form-group.form-group-boxed.aiuto-fuori { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; column-gap: 0.25rem; }
+.form-group.form-group-boxed.aiuto-fuori > .input-group { grid-column: 1; grid-row: 1; }
+.form-group.form-group-boxed.aiuto-fuori > .aiuto-icona { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; }
+.form-group.form-group-boxed.aiuto-fuori > .note,
+.form-group.form-group-boxed.aiuto-fuori > .aiuto-testo { grid-column: 1; }

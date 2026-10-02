@@ -1,6 +1,6 @@
 {
  "360": {
-  "campi": 35,
+  "campi": 38,
   "prob": [
    "scroll orizzontale 366"
   ],
@@ -8,10 +8,10 @@
    "switch": 48,
    "checkbox": 48
   },
-  "h": 7495.59375
+  "h": 8145.59375
  },
  "414": {
-  "campi": 35,
+  "campi": 38,
   "prob": [
    "scroll orizzontale 420"
   ],
@@ -19,34 +19,34 @@
    "switch": 48,
    "checkbox": 48
   },
-  "h": 7327.59375
+  "h": 7977.59375
  },
  "768": {
-  "campi": 35,
+  "campi": 38,
   "prob": [],
   "allin": {
    "switch": 85,
    "checkbox": 85
   },
-  "h": 5679.59375
+  "h": 6133.59375
  },
  "1024": {
-  "campi": 35,
+  "campi": 38,
   "prob": [],
   "allin": {
    "switch": 103,
    "checkbox": 103
   },
-  "h": 5639.59375
+  "h": 6101.59375
  },
  "1440": {
-  "campi": 35,
+  "campi": 38,
   "prob": [],
   "allin": {
    "switch": 308,
    "checkbox": 308
   },
-  "h": 5639.59375
+  "h": 5955.59375
  },
  "fuoco": [
   "clic nome nessun focus ring",

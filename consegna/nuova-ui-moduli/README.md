@@ -149,10 +149,24 @@ cambia. In Figma è un gradino nuovo della scala neutra (`color/neutral/98`), fr
 | in coda | **comandi sul valore**: ×, «Mostra», «Applica», la freccia dei campi misti, la cartella del caricamento | sì, ognuno col suo nome e un'area di 48 |
 | fuori dal box | **aiuto**: la nota sotto il campo, sempre visibile; se serve di più, un link sotto la nota che apre la spiegazione (disclosure) | sì |
 
-Non si prevedono due casi (icona in testa *o* in coda, «i» dentro *o* fuori): una regola sola. Scenari a confronto in Figma,
-`casistiche · C12`; nell'HTML l'esempio è il link «Dove trovo l'IBAN?». Fonti: GOV.UK Design System, *Text input* (hint text)
-e *Details*; W3C APG, *Disclosure*; H. Pickering, *Inclusive Components* — «Tooltips & Toggletips» (2017); WCAG 2.2, 1.3.1,
-2.5.8, 3.3.2.
+**La «i»: prove aperte (02/10 sera).** Il consiglio resta l'aiuto fuori dal box, ma la decisione la prende il gruppo
+di design guardando le tre prove affiancate in fondo al modulo («Prove da decidere»): **A** «i» cliccabile in coda nel
+box, **B** «i» cliccabile fuori dal box sulla stessa riga, **C** link sotto la nota. In tutte la spiegazione si apre
+sotto il campo, nel flusso. Il colore della «i» (M9) dipende da questa scelta.
+
+### Icona cliccabile o icona indicativa: quando e che aspetto
+
+| | icona **indicativa** (di tipo) | icona **comando** (cliccabile) |
+|---|---|---|
+| che cosa dice | che cosa si scrive: calendario, orologio, lente, bandiera, carta | che cosa succede se la tocchi: «i» (apre l'aiuto), occhio, ×, freccia dell'elenco |
+| dove | in testa al box | in coda al box, o fuori dal box |
+| colore | neutro `#5D5E61` / `#1A1C1E` | colore d'interazione `#0047BB` (prova A, B; nel kit oggi i comandi del box sono neutri) |
+| hover | nessuno | disco al 12% del colore, 40 di diametro, centrato sull'icona |
+| focus | non lo prende | focus ring della proposta |
+| area di tocco | — (il tocco su tutto il box fa la cosa giusta) | 48 × 48 |
+| per il lettore di schermo | nascosta (`aria-hidden`) | bottone col nome dell'azione («Aiuto: dove trovo il codice cliente», «Mostra la password») e lo stato se ce l'ha |
+| casi limite | l'icona di stato nell'etichetta (✓ ! ×) è indicativa, ha il testo alternativo «Valido:», «Errore:»; le icone nelle voci di una lista e nei messaggi sono indicative | un'icona che è insieme tipo e comando non esiste: se il calendario si apre, si apre dal box, non dall'icona |
+
 
 ## Pezzi aggiunti il 02/10
 

@@ -1028,3 +1028,59 @@
         </div>
     </div>
 </div>
+
+<!-- ===================== 7. Prove da decidere: la «i» dentro o fuori dal box ===================== -->
+<!-- Tre prove sullo stesso campo, per la decisione del gruppo di design (non vanno nel modulo vero):
+     A «i» cliccabile in coda nel box · B «i» cliccabile fuori dal box, sulla riga del box · C link d'aiuto sotto la nota.
+     In tutte la spiegazione si apre SOTTO il campo, nel flusso (W3C APG Disclosure), mai sopra quello che si scrive. -->
+<div class="main-pills main-pills-xs-basic separator prove-da-decidere">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Prove da decidere · la «i» dentro o fuori dal box</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 col-lg-4">
+                <p class="prova-titolo">A · «i» dentro il box</p>
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="prova-i-a">Codice cliente</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="prova-i-a" placeholder="" inputmode="numeric" autocomplete="off" aria-describedby="prova-i-a-nota">
+                        <div class="input-group-addon">
+                            <button type="button" class="aiuto-icona" aria-label="Aiuto: dove trovo il codice cliente" aria-expanded="false" aria-controls="prova-i-a-aiuto">
+                            <svg focusable="false" aria-hidden="true"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#005a-info-m" href="/assets-da/core/img/iconset/sprite.svg#005a-info-m"></use></svg></button>
+                        </div>
+                    </div>
+                    <small class="note" id="prova-i-a-nota">Lo trovi sulla lettera di benvenuto</small>
+                    <div class="aiuto-testo" id="prova-i-a-aiuto" hidden>È il numero di 10 cifre in alto a destra nella lettera di benvenuto, sotto il tuo nome.</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <p class="prova-titolo">B · «i» fuori dal box</p>
+                <div class="form-group form-group-abs form-group-boxed aiuto-fuori">
+                    <label class="control-label" for="prova-i-b">Codice cliente</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="prova-i-b" placeholder="" inputmode="numeric" autocomplete="off" aria-describedby="prova-i-b-nota">
+                    </div>
+                    <button type="button" class="aiuto-icona" aria-label="Aiuto: dove trovo il codice cliente" aria-expanded="false" aria-controls="prova-i-b-aiuto">
+                            <svg focusable="false" aria-hidden="true"><use xlink:href="/assets-da/core/img/iconset/sprite.svg#005a-info-m" href="/assets-da/core/img/iconset/sprite.svg#005a-info-m"></use></svg></button>
+                    <small class="note" id="prova-i-b-nota">Lo trovi sulla lettera di benvenuto</small>
+                    <div class="aiuto-testo" id="prova-i-b-aiuto" hidden>È il numero di 10 cifre in alto a destra nella lettera di benvenuto, sotto il tuo nome.</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <p class="prova-titolo">C · link sotto la nota</p>
+                <div class="form-group form-group-abs form-group-boxed">
+                    <label class="control-label" for="prova-i-c">Codice cliente</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="prova-i-c" placeholder="" inputmode="numeric" autocomplete="off" aria-describedby="prova-i-c-nota">
+                    </div>
+                    <small class="note" id="prova-i-c-nota">Lo trovi sulla lettera di benvenuto</small>
+                    <button type="button" class="aiuto-campo" aria-expanded="false" aria-controls="prova-i-c-aiuto">Dove trovo il codice cliente?</button>
+                    <div class="aiuto-testo" id="prova-i-c-aiuto" hidden>È il numero di 10 cifre in alto a destra nella lettera di benvenuto, sotto il tuo nome.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

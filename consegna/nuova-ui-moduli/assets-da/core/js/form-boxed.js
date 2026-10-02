@@ -538,32 +538,52 @@
      produzione è una chiamata al servizio), annuncia l'esito, e diventa
      «Rimuovi». Il campo si blocca in sola lettura finché il codice è applicato.
      ------------------------------------------------------------------------ */
+  /* Codice sconto [data-codice-sconto]. Applicato, il campo si CONGELA con la grammatica del kit per i valori che non
+     si modificano: niente box (un box promette un campo che si scrive), etichetta .label-like, valore .form-control-static,
+     esito verde e «Rimuovi» accanto al valore. «Rimuovi» riporta il campo, vuoto, col focus dentro. Il valore resta
+     nell'input (nascosto) e parte col modulo. */
   function iniziaSconto(b) {
     var c = document.getElementById(b.getAttribute('aria-controls')), g = c.closest('.form-group');
     var nota = document.getElementById(b.dataset.codiceSconto);
     var testoNota = nota ? nota.textContent : '';
     var validi = (b.dataset.codiciValidi || '').split(',');
+    var etichetta = g.querySelector('label.control-label'), box = c.closest('.input-group'), congelati = [];
+    function congela(codice, esito) {
+      var idE = id('sconto-etichetta'), idV = id('sconto-valore'), idS = id('sconto-esito');
+      var lab = document.createElement('span'); lab.className = 'label-like'; lab.id = idE;
+      lab.innerHTML = '<img class="label-like-stato" src="' + ICONE.valido + '" alt="Valido:"> ';
+      lab.appendChild(document.createTextNode(etichetta.textContent.trim()));
+      var val = document.createElement('p'); val.className = 'form-control-static sconto-applicato'; val.id = idV;
+      val.setAttribute('aria-describedby', idE + ' ' + idS);
+      var testo = document.createElement('span'); testo.className = 'sconto-codice'; testo.textContent = codice;
+      var rimuovi = document.createElement('button'); rimuovi.type = 'button'; rimuovi.className = 'btn-addon-text sconto-rimuovi';
+      rimuovi.textContent = 'Rimuovi'; rimuovi.setAttribute('aria-describedby', idE + ' ' + idV);
+      val.appendChild(testo); val.appendChild(rimuovi);
+      var es = document.createElement('span'); es.className = 'help-block help-block-success'; es.id = idS; es.textContent = esito;
+      [etichetta, box, nota].forEach(function (x) { if (x) x.classList.add('congelato-nascosto'); });
+      g.classList.add('has-success', 'is-congelato');
+      g.insertBefore(lab, etichetta); g.insertBefore(val, box); g.insertBefore(es, box);
+      congelati = [lab, val, es];
+      rimuovi.addEventListener('click', function () {
+        congelati.forEach(function (x) { x.remove(); }); congelati = [];
+        [etichetta, box, nota].forEach(function (x) { if (x) x.classList.remove('congelato-nascosto'); });
+        g.classList.remove('has-success', 'is-congelato');
+        c.value = ''; if (nota) nota.textContent = testoNota; b.textContent = 'Applica';
+        c.focus(); annuncia('Sconto rimosso');
+      });
+      rimuovi.focus(); annuncia(esito);
+    }
     b.addEventListener('click', function () {
-      if (b.dataset.applicato) {
-        delete b.dataset.applicato; c.readOnly = false; b.textContent = 'Applica';
-        togliValido(c); c.focus(); annuncia('Codice rimosso'); return;
-      }
       var v = c.value.trim().toUpperCase();
       if (!v) { mettiErrore(c, 'Scrivi il codice sconto'); c.focus(); return; }
       togliErrore(c);
       b.disabled = true; b.textContent = 'Verifica…'; g.setAttribute('aria-busy', 'true');
       if (nota) nota.textContent = 'Verifica del codice in corso';
       setTimeout(function () {
-        b.disabled = false; g.removeAttribute('aria-busy');
-        if (validi.indexOf(v) >= 0) {
-          b.dataset.applicato = '1'; b.textContent = 'Rimuovi'; c.readOnly = true;
-          if (nota) nota.textContent = testoNota || '';
-          mettiValido(c, 'Sconto del 10% applicato');
-          b.focus();
-        } else {
-          b.textContent = 'Applica'; if (nota) nota.textContent = testoNota || '';
-          mettiErrore(c, 'Il codice non è valido o è scaduto'); c.focus();
-        }
+        b.disabled = false; g.removeAttribute('aria-busy'); b.textContent = 'Applica';
+        if (nota) nota.textContent = testoNota || '';
+        if (validi.indexOf(v) >= 0) { c.value = v; congela(v, 'Sconto del 10% applicato'); }
+        else { mettiErrore(c, 'Il codice non è valido o è scaduto'); c.focus(); }
       }, 700);
     });
   }
@@ -768,7 +788,7 @@
 
   // Aiuto sotto il campo (W3C APG Disclosure): il link apre e chiude la spiegazione, che resta nel flusso della pagina.
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.aiuto-campo'); if (!b) return;
+    var b = e.target.closest && e.target.closest('.aiuto-campo, .aiuto-icona'); if (!b) return;
     var t = document.getElementById(b.getAttribute('aria-controls')); if (!t) return;
     var apri = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', apri ? 'true' : 'false'); t.hidden = !apri;
