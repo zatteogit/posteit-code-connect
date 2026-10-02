@@ -254,6 +254,13 @@
   ],
   "ok": true
  },
+ "misto: la freccia con l’etichetta «Elenco» ha il nome che comincia con la parola visibile (WCAG 2.5.3)": {
+  "v": [
+   "Elenco dei paesi",
+   true
+  ],
+  "ok": true
+ },
  "misto con autocomplete: la freccia apre l’elenco intero, il focus resta nel campo": {
   "v": [
    "true",

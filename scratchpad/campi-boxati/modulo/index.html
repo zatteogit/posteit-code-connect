@@ -305,7 +305,10 @@ header, .content { overflow-x: clip; }
                         <input type="text" class="form-control" id="paese-nascita" placeholder="" autocomplete="country-name"
                             data-autocomplete="paesi" data-autocomplete-tutte aria-describedby="paese-nascita-nota">
                         <div class="input-group-addon">
-                            <button type="button" class="btn btn-addon" data-apri-elenco tabindex="-1" aria-label="Mostra tutti i paesi">
+                            <!-- Freccia con l'etichetta «Elenco» (facoltativa, 02/10 sera): il comando si legge senza indovinarlo.
+                                 Il nome accessibile comincia con la parola visibile (WCAG 2.5.3): «Elenco dei paesi». -->
+                            <button type="button" class="btn btn-addon btn-addon-elenco" data-apri-elenco tabindex="-1">
+                                <span class="apri-elenco-testo">Elenco</span><span class="sr-only"> dei paesi</span>
                                 <span class="icon" aria-hidden="true">
                                     <svg focusable="false">
                                         <use xlink:href="assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"
@@ -315,7 +318,7 @@ header, .content { overflow-x: clip; }
                             </button>
                         </div>
                     </div>
-                    <small class="note" id="paese-nascita-nota">Scrivi per filtrare o apri l’elenco</small>
+                    <small class="note" id="paese-nascita-nota">Scrivi per filtrare o apri l’elenco intero</small>
                     <script type="application/json" id="paesi">["Italia", "Albania", "Austria", "Belgio", "Brasile", "Cina", "Filippine", "Francia", "Germania", "India", "Marocco", "Moldavia", "Perù", "Polonia", "Regno Unito", "Romania", "Spagna", "Svizzera", "Tunisia", "Ucraina"]</script>
                 </div>
             </div>

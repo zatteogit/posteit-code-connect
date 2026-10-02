@@ -735,3 +735,9 @@ Visa, Visa Electron e V Pay (48 × 32), ma **non** ha:
 
 In Figma (WIP, caso C15) stanno come `dettaglio/000a-placeholder-c` 36 × 24 col nome
 `payments-<nome> (…) → segnaposto (manca in libreria)`. Si chiede di aggiungerle a `Carte/Circuiti`, stessa scatola 48 × 32.
+
+## §24 — `007b-expand-less-m`, la freccia «su» (02/10 sera)
+
+Nei campi misti e nelle tendine custom la freccia si gira quando l'elenco è aperto (HTML: rotazione di 180°). In Figma la
+rotazione non si può sovrascrivere dentro un'istanza, e la freccia «su» (`007b-expand-less-m`, che il kit ha in
+`iconset/`) in libreria non risulta: il caso C9 aperto mostra quindi la freccia «giù». Si chiede di aggiungerla.

@@ -126,6 +126,7 @@ try {
       await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('ArrowDown'); await pg.keyboard.press('Escape')
       ok('tendina custom: Esc chiude senza scegliere', await pg.evaluate(() => [document.getElementById('estero-prefisso').getAttribute('aria-expanded'), document.querySelector('input[name=estero-prefisso]').value]), ['false', '+41'])
       await pg.click('.form-group:has(#paese-nascita) [data-apri-elenco]')
+      ok('misto: la freccia con l’etichetta «Elenco» ha il nome che comincia con la parola visibile (WCAG 2.5.3)', await pg.evaluate(() => { const b = document.querySelector('.btn-addon-elenco'); return [b.textContent.replace(/\s+/g, ' ').trim(), !b.hasAttribute('aria-label')] }), ['Elenco dei paesi', true])
       ok('misto con autocomplete: la freccia apre l’elenco intero, il focus resta nel campo', await pg.evaluate(() => { const c = document.getElementById('paese-nascita'); return [c.getAttribute('aria-expanded'), document.getElementById(c.getAttribute('aria-controls')).querySelectorAll('[role=option]').length, document.activeElement.id] }), ['true', 20, 'paese-nascita'])
       await pg.keyboard.press('Escape')
       await pg.locator('#motivo').fill(''); await pg.locator('#motivo').type('Cambio di residenza'); await pg.waitForTimeout(100)

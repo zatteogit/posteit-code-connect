@@ -920,8 +920,8 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 /* 1. Comando testuale in coda («Applica», «Mostra»): a campo vuoto l'etichetta sta sulla riga del comando e ci
       passava sotto fino a 280 px. Le si riserva lo spazio del comando più lungo («Nascondi», «Verifica…»: ~72)
       con i suoi margini: 8 + 80 + 16 = 104. */
-.form-group.form-group-boxed:has(> .input-group > .input-group-addon:last-child .btn-addon-text) label.control-label {
-  max-width: calc(100% - 1rem - 1px - 6.5rem);
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:last-child :is(.btn-addon-text, .btn-addon-elenco)) label.control-label {
+  max-width: calc(100% - 1rem - 1px - 6.5rem);   /* anche «Elenco ⌄» (80) */
 }
 /* 2. Caricamento: il kit tiene l'etichetta in overflow visible (serve all'::after che copre il box), quindi
       un'etichetta lunga in un box stretto usciva dal box. Si tronca il testo dentro (lo span), non l'etichetta. */
@@ -1033,6 +1033,15 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .tendina-elenco [role=option].is-scelta .tendina-paese { font-weight: 600; }
 /* la freccia dei campi misti: un comando sul valore, come la × */
 .form-group-boxed .btn.btn-addon[data-apri-elenco] { padding: 0; border: 0; background: none; height: auto; line-height: 1; }
+/* freccia con l'etichetta «Elenco» (facoltativa): comando testuale come «Mostra» e «Applica», quindi blu; la freccia
+   segue il testo e si gira quando l'elenco è aperto. L'area resta 48 di altezza. */
+.form-group-boxed .btn.btn-addon.btn-addon-elenco { display: inline-flex; align-items: center; gap: 0.25rem; color: #0047bb;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.form-group-boxed .btn-addon-elenco .icon svg { fill: #0047bb; }
+.form-group-boxed .btn-addon-elenco[aria-expanded=true] .icon { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) { .form-group-boxed .btn-addon-elenco .icon { transition: transform .2s ease-out; } }
+@media (hover: hover) { .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover { background: none; box-shadow: none; }
+  .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover .apri-elenco-testo { text-decoration: underline; text-decoration-thickness: max(3px, .1875rem, .12em); text-underline-offset: 0.1875rem; } }
 
 /* --- aiuto sotto il campo: un link che apre la spiegazione (fuori dal box, mai una «i» dentro) ---------- */
 .form-group-boxed > .aiuto-campo {
