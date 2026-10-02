@@ -1102,12 +1102,12 @@
  },
  "nuovi colori scuro: icone comando gialle (×, occhio, cestino, «i», −/+, × dei filtri), indicative ed «Elenco» bianche": {
   "v": {
-   "cancella": "rgb(238, 220, 0)",
-   "occhio": "rgb(238, 220, 0)",
-   "cestino": "rgb(238, 220, 0)",
+   "cancella": "rgb(255, 255, 255)",
+   "occhio": "rgb(255, 255, 255)",
+   "cestino": "rgb(255, 255, 255)",
    "i": "rgb(238, 220, 0)",
    "piu": "rgb(238, 220, 0)",
-   "xchip": "rgb(238, 220, 0)",
+   "xchip": "rgb(255, 255, 255)",
    "lente": "rgb(255, 255, 255)",
    "calendario": "rgb(255, 255, 255)",
    "elenco": "rgb(255, 255, 255)"

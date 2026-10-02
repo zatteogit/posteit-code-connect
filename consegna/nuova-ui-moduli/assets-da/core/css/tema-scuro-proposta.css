@@ -107,11 +107,9 @@
   :scope .form-group-boxed .btn-addon-elenco .icon svg,
   :scope .form-group-boxed .tendina-icona,
   :scope .form-group-boxed > .tendina-custom.form-control .tendina-icona { fill: #ffffff; color: #ffffff; }   /* la seconda batte la regola chiara (4 classi): senza, l'icona della voce scelta restava #1A1C1E sul box scuro */
-  /* icone COMANDO (si cliccano: × che svuota, occhio, cestino): il colore d'interazione, come la «i» e − e + dello
-     stepper; restano bianche le icone che indicano e la freccia di «Elenco» e delle tendine (neutra per scelta) */
-  :scope .form-group-boxed .btn.btn-addon:not(.btn-addon-elenco) .icon,
-  :scope .form-group-boxed .btn.btn-addon:not(.btn-addon-elenco) .icon svg,
-  :scope .allegato .allegato-togli { fill: #eedc00; color: #eedc00; }
+  /* il tema scuro traduce il chiaro, non lo ridecide: × che svuota, occhio e cestino in chiaro sono #1A1C1E (neutri, come
+     nel kit) e qui sono bianchi; la «i» e − e + dello stepper in chiaro sono #0047BB e qui sono gialli */
+  :scope .allegato .allegato-togli { fill: #ffffff; color: #ffffff; }
   :scope .form-group-boxed .btn-addon-text,
   :scope .form-group-boxed .btn-addon-text:hover,
   :scope .form-group-boxed .btn.btn-addon.btn-addon-elenco,
@@ -132,7 +130,7 @@
     :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .select-wrapper > .form-control:hover:not(:focus),
     :scope .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-group:hover:not(:focus-within),
     :scope .form-otp-boxed .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #c6c6c9 !important; }
-    :scope .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(238, 220, 0, 0.12); box-shadow: 0 0 0 0.5rem rgba(238, 220, 0, 0.12); }   /* disco nel colore dell'icona */
+    :scope .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.12); }   /* disco nel colore dell'icona */
   }
 
   /* focus: come l'app, bordo e etichetta gialli */
@@ -255,7 +253,7 @@
   :scope .allegato.is-errore .allegato-info, :scope .allegato.is-errore .allegato-tipo { color: #f2a6a6; }
   :scope .allegato-barra { background: #3d3f42; }
   :scope .allegato-barra > span { background: #eedc00; }
-  @media (hover: hover) { :scope .allegato .allegato-togli:hover { background: rgba(238, 220, 0, 0.12); } }   /* il cestino è giallo (comandi, sopra) */
+  @media (hover: hover) { :scope .allegato .allegato-togli:hover { background: rgba(255, 255, 255, 0.12); } }   /* il cestino è bianco come in chiaro è nero */
 
   /* --- scelte: caselle, radio, scelte in box, chip, interruttori --------------------------------------------------------- */
   /* caselle e radio del kit: contorno #989B9F (come il bordo dei box dell'app, 5,43:1), scelta gialla con la spunta scura
@@ -406,7 +404,7 @@
   :scope .filtri .filtri-risultato-testo,
   :scope .filtri .filtri-risultato-importo { color: #ffffff; }
   :scope .filtri .filtro-applicato { border-color: #989b9f; color: #ffffff; }
-  :scope .filtri .filtro-applicato-x { fill: #eedc00; }   /* la × è il comando: colore d'interazione (il testo resta bianco) */
+  :scope .filtri .filtro-applicato-x { fill: #ffffff; }   /* come in chiaro (#1A1C1E): la × del chip segue il testo */
   :scope .filtri .filtri-risultato-data { color: #989b9f; }
   :scope .filtri .filtri-risultato-importo.is-entrata { color: #7dd9a0; }
   :scope .filtri .filtri-risultati,

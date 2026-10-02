@@ -395,8 +395,8 @@ try {
         return { cancella: f('.form-group:has(#comune) [data-cancella] svg'), occhio: f('[data-mostra-password] svg'), cestino: f('[data-togli-file] svg'), i: f('.aiuto-icona svg'), piu: f('.form-group:has(#quantita-buste) [data-stepper-piu] svg'), xchip: f('.filtro-applicato-x'),
           lente: f('.form-group:has(#residenza-cerca) .input-group-addon[aria-hidden] svg'), calendario: f('.form-group:has(#estratto-dal) .input-group-addon[aria-hidden] svg'), elenco: f('.form-group:has(#sel-m2) .btn-addon-elenco svg') }
       })
-      if (scuro) ok('nuovi colori scuro: icone comando gialle (×, occhio, cestino, «i», −/+, × dei filtri), indicative ed «Elenco» bianche', fill,
-        { cancella: 'rgb(238, 220, 0)', occhio: 'rgb(238, 220, 0)', cestino: 'rgb(238, 220, 0)', i: 'rgb(238, 220, 0)', piu: 'rgb(238, 220, 0)', xchip: 'rgb(238, 220, 0)', lente: 'rgb(255, 255, 255)', calendario: 'rgb(255, 255, 255)', elenco: 'rgb(255, 255, 255)' })
+      if (scuro) ok('nuovi colori scuro: lo scuro traduce il chiaro (×, occhio, cestino, × dei filtri bianchi; «i» e −/+ gialli; indicative ed «Elenco» bianche)', fill,
+        { cancella: 'rgb(255, 255, 255)', occhio: 'rgb(255, 255, 255)', cestino: 'rgb(255, 255, 255)', i: 'rgb(238, 220, 0)', piu: 'rgb(238, 220, 0)', xchip: 'rgb(255, 255, 255)', lente: 'rgb(255, 255, 255)', calendario: 'rgb(255, 255, 255)', elenco: 'rgb(255, 255, 255)' })
       else ok('nuovi colori chiaro (misura, da decidere): «i» e −/+ blu; ×, occhio, cestino, × dei filtri neutri come le indicative', fill,
         { cancella: 'rgb(26, 28, 30)', occhio: 'rgb(26, 28, 30)', cestino: 'rgb(26, 28, 30)', i: 'rgb(0, 71, 187)', piu: 'rgb(0, 71, 187)', xchip: 'rgb(26, 28, 30)', lente: 'rgb(26, 28, 30)', calendario: 'rgb(26, 28, 30)', elenco: 'rgb(26, 28, 30)' })
       if (scuro) {
