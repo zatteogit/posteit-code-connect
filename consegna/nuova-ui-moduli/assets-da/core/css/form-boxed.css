@@ -615,40 +615,40 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-ui-boxed .box-rack:has(.form-check.form-boxed) .box-wrap::before { border-radius: 1rem; }
 
 /* --- interruttore nella colonna di checkbox e radio --------------------------- */
-/* Compromesso fra leggibilità e allineamento (02/10, rilievo dell'utente: «su mobile poco visibile»). Il binario
-   28 × 14 chiaro col pomello da 18 sporgente si leggeva come un pallino: ora il binario è il controllo, 32 × 20,
-   PIENO di blu da acceso e a contorno da 2 da spento, col pomello dentro (12 spento, 16 acceso con la spunta blu).
-   È la forma di iOS e di Material 3 (binario pieno, pomello che cresce da acceso) alla scala dei controlli del
-   modulo: alto 20 come la casella e il radio (18 + il bordo del focus ring), a filo della colonna come loro. Il testo
-   va a 44 (32 + 12) invece che a 36: 8 px di scarto dalle checkbox, che in un gruppo di soli interruttori non si
-   vede e che è il prezzo di un binario leggibile. Stato acceso e spento si distinguono anche senza colore:
-   pomello a destra e più grande, binario pieno contro contorno (WCAG 1.4.1). */
+/* Compromesso fra leggibilità e allineamento (02/10, due rilievi dell'utente: «su mobile poco visibile» e «allineare le
+   label dei controlli»). Il binario chiaro 28 × 14 col pomello sporgente si leggeva come un pallino: ora il binario è il
+   controllo, PIENO di blu da acceso e a contorno da 2 da spento, col pomello dentro (14 acceso con la spunta blu, 10
+   spento). Misura 28 × 18: alto 18 come la casella e il radio, così i tre controlli pesano uguale e il testo sta a 36
+   per tutti e tre, dove il kit mette già quello di checkbox e radio (8 fra binario ed etichetta). Provate anche: testo
+   a 40 per tutti (le checkbox si staccano di 22 dal testo) e controlli centrati su una colonna da 32 (casella e radio
+   rientrano di 7 e non stanno più a filo). Acceso e spento si distinguono anche senza colore: pomello a destra e più
+   grande, binario pieno contro contorno (WCAG 1.4.1). */
 .container-toggles.toggles-boxed .toggles { display: block; margin: 0 0 0.625rem; }   /* passo 38 come le .form-check */
 .container-toggles.toggles-boxed .toggles label {
   position: relative; display: block; height: auto; min-height: 1.75rem; margin: 0;
-  padding: 0.125rem 0 0.125rem 2.75rem;  /* testo a 44 */
+  padding: 0.125rem 0 0.125rem 2.25rem;  /* testo a 36, come checkbox e radio */
   font-size: 1rem; line-height: 1.5rem; font-weight: 400;
 }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox] { position: absolute; }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever {
-  position: absolute; left: 0; top: 0.25rem;   /* centro a 14, come la riga del testo */
-  width: 2rem; height: 1.25rem; margin: 0; border-radius: 0.625rem;
+  position: absolute; left: 0; top: 0.3125rem;   /* centro a 14, come la riga del testo */
+  width: 1.75rem; height: 1.125rem; margin: 0; border-radius: 0.5625rem;
   background: #fff; box-shadow: inset 0 0 0 2px #5D5E61;
 }
 /* ::after = il pomello, ::before = la spunta, sopra al pomello */
 .container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever::after {
-  width: 0.75rem; height: 0.75rem; top: 0.25rem; left: 0.25rem; background: #5D5E61; background-image: none; border: 0; box-shadow: none;
+  width: 0.625rem; height: 0.625rem; top: 0.25rem; left: 0.25rem; background: #5D5E61; background-image: none; border: 0; box-shadow: none;
 }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever::before { display: none; }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever { background: #0047BB; box-shadow: none; }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::after {
-  left: 0.875rem; top: 0.125rem; width: 1rem; height: 1rem; background: #fff;
+  left: 0.75rem; top: 0.125rem; width: 0.875rem; height: 0.875rem; background: #fff;
 }
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::before {
-  /* la spunta della checkbox (tratto 2, raggio 1, 40°) alla scala del pomello da 16. Il kit dà 50% di raggio al
+  /* la spunta della checkbox (tratto 2, raggio 1, 40°) alla scala del pomello da 14. Il kit dà 50% di raggio al
      ::before (nel kit è il pomello): va riscritto, o le gambette diventano una virgola. */
-  display: block; z-index: 1; background: none; width: 0.25rem; height: 0.4375rem; margin: 0;
-  left: 19px; top: 5px;
+  display: block; z-index: 1; background: none; width: 0.21875rem; height: 0.40625rem; margin: 0;
+  left: 16px; top: 4px;
   border: solid #0047BB; border-width: 0 2px 2px 0; border-radius: 1px; transform: rotate(40deg); box-sizing: border-box;
 }
 /* disabilitato: tutto in grigio, la forma resta */

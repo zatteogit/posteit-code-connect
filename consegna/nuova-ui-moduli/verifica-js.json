@@ -49,7 +49,7 @@
   "v": true,
   "ok": true
  },
- "1024 calendario: si apre col fuoco su un giorno": {
+ "1024 calendario: si apre col focus su un giorno": {
   "v": {
    "aperto": true,
    "fuoco": "2026-10-02",
@@ -172,7 +172,7 @@
   "v": true,
   "ok": true
  },
- "414 calendario: si apre col fuoco su un giorno": {
+ "414 calendario: si apre col focus su un giorno": {
   "v": {
    "aperto": true,
    "fuoco": "2026-10-02",

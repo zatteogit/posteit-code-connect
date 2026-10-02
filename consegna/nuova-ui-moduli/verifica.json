@@ -5,10 +5,10 @@
    "scroll orizzontale 366"
   ],
   "allin": {
-   "switch": 56,
+   "switch": 48,
    "checkbox": 48
   },
-  "h": 4854
+  "h": 4878
  },
  "414": {
   "campi": 26,
@@ -16,16 +16,16 @@
    "scroll orizzontale 420"
   ],
   "allin": {
-   "switch": 56,
+   "switch": 48,
    "checkbox": 48
   },
-  "h": 4786
+  "h": 4810
  },
  "768": {
   "campi": 26,
   "prob": [],
   "allin": {
-   "switch": 93,
+   "switch": 85,
    "checkbox": 85
   },
   "h": 3526
@@ -34,7 +34,7 @@
   "campi": 26,
   "prob": [],
   "allin": {
-   "switch": 111,
+   "switch": 103,
    "checkbox": 103
   },
   "h": 3554
@@ -43,19 +43,19 @@
   "campi": 26,
   "prob": [],
   "allin": {
-   "switch": 316,
+   "switch": 308,
    "checkbox": 308
   },
   "h": 3554
  },
  "fuoco": [
-  "clic nome nessun anello",
-  "clic telefono-fisso nessun anello",
-  "clic ricarica nessun anello",
-  "clic cell-numero nessun anello",
-  "tab cognome anello box",
-  "tab nascita-mese anello box",
-  "tab detrazione anello box"
+  "clic nome nessun focus ring",
+  "clic telefono-fisso nessun focus ring",
+  "clic ricarica nessun focus ring",
+  "clic cell-numero nessun focus ring",
+  "tab cognome focus ring box",
+  "tab nascita-mese focus ring box",
+  "tab detrazione focus ring box"
  ],
  "js": [
   "21,00",

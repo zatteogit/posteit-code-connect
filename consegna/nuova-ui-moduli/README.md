@@ -146,7 +146,7 @@ cambia. In Figma è un gradino nuovo della scala neutra (`color/neutral/98`), fr
 Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,
 *Understanding 1.4.11*: l’hover non deve per forza contrastare 3:1 (lo indica già il puntatore), ma **non deve far perdere
 contrasto al componente né confondere gli altri stati**, focus e selezione. Modello: lo strato di stato di Material all’8%
-(`hover-state-layer-opacity: 0.08`). Confronto: `scatti/hover-kit-proposta.png`.
+(`hover-state-layer-opacity: 0.08`). Confronto: `scatti/hover-attuale-proposta.png`.
 
 **Nel modulo (`form-boxed.css`, tutto dentro `@media (hover: hover)`):**
 
@@ -203,7 +203,7 @@ Perché funziona:
 - **I campi box non hanno l’alone**: la loro ombra disegna già il bordo da 2 px del focus (e cambia colore con lo stato), e
   stanno sempre su fondi chiari, dove il blu basta.
 
-Confronto sugli stessi dieci casi, con il focus da tastiera vero: `scatti/focus ring-kit-proposta.png`.
+Confronto sugli stessi dieci casi, con il focus da tastiera vero: `scatti/focus-ring-attuale-proposta.png`.
 
 ⚠ Da decidere: la proposta cambia il focus ring di **tutto** il sito (link, bottoni, menu), non solo dei moduli. Applicarla solo
 ai moduli darebbe due focus ring diversi nella stessa pagina, che è peggio di uno solo al limite. E in Figma la property

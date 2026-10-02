@@ -23,8 +23,8 @@
    ========================================================================== */
 
 :root {
-  --focus ring: #0047BB;          /* lo stesso blu del bordo del campo con il focus */
-  --focus ring-alone: #FFFFFF;
+  --focus-ring: #0047BB;          /* lo stesso blu del bordo del campo con il focus */
+  --focus-ring-alone: #FFFFFF;
 }
 
 /* 1. il focus ring: tutti i portatori del kit (core.css:1417-1436) e del modulo */
@@ -53,7 +53,7 @@ a.stretched-link:focus-visible::after,
 .form-group-boxed > .input-group:has(input[type=date].form-control:focus:not(.focus-mouse)),
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:focus-visible:not(.focus-mouse) + .lever,
 .calendario-nav:focus-visible:not(.focus-mouse) {
-  outline-color: var(--focus ring);
+  outline-color: var(--focus-ring);
   outline-width: 3px;
   outline-style: solid;
   outline-offset: 2px;
@@ -75,7 +75,7 @@ a.stretched-link:focus-visible::after,
 .square-control [type=radio]:focus-visible:not(.focus-mouse) + .square-control-button,
 .square-control [type=checkbox]:focus-visible:not(.focus-mouse) + .square-control-button,
 .calendario-nav:focus-visible:not(.focus-mouse) {
-  box-shadow: 0 0 0 2px var(--focus ring-alone);
+  box-shadow: 0 0 0 2px var(--focus-ring-alone);
 }
 
 /* 3. l'interruttore boxed aveva 4 di distacco: come gli altri, 2 */

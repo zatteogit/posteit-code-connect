@@ -60,7 +60,7 @@ try {
   // focus ring: clic contro tastiera, e axe
   const pg = await browser.newPage({ viewport: { width: 1024, height: 900 } })
   await pg.goto('http://localhost:8077/__form-boxed.html', { waitUntil: 'networkidle' })
-  const focus ring = async () => pg.evaluate(() => { const a = document.activeElement, box = a.closest('.input-group') || a; const s = getComputedStyle(box), s2 = getComputedStyle(a); return a.id + ' ' + (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) && s.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'focus ring box' : s2.outlineStyle !== 'none' && parseFloat(s2.outlineWidth) && s2.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'focus ring campo' : 'nessun focus ring') })
+  const anello = async () => pg.evaluate(() => { const a = document.activeElement, box = a.closest('.input-group') || a; const s = getComputedStyle(box), s2 = getComputedStyle(a); return a.id + ' ' + (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) && s.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'focus ring box' : s2.outlineStyle !== 'none' && parseFloat(s2.outlineWidth) && s2.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'focus ring campo' : 'nessun focus ring') })
   const fuoco = []
   for (const id of ['nome', 'telefono-fisso', 'ricarica', 'cell-numero']) { await pg.click('#' + id); fuoco.push('clic ' + await anello()) }
   await pg.focus('#nome'); await pg.keyboard.press('Tab'); fuoco.push('tab ' + await anello())
