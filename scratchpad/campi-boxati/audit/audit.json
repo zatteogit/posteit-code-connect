@@ -66,7 +66,7 @@
    "BUTTON.btn btn-primary btn-xs-expand → campo:3px rgb(228, 119, 1)"
   ],
   "file": {
-   "etichetta": "NON si apre",
+   "etichetta": "si apre",
    "centro": "si apre",
    "icona": "si apre"
   },
@@ -165,7 +165,7 @@
    "icona": "si apre"
   },
   "calendario": {
-   "apertura": "aperto 12,173 366×374 viewport 390 fuoco 2026-10-02",
+   "apertura": "aperto 12,176 366×374 viewport 390 fuoco 2026-10-02",
    "anello": "BUTTON.calendario-giorno is-oggi focus-m → NESSUN ANELLO [rgba(0, 0, 0, 0) solid 3px fv=false] (focus-mouse)",
    "scelta": "08/10/2026 aperto=false btn btn-addon focus-mouse"
   },

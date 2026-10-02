@@ -26676,3 +26676,12 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - ⚠ Due falsi negativi di metodo: lo stile iniettato in testa alla pagina perdeva contro i CSS del kit che nella pagina di
   prova stanno nel corpo (a pari peso vince chi viene dopo), e la regola OTP perdeva contro lo stesso selettore di
   `form-boxed.css`. *Una proposta in CSS si prova caricata dove andrà davvero: dopo tutto il resto.*
+- Richiesta dell'utente: «un check sugli hover di link, button ecc.». Censimento col mouse vero su 21 elementi
+  (`hover.mjs`). Difetti: il chip non scelto in hover si riempiva di `#4270E4`, quasi il blu del chip scelto (WCAG,
+  Understanding 1.4.11: l'hover non deve confondere la selezione); ×, calendario e × del messaggio senza alcun hover
+  (l'icona ha il colore suo); cursore del testo sul box del caricamento; link del kit in hover a 4,21:1 su `#F2F8FF`;
+  secondario in hover identico al primario; bottone schiarito dopo il clic (`.btn:focus`); nessun `@media (hover:
+  hover)` nel kit, quindi hover incollato sul telefono. Nel modulo: strato di stato all'8% (Material), bordo più scuro
+  sui campi, cursori. Per il kit: `hover-proposta.css`, acceso insieme all'anello dall'interruttore della pagina di prova.
+- ⚠ Con il colore che non cambia più, il link del footer sarebbe rimasto **muto**: il kit gli toglie la sottolineatura
+  anche in hover. Visto solo leggendo `text-decoration` prima/dopo, non dal colore.

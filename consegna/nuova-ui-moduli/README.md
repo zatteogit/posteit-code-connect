@@ -9,7 +9,7 @@ allo stesso percorso, e da lì il modulo è pronto.
 | `assets-da/core/js/form-boxed.js` | i comportamenti che il kit non ha (v. sotto); senza, il modulo resta compilabile e si invia | `assets-da/core/js/` |
 | `includes-da/object/pills-light-genericform-boxed.html` | il modulo completo, tutti gli elementi | `includes-da/object/` |
 | `pages/posteit-area/form-generic/form-boxed.shtml` | la pagina d’esempio, stesso guscio di `form-01.shtml` | `pages/posteit-area/form-generic/` |
-| `assets-da/core/css/focus-ring-proposta.css` | PROPOSTA per tutto il kit: anello blu con distacco (v. sotto); non incluso nel modulo | da decidere |
+| `assets-da/core/css/focus-ring-proposta.css`, `hover-proposta.css` | PROPOSTE per tutto il kit: anello blu con distacco, hover di link e bottoni (v. sotto); non incluse nel modulo | da decidere |
 | `verifica.mjs`, `verifica-js.mjs`, `*.json`, `scatti/` | le verifiche fatte nel kit (non vanno copiate) | — |
 
 ## Come si innesta
@@ -106,11 +106,45 @@ Fonti (verificate il 02/10):
 - Government Digital Service, *govuk-frontend*: `components/input/_mixin.scss` (altezza 40), `objects/_form-group.mixin.scss`
   e `settings/_spacing.scss` (20 / 30) — https://github.com/alphagov/govuk-frontend
 
+## Hover (02/10)
+
+Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,
+*Understanding 1.4.11*: l’hover non deve per forza contrastare 3:1 (lo indica già il puntatore), ma **non deve far perdere
+contrasto al componente né confondere gli altri stati**, fuoco e selezione. Modello: lo strato di stato di Material all’8%
+(`hover-state-layer-opacity: 0.08`). Confronto: `scatti/hover-kit-proposta.png`.
+
+**Nel modulo (`form-boxed.css`, tutto dentro `@media (hover: hover)`):**
+
+| elemento | kit oggi | ora |
+|---|---|---|
+| chip non scelto | si riempie di `#4270E4`, quasi il blu del chip **scelto**: un hover che sembra una selezione | fondo `#EBF0FA`, bordo e testo blu: resta non scelto |
+| ×, calendario, × del messaggio | **nessun cambiamento** (l’icona ha un colore suo) | strato tondo da 40 all’8% |
+| campi, tendina, caricamento, scelta in box | nessun cambiamento | bordo `#909194` → `#5D5E61` (non a fuoco, senza esito) |
+| cursore sul caricamento file | **barra del testo**, ma tutto il box apre la scelta del file | manina |
+| cursore sulla tendina | freccia | manina |
+| «Applica», «Mostra», voci dell’autocomplete, giorni del calendario | già a posto | invariato |
+| checkbox, radio, interruttori | nessun cambiamento | invariato: basta il puntatore (WCAG), e un effetto in più qui sarebbe rumore |
+
+**Proposta per il kit (`hover-proposta.css`, con `focus-ring-proposta.css`):**
+
+| | kit oggi | proposta |
+|---|---|---|
+| link in hover | `#4270E4`: **4,21:1** sul fondo `#F2F8FF` (footer, messaggi) — sotto il 4,5:1 del testo (WCAG 1.4.3) | colore invariato (7,5–8:1), sottolineatura a 3 px (GOV.UK `max(3px, .1875rem, .12em)`); nel footer, dove il kit la toglie, la rimette |
+| bottone primario in hover | `#4270E4`, testo bianco **4,50:1** (al limite) | `#1456C0` (+8% di bianco), 6,73:1 |
+| bottone secondario in hover | si riempie di `#4270E4`: **uguale al primario in hover** | fondo `#EBF0FA`, testo e bordo blu (7,02:1): resta secondario |
+| bottone dopo un clic | resta schiarito (`.btn:focus` → `#4270E4`) finché non si clicca altrove | il fondo non cambia al fuoco: lo dice l’anello |
+| telefono | l’hover resta «incollato» dopo il tocco (nessuna regola del kit è in `@media (hover: hover)`) | annullato sui dispositivi senza puntatore |
+
+Fonti: W3C, *Understanding SC 1.4.11 Non-text Contrast* (paragrafo «Hover states») —
+https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html · Google, material-web,
+`tokens/versions/v0_192/_md-sys-state.scss` (`hover-state-layer-opacity: 0.08`) · Government Digital Service, govuk-frontend,
+`settings/_links.scss` (`$govuk-link-hover-underline-thickness`) — https://github.com/alphagov/govuk-frontend
+
 ## Anello di fuoco: proposta (02/10) — `focus-ring-proposta.css`
 
 Indicazione di esperti di accessibilità: anello dello stesso colore del fuoco, staccato di un paio di pixel. **Verificata e
 confermata, con un’aggiunta per i fondi scuri.** Il file è a parte, non incluso nel modulo: va deciso per tutto il kit.
-Nella pagina di prova si accende col bottone «Anello di fuoco» nella fascia in alto.
+Nella pagina di prova si accende col bottone «Anello e hover» nella fascia in alto.
 
 | | kit oggi | proposta |
 |---|---|---|

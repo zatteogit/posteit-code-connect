@@ -21,11 +21,12 @@ body = body.replace('<script src="/data/js/kit.js"></script>', '').replace('<!--
 rel = lambda s: re.sub(r'(?<=["\'(\s,])/(assets-da|includes-da)/', r'\1/', s)
 links = [rel(l) for l in re.findall(r'<link[^>]+stylesheet[^>]*>', head)]
 body = rel(body).replace('<script src="assets-da/core/js/form-boxed.js"></script>', '<script src="assets-da/core/js/form-boxed.js" charset="utf-8"></script>')
-# proposta dell'anello di fuoco (02/10): caricata DOPO i CSS del kit, spenta di default, accesa dal bottone nella fascia
-links.append('<link rel="stylesheet" id="anello-proposta" href="assets-da/core/css/focus-ring-proposta.css" media="not all">')
+# proposte per il kit (02/10: anello di fuoco, hover di link e bottoni): caricata DOPO i CSS del kit, spenta di default, accesa dal bottone nella fascia
+links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/focus-ring-proposta.css" media="not all">')
+links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/hover-proposta.css" media="not all">')
 fascia = ('<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare '
           'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a>'
-          '<button type="button" class="fascia-anello" aria-pressed="false">Anello di fuoco: <span>kit oggi</span></button></div>')
+          '<button type="button" class="fascia-anello" aria-pressed="false">Anello e hover: <span>kit oggi</span></button></div>')
 stile = '''<style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }

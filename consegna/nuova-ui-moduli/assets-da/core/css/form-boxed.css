@@ -857,3 +857,30 @@ td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #f
 /* 5. Titolo del gruppo → prime opzioni: 8 per tutti (era 16 sul gruppo in riga, 8 sugli altri). */
 form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { margin-top: 0; }
 .container-toggles.toggles-boxed .toggles { margin-bottom: 1.25rem; }   /* passo 48: vedi «aree di tocco a 48» */
+
+/* --- hover (02/10) ---------------------------------------------------------------- */
+/* WCAG (Understanding 1.4.11): l'hover non deve per forza contrastare 3:1 — lo indica già il puntatore — ma non deve
+   togliere contrasto al componente né confondere gli altri stati (fuoco, selezione). Modello: lo strato di stato di
+   Material all'8% (hover-state-layer-opacity 0.08). Tutto dentro (hover: hover): sui touch l'hover resta «incollato»
+   dopo il tocco, e un chip o un box che sembra puntato dopo che si è alzato il dito è un falso stato. */
+/* cursori: tutto il box del caricamento apre la scelta del file (era il cursore del testo); la tendina si sceglie */
+.form-group.form-group-boxed .input-upload label.control-label { cursor: pointer; }
+.form-group-boxed select.form-control:not(:disabled) { cursor: pointer; }
+@media (hover: hover) {
+  /* campi e scelte in box, non a fuoco e senza esito: il bordo scurisce (#909194 → #5D5E61, 6,4:1 sulla pagina) */
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .form-control:hover:not(:focus, :disabled),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .select-wrapper > .form-control:hover:not(:focus, :disabled),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-group:hover:not(:focus-within),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-upload > .input-group:hover:not(:focus-within),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-upload:hover > .input-group:not(:focus-within),
+  .form-otp-boxed .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #5D5E61; }
+  .form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=radio]:not(:checked, :disabled)):hover .box-wrap::before { border-color: #5D5E61; }
+  /* chip non scelto: nel kit si riempiva di #4270E4, quasi il blu del chip scelto (#0047BB) — un hover che sembra una
+     selezione. Ora strato di stato all'8% del blu (#EBF0FA), bordo e testo blu: resta un chip non scelto. */
+  .form-ui-boxed label.switch:hover > input[type=radio]:not(:checked, :disabled) + .lever,
+  .form-ui-boxed label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever { background-color: #EBF0FA; color: #0047BB; border-color: #0047BB; }
+  /* comandi a icona (× che svuota, calendario, × del messaggio): non cambiavano affatto — l'icona ha un colore suo.
+     Strato di stato all'8% del testo, tondo da 40 (24 di icona + 8 per lato), come le icone di Material. */
+  .form-group-boxed .input-group-addon > .btn-addon:hover,
+  .form-ui-boxed .box-messages-dismiss:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); border-radius: 50%; }
+}
