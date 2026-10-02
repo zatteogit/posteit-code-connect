@@ -72,6 +72,8 @@ const PEZZI = [
     ['Tendina', ui, '.form-group-abs:has(#select-010)'],
     ['Caricamento file col bottone', ui, '.input-upload', { riga: true }],
     ['File caricati, con «elimina»', ui, '.list-file:has(.box-cyan)'],
+    ['Caricamento con trascinamento', ui, '.col-sm-6:has(> .dragging-upload #file-00)'],
+    ['Caricamento in corso (54%)', ui, '.col-sm-6:has(> .dragging-upload):not(:has(input[type=file]))'],
     ['Password', 'login', '.form-group-abs:has(input[type=password])'],
     ['Codice usa e getta', ui, '.form-otp'],
     ['Disabilitato', ui, '.form-group-abs.disabled:has(#\\30 07)'],

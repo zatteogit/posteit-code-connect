@@ -319,8 +319,12 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 160 | 02/10 | Tema scuro: switch globale, ispirato al kit app | ✓ HTML: «Tema scuro» nella fascia (ricorda la scelta, segue il sistema), tutta la pagina; palette dell'app (#252628, box #313335, bordo #989B9F, giallo #EEDC00 per l'interazione, errore #F2A6A6), axe e sonda dei contrasti puliti; icone d'esito chiare in attesa della libreria (SEGNALAZIONE §25) · ○ Figma | D |
 | 161 | 02/10 | Prefisso tagliato («+3…») | ✓ box del prefisso con bandiera a 160: «+353» e «+1268» stanno interi | — |
 | 162 | 02/10 | Prosegui col piano | ✓ in corso: Figma (orario, periodo, fondi, codice via SMS; matrice degli stati, stress di larghezza, tocco 48) | D |
-| 163 | 02/10 | Stepper numerico non valutato: censimento di tutti i controlli che mancano per un set completo | ◐ in corso (agente): KIT HTML, Figma, app, GOV.UK, USWDS, Material 3, Carbon, Atlassian, WAI-ARIA → `CENSIMENTO-CONTROLLI.md` | P1 |
+| 163 | 02/10 | Stepper numerico non valutato: censimento di tutti i controlli che mancano per un set completo | ✓ `CENSIMENTO-CONTROLLI.md`: 60 controlli, 38 coperti, 3 in parte, 19 mancanti; da fare P1 4, P2 11, P3 7 · ○ realizzazione | P1/P2 |
 | 164 | 02/10 | Footer semplice senza «Crescere sostenibili» | ✓ la riga in fondo del kit (come cerca e assistenza), senza fascia logo/social e senza il marchio | — |
+| 165 | 02/10 | Il confronto non è allineato: priorità, rivedere ogni contenuto | ✓ artefatto: scatti rifatti (kit con l'area di trascinamento, nuova UI con «Altro periodo» aperto), voci riviste una per una contro il modulo di oggi (orario, Dal/Al senza calendario, più file, codice via SMS, interruttore, «i», fondi e tema scuro) · ◐ tavola Figma di confronto (agente) | P1 |
+| 166 | 02/10 | Chip della risposta chiusa in scuro: giallo | ✓ | — |
+| 167 | 02/10 | Icona del caricamento deformata | ✓ 62 × 48 come l'immagine del kit | — |
+| 168 | 02/10 | Hover dei bottoni in scuro (azzurro del chiaro) | ✓ l'hover chiaro ora esclude il tema scuro | — |
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.

@@ -16,6 +16,8 @@ try {
     const pg = await b.newPage({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1 })
     await pg.goto('http://localhost:8091/' + file, { waitUntil: 'networkidle' })
     await pg.addStyleTag({ content: '.fascia-prova,.back-to-top{display:none!important} *{animation:none!important;transition:none!important}' })
+    // stati da mostrare nel confronto: «Altro periodo» aperto (Dal e Al), come lo vede chi lo sceglie
+    if (nome === 'nuova') await pg.evaluate(() => { const r = document.querySelector('input[value=altro]'); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })) } })
     await pg.waitForTimeout(400)
     const sez = await pg.$$eval('.main-pills', l => l.map((e, i) => [i, e.offsetHeight > 0, (e.querySelector('h2') || {}).textContent]))
     for (const [i, vis, t] of sez) {

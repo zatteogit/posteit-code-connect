@@ -1287,6 +1287,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .dragging-upload-boxed .dragging-upload-percentage.is-sopra .dragging-upload-bordered { border-style: solid; }
 .dragging-upload-boxed .dragging-upload-percentage:hover { background: #f7f7f9; border: 0; cursor: default; }
 @media (hover: none), (pointer: coarse) { .dragging-upload-boxed .solo-trascina { display: none; } .dragging-upload-boxed .caricamento-testo { display: none; } }
+.caricamento-multiplo { margin-bottom: 1.5rem; }   /* 24 sotto, come la nota degli altri campi */
 .caricamento-multiplo > .note { display: block; margin: 0.5rem 0 0; padding: 0 calc(1rem + 1px); }
 /* un box per file: bordo dei box (#909194), raggio 8, nome, peso e stato, cestino a destra */
 .lista-allegati { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }

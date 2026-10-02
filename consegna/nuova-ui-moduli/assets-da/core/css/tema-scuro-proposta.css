@@ -296,6 +296,11 @@
     :scope .switch input:checked + span.lever:hover { background-color: #dac900; border-color: #dac900; color: #1a1c1e; }   /* yellow/80 del kit */
   }
   @media (hover: none) { :scope .switch input:not(:checked) + span.lever:hover { background-color: transparent; color: #eedc00; } }
+  /* risposta chiusa (la chip scelta che resta, con la ×): come una chip scelta, gialla col testo scuro (12,1:1) */
+  :scope .risposta-chiusa { background: #eedc00; color: #1a1c1e; }
+  :scope .risposta-annulla { color: #1a1c1e; }
+  :scope .risposta-annulla:focus-visible { outline-color: #1a1c1e; }
+  @media (hover: hover) { :scope .risposta-annulla:hover { background: rgba(26, 28, 30, 0.12); } }
 
   /* interruttori: spento binario e pomello #989B9F; acceso binario giallo, pomello scuro con la spunta gialla */
   :scope .container-toggles .toggles label, :scope .container-toggles .toggles label span:not(.lever) { color: #ffffff; }

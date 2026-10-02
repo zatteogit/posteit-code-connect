@@ -1500,11 +1500,45 @@
   ]
  },
  "6-3": {
+  "didascalia": "Caricamento con trascinamento",
+  "pagina": "ui-elements-form",
+  "selettore": ".col-sm-6:has(> .dragging-upload #file-00)",
+  "opz": {},
+  "file": "6-3.png",
+  "immaginiVuote": [],
+  "campi": [],
+  "etichette": [],
+  "note": [],
+  "chip": [],
+  "box": [],
+  "intero": [
+   457,
+   335
+  ]
+ },
+ "6-4": {
+  "didascalia": "Caricamento in corso (54%)",
+  "pagina": "ui-elements-form",
+  "selettore": ".col-sm-6:has(> .dragging-upload):not(:has(input[type=file]))",
+  "opz": {},
+  "file": "6-4.png",
+  "immaginiVuote": [],
+  "campi": [],
+  "etichette": [],
+  "note": [],
+  "chip": [],
+  "box": [],
+  "intero": [
+   457,
+   318
+  ]
+ },
+ "6-5": {
   "didascalia": "Password",
   "pagina": "login",
   "selettore": ".form-group-abs:has(input[type=password])",
   "opz": {},
-  "file": "6-3.png",
+  "file": "6-5.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -1546,12 +1580,12 @@
    106
   ]
  },
- "6-4": {
+ "6-6": {
   "didascalia": "Codice usa e getta",
   "pagina": "ui-elements-form",
   "selettore": ".form-otp",
   "opz": {},
-  "file": "6-4.png",
+  "file": "6-6.png",
   "immaginiVuote": [],
   "campi": [
    {
@@ -1635,12 +1669,12 @@
    125
   ]
  },
- "6-5": {
+ "6-7": {
   "didascalia": "Disabilitato",
   "pagina": "ui-elements-form",
   "selettore": ".form-group-abs.disabled:has(#\\30 07)",
   "opz": {},
-  "file": "6-5.png",
+  "file": "6-7.png",
   "immaginiVuote": [],
   "campi": [
    {
