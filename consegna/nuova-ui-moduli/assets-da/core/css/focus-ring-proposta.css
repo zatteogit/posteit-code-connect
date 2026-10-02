@@ -1,16 +1,16 @@
 /* ==========================================================================
-   PROPOSTA — anello di fuoco blu con distacco (02/10). In prova, da validare.
+   PROPOSTA — focus ring blu con distacco (02/10). In prova, da validare.
    Si carica DOPO core.css e form-boxed.css. Non tocca né i colori né il
-   comportamento (l'anello resta solo da tastiera: stessi selettori del kit,
+   comportamento (il focus ring resta solo da tastiera: stessi selettori del kit,
    con :focus-visible e :not(.focus-mouse)).
 
    Perché
    - L'arancione #E47701 attaccato all'elemento fa 2,98:1 sul fondo pagina
      #FDFDFD, 2,78 sul grigio dei campi, 2,14 sul giallo della navbar, 2,65
      sul blu dei bottoni: sotto il 3:1 di WCAG 2.2 SC 1.4.11 (AA) e 2.4.13.
-   - Il blu del fuoco #0047BB fa 7,4–8,0:1 sui fondi chiari e 5,7 sul giallo;
-     è lo stesso colore del bordo del campo a fuoco: un colore di fuoco solo.
-   - Il distacco di 2 px stacca l'anello dal bordo dell'elemento, così non si
+   - Il blu del focus #0047BB fa 7,4–8,0:1 sui fondi chiari e 5,7 sul giallo;
+     è lo stesso colore del bordo del campo con il focus: un colore di focus solo.
+   - Il distacco di 2 px stacca il focus ring dal bordo dell'elemento, così non si
      confonde con il bordo di un elemento selezionato (scelta in box, chip).
      È la forma di Material (focus ring: width 3px, outward-offset 2px).
    - Sui fondi blu o scuri il blu sparisce: lì lavora l'alone bianco di 2 px
@@ -18,16 +18,16 @@
      #0047BB fanno 8,02:1 fra loro; sui 28 colori di fondo del kit almeno uno
      dei due arriva sempre a 3:1 (peggiore: 3,15 sul grigio #909194).
    - I campi box l'alone non lo hanno: la loro ombra disegna già il bordo da
-     2 px del fuoco (e cambia colore con lo stato), e stanno sempre su fondi
+     2 px del focus (e cambia colore con lo stato), e stanno sempre su fondi
      chiari, dove il blu basta.
    ========================================================================== */
 
 :root {
-  --anello: #0047BB;          /* lo stesso blu del bordo del campo a fuoco */
-  --anello-alone: #FFFFFF;
+  --focus ring: #0047BB;          /* lo stesso blu del bordo del campo con il focus */
+  --focus ring-alone: #FFFFFF;
 }
 
-/* 1. l'anello: tutti i portatori del kit (core.css:1417-1436) e del modulo */
+/* 1. il focus ring: tutti i portatori del kit (core.css:1417-1436) e del modulo */
 *:focus-visible,
 a:focus-visible:not(.stretched-link),
 a.stretched-link:focus-visible::after,
@@ -50,10 +50,10 @@ a.stretched-link:focus-visible::after,
 .form-group-boxed > .input-group:has(.form-control:focus-visible:not(.focus-mouse)),
 .form-group-boxed > .input-upload > .input-group:has(.form-control:focus-visible:not(.focus-mouse)),
 .form-group-boxed > .input-upload:has(input[type=file]:focus-visible:not(.focus-mouse)) > .input-group,
-.form-group-boxed > input[type=date].form-control:focus:not(.focus-mouse),
+.form-group-boxed > .input-group:has(input[type=date].form-control:focus:not(.focus-mouse)),
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:focus-visible:not(.focus-mouse) + .lever,
 .calendario-nav:focus-visible:not(.focus-mouse) {
-  outline-color: var(--anello);
+  outline-color: var(--focus ring);
   outline-width: 3px;
   outline-style: solid;
   outline-offset: 2px;
@@ -75,12 +75,12 @@ a.stretched-link:focus-visible::after,
 .square-control [type=radio]:focus-visible:not(.focus-mouse) + .square-control-button,
 .square-control [type=checkbox]:focus-visible:not(.focus-mouse) + .square-control-button,
 .calendario-nav:focus-visible:not(.focus-mouse) {
-  box-shadow: 0 0 0 2px var(--anello-alone);
+  box-shadow: 0 0 0 2px var(--focus ring-alone);
 }
 
 /* 3. l'interruttore boxed aveva 4 di distacco: come gli altri, 2 */
 .container-toggles.toggles-boxed .toggles label input[type=checkbox]:focus-visible:not(.focus-mouse) + .lever { outline-offset: 2px; }
 
-/* 4. caselle OTP: l'anello sporge di 5 (2 + 3) e le caselle stavano a 4: si invadevano.
+/* 4. caselle OTP: il focus ring sporge di 5 (2 + 3) e le caselle stavano a 4: si invadevano.
       A 8 restano 3 px liberi; 6 caselle fanno 328, entrano anche a 360 (contenuto 336). */
 .form-otp-boxed .form-group .input-group.input-group-otp { gap: 0.5rem; }   /* stesso selettore di form-boxed.css, che a pari peso perde perché viene prima */

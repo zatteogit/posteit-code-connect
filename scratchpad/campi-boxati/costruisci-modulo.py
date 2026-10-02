@@ -22,11 +22,11 @@ rel = lambda s: re.sub(r'(?<=["\'(\s,])/(assets-da|includes-da)/', r'\1/', s)
 links = [rel(l) for l in re.findall(r'<link[^>]+stylesheet[^>]*>', head)]
 body = rel(body).replace('<script src="assets-da/core/js/form-boxed.js"></script>', '<script src="assets-da/core/js/form-boxed.js" charset="utf-8"></script>')
 # proposte per il kit (02/10: anello di fuoco, hover di link e bottoni): caricata DOPO i CSS del kit, spenta di default, accesa dal bottone nella fascia
-links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/focus-ring-proposta.css" media="not all">')
-links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/hover-proposta.css" media="not all">')
+links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/focus-ring-proposta.css">')
+links.append('<link rel="stylesheet" data-proposta href="assets-da/core/css/hover-proposta.css">')
 fascia = ('<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare '
           'dal gruppo di design</span><a href="' + SPIEGAZIONE + '" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a>'
-          '<button type="button" class="fascia-anello" aria-pressed="false">Anello e hover: <span>kit oggi</span></button></div>')
+          '<button type="button" class="fascia-anello" aria-pressed="true">Focus ring e hover: <span>nuovi</span></button></div>')
 stile = '''<style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }
@@ -41,7 +41,7 @@ header, .content { overflow-x: clip; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
 .fascia-anello { font: inherit; color: var(--fascia-testo); background: transparent; border: 1px solid #9fc0ff; border-radius: 1rem; padding: 0.125rem 0.75rem; cursor: pointer; }
 .fascia-anello[aria-pressed=true] { background: #0047bb; border-color: #0047bb; }
-.fascia-anello:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+.fascia-anello:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 </style>'''
 demo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modulo-invio-demo.js')).read()
 os.makedirs(D, exist_ok=True)

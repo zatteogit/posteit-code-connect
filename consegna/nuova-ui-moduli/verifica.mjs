@@ -10,11 +10,12 @@ import { preparaPagina } from '../../tools/gate/eager.mjs'
 const require = createRequire(join(process.env.NODE_PATH || '', 'x')); const { chromium } = require('playwright')
 const QUI = dirname(new URL(import.meta.url).pathname), REPO = join(QUI, '..', '..'), KIT = join(REPO, 'kit_posteit_current')
 const OUT = join(QUI, 'scatti'); mkdirSync(OUT, { recursive: true })
-const tmp = ['__form-boxed.css', '__form-boxed.js', '__genericform-boxed.html', '__form-boxed.shtml', '__form-boxed.html']
+const tmp = ['__focus-ring-proposta.css', '__hover-proposta.css', '__form-boxed.css', '__form-boxed.js', '__genericform-boxed.html', '__form-boxed.shtml', '__form-boxed.html']
 const pag = readFileSync(join(QUI, 'pages/posteit-area/form-generic/form-boxed.shtml'), 'utf8')
-  .replace('/assets-da/core/css/form-boxed.css', '/__form-boxed.css').replace('/assets-da/core/js/form-boxed.js', '/__form-boxed.js')
+  .replace('/assets-da/core/css/form-boxed.css', '/__form-boxed.css').replace('/assets-da/core/css/focus-ring-proposta.css', '/__focus-ring-proposta.css').replace('/assets-da/core/css/hover-proposta.css', '/__hover-proposta.css').replace('/assets-da/core/js/form-boxed.js', '/__form-boxed.js')
   .replace('/includes-da/object/pills-light-genericform-boxed.html', '/__genericform-boxed.html')
 writeFileSync(join(KIT, '__form-boxed.css'), readFileSync(join(QUI, 'assets-da/core/css/form-boxed.css')))
+for (const p of ['focus-ring-proposta', 'hover-proposta']) writeFileSync(join(KIT, '__' + p + '.css'), readFileSync(join(QUI, 'assets-da/core/css/' + p + '.css')))
 writeFileSync(join(KIT, '__form-boxed.js'), readFileSync(join(QUI, 'assets-da/core/js/form-boxed.js')))
 writeFileSync(join(KIT, '__genericform-boxed.html'), readFileSync(join(QUI, 'includes-da/object/pills-light-genericform-boxed.html')))
 writeFileSync(join(KIT, '__form-boxed.shtml'), pag)
@@ -56,10 +57,10 @@ try {
     await pg.locator('#main').screenshot({ path: join(OUT, `form-${w}.png`) })
     await pg.close()
   }
-  // anello: clic contro tastiera, e axe
+  // focus ring: clic contro tastiera, e axe
   const pg = await browser.newPage({ viewport: { width: 1024, height: 900 } })
   await pg.goto('http://localhost:8077/__form-boxed.html', { waitUntil: 'networkidle' })
-  const anello = async () => pg.evaluate(() => { const a = document.activeElement, box = a.closest('.input-group') || a; const s = getComputedStyle(box), s2 = getComputedStyle(a); return a.id + ' ' + (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) && s.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'anello box' : s2.outlineStyle !== 'none' && parseFloat(s2.outlineWidth) && s2.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'anello campo' : 'nessun anello') })
+  const focus ring = async () => pg.evaluate(() => { const a = document.activeElement, box = a.closest('.input-group') || a; const s = getComputedStyle(box), s2 = getComputedStyle(a); return a.id + ' ' + (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) && s.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'focus ring box' : s2.outlineStyle !== 'none' && parseFloat(s2.outlineWidth) && s2.outlineColor !== 'rgba(0, 0, 0, 0)' ? 'focus ring campo' : 'nessun focus ring') })
   const fuoco = []
   for (const id of ['nome', 'telefono-fisso', 'ricarica', 'cell-numero']) { await pg.click('#' + id); fuoco.push('clic ' + await anello()) }
   await pg.focus('#nome'); await pg.keyboard.press('Tab'); fuoco.push('tab ' + await anello())

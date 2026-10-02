@@ -17,10 +17,6 @@
   "v": "Controlla 5 campi",
   "ok": true
  },
- "axe dopo l’invio": {
-  "v": [],
-  "ok": true
- },
  "link del riepilogo → campo": {
   "v": "cognome",
   "ok": true
@@ -40,10 +36,6 @@
  },
  "1024 autocomplete: freccia giù → prima voce attiva": {
   "v": "Rieti",
-  "ok": true
- },
- "axe elenco aperto": {
-  "v": [],
   "ok": true
  },
  "1024 autocomplete: Invio sceglie e chiude": {
@@ -66,10 +58,6 @@
   },
   "ok": true
  },
- "axe calendario aperto": {
-  "v": [],
-  "ok": true
- },
  "1024 calendario: freccia destra = giorno dopo": {
   "v": "2026-10-02 → 2026-10-03",
   "ok": true
@@ -85,15 +73,27 @@
   ],
   "ok": true
  },
- "1024 calendario: Invio sceglie, chiude, fuoco al bottone": {
+ "1024 calendario: Invio sceglie, chiude, focus al campo": {
   "v": [
    "03/11/2026",
    true,
+   "appuntamento"
+  ],
+  "ok": true
+ },
+ "1024 calendario: il clic sul campo apre": {
+  "v": true,
+  "ok": true
+ },
+ "1024 calendario: Esc chiude, focus al campo senza ring": {
+  "v": [
+   true,
+   "appuntamento",
    true
   ],
   "ok": true
  },
- "1024 calendario: Esc chiude": {
+ "1024 calendario: l’icona in testa non è un bottone, ma il tocco apre": {
   "v": [
    true,
    true
@@ -116,12 +116,12 @@
   "v": "123456",
   "ok": true
  },
- "sconto valido: «Rimuovi», stato valido, sola lettura": {
+ "sconto valido: «Rimuovi», stato valido, sola lettura, conferma verde + nota grigia": {
   "v": [
    "Rimuovi",
    true,
    true,
-   "Sconto del 10% applicato"
+   "Sconto del 10% applicato | rgb(0, 109, 54) | Lo trovi nell’email di benvenuto | rgb(93, 94, 97)"
   ],
   "ok": true
  },
@@ -146,10 +146,6 @@
    "H2",
    "Consensi e preferenze"
   ],
-  "ok": true
- },
- "axe fine": {
-  "v": [],
   "ok": true
  },
  "414 autocomplete: elenco aperto con voci": {
@@ -200,15 +196,27 @@
   ],
   "ok": true
  },
- "414 calendario: Invio sceglie, chiude, fuoco al bottone": {
+ "414 calendario: Invio sceglie, chiude, focus al campo": {
   "v": [
    "03/11/2026",
    true,
+   "appuntamento"
+  ],
+  "ok": true
+ },
+ "414 calendario: il clic sul campo apre": {
+  "v": true,
+  "ok": true
+ },
+ "414 calendario: Esc chiude, focus al campo senza ring": {
+  "v": [
+   true,
+   "appuntamento",
    true
   ],
   "ok": true
  },
- "414 calendario: Esc chiude": {
+ "414 calendario: l’icona in testa non è un bottone, ma il tocco apre": {
   "v": [
    true,
    true

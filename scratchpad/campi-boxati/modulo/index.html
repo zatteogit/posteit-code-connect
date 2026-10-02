@@ -5,8 +5,10 @@
 <link type="text/css" rel="stylesheet" href="assets-da/vendor/bootstrap/css/bootstrap.min.css">
 <link type="text/css" rel="stylesheet" href="assets-da/core/css/core.min.css">
 <link type="text/css" rel="stylesheet" href="assets-da/core/css/form-boxed.css">
-<link rel="stylesheet" data-proposta href="assets-da/core/css/focus-ring-proposta.css" media="not all">
-<link rel="stylesheet" data-proposta href="assets-da/core/css/hover-proposta.css" media="not all">
+<link type="text/css" rel="stylesheet" href="assets-da/core/css/focus-ring-proposta.css">
+<link type="text/css" rel="stylesheet" href="assets-da/core/css/hover-proposta.css">
+<link rel="stylesheet" data-proposta href="assets-da/core/css/focus-ring-proposta.css">
+<link rel="stylesheet" data-proposta href="assets-da/core/css/hover-proposta.css">
 <style>
 :root { color-scheme: light; --fascia-fondo: #1a1c1e; --fascia-testo: #ffffff; --fascia-link: #9fc0ff; }
 body { background: #fdfdfd; }
@@ -21,9 +23,9 @@ header, .content { overflow-x: clip; }
 .fascia-prova a:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
 .fascia-anello { font: inherit; color: var(--fascia-testo); background: transparent; border: 1px solid #9fc0ff; border-radius: 1rem; padding: 0.125rem 0.75rem; cursor: pointer; }
 .fascia-anello[aria-pressed=true] { background: #0047bb; border-color: #0047bb; }
-.fascia-anello:focus-visible { outline: 3px solid #E47701; outline-offset: 2px; }
+.fascia-anello:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 </style>
-<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a><button type="button" class="fascia-anello" aria-pressed="false">Anello e hover: <span>kit oggi</span></button></div>
+<div class="fascia-prova" role="note"><span><strong>Nuova UI degli elementi di modulo</strong> · in prova, da validare dal gruppo di design</span><a href="https://claude.ai/artifact/7VHaocywXYGGbSpNWtDmcD" target="_blank" rel="noopener">Indicazioni per chi adegua il kit</a><button type="button" class="fascia-anello" aria-pressed="true">Focus ring e hover: <span>nuovi</span></button></div>
 <nav id="skiplink" aria-label="Navigazione di pagina"><ul>
         <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
         principale</a></li>
@@ -327,12 +329,14 @@ header, .content { overflow-x: clip; }
                         </span>
                         Email</label>
                     <input type="email" class="form-control" id="email" placeholder="" value="mario.rossi@esempio.it"
-                        autocomplete="email" spellcheck="false" required data-errore-richiesto="Inserisci l’email" aria-describedby="email-nota">
-                    <small class="note" id="email-nota">Indirizzo verificato</small>
+                        autocomplete="email" spellcheck="false" required data-errore-richiesto="Inserisci l’email" aria-describedby="email-esito email-nota">
+                    <!-- valido: la conferma (verde) sopra, la nota di guida (grigia) resta -->
+                    <span class="help-block help-block-success" id="email-esito">Indirizzo verificato</span>
+                    <small class="note" id="email-nota">Ti mandiamo qui le ricevute</small>
                 </div>
             </div>
             <div class="col-sm-6">
-                <!-- Prefisso compilabile: un box suo, con etichetta e fuoco -->
+                <!-- Prefisso compilabile: un box suo, con etichetta e focus -->
                 <fieldset class="form-fieldset-boxed">
                     <legend>Numero di cellulare</legend>
                     <div class="form-boxed-row">
@@ -513,8 +517,19 @@ header, .content { overflow-x: clip; }
                 <!-- Data in un intervallo semplice, senza giorni chiusi: il selettore di sistema -->
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label stable" for="data-ritiro">Data di ritiro</label>
-                    <input type="date" class="form-control" id="data-ritiro" value="2026-10-06"
-                        min="2026-10-02" max="2026-10-30" aria-describedby="data-ritiro-nota">
+                    <div class="input-group">
+                        <!-- icona di tipo, in testa: dice che è una data, non si clicca (si apre toccando il campo) -->
+                        <div class="input-group-addon" aria-hidden="true">
+                            <span class="icon">
+                                <svg focusable="false">
+                                    <use xlink:href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                        href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                </svg>
+                            </span>
+                        </div>
+                        <input type="date" class="form-control" id="data-ritiro" value="2026-10-06"
+                            min="2026-10-02" max="2026-10-30" aria-describedby="data-ritiro-nota">
+                    </div>
                     <small class="note" id="data-ritiro-nota">Dal 2 al 30 ottobre</small>
                 </div>
             </div>
@@ -549,26 +564,26 @@ header, .content { overflow-x: clip; }
         </div>
         <div class="row">
             <div class="col-sm-6">
-                <!-- Data con disponibilità: il campo resta scrivibile, il calendario è un aiuto (W3C APG Date Picker Dialog) -->
+                <!-- Data con disponibilità: il campo resta scrivibile, il calendario è un aiuto che si apre dal campo -->
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label" for="appuntamento">Data dell’appuntamento</label>
                     <div class="input-group">
+                        <!-- icona di tipo, in testa: dice che è una data, non si clicca. Il calendario si apre toccando il campo
+                             o, da tastiera, con Freccia giù -->
+                        <div class="input-group-addon" aria-hidden="true">
+                            <span class="icon">
+                                <svg focusable="false">
+                                    <use xlink:href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                        href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                </svg>
+                            </span>
+                        </div>
                         <input type="text" class="form-control" id="appuntamento" placeholder="" inputmode="numeric" required
                             data-calendario="2026-10-02/2026-11-30" data-esclusi-giorni="0" data-escluse="2026-11-02"
                             data-consigliate="2026-10-07,2026-10-08,2026-10-14,2026-10-21"
                             data-errore-richiesto="Scegli la data dell’appuntamento" aria-describedby="appuntamento-nota">
-                        <div class="input-group-addon">
-                            <button type="button" class="btn btn-addon" data-apri-calendario aria-label="Scegli la data dal calendario">
-                                <span class="icon" aria-hidden="true">
-                                    <svg focusable="false">
-                                        <use xlink:href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
-                                            href="assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
                     </div>
-                    <small class="note" id="appuntamento-nota">gg/mm/aaaa, da lunedì a sabato</small>
+                    <small class="note" id="appuntamento-nota">gg/mm/aaaa, da lunedì a sabato<span class="sr-only">. Freccia giù apre il calendario</span></small>
                 </div>
             </div>
         </div>
@@ -1278,13 +1293,13 @@ document.addEventListener('DOMContentLoaded', function () {
     box.focus(); box.scrollIntoView({ block: 'start' });
   });
 });
-// Interruttore della fascia: accende le proposte per il kit (anello di fuoco blu con distacco, hover di link e bottoni).
+// Interruttore della fascia: focus ring e hover nuovi (blu con distacco, hover di link e bottoni) oppure quelli precedenti, per confronto.
 document.addEventListener('DOMContentLoaded', function () {
   var b = document.querySelector('.fascia-anello'), ls = document.querySelectorAll('link[data-proposta]'); if (!b || !ls.length) return;
   b.addEventListener('click', function () {
     var on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', on); ls.forEach(function (l) { l.media = on ? 'all' : 'not all'; });
-    b.querySelector('span').textContent = on ? 'proposta' : 'kit oggi';
+    b.querySelector('span').textContent = on ? 'nuovi' : 'precedenti';
   });
 });
 

@@ -13,7 +13,7 @@
      [data-codice-sconto]           «Applica» / «Rimuovi» con verifica
      [data-mostra-password]         mostra / nascondi password
      input[data-decimali]           due decimali all'uscita dal campo
-     .box-messages-dismiss          chiude il messaggio e sposta il fuoco
+     .box-messages-dismiss          chiude il messaggio e sposta il focus
      [data-cancella]                svuota il campo
    ========================================================================== */
 (function () {
@@ -33,8 +33,8 @@
   var SPRITE = BASE + 'core/img/iconset/sprite.svg';
   var uid = 0;
   function id(prefisso) { uid += 1; return prefisso + '-' + uid; }
-  // Il fuoco che sposta lo script dopo che la persona ha SCRITTO (OTP che avanza) non è navigazione da tastiera:
-  // il kit (utilita.js:690) accende l'anello per ogni fuoco non preceduto da un clic, quindi lo marchiamo noi.
+  // Il focus che sposta lo script dopo che la persona ha SCRITTO (OTP che avanza) non è navigazione da tastiera:
+  // il kit (utilita.js:690) accende il focus ring per ogni focus non preceduto da un clic, quindi lo marchiamo noi.
   function fuocoSenzaAnello(el) { el.classList.add('focus-mouse'); el.focus(); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function gruppo(campo) { return campo.closest('.form-fieldset-boxed') || campo.closest('.form-check') || campo.closest('.form-group'); }
@@ -81,6 +81,7 @@
   function mettiErrore(campo, messaggio) {
     var g = gruppo(campo), fieldset = g.classList.contains('form-fieldset-boxed');
     var campi = fieldset ? $$('input, select, textarea', g) : [campo];
+    if (!fieldset) togliValido(campo);
     g.classList.add('has-error'); g.classList.remove('has-success');
     if (fieldset) campi.forEach(function (c) { c.closest('.form-group').classList.add('has-error'); });
     campi.forEach(function (c) { c.setAttribute('aria-invalid', 'true'); });
@@ -98,13 +99,33 @@
     if (fieldset) { var lg = g.querySelector('legend'); if (lg) lg.classList.add('ha-errore'); }
     else if (!g.classList.contains('form-check')) iconaEtichetta(etichetta(campo), 'errore');
   }
+  /* Esito positivo: DUE testi sotto il box (02/10). La nota resta quella che era (grigia: che cosa scrivere), e
+     sopra di lei compare la conferma, verde (.help-block-success): lo stesso posto e la stessa forma del messaggio
+     d'errore, così l'esito si legge sempre sotto il box e la guida non sparisce. */
+  function mettiValido(campo, messaggio) {
+    var g = gruppo(campo);
+    togliValido(campo);
+    g.classList.add('has-success');
+    var msg = document.createElement('span'); msg.className = 'help-block help-block-success'; msg.id = id('esito');
+    var dopo = g.querySelector(':scope > .input-group, :scope > .select-wrapper, :scope > .input-upload, :scope > .form-control') || campo;
+    dopo.insertAdjacentElement('afterend', msg);
+    msg.textContent = messaggio;
+    aggiungiDescrizione(campo, msg.id);
+    iconaEtichetta(etichetta(campo), 'valido');
+  }
+  function togliValido(campo) {
+    var g = gruppo(campo);
+    g.classList.remove('has-success');
+    $$('.help-block-success', g).forEach(function (m) { togliDescrizione(campo, m.id); m.remove(); });
+    iconaEtichetta(etichetta(campo), null);
+  }
   function togliErrore(campo) {
     var g = gruppo(campo), fieldset = g.classList.contains('form-fieldset-boxed');
     var campi = fieldset ? $$('input, select, textarea', g) : [campo];
     g.classList.remove('has-error');
     if (fieldset) campi.forEach(function (c) { c.closest('.form-group').classList.remove('has-error'); });
     campi.forEach(function (c) { c.removeAttribute('aria-invalid'); });
-    $$('.help-block', g).forEach(function (m) { campi.forEach(function (c) { togliDescrizione(c, m.id); }); m.remove(); });
+    $$('.help-block:not(.help-block-success)', g).forEach(function (m) { campi.forEach(function (c) { togliDescrizione(c, m.id); }); m.remove(); });
     if (!fieldset && !g.classList.contains('form-check')) { var l = etichetta(campo); var ic = l && l.querySelector('.icon'); if (ic && ic.querySelector('img[src*="error"]')) ic.remove(); }
   }
 
@@ -265,7 +286,7 @@
         li.appendChild(document.createTextNode(v.slice(0, p)));
         var b = document.createElement('mark'); b.textContent = v.slice(p, p + q.length); li.appendChild(b);
         li.appendChild(document.createTextNode(v.slice(p + q.length)));
-        li.addEventListener('mousedown', function (e) { e.preventDefault(); });   // il fuoco resta nel campo
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); });   // il focus resta nel campo
         li.addEventListener('click', function () { scegli(k); });
         lista.appendChild(li);
       });
@@ -303,7 +324,8 @@
        data-consigliate="AAAA-MM-GG,…"           date con più disponibilità
      Tastiera: frecce (giorno, settimana), Home/Fine (inizio/fine settimana),
      PagSu/PagGiù (mese), Maiusc+PagSu/PagGiù (anno), Invio o Spazio sceglie,
-     Esc chiude e riporta il fuoco al bottone.
+     Esc chiude e riporta il focus al campo. Si apre toccando il campo (l'icona
+     in testa non è un bottone) o con Freccia giù.
      ------------------------------------------------------------------------ */
   var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   var GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
@@ -333,8 +355,10 @@
     return '';
   }
   function iniziaCalendario(c) {
-    var bottone = c.closest('.input-group').querySelector('[data-apri-calendario]');
-    if (!bottone) return;
+    /* Si apre dal CAMPO: l'icona in testa dice che è una data e non si clicca (regola dei campi, 02/10). Col mouse o
+       col dito basta toccare il box; da tastiera Freccia giù o Alt+Freccia giù (come il selettore di sistema), e il
+       suggerimento è nella nota per i lettori di schermo. Il campo resta scrivibile: chiudendo, il focus torna lì. */
+    var box = c.closest('.input-group'), daMouse = false;
     var r = regole(c);
     var dlg = document.createElement('div');
     dlg.className = 'calendario'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.hidden = true;
@@ -353,9 +377,8 @@
       '<div class="calendario-piede"><button type="button" class="btn btn-xs btn-secondary" data-chiudi>Annulla</button></div>';
     c.closest('.form-group').appendChild(dlg);
     c.closest('.form-group').classList.add('form-group-calendario');
-    bottone.setAttribute('aria-haspopup', 'dialog'); bottone.setAttribute('aria-expanded', 'false');
     var corpo = dlg.querySelector('tbody'), titolo = dlg.querySelector('.calendario-titolo');
-    var fuoco;   // la data col fuoco
+    var fuoco;   // la data col focus
     function chiusa(d) { return (r.min && d < r.min) || (r.max && d > r.max) || r.giorni.indexOf(d.getDay()) >= 0 || r.escluse.indexOf(iso(d)) >= 0; }
     function disegna() {
       var a = fuoco.getFullYear(), m = fuoco.getMonth();
@@ -390,23 +413,26 @@
     function apri() {
       fuoco = leggiData(c.value) || (r.min && r.min > new Date() ? new Date(r.min) : new Date());
       if (r.max && fuoco > r.max) fuoco = new Date(r.max);
-      disegna(); dlg.hidden = false; bottone.setAttribute('aria-expanded', 'true');
+      disegna(); dlg.hidden = false;
       var b = corpo.querySelector('[data-data="' + iso(fuoco) + '"]'); if (b) b.focus();
       document.addEventListener('mousedown', fuori, true);
     }
     function chiudi(rimetti) {
-      dlg.hidden = true; bottone.setAttribute('aria-expanded', 'false');
+      dlg.hidden = true;
       document.removeEventListener('mousedown', fuori, true);
-      if (rimetti !== false) bottone.focus();
+      if (rimetti !== false) { if (daMouse) fuocoSenzaAnello(c); else c.focus(); }
     }
-    function fuori(e) { if (!dlg.contains(e.target) && e.target !== bottone && !bottone.contains(e.target)) chiudi(false); }
+    function fuori(e) { if (!dlg.contains(e.target) && !box.contains(e.target)) chiudi(false); }
     function scegli(s) {
       var d = daIso(s); if (chiusa(d)) { annuncia(lunga(d) + ' non è disponibile'); return; }
       c.value = scriviData(d); c.dispatchEvent(new Event('change', { bubbles: true })); chiudi();
       c.closest('.form-group').classList.contains('has-error') && togliErrore(c);
       annuncia('Scelto ' + lunga(d));
     }
-    bottone.addEventListener('click', function (e) { e.preventDefault(); if (dlg.hidden) apri(); else chiudi(); });
+    box.addEventListener('click', function () { if (c.disabled || c.readOnly) return; daMouse = true; if (dlg.hidden) apri(); });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && dlg.hidden && !c.disabled && !c.readOnly) { e.preventDefault(); daMouse = false; apri(); }
+    });
     dlg.addEventListener('click', function (e) {
       var g = e.target.closest('[data-data]'), n = e.target.closest('[data-mese]');
       if (g) scegli(g.dataset.data);
@@ -415,7 +441,7 @@
     });
     dlg.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); chiudi(); return; }
-      if (e.key === 'Tab') {   // il fuoco resta nel dialogo
+      if (e.key === 'Tab') {   // il focus resta nel dialogo
         var f = $$('button:not([disabled])', dlg).filter(function (b) { return b.tabIndex !== -1; });
         var i = f.indexOf(document.activeElement);
         if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -439,7 +465,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Codice a caselle: una cifra per casella, il fuoco avanza da solo, Canc
+     Codice a caselle: una cifra per casella, il focus avanza da solo, Canc
      torna indietro, le frecce si muovono, incollare 6 cifre riempie tutto.
      L'SMS del telefono arriva sulla prima casella (autocomplete one-time-code)
      e viene distribuito come un incolla.
@@ -483,8 +509,7 @@
     b.addEventListener('click', function () {
       if (b.dataset.applicato) {
         delete b.dataset.applicato; c.readOnly = false; b.textContent = 'Applica';
-        g.classList.remove('has-success'); iconaEtichetta(etichetta(c), null);
-        if (nota) nota.textContent = testoNota || ''; c.focus(); annuncia('Codice rimosso'); return;
+        togliValido(c); c.focus(); annuncia('Codice rimosso'); return;
       }
       var v = c.value.trim().toUpperCase();
       if (!v) { mettiErrore(c, 'Scrivi il codice sconto'); c.focus(); return; }
@@ -495,8 +520,8 @@
         b.disabled = false; g.removeAttribute('aria-busy');
         if (validi.indexOf(v) >= 0) {
           b.dataset.applicato = '1'; b.textContent = 'Rimuovi'; c.readOnly = true;
-          g.classList.add('has-success'); iconaEtichetta(etichetta(c), 'valido');
-          if (nota) nota.textContent = 'Sconto del 10% applicato';
+          if (nota) nota.textContent = testoNota || '';
+          mettiValido(c, 'Sconto del 10% applicato');
           b.focus();
         } else {
           b.textContent = 'Applica'; if (nota) nota.textContent = testoNota || '';
@@ -507,7 +532,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Messaggio con la ×: si toglie, e il fuoco va al titolo della sezione
+     Messaggio con la ×: si toglie, e il focus va al titolo della sezione
      (altrimenti resterebbe su un bottone che non c'è più).
      ------------------------------------------------------------------------ */
   document.addEventListener('click', function (e) {
@@ -539,10 +564,12 @@
     c.value = p[0] + ',' + ((p[1] || '') + '00').slice(0, d);
   });
 
-  /* Data di sistema: il kit nasconde l'icona del selettore (core.css:5098) perché usa un campo di testo; nel box
-     l'icona torna, e il clic in qualunque punto del campo apre il selettore dove il browser lo consente. */
+  /* Data di sistema: il kit nasconde il pulsante del selettore (core.css:5098). L'icona del calendario sta in testa
+     ed è solo un'indicazione: il clic in qualunque punto del box (icona compresa) apre il selettore dove il browser
+     lo consente. */
   document.addEventListener('click', function (e) {
-    var c = e.target.closest && e.target.closest('.form-group-boxed input[type=date]');
+    var g = e.target.closest && e.target.closest('.form-group-boxed > .input-group');
+    var c = g ? g.querySelector('input[type=date]') : null;
     if (!c || c.disabled || c.readOnly || typeof c.showPicker !== 'function') return;
     try { c.showPicker(); } catch (err) { /* in un iframe di un altro dominio il browser lo rifiuta: resta l'icona */ }
   });

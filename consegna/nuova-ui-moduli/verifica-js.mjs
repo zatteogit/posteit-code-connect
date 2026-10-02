@@ -8,12 +8,13 @@ import { trovaChromium } from '../../tools/gate/chromium.mjs'
 const require = createRequire(join(process.env.NODE_PATH || '', 'x')); const { chromium } = require('playwright')
 const QUI = dirname(new URL(import.meta.url).pathname), REPO = join(QUI, '..', '..'), KIT = join(REPO, 'kit_posteit_current')
 const OUT = join(QUI, 'scatti'); mkdirSync(OUT, { recursive: true })
-const tmp = ['__form-boxed.css', '__form-boxed.js', '__genericform-boxed.html', '__form-boxed.shtml', '__form-boxed.html']
+const tmp = ['__focus-ring-proposta.css', '__hover-proposta.css', '__form-boxed.css', '__form-boxed.js', '__genericform-boxed.html', '__form-boxed.shtml', '__form-boxed.html']
 writeFileSync(join(KIT, '__form-boxed.css'), readFileSync(join(QUI, 'assets-da/core/css/form-boxed.css')))
+for (const p of ['focus-ring-proposta', 'hover-proposta']) writeFileSync(join(KIT, '__' + p + '.css'), readFileSync(join(QUI, 'assets-da/core/css/' + p + '.css')))
 writeFileSync(join(KIT, '__form-boxed.js'), readFileSync(join(QUI, 'assets-da/core/js/form-boxed.js')))
 writeFileSync(join(KIT, '__genericform-boxed.html'), readFileSync(join(QUI, 'includes-da/object/pills-light-genericform-boxed.html')))
 writeFileSync(join(KIT, '__form-boxed.shtml'), readFileSync(join(QUI, 'pages/posteit-area/form-generic/form-boxed.shtml'), 'utf8')
-  .replace('/assets-da/core/css/form-boxed.css', '/__form-boxed.css').replace('/assets-da/core/js/form-boxed.js', '/__form-boxed.js')
+  .replace('/assets-da/core/css/form-boxed.css', '/__form-boxed.css').replace('/assets-da/core/css/focus-ring-proposta.css', '/__focus-ring-proposta.css').replace('/assets-da/core/css/hover-proposta.css', '/__hover-proposta.css').replace('/assets-da/core/js/form-boxed.js', '/__form-boxed.js')
   .replace('/includes-da/object/pills-light-genericform-boxed.html', '/__genericform-boxed.html'))
 const esito = {}, ok = (k, v, atteso) => { esito[k] = { v, ok: atteso === undefined ? !!v : JSON.stringify(v) === JSON.stringify(atteso) } }
 const browser = await chromium.launch({ executablePath: trovaChromium() })
@@ -59,9 +60,9 @@ try {
     ok(w + ' autocomplete: «cancella» compare', await pg.evaluate(() => !document.querySelector('[data-cancella]').hidden), true)
     // 5. calendario
     await pg.fill('#appuntamento', '')
-    await pg.click('[data-apri-calendario]')
+    await pg.keyboard.press('ArrowDown')   // da tastiera: Freccia giù sul campo
     const cal = await pg.evaluate(() => { const d = document.querySelector('.calendario'); return { aperto: !d.hidden, fuoco: document.activeElement.dataset.data, modale: d.getAttribute('aria-modal'), titolo: d.querySelector('.calendario-titolo').textContent } })
-    ok(w + ' calendario: si apre col fuoco su un giorno', cal.aperto && cal.fuoco ? cal : null)
+    ok(w + ' calendario: si apre col focus su un giorno', cal.aperto && cal.fuoco ? cal : null)
     await pg.screenshot({ path: join(OUT, `js-calendario-${w}.png`), fullPage: true, clip: await pg.evaluate(() => { const r = document.querySelector('.calendario').getBoundingClientRect(), g = document.getElementById('appuntamento').closest('.form-group').getBoundingClientRect(); return { x: 0, y: Math.max(0, g.top + scrollY - 20), width: innerWidth, height: r.bottom - g.top + 40 } }) })
     if (w === 1024) await axe(pg, 'calendario aperto')
     const prima = await pg.evaluate(() => document.activeElement.dataset.data)
@@ -73,12 +74,16 @@ try {
     await pg.keyboard.press('Enter'); ok(w + ' calendario: giorno chiuso non si sceglie (' + dom + ')', await pg.evaluate(() => [document.getElementById('appuntamento').value, !document.querySelector('.calendario').hidden]), ['', true])
     const libero = await pg.evaluate(() => { const b = document.querySelector('.calendario-giorno:not(.is-chiusa)'); b.focus(); return b.dataset.data })
     await pg.keyboard.press('Enter')
-    ok(w + ' calendario: Invio sceglie, chiude, fuoco al bottone', await pg.evaluate(() => [document.getElementById('appuntamento').value, document.querySelector('.calendario').hidden, document.activeElement.hasAttribute('data-apri-calendario')]))
-    await pg.click('[data-apri-calendario]'); await pg.keyboard.press('Escape')
-    ok(w + ' calendario: Esc chiude', await pg.evaluate(() => [document.querySelector('.calendario').hidden, document.activeElement.hasAttribute('data-apri-calendario')]), [true, true])
+    ok(w + ' calendario: Invio sceglie, chiude, focus al campo', await pg.evaluate(() => [document.getElementById('appuntamento').value, document.querySelector('.calendario').hidden, document.activeElement.id]))
+    await pg.click('#appuntamento'); ok(w + ' calendario: il clic sul campo apre', await pg.evaluate(() => !document.querySelector('.calendario').hidden), true)
+    await pg.keyboard.press('Escape')
+    ok(w + ' calendario: Esc chiude, focus al campo senza ring', await pg.evaluate(() => [document.querySelector('.calendario').hidden, document.activeElement.id, document.activeElement.classList.contains('focus-mouse')]), [true, 'appuntamento', true])
+    await pg.click('#appuntamento .. .input-group-addon'.replace('#appuntamento .. ', '.form-group:has(#appuntamento) '))
+    ok(w + ' calendario: l’icona in testa non è un bottone, ma il tocco apre', await pg.evaluate(() => [!document.querySelector('.form-group:has(#appuntamento) .input-group-addon button'), !document.querySelector('.calendario').hidden]), [true, true])
+    await pg.keyboard.press('Escape')
     if (w === 1024) {
       // Tab resta nel dialogo
-      await pg.click('[data-apri-calendario]'); for (let i = 0; i < 6; i++) await pg.keyboard.press('Tab')
+      await pg.click('#appuntamento'); for (let i = 0; i < 6; i++) await pg.keyboard.press('Tab')
       ok('calendario: Tab resta nel dialogo', await pg.evaluate(() => !!document.activeElement.closest('.calendario')), true); await pg.keyboard.press('Escape')
       // 6. OTP
       await pg.click('#otp-1'); await pg.keyboard.type('4'); ok('OTP: una cifra → casella dopo', await att(), 'otp-2')
@@ -87,7 +92,7 @@ try {
       ok('OTP: incollare 6 cifre riempie tutto', await pg.evaluate(() => [...document.querySelectorAll('[data-otp] input')].map(i => i.value).join('')), '123456')
       // 7. codice sconto
       await pg.click('[data-codice-sconto]'); await pg.waitForTimeout(900)
-      ok('sconto valido: «Rimuovi», stato valido, sola lettura', await pg.evaluate(() => [document.querySelector('[data-codice-sconto]').textContent, document.getElementById('codice-sconto').closest('.form-group').classList.contains('has-success'), document.getElementById('codice-sconto').readOnly, document.getElementById('codice-sconto-nota').textContent]))
+      ok('sconto valido: «Rimuovi», stato valido, sola lettura, conferma verde + nota grigia', await pg.evaluate(() => [document.querySelector('[data-codice-sconto]').textContent, document.getElementById('codice-sconto').closest('.form-group').classList.contains('has-success'), document.getElementById('codice-sconto').readOnly, [document.querySelector('.form-group:has(#codice-sconto) .help-block-success')?.textContent, getComputedStyle(document.querySelector('.form-group:has(#codice-sconto) .help-block-success')).color, document.getElementById('codice-sconto-nota').textContent, getComputedStyle(document.getElementById('codice-sconto-nota')).color].join(' | ')]))
       await pg.click('[data-codice-sconto]'); await pg.fill('#codice-sconto', 'SBAGLIATO'); await pg.click('[data-codice-sconto]'); await pg.waitForTimeout(900)
       ok('sconto sbagliato: errore', await pg.evaluate(() => [document.getElementById('codice-sconto').closest('.form-group').classList.contains('has-error'), (document.querySelector('#codice-sconto ~ .help-block') || document.getElementById('codice-sconto').closest('.form-group').querySelector('.help-block') || {}).textContent]))
       // 8. contatore
@@ -95,7 +100,7 @@ try {
       ok('contatore oltre il limite', await pg.evaluate(() => [document.getElementById('note-ritiro-nota').textContent, document.getElementById('note-ritiro').closest('.form-group').classList.contains('has-error'), document.querySelector('#note-ritiro-nota + .sr-only').textContent]))
       // 9. messaggio con la ×
       await pg.click('.box-messages-dismiss'); ok('×: messaggio tolto, fuoco sul titolo della sezione', await pg.evaluate(() => [!document.querySelector('.box-messages-dismiss'), document.activeElement.tagName, document.activeElement.textContent.trim()]))
-      // 10. anello: clic su un giorno del calendario no, tastiera sì
+      // 10. focus ring: clic su un giorno del calendario no, tastiera sì
       await axe(pg, 'fine')
     }
     await pg.close()

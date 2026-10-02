@@ -15,12 +15,12 @@ document.addEventListener('DOMContentLoaded', function () {
     box.focus(); box.scrollIntoView({ block: 'start' });
   });
 });
-// Interruttore della fascia: accende le proposte per il kit (anello di fuoco blu con distacco, hover di link e bottoni).
+// Interruttore della fascia: focus ring e hover nuovi (blu con distacco, hover di link e bottoni) oppure quelli precedenti, per confronto.
 document.addEventListener('DOMContentLoaded', function () {
   var b = document.querySelector('.fascia-anello'), ls = document.querySelectorAll('link[data-proposta]'); if (!b || !ls.length) return;
   b.addEventListener('click', function () {
     var on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', on); ls.forEach(function (l) { l.media = on ? 'all' : 'not all'; });
-    b.querySelector('span').textContent = on ? 'proposta' : 'kit oggi';
+    b.querySelector('span').textContent = on ? 'nuovi' : 'precedenti';
   });
 });

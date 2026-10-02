@@ -9,7 +9,7 @@ allo stesso percorso, e da lì il modulo è pronto.
 | `assets-da/core/js/form-boxed.js` | i comportamenti che il kit non ha (v. sotto); senza, il modulo resta compilabile e si invia | `assets-da/core/js/` |
 | `includes-da/object/pills-light-genericform-boxed.html` | il modulo completo, tutti gli elementi | `includes-da/object/` |
 | `pages/posteit-area/form-generic/form-boxed.shtml` | la pagina d’esempio, stesso guscio di `form-01.shtml` | `pages/posteit-area/form-generic/` |
-| `assets-da/core/css/focus-ring-proposta.css`, `hover-proposta.css` | PROPOSTE per tutto il kit: anello blu con distacco, hover di link e bottoni (v. sotto); non incluse nel modulo | da decidere |
+| `assets-da/core/css/focus-ring-proposta.css`, `hover-proposta.css` | PROPOSTE per tutto il kit: focus ring blu con distacco, hover di link e bottoni (v. sotto); non incluse nel modulo | da decidere |
 | `verifica.mjs`, `verifica-js.mjs`, `*.json`, `scatti/` | le verifiche fatte nel kit (non vanno copiate) | — |
 
 ## Come si innesta
@@ -62,7 +62,7 @@ Tutto il resto è il markup che il kit usa oggi.
 | € | sempre dopo la cifra | — |
 | freccia della tendina | sulla riga del valore | al centro del box |
 | attenzione | etichetta grigia, lo stato lo portano bordo e icona (l’arancio su testo fa 3,16:1) | etichetta arancio come oggi |
-| anello di fuoco | solo da tastiera, sul box intero quando ci sono addon | — |
+| focus ring | solo da tastiera, sul box intero quando ci sono addon | — |
 | icone e testi a destra (×, calendario, cartella, «Applica», «Mostra») | stanno col testo su cui agiscono: sulla riga del valore quando c’è un valore (come la freccia della tendina), al centro col campo vuoto; si spostano insieme all’etichetta | al centro del box |
 | icona di stato nell’etichetta | 20 × 14,4, la misura del kit | 20 nel kit; nella prima versione boxed era scesa a 14 |
 | hint ed errori sotto il campo | a 17 dal bordo, allineati a etichetta e valore (Material: `supporting-text-leading-space` = `leading-space` = 16) | a filo del bordo |
@@ -75,9 +75,9 @@ Area di tocco: **48 × 48** (Material/Android), sopra i 44 di WCAG 2.2 AAA e di 
 | misura | valore | perché | stato |
 |---|---:|---|---|
 | altezza del campo | **66** = 1 + 8 + 20 + 4 + 24 + 8 + 1 | ≥ 48 su tutto il box; Material fa 56 con l’etichetta a 12/16, qui l’etichetta è 14/20 per leggibilità e i 10 in più sono quelli | invariato |
-| valore nel campo | 16/24 | sotto 16 Safari su iOS ingrandisce la pagina al fuoco (fonte secondaria: Apple non lo documenta) | invariato |
+| valore nel campo | 16/24 | sotto 16 Safari su iOS ingrandisce la pagina al focus (fonte secondaria: Apple non lo documenta) | invariato |
 | box → hint | 8 | Material usa 4; 8 tiene l’hint col suo campo (8 contro i 24 dal campo dopo: 1 a 3) | invariato |
-| campo → campo | 24 | GOV.UK 20 mobile / 30 desktop; il kit oggi ~26; 24 è il gradino della scala più vicino | invariato |
+| campo → campo | 24 | GOV.UK 20 mobile / 30 desktop; il kit HTML ~26; 24 è il gradino della scala più vicino | invariato |
 | comandi nel campo (×, calendario, «Applica», «Mostra») | area **48 × 64** | erano 24 × 24: AA sì, AAA e Apple no | **corretto** (area invisibile, disegno uguale) |
 | × del messaggio | area **48 × 48** | era 24 × 24 | **corretto** |
 | checkbox, radio, interruttori | area **48** di altezza, larga quanto l’etichetta | erano 28 | **corretto** |
@@ -90,10 +90,10 @@ Area di tocco: **48 × 48** (Material/Android), sopra i 44 di WCAG 2.2 AAA e di 
 L’area dei checkbox e degli interruttori finisce col testo, non a fondo riga: un interruttore agisce subito, e un tocco
 involontario mentre si scorre col dito ha effetto. Le scelte in box invece rispondono su tutto il box (sono pannelli).
 
-**Da segnalare al kit, non nel pacchetto:** l’anello di fuoco `#E47701` fa 3,03:1 sul bianco ma **2,98:1** sul fondo
+**Da segnalare al kit, non nel pacchetto:** il focus ring `#E47701` fa 3,03:1 sul bianco ma **2,98:1** sul fondo
 pagina `#FDFDFD` e 2,78:1 sul grigio del campo: sotto il 3:1 di WCAG 1.4.11 (AA) per un soffio. `#DA7201`, la stessa
 tinta scurita di poco, arriva a 3,03–3,30:1 su tutti e quattro i fondi. Va cambiato in tutto il kit o in nessun posto:
-due arancioni di fuoco sarebbero peggio di uno al limite. Il bordo del campo `#909194` fa 3,10:1 sul fondo pagina: passa.
+due arancioni di focus sarebbero peggio di uno al limite. Il bordo del campo `#909194` fa 3,10:1 sul fondo pagina: passa.
 
 Fonti (verificate il 02/10):
 - W3C (2024), *WCAG 2.2*, SC 2.5.8 (AA, 24 × 24), 2.5.5 (AAA, 44 × 44), 2.4.13, 1.4.11 — https://www.w3.org/TR/WCAG22/
@@ -106,12 +106,12 @@ Fonti (verificate il 02/10):
 - Government Digital Service, *govuk-frontend*: `components/input/_mixin.scss` (altezza 40), `objects/_form-group.mixin.scss`
   e `settings/_spacing.scss` (20 / 30) — https://github.com/alphagov/govuk-frontend
 
-## Bordo al fuoco: 2 px ovunque (02/10)
+## Bordo al focus: 2 px ovunque (02/10)
 
-Rilievo dell’utente sulla casella OTP attiva. Misurato in pixel: campo semplice **3 px** (il kit porta il bordo a 2 al fuoco
-e l’ombra interna ne aggiunge 1), box con addon 2, casella OTP **1** (il kit annulla l’ombra al fuoco con `!important`). Ora
+Rilievo dell’utente sulla casella OTP attiva. Misurato in pixel: campo semplice **3 px** (il kit porta il bordo a 2 al focus
+e l’ombra interna ne aggiunge 1), box con addon 2, casella OTP **1** (il kit annulla l’ombra al focus con `!important`). Ora
 2 px su tutti — campo, tendina, area di testo, data, box con addon, OTP — e in ogni esito (errore, attenzione, valido): bordo
-1 + ombra interna 1. Il bordo resta a 1 anche al fuoco, così il testo non si sposta di 1 px. In Figma era già 2
+1 + ombra interna 1. Il bordo resta a 1 anche al focus, così il testo non si sposta di 1 px. In Figma era già 2
 (`stroke/strong`): era l’HTML a non seguirlo.
 
 ## Segno sul pomello dell’interruttore (02/10)
@@ -128,16 +128,16 @@ tavola di prova (binario 28 × 14, pomello 18, stessi glifi della checkbox), com
 
 Censimento con il mouse vero su 21 elementi del modulo (`scratchpad/campi-boxati/hover.mjs`). Regola di riferimento — W3C,
 *Understanding 1.4.11*: l’hover non deve per forza contrastare 3:1 (lo indica già il puntatore), ma **non deve far perdere
-contrasto al componente né confondere gli altri stati**, fuoco e selezione. Modello: lo strato di stato di Material all’8%
+contrasto al componente né confondere gli altri stati**, focus e selezione. Modello: lo strato di stato di Material all’8%
 (`hover-state-layer-opacity: 0.08`). Confronto: `scatti/hover-kit-proposta.png`.
 
 **Nel modulo (`form-boxed.css`, tutto dentro `@media (hover: hover)`):**
 
-| elemento | kit oggi | ora |
+| elemento | prima | ora |
 |---|---|---|
 | chip non scelto | si riempie di `#4270E4`, quasi il blu del chip **scelto**: un hover che sembra una selezione | fondo `#F2F8FF` (token `color/interaction/default/surface/hover`, lo stesso azzurro dell’hover del calendario), bordo e testo blu: resta non scelto |
 | ×, calendario, × del messaggio | **nessun cambiamento** (l’icona ha un colore suo) | strato tondo da 40 all’8% |
-| campi, tendina, caricamento, scelta in box | nessun cambiamento | bordo `#909194` → `#5D5E61` (non a fuoco, senza esito) |
+| campi, tendina, caricamento, scelta in box | nessun cambiamento | bordo `#909194` → `#5D5E61` (non con il focus, senza esito) |
 | cursore sul caricamento file | **barra del testo**, ma tutto il box apre la scelta del file | manina |
 | cursore sulla tendina | freccia | manina |
 | «Applica», «Mostra», voci dell’autocomplete, giorni del calendario | già a posto | invariato |
@@ -145,12 +145,12 @@ contrasto al componente né confondere gli altri stati**, fuoco e selezione. Mod
 
 **Proposta per il kit (`hover-proposta.css`, con `focus-ring-proposta.css`):**
 
-| | kit oggi | proposta |
+| | attuale (core.css) | proposta |
 |---|---|---|
 | link in hover | `#4270E4`: **4,21:1** sul fondo `#F2F8FF` (footer, messaggi) — sotto il 4,5:1 del testo (WCAG 1.4.3) | colore invariato (7,5–8:1), sottolineatura a 3 px (GOV.UK `max(3px, .1875rem, .12em)`); nel footer, dove il kit la toglie, la rimette |
 | bottone primario in hover | `#4270E4`, testo bianco **4,50:1** (al limite) | `#1456C0` (+8% di bianco), 6,73:1 |
 | bottone secondario in hover | si riempie di `#4270E4`: **uguale al primario in hover** | fondo `#F2F8FF`, testo e bordo blu (7,5:1): resta secondario |
-| bottone dopo un clic | resta schiarito (`.btn:focus` → `#4270E4`) finché non si clicca altrove | il fondo non cambia al fuoco: lo dice l’anello |
+| bottone dopo un clic | resta schiarito (`.btn:focus` → `#4270E4`) finché non si clicca altrove | il fondo non cambia al focus: lo dice il focus ring |
 | telefono | l’hover resta «incollato» dopo il tocco (nessuna regola del kit è in `@media (hover: hover)`) | annullato sui dispositivi senza puntatore |
 
 Fonti: W3C, *Understanding SC 1.4.11 Non-text Contrast* (paragrafo «Hover states») —
@@ -158,38 +158,38 @@ https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html · Google, ma
 `tokens/versions/v0_192/_md-sys-state.scss` (`hover-state-layer-opacity: 0.08`) · Government Digital Service, govuk-frontend,
 `settings/_links.scss` (`$govuk-link-hover-underline-thickness`) — https://github.com/alphagov/govuk-frontend
 
-## Anello di fuoco: proposta (02/10) — `focus-ring-proposta.css`
+## Focus ring: proposta (02/10) — `focus-ring-proposta.css`
 
-Indicazione di esperti di accessibilità: anello dello stesso colore del fuoco, staccato di un paio di pixel. **Verificata e
+Indicazione di esperti di accessibilità: focus ring dello stesso colore del focus, staccato di un paio di pixel. **Verificata e
 confermata, con un’aggiunta per i fondi scuri.** Il file è a parte, non incluso nel modulo: va deciso per tutto il kit.
-Nella pagina di prova si accende col bottone «Anello e hover» nella fascia in alto.
+Nella pagina di prova si accende col bottone «Focus ring e hover» nella fascia in alto.
 
-| | kit oggi | proposta |
+| | attuale (core.css) | proposta |
 |---|---|---|
-| colore | arancione `#E47701` | blu del fuoco `#0047BB` (lo stesso del bordo del campo a fuoco) |
+| colore | arancione `#E47701` | blu del focus `#0047BB` (lo stesso del bordo del campo con il focus) |
 | spessore / distacco | 3 / 0 (attaccato) | 3 / **2** (come Material: `width 3px`, `outward-offset 2px`) |
 | contrasto sul fondo pagina `#FDFDFD` | **2,98:1** ✗ | 7,88:1 ✓ |
 | sul grigio del campo `#F5F5F7` | 2,78:1 ✗ | 7,36:1 ✓ |
 | sul giallo della navbar `#EEDC00` | 2,14:1 ✗ | 5,68:1 ✓ |
 | sul blu dei bottoni `#0047BB` | 2,65:1 ✗ | 1:1 → lo regge l’**alone bianco** di 2 px nel distacco (8,02:1) |
-| caselle OTP | 4 px fra l’una e l’altra | 8 px: l’anello sporge di 5 e altrimenti invade la casella vicina |
+| caselle OTP | 4 px fra l’una e l’altra | 8 px: il focus ring sporge di 5 e altrimenti invade la casella vicina |
 
 Perché funziona:
 - **WCAG 2.2, 1.4.11 (AA) e 2.4.13 (AAA)** chiedono 3:1 fra l’indicatore e ciò che gli sta accanto: l’arancione oggi non ci
   arriva quasi da nessuna parte, il blu sì su tutti i fondi chiari.
-- **Il distacco** separa l’anello dal bordo dell’elemento: su una scelta in box o un chip selezionati (bordo o fondo blu)
-  l’anello resta leggibile come «fuoco» e non come «bordo più spesso».
+- **Il distacco** separa il focus ring dal bordo dell’elemento: su una scelta in box o un chip selezionati (bordo o fondo blu)
+  il focus ring resta leggibile come «focus» e non come «bordo più spesso».
 - **L’alone bianco** è la tecnica W3C **C40** (indicatore a due colori): dove il blu non contrasta (fondi blu e scuri) lavora il
   bianco. C40 garantisce ogni fondo con due colori a 9:1 fra loro; bianco e `#0047BB` fanno 8,02, quindi la garanzia l’ho
   verificata sui **28 colori di fondo di `core.css`**: su ognuno almeno uno dei due arriva a 3:1 (peggiore 3,15 sul grigio
   `#909194`). Se si vuole la garanzia generale, `#00297A` (blu «premuto» del kit) fa 13,14:1 col bianco.
-- **I campi box non hanno l’alone**: la loro ombra disegna già il bordo da 2 px del fuoco (e cambia colore con lo stato), e
+- **I campi box non hanno l’alone**: la loro ombra disegna già il bordo da 2 px del focus (e cambia colore con lo stato), e
   stanno sempre su fondi chiari, dove il blu basta.
 
-Confronto sugli stessi dieci casi, con il fuoco da tastiera vero: `scatti/anello-kit-proposta.png`.
+Confronto sugli stessi dieci casi, con il focus da tastiera vero: `scatti/focus ring-kit-proposta.png`.
 
-⚠ Da decidere: la proposta cambia l’anello di **tutto** il sito (link, bottoni, menu), non solo dei moduli. Applicarla solo
-ai moduli darebbe due anelli diversi nella stessa pagina, che è peggio di uno solo al limite. E in Figma la property
+⚠ Da decidere: la proposta cambia il focus ring di **tutto** il sito (link, bottoni, menu), non solo dei moduli. Applicarla solo
+ai moduli darebbe due focus ring diversi nella stessa pagina, che è peggio di uno solo al limite. E in Figma la property
 `Focus Ring` dei componenti disegna ancora l’arancione: va aggiornata insieme al kit.
 
 Fonti: W3C (2024), *WCAG 2.2*, SC 1.4.11 e 2.4.13 — https://www.w3.org/TR/WCAG22/ · W3C, *Technique C40: Creating a
@@ -202,7 +202,7 @@ Nel kit vero (file temporanei `__*`, nessun file del kit toccato), `verifica.mjs
 
 - **5 larghezze** (360, 414, 768, 1024, 1440), 24 campi: nessun box diverso da 66 (area di testo esclusa), nessun
   contenuto che esce dal box, nessuna etichetta sopra il valore o sopra un prefisso. Scatti in `scatti/`.
-- **Anello di fuoco**: al clic nessun anello su 4 campi (nudo, con prefisso, importo, numero); con Tab l’anello c’è.
+- **Focus ring**: al clic nessun focus ring su 4 campi (nudo, con prefisso, importo, numero); con Tab il focus ring c’è.
 - **axe-core 4** (WCAG 2.0/2.1/2.2 A e AA) sul modulo: **0 violazioni**.
 - **Script facoltativo**: «21» → «21,00»; «Mostra» cambia tipo del campo e `aria-pressed`.
 - **Interruttore e checkbox**: il testo parte alla stessa x a tutte le larghezze.
@@ -218,15 +218,15 @@ campo di testo, la validazione la fa il server).
 
 | attributo | che cosa fa | riferimento |
 |---|---|---|
-| `form[data-valida]` + `[data-riepilogo-errori]` | all’invio controlla i campi, mette stato e messaggio sotto il box, riempie il riepilogo in cima e ci porta il fuoco; i link del riepilogo portano **al campo**; dopo il primo invio un errore sparisce appena si corregge | GOV.UK «Error summary», «Validation»; WCAG 3.3.1, 3.3.3 |
+| `form[data-valida]` + `[data-riepilogo-errori]` | all’invio controlla i campi, mette stato e messaggio sotto il box, riempie il riepilogo in cima e ci porta il focus; i link del riepilogo portano **al campo**; dopo il primo invio un errore sparisce appena si corregge | GOV.UK «Error summary», «Validation»; WCAG 3.3.1, 3.3.3 |
 | regole dagli attributi del campo | `required`, `data-lunghezza`, `pattern`, `type="email"`, `data-gruppo-richiesto` sul fieldset; messaggi in `data-errore-richiesto` / `-lunghezza` / `-formato` | — |
 | `textarea[data-contatore]` | «Hai ancora N caratteri», annunciato con 1 s di ritardo; oltre il limite diventa errore | GOV.UK «Character count»; WCAG 4.1.3 |
 | `input[data-autocomplete]` | combobox con elenco: frecce, Invio, Esc (due volte svuota), numero di risultati annunciato; voci da un `<script type="application/json">` | W3C APG «Combobox» |
 | `[data-cancella]` | la × che svuota il campo, visibile solo quando c’è un valore | — |
 | `input[data-calendario]` + `[data-apri-calendario]` | calendario in un dialogo; il campo resta scrivibile (gg/mm/aaaa). Giorni chiusi (`data-esclusi-giorni`, `data-escluse`), date consigliate (`data-consigliate`), limiti in `data-calendario="min/max"`. Frecce, Home/Fine, PagSu/PagGiù (Maiusc = anno), Invio/Spazio, Esc; il Tab resta nel dialogo | W3C APG «Date Picker Dialog» |
-| `.input-group[data-otp]` | una cifra per casella, il fuoco avanza, Canc torna indietro, incollare (o l’SMS del telefono) riempie tutto | web.dev «SMS OTP form best practices» |
+| `.input-group[data-otp]` | una cifra per casella, il focus avanza, Canc torna indietro, incollare (o l’SMS del telefono) riempie tutto | web.dev «SMS OTP form best practices» |
 | `[data-codice-sconto]` | «Applica» → «Verifica…» → «Rimuovi» col campo in sola lettura, o l’errore; esito annunciato | WCAG 4.1.3 |
-| `.box-messages-dismiss` | chiude il messaggio e porta il fuoco al titolo della sezione | WCAG 2.4.3 |
+| `.box-messages-dismiss` | chiude il messaggio e porta il focus al titolo della sezione | WCAG 2.4.3 |
 | `[data-mostra-password]`, `input[data-decimali]` | mostra/nascondi password con `aria-pressed`; «21» → «21,00» | — |
 
 ⚠ La verifica del codice sconto qui è contro `data-codici-validi` (demo): in produzione è una chiamata al servizio.
@@ -234,24 +234,24 @@ campo di testo, la validazione la fa il server).
 verificato con axe e da tastiera, ma **va provato con i lettori di schermo** (NVDA, VoiceOver iOS e macOS, TalkBack)
 prima di andare in linea.
 
-**Verifica (`verifica-js.mjs`, a 1024 e 414): 38 prove su 38**, fra cui invio con 5 errori e fuoco sul riepilogo, link
-→ campo, correzione che toglie l’errore, autocomplete da tastiera, calendario (fuoco, frecce, PagGiù, giorno chiuso non
+**Verifica (`verifica-js.mjs`, a 1024 e 414): 38 prove su 38**, fra cui invio con 5 errori e focus sul riepilogo, link
+→ campo, correzione che toglie l’errore, autocomplete da tastiera, calendario (focus, frecce, PagGiù, giorno chiuso non
 sceglibile, Invio, Esc, Tab intrappolato), OTP, codice sconto valido e sbagliato, contatore, chiusura del messaggio;
 **axe 0 violazioni** con riepilogo, elenco e calendario aperti; nessun errore JavaScript.
 
-**Prova d’uso come una persona (01/10 sera, dopo il rilievo «apertura calendario, apertura file, anello su OTP…»)**:
+**Prova d’uso come una persona (01/10 sera, dopo il rilievo «apertura calendario, apertura file, focus ring su OTP…»)**:
 clic veri del mouse e tocchi su mobile, Tab su tutto il modulo, nella pagina di prova pubblicata. Corretto:
 
 | problema | causa | correzione |
 |---|---|---|
-| la data di sistema non si apriva col mouse | il kit nasconde il pulsante del selettore (`core.css:5098`) e il campo resta senza icona | icona del kit come sfondo del campo (solo Chrome/Edge, che hanno quel pulsante) e clic su tutto il campo che apre il selettore (`showPicker()`); il pulsante resta nascosto: in Chrome è una fermata di Tab su cui l’anello non si disegna |
-| la data di sistema raggiunta col Tab a volte senza anello | Chrome mette il fuoco nel sottocampo e non sempre accende `:focus-visible` | anello su `:focus:not(.focus-mouse)`, che con la logica del kit vuol dire «da tastiera» |
-| il caricamento file non si apriva cliccando a destra (icona compresa) | l’area cliccabile del kit è l’`::after` dell’etichetta, larga etichetta + 64 | etichetta larga quanto il box e `::after` che lo copre tutto; da tastiera l’anello va sul box |
-| anello arancione sulle caselle OTP mentre si scrive | lo script sposta il fuoco dopo un tasto, e per il browser è fuoco «da tastiera» | il fuoco spostato dallo script porta `.focus-mouse` |
+| la data di sistema non si apriva col mouse | il kit nasconde il pulsante del selettore (`core.css:5098`) e il campo resta senza icona | icona del kit come sfondo del campo (solo Chrome/Edge, che hanno quel pulsante) e clic su tutto il campo che apre il selettore (`showPicker()`); il pulsante resta nascosto: in Chrome è una fermata di Tab su cui il focus ring non si disegna |
+| la data di sistema raggiunta col Tab a volte senza focus ring | Chrome mette il focus nel sottocampo e non sempre accende `:focus-visible` | focus ring su `:focus:not(.focus-mouse)`, che con la logica del kit vuol dire «da tastiera» |
+| il caricamento file non si apriva cliccando a destra (icona compresa) | l’area cliccabile del kit è l’`::after` dell’etichetta, larga etichetta + 64 | etichetta larga quanto il box e `::after` che lo copre tutto; da tastiera il focus ring va sul box |
+| focus ring arancione sulle caselle OTP mentre si scrive | lo script sposta il focus dopo un tasto, e per il browser è focus «da tastiera» | il focus spostato dallo script porta `.focus-mouse` |
 | scelta in box: rispondeva solo la riga dell’etichetta (rilievo dell’utente) | il box visibile è l’`::before` di `.box-wrap`, sopra il contenuto: il tocco sul testo secondario, a destra o nei margini andava a vuoto | l’input, già invisibile nel kit, si stende su tutto il `.box-rack` (solo CSS): risponde ogni punto del box, bordi compresi |
 | errori già mostrati che non sparivano correggendo | la rivalidazione all’uscita dal campo partiva solo dopo un invio fatto in pagina | un modulo che arriva con errori segnati (risposta del server) conta come già inviato |
 
-Esito: 18 campi cliccati senza anello, 43 fermate di Tab tutte con l’anello, file che si apre in tre punti del box,
+Esito: 18 campi cliccati senza focus ring, 43 fermate di Tab tutte con il focus ring, file che si apre in tre punti del box,
 calendario, OTP, scelte, interruttori; un flusso intero (correzione degli errori, autocomplete col tocco, calendario,
 invio) arriva alla conferma su desktop e su mobile. Script in `scratchpad/campi-boxati/audit-modulo.mjs`.
 

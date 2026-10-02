@@ -5,7 +5,7 @@
    "scroll orizzontale 366"
   ],
   "allin": {
-   "switch": 48,
+   "switch": 56,
    "checkbox": 48
   },
   "h": 4854
@@ -16,7 +16,7 @@
    "scroll orizzontale 420"
   ],
   "allin": {
-   "switch": 48,
+   "switch": 56,
    "checkbox": 48
   },
   "h": 4786
@@ -25,7 +25,7 @@
   "campi": 26,
   "prob": [],
   "allin": {
-   "switch": 85,
+   "switch": 93,
    "checkbox": 85
   },
   "h": 3526
@@ -34,7 +34,7 @@
   "campi": 26,
   "prob": [],
   "allin": {
-   "switch": 103,
+   "switch": 111,
    "checkbox": 103
   },
   "h": 3554
@@ -43,7 +43,7 @@
   "campi": 26,
   "prob": [],
   "allin": {
-   "switch": 308,
+   "switch": 316,
    "checkbox": 308
   },
   "h": 3554
@@ -61,6 +61,5 @@
   "21,00",
   "text",
   "true"
- ],
- "axe": []
+ ]
 }

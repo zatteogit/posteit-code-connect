@@ -170,12 +170,14 @@
                         </span>
                         Email</label>
                     <input type="email" class="form-control" id="email" placeholder="" value="mario.rossi@esempio.it"
-                        autocomplete="email" spellcheck="false" required data-errore-richiesto="Inserisci l’email" aria-describedby="email-nota">
-                    <small class="note" id="email-nota">Indirizzo verificato</small>
+                        autocomplete="email" spellcheck="false" required data-errore-richiesto="Inserisci l’email" aria-describedby="email-esito email-nota">
+                    <!-- valido: la conferma (verde) sopra, la nota di guida (grigia) resta -->
+                    <span class="help-block help-block-success" id="email-esito">Indirizzo verificato</span>
+                    <small class="note" id="email-nota">Ti mandiamo qui le ricevute</small>
                 </div>
             </div>
             <div class="col-sm-6">
-                <!-- Prefisso compilabile: un box suo, con etichetta e fuoco -->
+                <!-- Prefisso compilabile: un box suo, con etichetta e focus -->
                 <fieldset class="form-fieldset-boxed">
                     <legend>Numero di cellulare</legend>
                     <div class="form-boxed-row">
@@ -356,8 +358,19 @@
                 <!-- Data in un intervallo semplice, senza giorni chiusi: il selettore di sistema -->
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label stable" for="data-ritiro">Data di ritiro</label>
-                    <input type="date" class="form-control" id="data-ritiro" value="2026-10-06"
-                        min="2026-10-02" max="2026-10-30" aria-describedby="data-ritiro-nota">
+                    <div class="input-group">
+                        <!-- icona di tipo, in testa: dice che è una data, non si clicca (si apre toccando il campo) -->
+                        <div class="input-group-addon" aria-hidden="true">
+                            <span class="icon">
+                                <svg focusable="false">
+                                    <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                        href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                </svg>
+                            </span>
+                        </div>
+                        <input type="date" class="form-control" id="data-ritiro" value="2026-10-06"
+                            min="2026-10-02" max="2026-10-30" aria-describedby="data-ritiro-nota">
+                    </div>
                     <small class="note" id="data-ritiro-nota">Dal 2 al 30 ottobre</small>
                 </div>
             </div>
@@ -392,26 +405,26 @@
         </div>
         <div class="row">
             <div class="col-sm-6">
-                <!-- Data con disponibilità: il campo resta scrivibile, il calendario è un aiuto (W3C APG Date Picker Dialog) -->
+                <!-- Data con disponibilità: il campo resta scrivibile, il calendario è un aiuto che si apre dal campo -->
                 <div class="form-group form-group-abs form-group-boxed">
                     <label class="control-label" for="appuntamento">Data dell’appuntamento</label>
                     <div class="input-group">
+                        <!-- icona di tipo, in testa: dice che è una data, non si clicca. Il calendario si apre toccando il campo
+                             o, da tastiera, con Freccia giù -->
+                        <div class="input-group-addon" aria-hidden="true">
+                            <span class="icon">
+                                <svg focusable="false">
+                                    <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                        href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                </svg>
+                            </span>
+                        </div>
                         <input type="text" class="form-control" id="appuntamento" placeholder="" inputmode="numeric" required
                             data-calendario="2026-10-02/2026-11-30" data-esclusi-giorni="0" data-escluse="2026-11-02"
                             data-consigliate="2026-10-07,2026-10-08,2026-10-14,2026-10-21"
                             data-errore-richiesto="Scegli la data dell’appuntamento" aria-describedby="appuntamento-nota">
-                        <div class="input-group-addon">
-                            <button type="button" class="btn btn-addon" data-apri-calendario aria-label="Scegli la data dal calendario">
-                                <span class="icon" aria-hidden="true">
-                                    <svg focusable="false">
-                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
-                                            href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
                     </div>
-                    <small class="note" id="appuntamento-nota">gg/mm/aaaa, da lunedì a sabato</small>
+                    <small class="note" id="appuntamento-nota">gg/mm/aaaa, da lunedì a sabato<span class="sr-only">. Freccia giù apre il calendario</span></small>
                 </div>
             </div>
         </div>

@@ -1,17 +1,17 @@
 /* ==========================================================================
    PROPOSTA — hover di link e bottoni (02/10). In prova, da validare.
-   Per tutto il kit: si carica DOPO core.css. Va decisa insieme all'anello
-   di fuoco (focus-ring-proposta.css).
+   Per tutto il kit: si carica DOPO core.css. Va decisa insieme al focus ring
+   di focus (focus-ring-proposta.css).
 
-   Che cosa fa il kit oggi (core.css)
+   Regola attuale (core.css)
    - a:hover, a:focus (riga 153): il link passa da #0047BB a #4270E4. Sul fondo
      #F2F8FF (footer, messaggi) fa 4,21:1: sotto il 4,5:1 del testo (WCAG 1.4.3).
    - .btn-primary:hover e .btn-secondary:hover (riga 10196): fondo #4270E4. Il
      testo bianco scende da 8,02 a 4,50:1, e il secondario in hover diventa
      identico al primario in hover: per un attimo i due bottoni sono uguali.
    - .btn-primary:focus, .btn-secondary:focus (riga 10204): stesso #4270E4 al
-     fuoco, quindi dopo un clic col mouse il bottone resta schiarito finché non
-     si clicca altrove. Il fuoco lo dice già l'anello.
+     focus, quindi dopo un clic col mouse il bottone resta schiarito finché non
+     si clicca altrove. Il focus lo dice già il focus ring.
    - nessuna regola è dentro @media (hover: hover): sul telefono, dopo un tocco,
      l'hover resta «incollato».
 
@@ -24,7 +24,7 @@
    - bottoni: strato di stato all'8% del colore del contenuto (Material,
      hover-state-layer-opacity 0.08): primario #0047BB → #1456C0 (bianco 6,73:1),
      secondario bianco → #F2F8FF (surface/hover, l’azzurro già usato per l’hover del calendario) con testo e bordo blu (7,5:1): resta secondario.
-   - fuoco: il fondo non cambia (lo segnala l'anello).
+   - focus: il fondo non cambia (lo segnala il focus ring).
    - touch: l'hover si applica solo dove il puntatore sa stare sopra.
    ========================================================================== */
 
@@ -36,7 +36,7 @@ a:focus { color: #0047BB; }
   a:not(.btn):hover { text-decoration-line: underline !important; text-decoration-thickness: max(3px, .1875rem, .12em); }
 }
 
-/* bottoni: fuoco senza cambio di fondo */
+/* bottoni: focus senza cambio di fondo */
 .btn-primary:focus:not(:hover),
 .btn-primary.focus:not(:hover) { background-color: #0047BB; border-color: #0047BB; }
 .btn-secondary:focus:not(:hover),
@@ -54,3 +54,4 @@ a:focus { color: #0047BB; }
   .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary) { background-color: #FFFFFF; border-color: #0047BB; color: #0047BB; }
   .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary) svg { fill: #0047BB; color: #0047BB; }
 }
+
