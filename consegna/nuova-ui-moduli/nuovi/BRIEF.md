@@ -1,5 +1,10 @@
 # Controlli nuovi — regole comuni per chi li costruisce (02/10)
 
+> **Brief chiuso (02/10 notte):** i quattro gruppi sono integrati nel modulo e queste cartelle non si caricano più. Due
+> regole qui sotto sono superate da decisioni prese dopo: le **icone comando** nel box sono `#1A1C1E` (bianche in scuro),
+> non del colore d'interazione; la **chip scelta** di una scelta singola non ha hover, quella multipla si sottolinea
+> (il fondo resta `#0047BB`). Vale il README del pacchetto.
+
 Ogni controllo nuovo nasce in `consegna/nuova-ui-moduli/nuovi/<nome>/` e viene integrato nel modulo da chi coordina.
 **Non modificare** i file condivisi: `assets-da/core/css/form-boxed.css`, `assets-da/core/js/form-boxed.js`,
 `includes-da/object/pills-light-genericform-boxed.html`, `assets-da/core/css/tema-scuro-proposta.css`, la pagina `.shtml`,

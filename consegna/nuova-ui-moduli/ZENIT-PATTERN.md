@@ -25,6 +25,13 @@ contrasti calcolati con la formula WCAG sui valori letti.
 
 ## Sintesi
 
+**Stato al 02/10 notte** (scelta dell’utente: 1–4 più la gerarchia del pannello): **1, 2, 3, 4 integrati** nel modulo
+(«Pagamento», «Ricerca e indirizzo», «Prove da decidere · filtri…»; misure, markup e specifica per Figma nel README,
+«Pattern dalla libreria app Zenit»; verifiche in `verifica-js.mjs`, 321 OK). **5 applicato come regola** nel pannello B
+(tessere, poi chip, poi importo) **senza** il piede «Cancella tutti / Applica»: i filtri del modulo si applicano subito.
+**6** resta un riferimento per la decisione A/B/C della «i». **7–11** non portati (le segnalazioni a Zenit non sono
+state fatte: il file si legge e basta). **12–14** non fatti. In Figma nessuno dei quattro è ancora disegnato.
+
 | # | pattern Zenit | nodo | tipo | web? | raccomandazione | P | costo |
 |---|---|---|---|---|---|---|---|
 | 1 | scelta **non disponibile con il motivo** (Bloccato · Sospesa · Da abilitare) | `card/selection/payments` — `6250:4993` | (a) non l'abbiamo | sì | **adattare** a tendina custom e scelte in box | **P1** | S–M |

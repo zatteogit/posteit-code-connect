@@ -117,7 +117,7 @@ o all’invio: chi ha scritto solo il mese non viene rimproverato prima di arriv
   questo controllo è il caso **«periodo con disponibilità»** della regola P3 (giorni barrati, limiti), dove il calendario
   serve. I due convivono: la scelta fra i due è del servizio.
 - Hover dei giorni: `#F5F5F7` come le voci di lista (grammatica del brief); dentro la fascia il grigio sparirebbe, lì il
-  contorno blu. Il calendario del modulo usa ancora `#F2F8FF` per l’hover: va allineato da chi coordina.
+  contorno blu. Il calendario del modulo usava ancora `#F2F8FF` per l’hover: allineato a `#F5F5F7` nell’integrazione (02/10).
 
 ## Stati nel frammento
 Intervallo: vuoto (richiesto, interattivo) · compilato · errore dal server (Al prima di Dal: lo script lo rilegge dai

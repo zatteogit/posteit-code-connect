@@ -7,12 +7,12 @@ chiuderlo. Le decisioni aperte sono in fondo: vanno prese prima dei passi che le
 
 | # | richiesta | HTML | Figma | manca |
 |---|---|---|---|---|
-| 1 | non «kit oggi»: dire che cosa si vede | ✓ | ✓ tavole e scatti | `scratchpad/campi-boxati/INVENTARIO.md` (23) e `pagina.html` (15) |
+| 1 | non «kit oggi»: dire che cosa si vede | ✓ | ✓ tavole e scatti | — (INVENTARIO, `docs/campi-boxati-adeguamento-kit.md` e `pagina.html` sistemati il 02/10 notte) |
 | 2 | calendario a sinistra, non cliccabile | ✓ | ✓ (era già in testa) | — |
 | 3 | WIP in ordine, informazioni aggregate | — | ✓ sei sezioni, casi nuovi in «casistiche» | guida e anatomia non aggiornate (passo C) |
 | 4 | interruttore leggibile e allineato | ✓ 28 × 18, testo a 36 | ✓ set aggiornati | tavola «prova · pomello» ferma alle proposte A/B/C |
 | 5 | focus ring vecchio nell'HTML | ✓ proposta attiva di default | ✓ token di proposta, distacco 2 | — |
-| 6 | «focus ring», non «anello di fuoco» | ✓ | ✓ | INVENTARIO, pagina.html (come #1) |
+| 6 | «focus ring», non «anello di fuoco» | ✓ | ✓ | — (sistemati il 02/10 notte, anche i commenti di `boxed.css`) |
 | 7 | stress a tutte le larghezze | ✓ finestra 320–1440 e campo 120–560 | ✗ | scatti dello stress sulla larghezza del campo nella tavola «stress» |
 | 8 | fondo dei campi | ✓ `#F7F7F9` | ✓ token `…/surface/field` | — |
 | 9 | campo valido: due hint | ✓ | ✓ set e istanze | — |
@@ -32,14 +32,12 @@ chiuderlo. Le decisioni aperte sono in fondo: vanno prese prima dei passi che le
 ## 2. Che cosa manca davvero, per strato
 
 **HTML**
-- Maiuscolo automatico (IBAN, codice fiscale, codice sconto): JS che converte mentre si scrive senza spostare il cursore,
-  più `autocapitalize="characters"` per le tastiere del telefono. Solo CSS non basta: il valore inviato resterebbe minuscolo.
-- Feedback mentre si scrive:
-  - IBAN: la nota conta i caratteri; a IBAN completo il controllo delle cifre (mod 97) dice subito se torna; prima di
-    completarlo, nessun errore;
-  - password: i requisiti si spuntano uno alla volta (testo e icona, non solo colore).
-- ⚠ Gli **axe** delle verifiche non sono girati da giorni: `axe-core` non è installato e lo script salta il controllo
-  senza dirlo. Va installato e rieseguito su tutti i pezzi nuovi.
+- ✓ Maiuscolo automatico (IBAN, codice fiscale, codice sconto): JS che converte mentre si scrive senza spostare il cursore,
+  più `autocapitalize="characters"` per le tastiere del telefono (INVENTARIO Q15).
+- ✓ Feedback mentre si scrive: IBAN che conta e controlla a fine (mod 97), requisiti della password che si spuntano (Q16, Q17).
+- ✓ **axe**: `axe-core` installato nella cartella di lavoro e passato a `verifica-js.mjs` con la variabile `AXE`; gira in
+  chiaro e in scuro su tutti i pezzi (0 violazioni al 02/10 notte). ⚠ Senza la variabile lo script lo salta: va sempre
+  passata.
 
 **Figma: componenti**
 - La lista dei suggerimenti oggi è un frame disegnato a mano in ogni caso: va fatta componente (building block) con la
@@ -58,7 +56,7 @@ chiuderlo. Le decisioni aperte sono in fondo: vanno prese prima dei passi che le
 
 **Documenti**
 - README: tabella «Dimensioni e spaziature» (interruttori), «Verifica fatta».
-- INVENTARIO e pagina.html: «kit oggi» e «anello».
+- ✓ INVENTARIO e pagina.html: «kit oggi» e «anello» (02/10 notte).
 - Code Connect: template di `text-field_boxed` con `validation-text`; i due gate (`check_template_names`,
   `check_template_enums`) dopo le property nuove.
 
@@ -154,7 +152,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 15 | 01/10 | Nessuna decisione: documentazione completa + approfondimento per chi adegua il kit | ✓ (si aggiorna) | E |
 | 16 | 01/10 | Mancano casistiche di input e combinazioni | ✓ | — |
 | 17 | 01/10 | Gli stress test di zoom sono fatti bene? | ✓ | — |
-| 18 | 01/10 | Documentare TUTTE le modifiche rispetto al kit, anche layout e non-input | ✓ INVENTARIO §Q (29 voci del 02/10) | E |
+| 18 | 01/10 | Documentare TUTTE le modifiche rispetto al kit, anche layout e non-input | ✓ INVENTARIO §Q (Q1–Q55 del 02/10, le ultime 26 aggiunte nella verifica di allineamento) | — |
 | 19 | 01/10 | Su che file lavori? | ✓ | — |
 | 20 | 01/10 | Non cambiare il kit: solo studio e indicazioni | ✓ | regola |
 | 21 | 01/10 | Il branch è giusto, procedi | ✓ | — |
@@ -242,9 +240,9 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 100 | 02/10 | Tutto anche su Figma | ◐ continuo | C, D |
 | 101 | 02/10 | Spunta dei toggle strana | ✓ | — |
 | 102 | 02/10 | OTP selected con bordo più spesso | ✓ | — |
-| 103 | 02/10 | Non «kit oggi»; calendario a sinistra non cliccabile; ordine in Figma | ✓ (resta `docs/campi-boxati-adeguamento-kit.md`, sorgente di pagina.html) | E |
+| 103 | 02/10 | Non «kit oggi»; calendario a sinistra non cliccabile; ordine in Figma | ✓ (anche `docs/campi-boxati-adeguamento-kit.md` e `pagina.html`, 02/10 notte) | — |
 | 104 | 02/10 | Toggle leggibile su mobile; vecchio focus ring nell'HTML | ✓ | — |
-| 105 | 02/10 | «focus ring», non «anello di fuoco» | ✓ (resta `docs/campi-boxati-adeguamento-kit.md` e i commenti di `boxed.css`) | E |
+| 105 | 02/10 | «focus ring», non «anello di fuoco» | ✓ (anche `docs/campi-boxati-adeguamento-kit.md` e i commenti di `boxed.css`, 02/10 notte) | — |
 | 106 | 02/10 | Campi a tutte le larghezze | ✓ HTML · ○ scatti in Figma | P2 (§6) |
 | 107 | 02/10 | Password sull'artefatto | ✓ | — |
 | 108 | 02/10 | Larghezza del campo, non breakpoint | ✓ HTML · ○ Figma | P2 (§6) |
@@ -299,7 +297,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 140 | 02/10 | Cartella a destra? A sinistra indica, a destra si clicca | ✓ | — |
 | 141 | 02/10 | Tabella dei messaggi con le fasi | ✓ questa | — |
 | 142 | 02/10 | Domande con le opzioni dove serve | ✓ | regola |
-| 144 | 02/10 | Alla fine verifica di allineamento fra quanto fatto e scritto, Figma e kit | ○ | F |
+| 144 | 02/10 | Alla fine verifica di allineamento fra quanto fatto e scritto, Figma e kit | ◐ documenti ↔ HTML ✓ (02/10 notte, §8) · ○ Figma ↔ HTML (agente in Figma) | F |
 | 143 | 02/10 | Risposte: interruttore ottimista, «Cerco…», skeleton, «Elenco» anche sul Motivo, **cestino** (non la ×) per togliere il file | ✓ HTML · ○ Figma | D |
 | 145 | 02/10 | Aggiorna anche i contenuti del confronto | ◐ tavola di confronto: M6·M7, M9, M10, M11, M14, M20 aggiornate, M24–M29 nuove, sintesi; in corso pulizia termini tecnici e colonna «piano» · ✓ confronto nelle sezioni dell'artefatto | D, P2 |
 | 146 | 02/10 | Spunta dell'interruttore minuscola e decentrata | ✓ HTML (4 × 7,5, inchiostro centrato a 0,2 px) · ○ Figma (pomello) | D |
@@ -319,7 +317,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 160 | 02/10 | Tema scuro: switch globale, ispirato al kit app | ✓ HTML: «Tema scuro» nella fascia (ricorda la scelta, segue il sistema), tutta la pagina; palette dell'app (#252628, box #313335, bordo #989B9F, giallo #EEDC00 per l'interazione, errore #F2A6A6), axe e sonda dei contrasti puliti; icone d'esito chiare in attesa della libreria (SEGNALAZIONE §25) · ○ Figma | D |
 | 161 | 02/10 | Prefisso tagliato («+3…») | ✓ box del prefisso con bandiera a 160: «+353» e «+1268» stanno interi | — |
 | 162 | 02/10 | Prosegui col piano | ✓ in corso: Figma (orario, periodo, fondi, codice via SMS; matrice degli stati, stress di larghezza, tocco 48) | D |
-| 163 | 02/10 | Stepper numerico non valutato: censimento di tutti i controlli che mancano per un set completo | ✓ `CENSIMENTO-CONTROLLI.md`: 60 controlli, 38 coperti, 3 in parte, 19 mancanti; da fare P1 4, P2 11, P3 7 · ○ realizzazione | P1/P2 |
+| 163 | 02/10 | Stepper numerico non valutato: censimento di tutti i controlli che mancano per un set completo | ✓ `CENSIMENTO-CONTROLLI.md`: al censimento 60 controlli, 38 coperti, 3 in parte, 19 mancanti · ✓ aggiornato al 02/10 notte: 63 righe, 52 coperti, 1 in parte, 10 mancanti; P1 nessuno, P2 4, P3 7 | P2/P3 |
 | 164 | 02/10 | Footer semplice senza «Crescere sostenibili» | ✓ la riga in fondo del kit (come cerca e assistenza), senza fascia logo/social e senza il marchio | — |
 | 165 | 02/10 | Il confronto non è allineato: priorità, rivedere ogni contenuto | ✓ artefatto: scatti rifatti (kit con l'area di trascinamento, nuova UI con «Altro periodo» aperto), voci riviste una per una contro il modulo di oggi (orario, Dal/Al senza calendario, più file, codice via SMS, interruttore, «i», fondi e tema scuro) · ◐ tavola Figma di confronto (agente) | P1 |
 | 166 | 02/10 | Chip della risposta chiusa in scuro: giallo | ✓ | — |
@@ -327,7 +325,7 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 | 168 | 02/10 | Hover dei bottoni in scuro (azzurro del chiaro) | ✓ l'hover chiaro ora esclude il tema scuro | — |
 | 169 | 02/10 | Domande e risposte sui controlli mancanti | ✓ stepper costruito sui riferimenti; intervallo con UN calendario a due tocchi; barra di ricerca in box; codice via SMS: caselle + prova del campo unico; indirizzo ricerca + campi; segmentato per 2-3 opzioni; tutto in parallelo | — |
 | 170 | 02/10 | Controlli mancanti, in parallelo | ✓ consegnati i quattro gruppi in `nuovi/` (date 105 OK, numeri 190, ricerca 146, selezione 76; axe pulito in chiaro e scuro) · ◐ integrazione nel modulo con test, riepilogo errori e voci di confronto (agente) · ◐ Figma, tavole C23 e seguenti (agente) | P1/P2 |
-| 171 | 02/10 | Decisioni di coerenza emerse dalle consegne | Invio senza voce scelta chiude l'elenco dell'autocomplete ✓ · comandi nel box (×, occhio, cestino, «i», −/+) **tutti neri** in chiaro e bianchi in scuro, come il KIT HTML attuale (deciso da Matteo il 02/10) · hover della chip scelta #1456C0 (scuro #DAC900) come il primario · hover dei giorni #F5F5F7 (misurato nel modulo), fascia del periodo #F2F8FF · campo unico del codice senza maxlength · `data-validazione-propria`: la validazione generica non cancella più gli errori dei controlli che si validano da sé (difetto anche di «Altro periodo») | P1 |
+| 171 | 02/10 | Decisioni di coerenza emerse dalle consegne | Invio senza voce scelta chiude l'elenco dell'autocomplete ✓ · comandi nel box (×, occhio, cestino, «i», −/+) **tutti neri** in chiaro e bianchi in scuro, come il KIT HTML attuale (deciso da Matteo il 02/10) · hover della chip scelta #1456C0 (scuro #DAC900) come il primario — **superato in serata**: il fondo resta #0047BB e il testo si sottolinea sulle multiple, nessun hover sulle singole (riga 177) · hover dei giorni #F5F5F7 (misurato nel modulo), fascia del periodo #F2F8FF · campo unico del codice senza maxlength · `data-validazione-propria`: la validazione generica non cancella più gli errori dei controlli che si validano da sé (difetto anche di «Altro periodo») | P1 |
 | 172 | 02/10 | Commenti Figma su M0 e M5: «prove distanze fra campi 16 vs 24 sui diversi breakpoint» e «trovare alternativa con la X» (l'icona d'errore si confonde con la × che svuota) | ✓ prove in HTML in «Prove da decidere» (artefatto v40): stacco 24 / 16 / «16 a xs, 24 da sm» (consiglio: misto) · icona d'errore attuale / A pillola «!» / B icone del kit cerchio-triangolo-spunta / C ottagono (consiglio: B); verifica-js 192 OK · ○ Figma M0 e M5 dopo la scelta | P1 |
 | 173 | 02/10 | OTP: icone ed etichetta sbagliate | ✓ pillola 20 × 14,4 non più schiacciata, legenda nel colore dello stato, esito e nota a filo delle caselle (v39) · ◐ set OTP in Figma | — |
 | 174 | 02/10 | Niente hover su «Elenco» disabilitato | ✓ nessun hover sui comandi dei campi disabilitati, sonda su 20 disabilitati (v41) · ◐ riga nella tavola hover Figma | — |
@@ -339,10 +337,32 @@ Stato: ✓ fatto · ◐ in parte · ○ da fare · D decisione del gruppo di des
 
 **Cose che questa tabella ha fatto emergere e che il piano non aveva**
 - **Anatomia** (6): mancano le anatomie dei componenti nuovi (`option_boxed`, `listbox_boxed`, `requirement_boxed`, tendina custom) e del doppio messaggio (`feedback-text`) → D.
-- **INVENTARIO di tutte le differenze** (18): non ha i pezzi del 02/10 (tendina custom, campi misti, congelato, cartella in testa, «i», requisiti come box rack, attenzione #A85700, riepilogo errori) → E.
+- ✓ **INVENTARIO di tutte le differenze** (18): §Q Q1–Q55, completato il 02/10 notte.
 - **Casi C17–C20 in Figma** (campo congelato, stati di caricamento, riepilogo errori, hover per famiglia): ✓ nella tavola «casistiche», page WIP.
 - **Stati hover in Figma** (99, 132): le varianti hover dei componenti nuovi e dei comandi nel box non ci sono → D.
 - **OTP con doppio messaggio** (123j) → P2.
 - **Campo congelato, riepilogo errori e prove «i» nelle tavole Figma** (123k, 129, 136, 137) → D.
 - **Testo per l'HTML tolto da Figma da portare nell'artefatto** (126) → P2 artefatto.
 - **Casi estremi e «altre idee»** (10, 69d): ricontrollare che i do/don't delle label lunghe ci siano e fare il giro delle casistiche mancanti → P3.
+
+## 8. Verifica di allineamento documenti ↔ HTML (02/10 notte, richiesta 144)
+
+Riletti README, CENSIMENTO-CONTROLLI, ZENIT-PATTERN, le `NOTE.md` di `nuovi/`, l'INVENTARIO e
+`docs/campi-boxati-adeguamento-kit.md` contro l'include, i fogli e lo script del modulo. Corretto:
+
+- **icone comando** nel box: ovunque `#1A1C1E` (in scuro bianche), non più il blu d'interazione (INVENTARIO Q21, BRIEF);
+- **hover delle chip scelte**: fondo che resta `#0047BB` e testo sottolineato sulle multiple, niente hover sulle singole
+  (INVENTARIO Q28, riga 171 qui sopra); dischi dei comandi al 10% (8% su «i» e stepper: da allineare nel CSS);
+- **etichetta d'attenzione** `#A85700` decisa (INVENTARIO B7, C5, F6, M6, decisioni aperte);
+- **«i»**: A e B col popover del KIT HTML attuale, C sotto il campo (README, Q20);
+- **focus ring e hover proposti**: caricati sempre dalla pagina d'esempio, senza interruttore (README, Q27);
+- **orario**: campo con il pannello degli orari, non più `type=time` (README, Q9, docs §15);
+- **sezioni del modulo** nel README: 17 righe invece di 9;
+- **CENSIMENTO-CONTROLLI**: 11 righe passate a «sì», tre righe nuove dai pattern Zenit, conti e priorità rifatti;
+- **INVENTARIO**: 26 voci nuove (Q30–Q55) per le differenze dal KIT HTML attuale introdotte dal 02/10 sera;
+- termini: «box» e non «scatola», «focus ring», «KIT HTML attuale» in INVENTARIO, docs, `pagina.html`, README della cartella
+  di studio e commenti di `boxed.css`;
+- fonti del confronto: v. `scratchpad/campi-boxati/confronto-dati.py` (link verificati);
+- difetti del KIT HTML attuale portati in `CENSIMENTO.md` (radice).
+
+Resta: Figma ↔ HTML (lo fa l'agente in Figma) e le voci in `RESIDUI.md` §136.

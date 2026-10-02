@@ -26738,3 +26738,46 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - Pagina WIP riordinata in sei sezioni (componenti, guida e casi, interazione, confronti, prove da decidere, schermate e
   stress), controllo di sovrapposizione a zero.
 - Artefatto: contenuto cifrato con password (`proteggi.py`, AES-GCM + PBKDF2); la password non sta nel repo.
+
+## 02/10 (23) — Nuova UI dei moduli: sera e notte, controlli mancanti, Zenit, verifica di allineamento
+
+Il resto del 02/10 sul pacchetto `consegna/nuova-ui-moduli/` (artefatto fino alla v45). Stato richiesta per richiesta in
+`PIANO-02-10.md` §7 (righe 141–179) e §8; differenze dal KIT HTML attuale in `scratchpad/campi-boxati/INVENTARIO.md` §Q
+(Q1–Q55); voci aperte in `RESIDUI.md` §136.
+
+- **Controlli mancanti**: censimento in `CENSIMENTO-CONTROLLI.md` (60 controlli, poi 63), costruiti in parallelo in
+  `nuovi/` (date, numeri, ricerca, selezione) e integrati nel modulo: stepper, cursore col campo collegato, segmentato,
+  intervallo con un calendario a due tocchi, mese e anno, selezione multipla da elenco, reinvio del codice con attesa e
+  scadenza, barra di ricerca in box, indirizzo (ricerca + campi), filtri a chip. Al censimento rifatto: 52 sì, 1 in
+  parte (la «i»), 10 no, nessun P1 aperto.
+- **Pattern dalla libreria app Zenit** (`ZENIT-PATTERN.md`, file letto in sola lettura): scelta non disponibile col motivo,
+  indirizzi salvati con «Un altro indirizzo», importo «Da» / «A», tessere a icona come primo livello del pannello filtri.
+- **Decisioni dell'utente**: icone comando nel box tutte `#1A1C1E` come nel KIT HTML attuale (bianche in scuro); chip scelta
+  a scelta singola senza hover, a scelta multipla col testo sottolineato e il fondo che resta `#0047BB`; etichetta e
+  legenda d'attenzione `#A85700`; note (hint) solo dove servono (10 tolte); fascia del periodo col filo `#4270E4` (4,5:1) e
+  cerchio azzurro; calendario del periodo con conferma come alternativa (B); interruttore che salva in modo ottimista;
+  «Cerco…» sull'autocomplete; skeleton; cestino per togliere il file; footer semplice senza il marchio; tema scuro sui colori
+  dell'app con l'interruttore nella fascia dell'artefatto.
+- **Prove da decidere** (in fondo al modulo, il default non cambia): la «i» dentro o fuori dal box (A e B col popover del
+  KIT HTML attuale, C link sotto la nota); stacco fra i campi 16 o 24; icona dell'errore (consiglio B, icone del kit); barra
+  di ricerca A–D; filtri in pagina o nel pannello; calendario del periodo con conferma.
+- **Verifica di allineamento documenti ↔ HTML** (richiesta 144, PIANO §8): README, CENSIMENTO-CONTROLLI, ZENIT-PATTERN,
+  `NOTE.md`, INVENTARIO e `docs/campi-boxati-adeguamento-kit.md` riletti contro include, fogli e script. Corrette le frasi
+  superate (comandi blu, chip scelta `#1456C0`, etichetta d'attenzione neutra, `type=time` per l'ora, focus ring «non incluso»,
+  hover al 12%), la tabella delle sezioni del README (9 → 17 righe), 26 voci nuove nell'INVENTARIO (Q30–Q55); «box»,
+  «focus ring» e «KIT HTML attuale» anche in `pagina.html` e nei commenti di `boxed.css`. Confronto per sezione: testi
+  riletti, 58 link controllati (GitHub risponde 403 dal proxy, i file esistono: verificati via raw), `telephone-numbers` di
+  GOV.UK sostituito con `phone-numbers` (redirect); 20 sezioni, 20 blocchi di confronto.
+- ⚠ **Un difetto del kit che non c'era**: «il focus del pomello del cursore è commentato» (`core.css:6377-6384`) era scritto
+  in tre posti. Quel blocco è un doppione morto: il focus vero c'è a `core.css:1458-1464`, e da tastiera l'anello arancione
+  attorno al pomello si vede (scatto su `ui-elements-form`). *Una riga commentata nel CSS dice che QUELLA regola è spenta,
+  non che il comportamento manca: prima di scriverlo si guarda il DOM.* Corretto in `nuovi/numeri/NOTE.md`, nel confronto e
+  nell'INVENTARIO.
+- ⚠ E un secondo, a metà: i filtri di `cerca-mappa` erano descritti come «radiogroup di soli bottoni». Le radio ci sono, nove,
+  con un `name` diverso ciascuna: il difetto è quello (non si tolgono, non si naviga con le frecce).
+- **Difetti del KIT HTML attuale** portati in `CENSIMENTO.md`: §55 `datalist` del cursore (`marcator0` contro `marcatori0`,
+  `input.list` nullo sul DOM), §56 radio disabilitate senza motivo (e due `class` sulla stessa etichetta, `legend` fuori
+  posto), §57 pillola d'attenzione `#E47701` a 2,98:1 sul fondo pagina, §58 importo minimo/massimo `type="number"` senza
+  regola, §59 `radiogroup` di cerca-mappa, §60 comandi nel campo come `<a href="#">`. Già presenti: §44 `.btn:active:focus`,
+  `ctrl-btn-*` e segmentato senza markup (elenco iniziale, voce 3), §50 focus ring, §54 scroll di 6 px.
+- Verifica: `verifica-js.mjs` 321 OK con axe (variabile `AXE`), server su :8077 (kit) e :8091 (modulo).

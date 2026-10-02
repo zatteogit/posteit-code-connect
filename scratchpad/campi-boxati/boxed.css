@@ -8,7 +8,7 @@
    (core.css:4896-4910, `label:has(+ .form-control:not(:placeholder-shown))`).
    Il boxed è quindi un modificatore di .form-group-abs: stessa HTML, stesse
    regole di stato, cambia solo DOVE atterra l'etichetta (dentro il box
-   invece che sopra) e la scatola del controllo.
+   invece che sopra) e il box del controllo.
 
    Valori: palette e scale del kit / della library, non quelli della bozza
    (che viene da un altro design system). Le differenze sono elencate in
@@ -20,7 +20,7 @@
   padding-bottom: 1.5rem;      /* = kit .form-group */
 }
 
-/* --- la scatola ---------------------------------------------------------- */
+/* --- il box ---------------------------------------------------------- */
 /* Il box sta sul controllo nudo o, se ci sono addon, sull'.input-group:
    un bordo solo attorno a tutto, gli addon diventano trasparenti. */
 .form-group-boxed > .form-control,
@@ -47,7 +47,7 @@
 }
 .form-group-boxed > .input-group > .form-control {
   flex: 1 1 auto;
-  height: auto;                        /* stirato dal flex: segue la scatola */
+  height: auto;                        /* stirato dal flex: segue il box */
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent;
@@ -127,7 +127,7 @@
 
 /* --- stati: quelli del kit, portati sul box ------------------------------ */
 /* Bordo 1px colorato + ombra interna da 1px = 2px visivi, come il kit, ma la
-   scatola non cambia misura: valore ed etichetta non si spostano di un pixel
+   box non cambia misura: valore ed etichetta non si spostano di un pixel
    (col bordo a 2 si spostavano di 1 su tutti e quattro i lati). */
 .form-group-boxed:not(.has-error, .has-warning, .has-success) > .form-control:focus,
 .form-group-boxed:not(.has-error, .has-warning, .has-success) > .select-wrapper > .form-control:focus,
@@ -200,7 +200,7 @@
 .form-otp-boxed legend .icon img { width: 0.875rem; padding: 0; margin-right: 0.5rem; }
 
 /* --- allineamento fra etichetta esterna e interna ------------------------- */
-/* In una riga si allineano le SCATOLE, non le etichette: accanto a un
+/* In una riga si allineano i BOX, non le etichette: accanto a un
    controllo con l'etichetta fuori (OTP), il campo boxed scende della banda
    dell'etichetta, che è il margin-top di .form-group-abs (core.css:4820).
    Solo da sm: a xs le colonne si impilano. In Figma:
@@ -246,18 +246,18 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
    Ogni regola qui sotto chiude un caso che stress-vetrina.mjs ha trovato rotto.
    ========================================================================== */
 
-/* --- anello di fuoco sul BOX quando il controllo sta in un .input-group ------ */
+/* --- focus ring sul BOX quando il controllo sta in un .input-group ------ */
 /* Il kit mette l'outline 3px #E47701 sul .form-control (core.css:1437). Dentro il
-   box con addon l'input è un pezzo del box: l'anello deve circondare il box
+   box con addon l'input è un pezzo del box: il focus ring deve circondare il box
    intero, o disegna un rettangolo a metà (e l'overflow lo taglierebbe). */
 .form-group-boxed > .input-group,
 .form-group-boxed > .input-upload > .input-group { overflow: visible; }
 .form-group-boxed > .input-group > .form-control:focus-visible,
 .form-group-boxed > .input-group > .input-group-addon > .form-control:focus-visible,
 .form-group-boxed > .input-upload > .input-group > .form-control:focus-visible { outline-color: transparent !important; }
-/* ⚠ Come il kit (core.css:1429): l'anello solo da tastiera. Per un campo di testo il browser
+/* ⚠ Come il kit (core.css:1429): il focus ring solo da tastiera. Per un campo di testo il browser
    rende vero :focus-visible anche al clic, quindi serve il :not(.focus-mouse) che il JS del kit
-   (utilita.js:690, focusFormMouse) mette al mousedown. Senza, al clic l'anello compariva sui box
+   (utilita.js:690, focusFormMouse) mette al mousedown. Senza, al clic il focus ring compariva sui box
    con addon (trovato coi fotogrammi di sonda-motion-fotogrammi.mjs, 01/10). */
 .form-group-boxed > .input-group:has(.form-control:focus-visible:not(.focus-mouse)),
 .form-group-boxed > .input-upload > .input-group:has(.form-control:focus-visible:not(.focus-mouse)) {
@@ -354,7 +354,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 .form-group-boxed.disabled > .form-control { color: #909194; -webkit-text-fill-color: #909194; }
 
 /* --- text area ---------------------------------------------------------------- */
-/* Stessa scatola, altezza dalle righe (rows), etichetta in cima come sui campi
+/* Stesso box, altezza dalle righe (rows), etichetta in cima come sui campi
    alzati. Il kit la tiene alzata di suo (non ha placeholder). */
 .form-group-boxed > textarea.form-control {
   height: auto;
@@ -514,7 +514,7 @@ form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
 /* --- SELETTORE BOXED: le chip del kit (.switch) alla misura dei campi boxed ------------------------
    Stesso markup del kit (.container-switch › ul › li › label.switch › input radio|checkbox + span.lever):
    un modificatore sul contenitore. Dal disegno dell'app la geometria (alta 48, raggio 8, testo 16/24,
-   a capo con 8 fra chip e righe); dal kit colori, stati, spunta della scelta multipla e anello di fuoco.
+   a capo con 8 fra chip e righe); dal kit colori, stati, spunta della scelta multipla e focus ring.
    L'etichetta resta su una riga (nowrap del kit): le opzioni lunghe vanno nelle scelte in box. */
 .container-switch.switch-boxed ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
 .container-switch.switch-boxed ul li { margin: 0 !important; display: flex; }   /* flex: niente spazio di riga sotto la chip inline */

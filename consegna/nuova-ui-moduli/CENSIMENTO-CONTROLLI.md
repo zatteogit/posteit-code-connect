@@ -12,6 +12,13 @@ di testo a tastiera numerica.
 
 Documento di sola analisi: nessun file del pacchetto né del kit è stato modificato.
 
+> **Aggiornamento del 02/10 notte.** Dopo il censimento i controlli mancanti sono stati costruiti (prima in `nuovi/`,
+> poi integrati nel modulo) e sono arrivati tre pattern dalla libreria app Zenit (`ZENIT-PATTERN.md`). La tabella del §4
+> è aggiornata a oggi: **63 righe** (le 60 di prima più scelta non disponibile, indirizzi salvati, importo «Da» / «A»),
+> nuova UI **sì 52**, **parziale 1** (13, l’aiuto: decisione aperta), **no 10**. Da chiudere: **P1 nessuno**, **P2 4**
+> (3, 12, 13, 52), **P3 7**. Restano invariati il metodo (§1), la fotografia del KIT HTML attuale (§2) e la ricerca dello
+> stepper (§3); i difetti del kit del §2 sono ora in `CENSIMENTO.md` alla radice del repo (§55, §59, §60).
+
 ---
 
 ## 1. Metodo e perimetro
@@ -32,9 +39,10 @@ Documento di sola analisi: nessun file del pacchetto né del kit è stato modifi
 - **P3** — di nicchia, o assente da quasi tutti i riferimenti.
 
 **Come si legge «nuova UI»**: **sì** = c’è nel modulo di prova, con la sezione · **parziale** = c’è una parte · **no**.
-Le sezioni sono quelle del modulo: *in cima* (riepilogo), *Dati personali*, *Contatti*, *Pagamento*, *Ritiro*,
-*Profilo*, *Movimenti da scaricare*, *Documenti e accesso*, *Consensi e preferenze*, *Prove da decidere*, *Stati dei
-campi*, *Campi su fondi diversi*.
+Le sezioni sono quelle del modulo: *in cima* (riepilogo), *Dati personali*, *Contatti*, *Ricerca e indirizzo*,
+*Pagamento*, *Ritiro*, *Quantità e scelte brevi*, *Profilo*, *Movimenti da scaricare*, *Date: periodo e scadenza*,
+*Documenti e accesso*, *Più scelte e codice*, *Consensi e preferenze*, *Prove da decidere*, *Stati dei campi*, *Campi
+su fondi diversi*.
 
 **Limiti dichiarati**
 - La ricerca nel file dell’app è per **nome** di nodo e di componente: un controllo disegnato a mano con un nome generico
@@ -84,8 +92,9 @@ campi di testo e l’icona del calendario che non apre niente (bacheca, conti, c
 **Difetti del kit trovati di passaggio** (da portare in `CENSIMENTO.md`, non corretti qui):
 1. **cursore**: in due dei tre esempi l’`input` punta a `list="marcator0"` / `"marcator1"` ma il `datalist` si chiama
    `marcatori0` / `marcatori1`: i segni del cursore non sono collegati (`pills-light-genericform-otherelements.html:723-726`, `:739-742`);
-2. **filtri di ricerca**: `role="radiogroup"` su un `fieldset` che contiene **bottoni**, non radio: il lettore di schermo
-   annuncia un gruppo di scelte che non c’è (`cerca-mappa.shtml:109`);
+2. **filtri di ricerca**: `role="radiogroup"` su un `fieldset` che contiene il bottone «Filtri» e nove radio con un `name`
+   diverso ciascuna: ogni radio è un gruppo da sola, una volta scelta non si toglie, e il lettore di schermo annuncia una
+   scelta singola che non c’è (`cerca-mappa.shtml:109`; corretto il 02/10 notte: la prima stesura diceva «solo bottoni»);
 3. **password e «Localizzami»**: il comando nel campo è un `<a href="#">`, non un bottone (`pills-light-genericform.html:336`, `:382`).
 
 ---
@@ -136,7 +145,7 @@ A = Atlassian, W = W3C APG) · **P** = priorità · **Nota**.
 | 10 | campo con azione testuale («Applica / Rimuovi») | no | `text-field` has-button; WIP has-action | `input-discount` | **sì** · Pagamento (codice sconto) | — | P2 | lo stato «applicato» col fondo azzurro dell’app resta da decidere (INVENTARIO M14) |
 | 11 | comando «svuota» (×) | no | icona in coda | icona chiudi | **sì** · Dati personali (Comune), Ritiro | M (text fields) | P2 | — |
 | 12 | «Localizzami» (posizione) | vetrina (`geoloc`) | icona in coda | — | **no** | — | P2 | serve per la ricerca degli uffici; il permesso di posizione va chiesto al tocco, mai al caricamento |
-| 13 | aiuto contestuale («i», spiegazione che si apre) | popover nella vetrina | `popover` | `tooltip`, `info-button` | **parziale** · Prove da decidere (A/B/C), aiuto sotto l’IBAN | G (details) W (disclosure, tooltip) | P2 | decisione aperta del gruppo |
+| 13 | aiuto contestuale («i», spiegazione che si apre) | popover nella vetrina | `popover` | `tooltip`, `info-button` | **parziale** · Prove da decidere (A «i» nel box e B fuori col popover del kit, C link sotto la nota), aiuto sotto l’IBAN | G (details) W (disclosure, tooltip) | P2 | costruito in tre forme; manca la decisione del gruppo (consiglio C, M9) |
 | 14 | sola lettura | `.form-control-static`, 17 pagine | `summary-field` | `text-block/readonly` | **sì** · Dati personali | C (read-only states) | P1 | — |
 | 15 | disabilitato | sì, tratteggio | `state=disabled` | `card/selection` blocked | **sì** · Documenti e accesso, Stati | C (disabled states) | P1 | consiglio della nuova UI: prima la sola lettura |
 
@@ -149,13 +158,13 @@ A = Atlassian, W = W3C APG) · **P** = priorità · **Nota**.
 | 18 | checkbox «in parte» (seleziona tutti) | no | no | no | **no** | W (checkbox mixed) M C | P3 | solo se nasce un elenco con «seleziona tutti» (consensi multipli) |
 | 19 | radio | 5 pagine | `toggle-single-checkbox-radio` | non c’è (scelta in un pannello) | **sì** · Dati personali (in riga), Movimenti | G U M C A W | P1 | — |
 | 20 | scelte in box (radio e checkbox) | `.box-rack`, vetrina (pagamento) | `toggle-boxed-group` | `checkbox` variante prodotto, `card/selection/payments` | **sì** · Pagamento | C (tile) | P2 | in Figma manca l’asse radio/checkbox (PIANO, richiesta 14) |
-| 21 | tessere a icona (`square-control`) | vetrina | `square-control` | — | **no** | C (tile) | P2 | o si porta nella nuova UI o si dichiara fuori dai moduli: oggi è l’unico controllo di scelta del kit non riallineato |
+| 21 | tessere a icona (`square-control`) | vetrina | `square-control` | — | **sì** · Prove da decidere, filtri B (primo livello «Prodotto», `.box-tessera`) | C (tile) | P2 | riallineate come scelte in box a checkbox (Zenit, guida Filtri); fuori dai filtri non servono |
 | 22 | chip a scelta unica | cerca-mappa, carte, conti | `button-group-chip-single`; WIP `_boxed` | `chips`, `draft_chips` | **sì** · Ritiro (fascia oraria), Profilo | M (chips) | P1 | — |
 | 23 | chip a scelta multipla | cerca-mappa-risultati, vetrina | `button-group-chip-multiple`; WIP `_boxed` | `chips` | **sì** · Profilo (interessi) | M (filter chips) | P1 | — |
 | 24 | domanda che si chiude sulla risposta | no | WIP `has-close` | flusso QAV | **sì** · Profilo | — | P3 | proposta nostra; nessun riferimento la descrive: va provata con le persone |
 | 25 | interruttore | vetrina | `toggle-single-switch`; WIP `_boxed` | `toggle/default`, `toggle/text` | **sì** · Consensi e preferenze (salva subito) | W (switch) M C A | P2 | — |
-| 26 | controllo segmentato (2–4 viste o opzioni brevi su una riga) | CSS presente, **nessun markup** | no | `[BETA]segmented-control` (45 istanze) | **no** | M (segmented buttons) C (content switcher) W (radio group) | P2 | l’app lo usa già: se arriva sul web, come gruppo di radio, non come bottoni |
-| 27 | filtri a bottoni in testa ai risultati | cerca-mappa, cerca-mappa-risultati, conti, carte | no | filtri + ricerca | **no** | C (content switcher) M (filter chips) | **P1** | oggi ha la semantica sbagliata (§2); nella nuova UI sono le chip (22, 23): basta stabilire che i filtri **sono** chip |
+| 26 | controllo segmentato (2–4 viste o opzioni brevi su una riga) | CSS presente, **nessun markup** | no | `[BETA]segmented-control` (45 istanze) | **sì** · Quantità e scelte brevi (Privato / Azienda) | M (segmented buttons) C (content switcher) W (radio group) | P2 | gruppo di radio, non bottoni; da decidere col gruppo (M37) |
+| 27 | filtri a bottoni in testa ai risultati | cerca-mappa, cerca-mappa-risultati, conti, carte | no | filtri + ricerca | **sì** · Ricerca e indirizzo (filtri a chip, A) e Prove da decidere (pannello «Filtri (n)», B) | C (content switcher) M (filter chips) | **P1** | i filtri **sono** chip, con la semantica giusta; nel kit resta il difetto del §2 |
 
 ### 4.3 Elenchi e ricerca
 
@@ -165,8 +174,8 @@ A = Atlassian, W = W3C APG) · **P** = priorità · **Nota**.
 | 29 | tendina custom (bandiera, icona, carta, dati ricchi) | no | WIP `select_boxed`, `listbox_boxed`, `option_boxed` | `card/selection/payments`, `sheet` a scelta unica | **sì** · Pagamento, Stati | W (select-only combobox) | P2 | — |
 | 30 | autocomplete (scegli da un elenco lungo) | solo esempio, **commentato** | WIP `listbox_boxed` (la lista è ancora un frame in molte tavole) | `autocomplete` (1 istanza) | **sì** · Dati personali (Comune), Ritiro (Ufficio) | W (combobox) U (combo box) C A | P1 | — |
 | 31 | campo misto (scrivi o scegli) | no | no | `dropdown-list` | **sì** · Documenti e accesso (Motivo), Stati | W (combobox) | P2 | — |
-| 32 | selezione multipla da elenco, con le scelte come chip («tag») | no | no | no | **no** | C (dropdown, multiselect) A (select multi) M (input chips) | P2 | serve quando le opzioni sono troppe per le chip (es. paesi, categorie) |
-| 33 | barra di ricerca della pagina | `.form-searchbar`, **13 pagine** | `text-field-search` | `search/page-search` | **parziale** · Stati («Ricerca con suggerimenti» è un campo di modulo, non la barra a pillola) | U M C (search) | **P1** | decidere se la barra di ricerca diventa box o resta a pillola: oggi due ricerche diverse nella stessa pagina |
+| 32 | selezione multipla da elenco, con le scelte come chip («tag») | no | no | no | **sì** · Più scelte e codice | C (dropdown, multiselect) A (select multi) M (input chips) | P2 | combobox con `aria-multiselectable`; senza script restano le chip a checkbox |
+| 33 | barra di ricerca della pagina | `.form-searchbar`, **13 pagine** | `text-field-search` | `search/page-search` | **sì** · Ricerca e indirizzo (barra in box con suggerimenti) e Prove da decidere (quattro varianti A–D) | U M C (search) | **P1** | consiglio: C dove la ricerca è il compito della pagina, A nei moduli; la decisione è del gruppo |
 | 34 | elenco sempre aperto da cui scegliere (listbox) | no | no | no | **no** | W (listbox) | P3 | — |
 
 ### 4.4 Numeri
@@ -174,9 +183,9 @@ A = Atlassian, W = W3C APG) · **P** = priorità · **Nota**.
 | # | controllo | Kit HTML | Figma | App | Nuova UI | Riferimenti | P | Nota |
 |---|---|---|---|---|---|---|---|---|
 | 35 | campo numerico (quantità, CAP, peso) | `type=number`, conti, carte | `text-field` | `input-text` | **sì** · Ritiro (peso + unità), Pagamento | G (text input) | P1 | `type=text` + `inputmode`, frecce del browser tolte (INVENTARIO D8) |
-| 36 | **stepper numerico (− n +)** | **no** (§3) | **no** | **no** | **no** (regola scritta nella tavola casistiche) | C (number input) W (spinbutton, esempio quantità) | P2 | v. §3. Rischio: un `type=number` con bottoni sopra eredita i difetti segnalati da GOV.UK |
-| 37 | cursore (slider) | vetrina, con bolla e segni | `slider` (7 varianti) | no | **no** | W (slider) M U C A | P2 | Poste ha simulatori (prestiti, risparmio): campo collegato al cursore per il valore preciso, come dice la tavola; nel kit difetto dei segni (§2) |
-| 38 | cursore a intervallo (due maniglie) | no | no | no | **no** | W (slider multi-thumb) C | P3 | per filtri di prezzo/importo; finché non c’è, due campi «da / a» |
+| 36 | **stepper numerico (− n +)** | **no** (§3) | **no** | **no** | **sì** · Quantità e scelte brevi (spinbutton W3C, − e + fuori dal Tab, campo scrivibile) | C (number input) W (spinbutton, esempio quantità) | P2 | v. §3 e `nuovi/numeri/NOTE.md` |
+| 37 | cursore (slider) | vetrina, con bolla e segni | `slider` (7 varianti) | no | **sì** · Quantità e scelte brevi (importo della rata, campo collegato) | W (slider) M U C A | P2 | il campo accanto dà il valore preciso; nel kit resta il difetto dei segni (§2) |
+| 38 | cursore a intervallo (due maniglie) | no | no | no | **no** | W (slider multi-thumb) C | P3 | al suo posto l’importo «Da» / «A» (riga 63), come raccomanda Baymard |
 | 39 | valutazione (stelle) | no | no | no | **no** | nessuno dei sei | P3 | per i questionari di soddisfazione meglio radio con etichette |
 
 ### 4.5 Date e ore
@@ -186,9 +195,9 @@ A = Atlassian, W = W3C APG) · **P** = priorità · **Nota**.
 | 40 | data che si conosce (tre campi) | no (testo + icona) | no | solo in lettura (`text-block/readonly` date) | **sì** · Dati personali (data di nascita) | G (date input, dates) U (memorable date) | P1 | — |
 | 41 | data con un limite (calendario di sistema) | no | no | — | **sì** · Ritiro, Stati | G (dates) | P2 | — |
 | 42 | calendario con giorni non disponibili | icona del calendario che non apre niente (bacheca, myposte) | no | icona calendario (2) | **sì** · Ritiro (appuntamento) | W (date picker dialog) U M C A | P1 | appuntamenti in ufficio (kit `appuntamenti-home`); da provare coi lettori di schermo (README) |
-| 43 | intervallo di date | **«Dal / Al»** in bacheca, conti, carte | no | — | **parziale** · Movimenti (chip dei periodi + due date scritte; nessun calendario a intervallo) | U (date range picker) C M | **P1** | manca la scelta dell’intervallo sul calendario e il controllo «Al» ≥ «Dal» annunciato |
+| 43 | intervallo di date | **«Dal / Al»** in bacheca, conti, carte | no | — | **sì** · Date: periodo e scadenza (un calendario, due tocchi), Movimenti (chip + «Altro periodo» in cifre), Prove da decidere (calendario con conferma, B) | U (date range picker) C M | **P1** | «Al» non prima di «Dal», errore sul campo che sbaglia; consiglio B (con conferma) per il periodo |
 | 44 | ora | no | no | icona orologio | **sì** · Ritiro (elenco degli orari ogni 15 minuti) | U (time picker) M A | P2 | — |
-| 45 | mese e anno (scadenza di una carta) | no | no | — | **no** | G (payment card details) | P2 | regola già scritta: due box, mai `type=month` (INVENTARIO P3) |
+| 45 | mese e anno (scadenza di una carta) | no | no | — | **sì** · Date: periodo e scadenza | G (payment card details) | P2 | due box, mai `type=month` (INVENTARIO P3) |
 
 ### 4.6 File, codici, dati composti
 
@@ -198,8 +207,8 @@ A = Atlassian, W = W3C APG) · **P** = priorità · **Nota**.
 | 47 | caricamento di più file con trascinamento | `.dragging-upload`, vetrina | `file-upload` (riposo, in caricamento, hover) | — | **sì** · Documenti e accesso (barra, esito per file, limite) | G U C | P2 | — |
 | 48 | foto del documento dalla fotocamera | no | no | — | **no** | HTML (`capture`) | P3 | sul telefono `accept="image/*"` apre già la fotocamera; un controllo dedicato serve solo con la guida all’inquadratura |
 | 49 | codice usa e getta | `.form-otp` 8 caselle, vetrina | `text-field-otp`; WIP `_boxed` (slot `Digits`) | `input-otp` (4/5/6), `validation-code` | **sì** · Documenti e accesso, Stati | G (confirm a phone number) web.dev | P1 | ⚠ GOV.UK raccomanda **un campo solo** con `autocomplete="one-time-code"`: le caselle vanno provate col lettore di schermo e con l’incolla |
-| 50 | «invia di nuovo il codice» con attesa | no | no | — | **no** | G (confirm a phone number: «Not received a text message?») | P2 | va accanto all’OTP: link o bottone, tempo d’attesa annunciato, non un conto alla rovescia che parla ogni secondo |
-| 51 | indirizzo (ricerca + campi separati) | no | no | `Indirizzo` (in lettura) | **no** (Provincia e Comune soli) | G (addresses) | **P1** | domicilio, spedizioni, consegna della carta (il modulo stesso chiede «A domicilio»): serve il pattern, non un controllo nuovo |
+| 50 | «invia di nuovo il codice» con attesa | no | no | — | **sì** · Più scelte e codice («Invialo di nuovo», attesa, codice scaduto, tentativi) | G (confirm a phone number: «Not received a text message?») | P2 | senza script il bottone invia il modulo e il servizio rimanda il codice |
+| 51 | indirizzo (ricerca + campi separati) | no | no | `Indirizzo` (in lettura) | **sì** · Ricerca e indirizzo (ricerca + via, CAP, comune, provincia; «Inseriscilo a mano») | G (addresses) | **P1** | — |
 | 52 | dati della carta di pagamento | no | no | — | **no** | G (payment card details) | P2 | solo se il pagamento non passa da una pagina esterna |
 
 ### 4.7 Struttura e validazione
@@ -215,9 +224,17 @@ A = Atlassian, W = W3C APG) · **P** = priorità · **Nota**.
 | 59 | modifica in linea (un valore letto che diventa campo) | no | no | — | **no** | A (inline edit) | P3 | nei riepiloghi Poste basta il link «Modifica» che torna alla domanda (G, check answers) |
 | 60 | firma, scelta del colore, captcha | no | no | no | **no** | nessuno dei sei come componente | P3 | fuori perimetro finché un servizio non li chiede |
 
-**Conti**: 60 righe · nuova UI **sì 38**, **parziale 3** (13, 33, 43), **no 19**.
-Da chiudere (no + parziale) per priorità: **P1 4** (27, 33, 43, 51) · **P2 11** (3, 12, 13, 21, 26, 32, 36, 37, 45, 50, 52) ·
-**P3 7** (18, 34, 38, 39, 48, 59, 60).
+### 4.8 Pattern dalla libreria app Zenit (aggiunti il 02/10 notte)
+
+| # | controllo | Kit HTML | Figma | App | Nuova UI | Riferimenti | P | Nota |
+|---|---|---|---|---|---|---|---|---|
+| 61 | scelta non disponibile, col motivo (voce di tendina, scelta in box) | radio `disabled` grigia senza motivo (vetrina); nessuna voce spenta nelle tendine | no | `card/selection/payments` `status=blocked` | **sì** · Pagamento (conto da addebitare, «Come vuoi ricevere la carta») | W (APG, opzioni spente raggiungibili) | P1 | `aria-disabled` e non `disabled`, motivo in un `.tag` collegato con `aria-describedby` |
+| 62 | indirizzi salvati con «Un altro indirizzo» | no | no | `card/address/selectable` | **sì** · Ricerca e indirizzo («Dove consegniamo il pacco») | G (radios, conditional reveal) | P1 | badge «Preferito» e «Consigliato» nell’etichetta |
+| 63 | importo minimo e massimo («Da» / «A») | «Importo minimo» e «massimo» in conti e carte, `type="number"`, nessuna regola fra i due | no | Range block | **sì** · Ricerca e indirizzo (filtri), Prove da decidere (filtri B) | Baymard (slider interfaces) | P2 | «A» non sotto «Da», errore sul solo «A» |
+
+**Conti al 02/10 notte**: 63 righe · nuova UI **sì 52**, **parziale 1** (13), **no 10**.
+Da chiudere (no + parziale) per priorità: **P1 nessuno** · **P2 4** (3, 12, 13, 52) · **P3 7** (18, 34, 38, 39, 48, 59, 60).
+*Al censimento del 02/10 (60 righe) erano: sì 38, parziale 3 (13, 33, 43), no 19; P1 4 (27, 33, 43, 51), P2 11, P3 7.*
 
 ---
 
@@ -225,16 +242,16 @@ Da chiudere (no + parziale) per priorità: **P1 4** (27, 33, 43, 51) · **P2 11*
 
 | controllo | che cosa manca | perché conta | fonte |
 |---|---|---|---|
-| autocomplete | **selezione multipla** (scelte come chip con la ×); **gruppi di voci** con un titolo (es. «Uffici vicini» / «Altri»); stato «**servizio non raggiungibile**» con «Riprova» (oggi c’è l’attesa, non l’errore) | gli elenchi lunghi di Poste (uffici, comuni, paesi) li chiedono | W combobox; C dropdown; A select |
-| tendina custom | voce **non disponibile** (spenta ma visibile, con il motivo) | conto o carta bloccati: l’app ha `status=blocked` sulla card di pagamento | app `card/selection/payments` |
+| autocomplete | ~~**selezione multipla**~~ (fatta: riga 32); ancora da fare: **gruppi di voci** con un titolo (es. «Uffici vicini» / «Altri»); stato «**servizio non raggiungibile**» con «Riprova» (oggi c’è l’attesa, non l’errore) | gli elenchi lunghi di Poste (uffici, comuni, paesi) li chiedono | W combobox; C dropdown; A select |
+| tendina custom | ~~voce **non disponibile**~~ — fatta il 02/10 notte (riga 61) | conto o carta bloccati: l’app ha `status=blocked` sulla card di pagamento | app `card/selection/payments` |
 | tendina di sistema | in Figma manca lo stato **sola lettura** | coerenza con il campo di testo | C read-only |
-| data e calendario | **intervallo** sul calendario; **mese/anno**; giorni non disponibili anche sul campo di sistema (oggi solo `min`/`max`); data scritta male annunciata subito («31/02») | Movimenti: «Altro periodo» è scritto a mano | U date range picker; G dates |
-| ora | ora **libera** con `type=time` documentata come seconda via (oggi solo l’elenco ogni 15 minuti) | appuntamenti fuori griglia | U time picker |
+| data e calendario | ~~intervallo~~, ~~mese/anno~~ e ~~data scritta male annunciata~~ (fatti il 02/10 notte, righe 43 e 45; «Dal» / «Al» danno errore sul campo che sbaglia); resta: giorni non disponibili sul campo di sistema (oggi solo `min`/`max`) | Movimenti: «Altro periodo» è scritto a mano | U date range picker; G dates |
+| ora | ~~ora libera~~ — fatta: il campo si scrive in 24 ore coi due punti automatici, il pannello degli orari resta per la scelta | appuntamenti fuori griglia | U time picker |
 | chip | stato **disabilitato** e **errore di gruppo** in Figma: `button-group-chip-single` ha solo `enabled|hover` | una fascia oraria esaurita deve restare visibile e spenta | M chips |
 | scelte in box | **disabilitato** e **errore** in Figma (`toggle-boxed-group` ha solo `selected` e `type`); asse radio/checkbox | metodo di pagamento non disponibile | C tile |
 | checkbox | stato **in parte** (seleziona tutti); errore sul **singolo** consenso obbligatorio in Figma (c’è su `toggle-single-checkbox-radio`, non su `toggle-group`) | consensi | W checkbox |
 | interruttore | in Figma `toggle-single-switch_boxed` non ha gli stati **in salvataggio** ed **errore di salvataggio**, che l’HTML ha | il comportamento ottimista va disegnato | — |
-| OTP | variante a **campo unico**; «**invia di nuovo**» con attesa; codice **scaduto** (stato e messaggio); numero di tentativi rimasti nella nota | è il pattern raccomandato da GOV.UK e serve a chi incolla o usa la sintesi vocale | G confirm a phone number; web.dev |
+| OTP | ~~campo unico~~ (prova da decidere), ~~invia di nuovo~~, ~~codice scaduto~~, ~~tentativi rimasti~~: fatti il 02/10 notte in «Più scelte e codice»; resta la prova col lettore di schermo | è il pattern raccomandato da GOV.UK e serve a chi incolla o usa la sintesi vocale | G confirm a phone number; web.dev |
 | password | «**Blocco maiuscole attivo**» come nota mentre si scrive; conferma della password **uguale** annunciata appena coincide | errori frequenti al login | — (proposta, nessuno dei riferimenti la rende componente) |
 | caricamento file | **anteprima** dell’immagine scelta; caricamento **interrotto** con «Riprova»; file troppo grande **prima** del caricamento | documenti d’identità fotografati | C file uploader; G file upload |
 | campo di testo | stato **compilato dal browser** (riempimento automatico) da verificare sul fondo `#F7F7F9` | Chrome dipinge il campo di giallo-azzurro sopra il nostro fondo | — (da misurare) |
@@ -247,29 +264,31 @@ Da chiudere (no + parziale) per priorità: **P1 4** (27, 33, 43, 51) · **P2 11*
 
 ## 6. Da fare, in ordine di priorità
 
-**P1 — servono ai moduli Poste di oggi**
-1. **Intervallo di date** (43): calendario con scelta di inizio e fine, oltre alle chip dei periodi; «Al» non prima di «Dal», annunciato. Sostituisce i «Dal / Al» di bacheca, conti e carte.
-2. **Indirizzo** (51): pattern con ricerca dell’indirizzo e campi separati (via, numero civico, CAP, comune, provincia), compilazione a mano sempre possibile, `autocomplete` corretti.
-3. **Filtri di ricerca come chip** (27): stabilire che i filtri di cerca, conti e carte sono chip (22, 23) e correggere la semantica (§2).
-4. **Barra di ricerca della pagina** (33): decidere box o pillola; se resta a pillola, dichiararlo come eccezione ai controlli boxed.
+Stato al 02/10 notte: ✓ fatto · ○ da fare.
+
+**P1 — servono ai moduli Poste di oggi** (tutti fatti)
+1. ✓ **Intervallo di date** (43): un calendario a due tocchi, più la variante con conferma in prova; «Al» non prima di «Dal».
+2. ✓ **Indirizzo** (51): ricerca dell’indirizzo e campi separati, a mano sempre possibile; più gli indirizzi salvati (62).
+3. ✓ **Filtri di ricerca come chip** (27): A in pagina, B nel pannello «Filtri (n)»; la semantica sbagliata resta nel kit (§2).
+4. ✓ **Barra di ricerca della pagina** (33): in box, con quattro varianti in prova; la scelta è del gruppo.
 
 **P2 — comuni nei sistemi moderni e plausibili nei servizi Poste**
-5. **Stepper numerico** (36): con il pattern del §3; prima conferma con l’utente su quale kit l’ha visto.
-6. **Cursore con campo collegato** (37), dai segni corretti del kit.
-7. **Controllo segmentato** (26), come gruppo di radio: l’app lo usa già.
-8. **Selezione multipla da elenco** (32), con le scelte come chip.
-9. **«Invia di nuovo il codice»** e codice scaduto (50, §5 OTP), più la variante OTP a campo unico.
-10. **Mese e anno** (45).
-11. **Aiuto contestuale** (13): chiudere la decisione A/B/C.
-12. **Tessere a icona** (21): riallinearle o dichiararle fuori dai moduli.
-13. «Localizzami» (12), maschera di visualizzazione dei codici (3), dati della carta (52).
-14. Stati mancanti del §5 in Figma: chip e scelte in box disabilitati ed errore, interruttore in salvataggio ed errore.
+5. ✓ **Stepper numerico** (36).
+6. ✓ **Cursore con campo collegato** (37).
+7. ✓ **Controllo segmentato** (26), come gruppo di radio.
+8. ✓ **Selezione multipla da elenco** (32).
+9. ✓ **«Invia di nuovo il codice»**, codice scaduto (50), variante OTP a campo unico in prova.
+10. ✓ **Mese e anno** (45).
+11. ○ **Aiuto contestuale** (13): chiudere la decisione A/B/C.
+12. ✓ **Tessere a icona** (21), nel pannello dei filtri.
+13. ○ «Localizzami» (12), maschera di visualizzazione dei codici (3), dati della carta (52).
+14. ○ Stati mancanti del §5 in Figma: chip e scelte in box disabilitati ed errore, interruttore in salvataggio ed errore.
 
 **P3 — di nicchia**
-15. Checkbox «in parte» (18), elenco sempre aperto (34), cursore a due maniglie (38), valutazione (39), fotocamera (48),
+15. ○ Checkbox «in parte» (18), elenco sempre aperto (34), cursore a due maniglie (38), valutazione (39), fotocamera (48),
     modifica in linea (59), firma/colore/captcha (60): solo se un servizio li chiede.
 
-**Al kit** (non nel pacchetto): i tre difetti del §2 in `CENSIMENTO.md`.
+**Al kit** (non nel pacchetto): i tre difetti del §2 sono in `CENSIMENTO.md` (radice del repo, §55, §59, §60).
 
 ---
 
@@ -284,7 +303,7 @@ Da chiudere (no + parziale) per priorità: **P1 4** (27, 33, 43, 51) · **P2 11*
 - Error summary — https://design-system.service.gov.uk/components/error-summary/ · Validation — https://design-system.service.gov.uk/patterns/validation/
 - File upload — https://design-system.service.gov.uk/components/file-upload/
 - Radios, Checkboxes, Select, Fieldset, Details — https://design-system.service.gov.uk/components/radios/ · https://design-system.service.gov.uk/components/checkboxes/ · https://design-system.service.gov.uk/components/select/ · https://design-system.service.gov.uk/components/fieldset/ · https://design-system.service.gov.uk/components/details/
-- Addresses — https://design-system.service.gov.uk/patterns/addresses/ · Telephone numbers — https://design-system.service.gov.uk/patterns/telephone-numbers/ · Email addresses — https://design-system.service.gov.uk/patterns/email-addresses/ · Names — https://design-system.service.gov.uk/patterns/names/
+- Addresses — https://design-system.service.gov.uk/patterns/addresses/ · Telephone numbers — https://design-system.service.gov.uk/patterns/phone-numbers/ · Email addresses — https://design-system.service.gov.uk/patterns/email-addresses/ · Names — https://design-system.service.gov.uk/patterns/names/
 - Payment card details — https://design-system.service.gov.uk/patterns/payment-card-details/ · Bank details — https://design-system.service.gov.uk/patterns/bank-details/
 - Confirm a phone number (codice in un campo solo, `one-time-code`, reinvio) — https://design-system.service.gov.uk/patterns/confirm-a-phone-number/
 - Question pages — https://design-system.service.gov.uk/patterns/question-pages/ · Check answers — https://design-system.service.gov.uk/patterns/check-answers/

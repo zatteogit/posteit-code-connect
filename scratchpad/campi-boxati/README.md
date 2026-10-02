@@ -32,9 +32,9 @@ a `width: auto`; e il gruppo `.form-otp .form-group` è 24 px più stretto della
 436), quindi le caselle vanno allargate a mano (`width: 100%`).
 
 **Misura** (`sonda.mjs`, 360 · 414 · 767 · 768 · 1024 · 1440, vuoto e compilato, `misure-kit.json`):
-scatola **66** a tutte le larghezze; etichetta a riposo 16/24 a `17,21` dal box, alzata 14/20 a
+box **66** a tutte le larghezze; etichetta a riposo 16/24 a `17,21` dal box, alzata 14/20 a
 `17,9` (`57,9` dopo l'icona); valore a 33 dalla cima; caselle OTP 66 di altezza che si dividono
-la colonna (58,33 a 414, 66 a lg). Il focus da tastiera accende bordo blu 2 px **più** l'anello
+la colonna (58,33 a 414, 66 a lg). Il focus da tastiera accende bordo blu 2 px **più** il focus ring
 arancio 3 px del kit (`focus-qta-1440.png`), che segue il raggio.
 
 ## 2. Figma: quattro componenti nella page WIP
@@ -53,7 +53,7 @@ padding `spacing/padding/small`·`medium`, gap `spacing/gap/large` e `extrasmall
 `body/medium/regular`, `body/small/regular`, `.component/form/supporting-text`,
 `.component/form/label`. Icone **remote** dalla library illustrazioni (`dettaglio/012a-calendar-month-m`,
 `base/007a-expand-more-m`). ⚠ Negli stati active ed error il bordo a 2 cresce dentro, quindi il
-padding scende a 7/15 per tenere la scatola a 66 (letterale, dichiarato nella descrizione).
+padding scende a 7/15 per tenere il box a 66 (letterale, dichiarato nella descrizione).
 
 Due schermate, `form-boxed · Prova campi boxed — xs` (compilata) e `— lg` (vuota), clonate dalle
 bande `form-01` di Pages: il guscio (header `area=vol`, `abstract-funnel`, stepper, `panel
@@ -101,7 +101,7 @@ contro ciò che gli sta attorno (WCAG 2.2, 1.4.11), e il fondo `#F5F5F7` sul bia
 il box lo delimita solo il bordo. Con `#CACCCE` (bozza) o `#C6C6C9` il campo non si vede come campo.
 
 Tre cose restano da provare prima di portarlo in libreria: il focus dentro un `.input-group`
-(l'anello del kit sta sull'`<input>` interno e l'`overflow: hidden` del box lo taglia), il
+(il focus ring del kit sta sull'`<input>` interno e l'`overflow: hidden` del box lo taglia), il
 colore del testo sul fondo `#F5F5F7` (`#5D5E61` su `#F5F5F7` = 5,95:1, AA per il testo) e
 gli stati warning/valid, che nel CSS ci sono e in Figma no.
 
@@ -147,18 +147,18 @@ file VOL (struttura, varianti, testi, override di slot).
   colonna è più stretta di xs). **A riposo, con icona, 30 caratteri entrano interi anche a 320.**
   Quindi la regola «etichetta ≤ 30 caratteri; la domanda lunga va fuori, come legenda o testo» garantisce
   zero troncamenti a ogni larghezza e zoom, e l'asset tiene i puntini come rete di sicurezza. Farla andare a
-  capo avrebbe rotto la scatola da 66 e l'allineamento di riga. Il troncamento a una riga è già il
+  capo avrebbe rotto il box da 66 e l'allineamento di riga. Il troncamento a una riga è già il
   comportamento del kit (`white-space: nowrap; text-overflow: ellipsis`, `core.css:4851`).
 - **Il campo riempie la colonna, la colonna si sceglie sul contenuto**: data, CAP, quantità in colonne
   strette. **L'OTP no**: caselle da 48 al massimo, perché una cifra in 69-138 px si perde e la forma
   «codice» cambierebbe a ogni larghezza.
-- **In una riga si allineano le scatole, non le etichette**: accanto a un controllo con l'etichetta fuori
+- **In una riga si allineano i box, non le etichette**: accanto a un controllo con l'etichetta fuori
   (OTP) il campo boxed scende di 28 (= `margin-top` di `.form-group-abs`), solo da sm.
 - **Vicinanza** (rilievo dell'utente sulla leggibilità): misurato l'inchiostro su 05.02, gli stacchi erano
   tutti 25-33 px, dentro i gruppi come fra i gruppi. Ora: domanda → opzioni **15**, campi → domanda **38**,
   opzioni → campi **34**; blocco PEP stretto (8) con le radio a 16. Nel CSS è limitato ai form con campi boxed.
 - **Prima riga di campi dopo un titolo: 8 sopra** (il `row.mt-2` del kit): senza la banda d'etichetta da 28
-  la scatola attaccava il titolo.
+  il box attaccava il titolo.
 
 ### Accessibilità, misurata
 
@@ -168,7 +168,7 @@ file VOL (struttura, varianti, testi, override di slot).
 | etichetta / nota `#5D5E61` su `#F5F5F7` · su bianco | 5,95 · 6,48 |
 | errore `#BA1B1B` · successo `#006D36` su `#F5F5F7` | 5,92 · 5,95 |
 | bordo `#909194` sul pannello bianco (1.4.11) | 3,15 |
-| bordo del fuoco `#0047BB` · anello `#E47701` | 8,02 · 3,03 |
+| bordo del fuoco `#0047BB` · focus ring `#E47701` | 8,02 · 3,03 |
 | **etichetta in attenzione `#DF7400`** (kit) | **3,16 — non passa 1.4.3** |
 | disabilitato `#909194` su `#F5F5F7` | 2,89 (esente) |
 

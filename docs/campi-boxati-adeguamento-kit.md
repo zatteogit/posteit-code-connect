@@ -8,7 +8,7 @@ modificato. Tutto ciò che è proposto è stato provato con un foglio di studio 
 | che cosa | dove |
 |---|---|
 | foglio di studio (la proposta, commentata regola per regola) | `scratchpad/campi-boxati/boxed.css` |
-| inventario completo delle differenze dal kit (60 voci, con il perché) | `scratchpad/campi-boxati/INVENTARIO.md` |
+| inventario completo delle differenze dal kit (167 voci al 02/10 notte, con il perché) | `scratchpad/campi-boxati/INVENTARIO.md` |
 | verbale dei giri di prova | `scratchpad/campi-boxati/README.md` |
 | componenti e documentazione Figma | branch `ML60V51le35kRiRZKb0O2u` della UI Library, page **WIP** |
 | sonde e stress test | `scratchpad/campi-boxati/*.mjs`, `combinazioni.py`, `provino.py` |
@@ -18,8 +18,8 @@ modificato. Tutto ciò che è proposto è stato provato con un foglio di studio 
 
 | gruppo | che cosa | voci |
 |---|---|---|
-| **1 · principale** | sostituire i campi a filetto con i boxed: testo, tendina, area di testo, codice usa e getta, caricamento file; addon dentro la scatola; stati sulla scatola. Un modificatore, stesso markup, nessun JS nuovo | INVENTARIO A1–A6, B1–B3, C1–C7, D1–D9, E1–E3, F1–F5 |
-| **2 · necessariamente correlati** | senza questi il boxed non regge o non passa l’accessibilità: bordo `#909194` (1.4.11), anello di fuoco sulla scatola con gli addon, altezza minima e spazi in `em` per il testo ingrandito, larghezza ed etichetta alzata con gli addon, etichetta spostata in CSS e non in JS, ritmo del modulo (allineamento con i controlli a etichetta esterna, gruppi di scelta, prima riga dopo un titolo, stacco 24), nota 14/20; da decidere: etichetta in attenzione neutra e sola lettura senza scatola | A2, C3, A7, B5, B6, D2, G1–G3, B10, B7, E4 |
+| **1 · principale** | sostituire i campi a filetto con i boxed: testo, tendina, area di testo, codice usa e getta, caricamento file; addon dentro il box; stati sul box. Un modificatore, stesso markup, nessun JS nuovo | INVENTARIO A1–A6, B1–B3, C1–C7, D1–D9, E1–E3, F1–F5 |
+| **2 · necessariamente correlati** | senza questi il boxed non regge o non passa l’accessibilità: bordo `#909194` (1.4.11), focus ring sul box con gli addon, altezza minima e spazi in `em` per il testo ingrandito, larghezza ed etichetta alzata con gli addon, etichetta spostata in CSS e non in JS, ritmo del modulo (allineamento con i controlli a etichetta esterna, gruppi di scelta, prima riga dopo un titolo, stacco 24), nota 14/20; etichetta in attenzione `#A85700` (decisa il 02/10); da decidere: sola lettura senza box | A2, C3, A7, B5, B6, D2, G1–G3, B10, B7, E4 |
 | **3 · nice to have** | codice sconto con «Applica / Rimuovi»; selettore boxed (§9); importo in un campo unico come nell’app (cambia markup e JS); messaggio d’errore rosso con `.help-block`; riga delle scelte a 48; raggio dei messaggi come i campi; colore della «i» e della freccia | D12, §M dell’inventario |
 
 Le voci del gruppo 3 si possono fare dopo, o non fare: nessuna è una condizione per il gruppo 1.
@@ -79,7 +79,7 @@ pagina vero al 200% e al 400%.
 `boxed.css` è stato scritto a strati, giro dopo giro, e ogni strato dice quale difetto chiude. Nel kit
 conviene un partial unico (`_form-boxed.scss`) in quest’ordine, dopo le regole di `.form-group-abs`:
 
-1. **scatola** — `.form-group-boxed > .form-control`, `> .select-wrapper > .form-control`,
+1. **box** — `.form-group-boxed > .form-control`, `> .select-wrapper > .form-control`,
    `> .input-group`, `> .input-upload > .input-group`, `> textarea`;
 2. **addon** — larghezza, prefisso testuale, prefisso a tendina, unità in coda, centesimi, disabilitati, `font-size: 1rem`;
 3. **etichetta** — riposo, alzata, spostamento dopo l’icona, «sempre alzata» con contenuto sulla riga del
@@ -101,8 +101,8 @@ conviene un partial unico (`_form-boxed.scss`) in quest’ordine, dopo le regole
 | etichetta a riposo | top 21 px, left 17 px, 16/24 `#5D5E61` | centrata nel box, allineata al valore |
 | etichetta alzata | top 9 px, left 17 px, 14/20 | dentro il box |
 | etichetta dopo l’icona | left 57 px | 1 + 16 + 24 + 16 |
-| nota | 14/20 regolare, 8 px sotto il box | il kit oggi: 12/18 corsivo |
-| fuoco | bordo 1 px + `box-shadow: inset 0 0 0 1px` blu | 2 px visivi, la scatola non cambia misura |
+| nota | 14/20 regolare, 8 px sotto il box | KIT HTML attuale: 12/18 corsivo |
+| fuoco | bordo 1 px + `box-shadow: inset 0 0 0 1px` blu | 2 px visivi, il box non cambia misura |
 | caselle OTP | 66 × fino a 48 px, stacco 4 px | tutte uguali, raggio 16 (commento di Marina; la versione tonda solo all’esterno è nelle decisioni aperte) |
 | scostamento di riga | 28 px da sm | quando accanto c’è un controllo con l’etichetta fuori |
 
@@ -141,9 +141,9 @@ conviene un partial unico (`_form-boxed.scss`) in quest’ordine, dopo le regole
 | salita dell’etichetta (top 21 → 9, 16 → 14 px) | 200 ms `ease-out` | `transition: 0.2s ease-out` del kit sull’etichetta (`core.css:4865`), ereditata |
 | bordo e ombra al fuoco e agli esiti | 150 ms `ease-in-out` | Bootstrap su `.form-control`; aggiunta uguale sul box con addon, che oggi cambia di colpo |
 | colore dell’etichetta agli esiti | 200 ms | la stessa transizione dell’etichetta |
-| `prefers-reduced-motion: reduce` | nessuna animazione | proposta: il kit oggi ferma solo lo slider (`core.css:6514`) |
+| `prefers-reduced-motion: reduce` | nessuna animazione | proposta: il KIT HTML attuale ferma solo lo slider (`core.css:6514`) |
 
-Anello di fuoco: è quello del kit, `outline: 3px solid #E47701`, solo da tastiera (`:focus-visible`). Nei
+Focus ring: è quello del kit, `outline: 3px solid #E47701`, solo da tastiera (`:focus-visible`). Nei
 campi con addon deve stare sul **box** (`.input-group:has(.form-control:focus-visible:not(.focus-mouse))`), non sull’input
 interno, che è solo un pezzo del box.
 
@@ -160,7 +160,7 @@ interno, che è solo un pezzo del box.
 | reflow 1.4.10 e zoom 1.4.4 | nessuna sovrapposizione al 200% e al 400% (finestra 1280×800, scatti in `scatti/reale/`) |
 | testo ingrandito al 200% (Chrome Android, caratteri ×2 e altezze ferme) | il boxed regge con `min-height` e spazi in `em` (A7); **il campo a filetto del kit di oggi si rompe** (etichetta sulla riga) |
 | selettore boxed: contorno a riposo | bordo blu del kit, 8:1; il fondo azzurro senza bordo della bozza dell’app fa 1,05:1 e non passa 1.4.11 |
-| fuoco visibile (2.4.7) | anello sul box; il valore non si sposta di un pixel al fuoco |
+| fuoco visibile (2.4.7) | focus ring sul box; il valore non si sposta di un pixel al fuoco |
 
 **Da segnalare al kit, a prescindere dai campi boxed**: `html, body { font-size: 16px }`
 (`core.css:133`) blocca l’impostazione «dimensione caratteri» del browser su tutto il sito, perché il rem
@@ -182,7 +182,7 @@ non cresce. Oggi WCAG 1.4.4 si regge solo sullo zoom pagina. E gli addon hanno i
 | · `has-trailing-icon` + `Icon Type` | `.input-group-addon:last-child > a .icon` |
 | · `has-supporting-text` | `.note` |
 | · `content=none` · `placeholder` · `value` | campo vuoto con l’etichetta dentro · `label.stable` + `placeholder` vero · valore |
-| · `Focus Ring` | `.input-group:has(.form-control:focus-visible:not(.focus-mouse))` / `.form-control:focus-visible:not(.focus-mouse)` (anello 3 px, solo da tastiera) |
+| · `Focus Ring` | `.input-group:has(.form-control:focus-visible:not(.focus-mouse))` / `.form-control:focus-visible:not(.focus-mouse)` (focus ring 3 px, solo da tastiera) |
 | · `feedback=error · warning · valid` | `.has-error` · `.has-warning` · `.has-success` |
 | · `state=disabled` | `.disabled` + `[disabled]` |
 | `select_boxed` | `.select-wrapper > select.form-control` |
@@ -207,7 +207,7 @@ python3 scratchpad/campi-boxati/costruisci.py         # copia il foglio e prepar
 python3 scratchpad/campi-boxati/combinazioni.py       # la matrice di 256 campi
 (cd kit_posteit_current && python3 -m http.server 8077 &)
 export NODE_PATH=$(npm root -g)
-node scratchpad/campi-boxati/sonda.mjs                # form-01: scatole, etichette, blocchi
+node scratchpad/campi-boxati/sonda.mjs                # form-01: box, etichette, blocchi
 node scratchpad/campi-boxati/stress-vetrina.mjs       # vetrina, 4 larghezze, fuoco da tastiera
 SRC=__combo.html node scratchpad/campi-boxati/stress-vetrina.mjs
 ZOOM=1 W=320,640 node scratchpad/campi-boxati/stress-vetrina.mjs
@@ -261,7 +261,7 @@ contenitore:
 
 - Misura: alta 48, raggio 8, testo 16/24, 8 fra le chip e fra le righe (`boxed.css` § selettore boxed).
   Misurato nel browser su ui-elements-form: 48, 8 e 8 a 360 e 414.
-- Colori, stati, spunta della scelta multipla (a sinistra o `.switch-right`), anello di fuoco: **del kit,
+- Colori, stati, spunta della scelta multipla (a sinistra o `.switch-right`), focus ring: **del kit,
   invariati**.
 - L’etichetta resta su una riga (`white-space: nowrap` del kit): se un’opzione è lunga, la domanda si fa
   con le scelte in box (`.box-rack` › `.form-check.form-boxed`), non con le chip.
@@ -316,9 +316,9 @@ nell’inventario (§P). Per chi adegua il kit, in sintesi:
 | contatore, verifica in corso, cancella | nuovi, con messaggi di stato | JavaScript |
 | modulo | «(facoltativo)», riepilogo errori, validare all’invio, `autocomplete`/`inputmode` ovunque, bottone d’invio mai disabilitato | markup e JavaScript di validazione |
 
-## 12. Anello di fuoco sui box con addon: correzione (01/10)
+## 12. Focus ring sui box con addon: correzione (01/10)
 
-Trovato coi fotogrammi del browser: sui box con addon l’anello compariva anche al clic, perché per un campo di testo
+Trovato coi fotogrammi del browser: sui box con addon il focus ring compariva anche al clic, perché per un campo di testo
 `:focus-visible` è vero anche col mouse. La regola del box ora è
 `.input-group:has(.form-control:focus-visible:not(.focus-mouse))`, come quella del kit sul campo nudo: la classe
 `.focus-mouse` la mette già il JavaScript del kit al `mousedown`.
@@ -328,12 +328,22 @@ Trovato coi fotogrammi del browser: sui box con addon l’anello compariva anche
 `consegna/nuova-ui-moduli/`: il foglio di produzione (`form-boxed.css`, il foglio di studio con le decisioni consigliate
 applicate), un modulo completo di tutti gli elementi (`pills-light-genericform-boxed.html`), la pagina d’esempio
 (`form-boxed.shtml`, stesso guscio di `form-01`), uno script facoltativo e il README con istruzioni, markup nuovo,
-decisioni applicate e verifica (5 larghezze, anello solo da tastiera, axe 0 violazioni).
+decisioni applicate e verifica (5 larghezze, focus ring solo da tastiera, axe 0 violazioni).
 
 ## 14. JavaScript nuovo (01/10)
 
 Su richiesta dell’utente («se c’è bisogno di JS nuovo, fallo») `form-boxed.js` ha ora i comportamenti che il §11 dava
 come «JavaScript nuovo»: validazione all’invio con riepilogo, contatore, autocomplete (APG Combobox), calendario con date
 chiuse e consigliate (APG Date Picker Dialog), codice a caselle, codice sconto, chiusura del messaggio. Senza
-dipendenze, attivati da attributi, verificati in `consegna/nuova-ui-moduli/verifica-js.mjs` (38/38, axe 0). Da fare
+dipendenze, attivati da attributi, verificati in `consegna/nuova-ui-moduli/verifica-js.mjs` (38/38 al 01/10, axe 0). Da fare
 prima della produzione: prove con lettori di schermo veri e validazione lato server.
+
+## 15. Dopo il 01/10: dove sta lo stato di oggi
+
+Il 02/10 il pacchetto è cresciuto molto (controlli nuovi, pattern dalla libreria app Zenit, tema scuro, prove da
+decidere). Questo documento resta la guida di principio per chi adegua il kit; **lo stato di oggi** sta in
+`consegna/nuova-ui-moduli/README.md` (markup, misure, decisioni, specifiche per Figma), `PIANO-02-10.md` (richieste e
+decisioni) e `scratchpad/campi-boxati/INVENTARIO.md` §Q (Q1–Q55). Verifica del JavaScript al 02/10 notte:
+`verifica-js.mjs` **321 OK su 321**, axe 0 in chiaro e in scuro. Due cambi rispetto alle righe sopra: l’etichetta in
+attenzione è decisa (`#A85700`), e l’ora non è più un `type="time"` ma un campo con il pannello degli orari
+(mattina/pomeriggio, passo 15, orari pieni barrati).

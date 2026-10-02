@@ -11334,3 +11334,32 @@ leva è nella regola (permettere il ripiego fuori anche alle quote dei padding e
 Da guardare anche `card-bg-default` (`23843:38`): due «8» vicini, leggibili ma stretti.
 - **Callout (01/10)**: passata `anatomia_callout_fuori.js` applicata, zero violazioni. Resta un filo che corre per il lungo
   dentro una fascia che non contiene il bersaglio: `banner-campaign-slide` #5 (padding interno). Da guardare a mano.
+
+## §136 — Nuova UI dei moduli: che cosa lascia aperto il giro del 02/10 — aperta
+
+Il giro è in `DIARIO.md` (02/10, «Nuova UI dei moduli»); stato richiesta per richiesta in
+`consegna/nuova-ui-moduli/PIANO-02-10.md` §7–§8. Qui solo ciò che resta da fare, verificato il 02/10 notte contro il modulo.
+
+- **a. Prove con i lettori di schermo veri** (NVDA, VoiceOver iOS e macOS, TalkBack). axe e le prove da tastiera
+  (`verifica-js.mjs`, 321 OK) non le sostituiscono. Valgono soprattutto per i pezzi custom: tendina custom, autocomplete e
+  selezione multipla, calendario e intervallo, pannello degli orari, stepper, cursore, segmentato, scelta non disponibile,
+  codice a caselle contro campo unico, riepilogo degli errori. Da qui non si fanno: va preparato il protocollo (passi e
+  atteso) per chi le fa.
+- **b. Asset alla library per l'icona d'errore**, solo se il gruppo sceglie la forma **A** (pillola rossa col «!») o **C**
+  (ottagono): `SEGNALAZIONE-LIBRARY.md` §26. Con **B** (consiglio) bastano le icone del kit. Restano comunque da chiedere le
+  icone d'esito per fondo scuro (§25) e le mini illustrazioni delle carte (§23).
+- **c. Tema scuro in Figma**: dove c’è, è a colori scritti, non a variabili con un modo «scuro».
+  Se la proposta passa, il tema va portato su un modo delle collection colore (il KIT HTML attuale non ha un tema scuro:
+  `tema-scuro-proposta.css` è la sola fonte).
+- **d. Decisioni del gruppo di design, coi riquadri M della tavola di confronto**: la «i» dentro o fuori dal box (M9, prove
+  A/B/C, consiglio C); stacco fra i campi 16 o 24 (M0, consiglio «16 a xs, 24 da sm»); icona dell'errore (M5, consiglio
+  B); segmentato sì o no (M37); pomello dell'interruttore 28 × 14 / 18 (M44); fondo azzurro del codice applicato (M14);
+  barra di ricerca A–D (consiglio C nelle pagine di ricerca, A nei moduli); filtri A o B; calendario del periodo con
+  conferma (consiglio B); codice a caselle o campo unico. Già aperte da prima e valide per tutto il kit: focus ring blu con
+  distacco, hover di link e bottoni, raggio 16, fondo dei campi `#F7F7F9`.
+- **e. Figma ↔ HTML**: dei pezzi del 02/10 sera e notte in Figma mancano calendario del periodo (anche con conferma),
+  barra di ricerca, i quattro pattern Zenit, stati hover dei comandi, specifica motion, aree di tocco 48 nei set, l'asse
+  `control=radio|checkbox` su `toggle-boxed-group` (fermo: page di libreria fuori dal WIP). Lo segue l'agente in Figma.
+- **f. ~~CSS da allineare~~ — chiusa il 02/10**: i dischi d'hover dei comandi a icona sono ora tutti all'8% (12% premuto).
+  del messaggio, all'8% su «i» e − / + dello stepper (regole aggiunte dopo l'unificazione del censimento). Una riga.
+- **g. Difetti del KIT HTML attuale** trovati nel giro: `CENSIMENTO.md` §54–§60 (da segnalare a chi mantiene il kit).

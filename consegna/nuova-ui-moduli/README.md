@@ -9,7 +9,8 @@ allo stesso percorso, e da lì il modulo è pronto.
 | `assets-da/core/js/form-boxed.js` | i comportamenti che il kit non ha (v. sotto); senza, il modulo resta compilabile e si invia | `assets-da/core/js/` |
 | `includes-da/object/pills-light-genericform-boxed.html` | il modulo completo, tutti gli elementi | `includes-da/object/` |
 | `pages/posteit-area/form-generic/form-boxed.shtml` | la pagina d’esempio, stesso guscio di `form-01.shtml` | `pages/posteit-area/form-generic/` |
-| `assets-da/core/css/focus-ring-proposta.css`, `hover-proposta.css` | PROPOSTE per tutto il kit: focus ring blu con distacco, hover di link e bottoni (v. sotto); non incluse nel modulo | da decidere |
+| `assets-da/core/css/focus-ring-proposta.css`, `hover-proposta.css` | PROPOSTE per tutto il kit: focus ring blu con distacco, hover di link e bottoni (v. sotto). Attive nella pagina d’esempio e nell’artefatto (dal 02/10 senza interruttore: solo la proposta); per il resto del kit vanno decise | da decidere |
+| `assets-da/core/css/fondi-proposta.css`, `tema-scuro-proposta.css` | PROPOSTE: campi su fondi diversi (sezione «Campi su fondi diversi») e tema scuro (classe `tema-scuro` su `<html>` o su un contenitore; il KIT HTML attuale non ha un tema scuro). Caricate dalla pagina d’esempio, dopo gli altri fogli | da decidere |
 | `verifica.mjs`, `verifica-js.mjs`, `*.json`, `scatti/` | le verifiche fatte nel kit (non vanno copiate) | — |
 
 ## Come si innesta
@@ -27,14 +28,22 @@ JavaScript del kit così com’è (`utilita.js`: `focusFormMouse`, `labelrePosit
 
 | sezione | elementi |
 |---|---|
-| in cima | riepilogo degli errori, ogni voce porta al campo |
-| Dati personali | campo compilato e vuoto · errore col messaggio sotto (`.help-block`, `aria-invalid`, `aria-describedby`) · sola lettura · data che si conosce in tre campi (`bday-*`) · tendina · radio in riga |
-| Contatti | stato valido · prefisso a tendina in un **box suo** + numero · prefisso fisso (+39) con stato di attenzione |
-| Ricerca e indirizzo | barra di ricerca · indirizzo cercato e scritto nei campi · **indirizzi salvati con «Un altro indirizzo»** (Zenit) · filtri a chip con **importo «Da» / «A»** (Zenit) |
-| Pagamento | importo con **«,00» fisso** · importo con i centesimi in **un campo solo** · euro e centesimi in **due box** (con errore di gruppo) · suffisso fisso (%) · prefisso fisso (IT) · azione nel campo («Applica») · scelte in box, una **non disponibile col motivo** · tendina del conto con una **carta bloccata** (Zenit) |
-| Ritiro | data con un limite (`type="date"` con `min`/`max`) · selettore a chip · area di testo |
-| Documenti e accesso | caricamento file · password con l’occhio (solo icona) · codice a 6 caselle (`one-time-code`) · campo disabilitato |
-| Consensi e preferenze | messaggio grande con la × · checkbox · interruttore nella colonna delle checkbox |
+| in cima | riepilogo degli errori: ogni voce porta al campo e sparisce quando il campo è corretto |
+| Dati personali | campo compilato e vuoto · errore con esito e nota (`.help-block`, `aria-invalid`, `aria-describedby`) · codice fiscale in maiuscolo automatico · data che si conosce in tre campi (`bday-*`) · tendina · comune con suggerimenti · paese come campo misto con «Elenco» · radio in riga |
+| Contatti | stato valido con esito e nota · prefisso a tendina con bandiera in un **box suo** + numero · prefisso fisso (+39) con stato di attenzione |
+| Ricerca e indirizzo | barra di ricerca con suggerimenti · indirizzo cercato e scritto nei campi · **indirizzi salvati con «Un altro indirizzo»** (Zenit) · filtri a chip con **importo «Da» / «A»** (Zenit) |
+| Pagamento | importo con **«,00» fisso** · importo con i centesimi in **un campo solo** · euro e centesimi in **due box** (con errore di gruppo) · suffisso fisso (%) · IBAN con «IT» fisso, che conta e controlla a fine · codice sconto «Applica» → campo congelato con «Rimuovi» · scelte in box, una **non disponibile col motivo** · tendina custom del conto con le carte, una **bloccata** (Zenit), e lo skeleton finché arrivano i conti · scelte in box a checkbox |
+| Ritiro | data con un limite (`type="date"` con `min`/`max`) · fascia oraria a chip · ufficio postale su un servizio («Cerco gli uffici…») · data e ora dell’appuntamento (calendario e pannello degli orari) · peso con l’unità in un box a parte · area di testo col contatore |
+| Quantità e scelte brevi | stepper − / + · cursore con l’importo scritto accanto · segmentato (Privato / Azienda) che cambia il campo sotto |
+| Profilo | domanda che si chiude sulla risposta (M17) · chip a scelta multipla · scelta binaria Sì / No in box |
+| Movimenti da scaricare | periodo a chip + «Altro periodo» con Dal / Al in cifre |
+| Date: periodo e scadenza | intervallo con un calendario a due tocchi · scadenza della carta in mese e anno |
+| Documenti e accesso | motivo come campo misto con «Elenco» · password con l’occhio (solo icona) e requisiti che si spuntano · più file con l’area di trascinamento (un box per file, cestino) · codice a 6 caselle (`one-time-code`) · campo disabilitato |
+| Più scelte e codice | selezione multipla da un elenco lungo, con le scelte come chip · codice via SMS con «Invialo di nuovo», attesa e scadenza · prova caselle / campo unico |
+| Consensi e preferenze | messaggi grande e medio con la × (il piccolo senza) · checkbox · interruttori nella colonna delle checkbox, uno che salva subito |
+| Prove da decidere | la «i» dentro o fuori dal box · stacco fra i campi 16 o 24 · icona dell’errore · barra di ricerca · filtri in pagina o in un pannello (con le tessere a icona) · calendario del periodo con conferma |
+| Stati dei campi | componente × stato, prima e dopo la compilazione (generata da `scratchpad/campi-boxati/genera-stati.py`) |
+| Campi su fondi diversi | i fondi del kit su cui un modulo può stare, più il tema scuro |
 | in fondo | bottoni del kit; quello d’invio non è mai disabilitato |
 
 ## Markup nuovo rispetto al kit
@@ -152,8 +161,10 @@ cambia. In Figma è un gradino nuovo della scala neutra (`color/neutral/98`), fr
 
 **La «i»: prove aperte (02/10 sera).** Il consiglio resta l'aiuto fuori dal box, ma la decisione la prende il gruppo
 di design guardando le tre prove affiancate in fondo al modulo («Prove da decidere»): **A** «i» cliccabile in coda nel
-box, **B** «i» cliccabile fuori dal box sulla stessa riga, **C** link sotto la nota. In tutte la spiegazione si apre
-sotto il campo, nel flusso. Il colore della «i» (M9) dipende da questa scelta.
+box, **B** «i» cliccabile fuori dal box sulla stessa riga, **C** link sotto la nota. In A e B il clic apre il popover
+del KIT HTML attuale (Bootstrap, `data-toggle="popover"`, sopra la «i», come in `ui-elements-form`; Esc e il clic fuori lo
+chiudono); in C la spiegazione si apre sotto il campo, nel flusso (disclosure). Il colore della «i» (M9) dipende da questa
+scelta: oggi è `#1A1C1E` come tutti i comandi nel box.
 
 ### Icona cliccabile o icona indicativa: quando e che aspetto
 
@@ -162,7 +173,7 @@ sotto il campo, nel flusso. Il colore della «i» (M9) dipende da questa scelta.
 | che cosa dice | che cosa si scrive: calendario, orologio, lente, bandiera, carta, cartella del caricamento | che cosa succede se la tocchi: «i» (apre l'aiuto), occhio, ×, freccia dell'elenco |
 | dove | in testa al box | in coda al box, o fuori dal box |
 | colore | neutro `#5D5E61` / `#1A1C1E` | `#1A1C1E`, come nel KIT HTML attuale (decisione del 02/10: tutti i comandi nel box neri, in scuro bianchi; il comando lo dicono area 48, disco all'hover, cursore e focus ring) |
-| hover | nessuno | disco al 12% del colore, 40 di diametro, centrato sull'icona |
+| hover | nessuno | disco di 40 centrato sull'icona, nel colore dell'icona: all'8% su tutti i comandi (×, occhio, cestino, «i», − / +; 12% con l'aiuto aperto o il tasto premuto); sulla × dei messaggi nella tinta dello stato |
 | focus | non lo prende | focus ring della proposta |
 | area di tocco | — (il tocco su tutto il box fa la cosa giusta) | 48 × 48 |
 | per il lettore di schermo | nascosta (`aria-hidden`) | bottone col nome dell'azione («Aiuto: dove trovo il codice cliente», «Mostra la password») e lo stato se ce l'ha |
@@ -202,7 +213,7 @@ JavaScript (solo per le prove): `fieldset[data-prova-stacco]` e `[data-svuota-ca
 | campo misto con autocomplete | `data-autocomplete` + `data-autocomplete-tutte`, `[data-apri-elenco]` in coda | la freccia apre l'elenco intero |
 | campo misto senza autocomplete | `data-autocomplete-filtro="no"` | testo libero; l'elenco si apre con la freccia o Freccia giù, non si filtra |
 | tendina custom (bandiera, icona, dati ricchi) | `[data-tendina]` (role=combobox) + JSON delle voci + input nascosto; `data-tendina-mostra="valore"` per i prefissi | W3C APG Select-Only Combobox |
-| orario | `input type=time` con l'orologio in testa | il clic sul box apre il selettore |
+| orario | `input type=text` con `data-orario="08:30-19:00/15"` e `data-orari-esclusi`, l'orologio in testa (dal 02/10 notte; la prima versione era `type=time`) | pannello degli orari come il calendario (mattina/pomeriggio, passo 15, orari pieni barrati, frecce, Invio, Esc); il campo si scrive in 24 ore coi due punti automatici, controllo di apertura, passo e disponibilità |
 | password con l'icona | `[data-mostra-password]` con l'occhio | cambia l'occhio e `aria-pressed`, il nome resta |
 | scelte in box a checkbox | `.box-rack` con `type=checkbox`; `.box-recommended` per l'evidenza | — |
 | domanda che si chiude sulla risposta (M17) | `fieldset[data-chiudi-risposta][data-dipende]` | chip scelta con la ×, frecce che non chiudono |
@@ -459,7 +470,7 @@ contrasto al componente né confondere gli altri stati**, focus e selezione. Mod
 | elemento | prima | ora |
 |---|---|---|
 | chip non scelto | si riempie di `#4270E4`, quasi il blu del chip **scelto**: un hover che sembra una selezione | fondo `#F2F8FF` (token `color/interaction/default/surface/hover`, lo stesso azzurro dell’hover del calendario), bordo e testo blu: resta non scelto |
-| ×, calendario, × del messaggio | **nessun cambiamento** (l’icona ha un colore suo) | strato tondo da 40 all’8% |
+| ×, calendario, × del messaggio | **nessun cambiamento** (l’icona ha un colore suo) | strato tondo da 40 (all'8%, v. «Hover: una regola per famiglia»; la × del messaggio nella tinta dello stato) |
 | campi, tendina, caricamento, scelta in box | nessun cambiamento | bordo `#909194` → `#5D5E61` (non con il focus, senza esito) |
 | cursore sul caricamento file | **barra del testo**, ma tutto il box apre la scelta del file | manina |
 | cursore sulla tendina | freccia | manina |
@@ -484,8 +495,8 @@ https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html · Google, ma
 ## Focus ring: proposta (02/10) — `focus-ring-proposta.css`
 
 Indicazione di esperti di accessibilità: focus ring dello stesso colore del focus, staccato di un paio di pixel. **Verificata e
-confermata, con un’aggiunta per i fondi scuri.** Il file è a parte, non incluso nel modulo: va deciso per tutto il kit.
-Nella pagina di prova si accende col bottone «Focus ring e hover» nella fascia in alto.
+confermata, con un’aggiunta per i fondi scuri.** Il file è a parte, non dentro `form-boxed.css`: va deciso per tutto il kit. La pagina d’esempio e l’artefatto lo caricano
+sempre (dal 02/10 l’interruttore «Focus ring e hover» non c’è più: si vede solo la proposta).
 
 | | attuale (core.css) | proposta |
 |---|---|---|
@@ -519,7 +530,7 @@ Fonti: W3C (2024), *WCAG 2.2*, SC 1.4.11 e 2.4.13 — https://www.w3.org/TR/WCAG
 two-color focus indicator* — https://www.w3.org/WAI/WCAG22/Techniques/css/C40 · Google, material-web,
 `tokens/_md-comp-focus-ring.scss` (`width: 3px`, `outward-offset: 2px`) — https://github.com/material-components/material-web
 
-## Verifica fatta (01/10)
+## Verifica fatta (01/10; per il JavaScript, al 02/10 notte, 321 OK su 321)
 
 Nel kit vero (file temporanei `__*`, nessun file del kit toccato), `verifica.mjs`:
 
@@ -557,7 +568,7 @@ campo di testo, la validazione la fa il server).
 verificato con axe e da tastiera, ma **va provato con i lettori di schermo** (NVDA, VoiceOver iOS e macOS, TalkBack)
 prima di andare in linea.
 
-**Verifica (`verifica-js.mjs`, a 1024 e 414): 38 prove su 38**, fra cui invio con 5 errori e focus sul riepilogo, link
+**Verifica (`verifica-js.mjs`, a 1024 e 414): 38 prove su 38 al 01/10; al 02/10 notte 321 su 321** (v. «Pattern dalla libreria app Zenit»). Al 01/10: fra cui invio con 5 errori e focus sul riepilogo, link
 → campo, correzione che toglie l’errore, autocomplete da tastiera, calendario (focus, frecce, PagGiù, giorno chiuso non
 sceglibile, Invio, Esc, Tab intrappolato), OTP, codice sconto valido e sbagliato, contatore, chiusura del messaggio;
 **axe 0 violazioni** con riepilogo, elenco e calendario aperti; nessun errore JavaScript.
@@ -581,7 +592,9 @@ invio) arriva alla conferma su desktop e su mobile. Script in `scratchpad/campi-
 ## Che cosa NON c’è (e perché)
 
 - **Validazione lato server**: lo script aiuta, ma il controllo vero resta del servizio.
-- **Prove con i lettori di schermo veri**: axe e le prove da tastiera non le sostituiscono.
+- **Prove con i lettori di schermo veri** (NVDA, VoiceOver iOS e macOS, TalkBack): axe e le prove da tastiera non le
+  sostituiscono. Valgono soprattutto per i pezzi custom (tendina, autocomplete, calendario e intervallo, pannello degli
+  orari, stepper, cursore, segmentato, scelta non disponibile).
 - **Elenco dei comuni completo**: qui ci sono 30 voci di esempio; in produzione l’elenco ISTAT o un servizio.
 
 ## Stati di caricamento asincrono (02/10 notte, scelte di Matteo)
@@ -605,7 +618,7 @@ Solo dove il puntatore sta sopra (`@media (hover: hover)`): sul telefono l'hover
 | famiglia | pezzi | hover |
 |---|---|---|
 | box | campo, tendina di sistema e custom, data, ora, OTP, caricamento, scelte in box | il bordo scurisce `#909194` → `#5D5E61` (la regola del kit per i campi, estesa a tutti i box) |
-| comandi a icona | ×, occhio, cestino, «i», × dei messaggi | disco di 40 centrato sull'icona, nel **colore dell'icona al 10%** (neutro per ×, occhio e cestino; blu per la «i»; tinta dello stato per la × del messaggio) |
+| comandi a icona | ×, occhio, cestino, «i», × dei messaggi | disco di 40 centrato sull'icona, nel **colore dell'icona**: `#1A1C1E` all'8% per tutti (×, occhio, cestino, «i», − / +; 12% aperta o premuto); tinta dello stato al 10% per la × del messaggio. Tutte le icone comando sono `#1A1C1E` (bianche in scuro) |
 | comandi testuali nel box | «Applica», «Elenco» | compare la sottolineatura (a riposo non c'è, come nel kit) |
 | link fuori dal box | link d'aiuto, link del riepilogo errori, «Rimuovi» | la sottolineatura si ispessisce (proposta hover dei link) |
 | voci selezionabili | opzioni delle liste, giorni del calendario | fondo grigio `#F5F5F7`; l'azzurro `#F2F8FF` resta a ciò che è attivo o scelto |
@@ -615,4 +628,4 @@ Solo dove il puntatore sta sopra (`@media (hover: hover)`): sul telefono l'hover
 | interruttore | spento / acceso | spento: binario e pomello scuriscono; acceso: binario `#1456C0` |
 
 Difetti trovati dal censimento e corretti: «Elenco» tagliato dal `overflow: hidden` del `.btn` del kit; OTP senza hover;
-opacità dei dischi diverse (8% e 12%) unificate al 10%; giorni del calendario in azzurro come le voci attive.
+opacità dei dischi diverse (8% e 12%) allineate all'8% su tutti i comandi a icona (02/10 sera); giorni del calendario in azzurro come le voci attive.

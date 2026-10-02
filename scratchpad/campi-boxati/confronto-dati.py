@@ -1,4 +1,4 @@
-"""Testi del confronto per sezione (artefatto del modulo): che cosa cambia rispetto al KIT HTML di oggi.
+"""Testi del confronto per sezione (artefatto del modulo): che cosa cambia rispetto al KIT HTML attuale.
 Ogni voce è verificata affiancando i due render: lo scatto «KIT HTML attuale» è fatto di pezzi presi dalle pagine
 vere del kit (confronto-kit-vero.mjs + compone-kit-vero.py), lo scatto «nuova UI» è la sezione del modulo
 (confronto-sezioni.mjs). Le misure vengono dal DOM (kit-pezzi/misure.json e la sonda sulla pagina del modulo).
@@ -33,7 +33,7 @@ SEZIONI = [
   "<strong>Prefisso con la bandiera</strong>: nel KIT HTML non c’è → tendina con la bandiera del paese e il prefisso, in un box largo 160 che tiene anche i prefissi a quattro cifre («+353», «+1268»).",
   "<strong>Prefisso fisso</strong> (+39): grigio prima del valore, sulla riga → dentro il box, sulla riga del valore.",
   "<strong>Attenzione</strong>: etichetta arancio con l’icona e riga arancio da 2; quell’arancio sul bianco fa 3,2:1 → bordo arancio e icona arancio; l’etichetta e il messaggio sotto prendono un arancio più scuro, #A85700, a 4,9:1 sul box."], consiglio=[
-  "Numero di telefono in un campo solo, con il prefisso a parte se serve l’estero (" + A('https://design-system.service.gov.uk/patterns/telephone-numbers/', 'GOV.UK, Telephone numbers') + ").",
+  "Numero di telefono in un campo solo, con il prefisso a parte se serve l’estero (" + A('https://design-system.service.gov.uk/patterns/phone-numbers/', 'GOV.UK, Telephone numbers') + ").",
   "Testo dell’attenzione almeno 4,5:1 (" + A('https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html', 'WCAG 1.4.3') + "): da qui l’arancio più scuro del messaggio."]),
  dict(titolo='Ricerca e indirizzo', kit=True, comune=[
   "<strong>Chip dei filtri</strong>: lo stesso markup delle chip del KIT HTML, con la spunta della scelta multipla e la chip scelta piena di blu (misure del modulo: 48, raggio 8, testo da 16).",
@@ -77,7 +77,7 @@ SEZIONI = [
   "<strong>Cursore</strong>: pomello tondo da 24 blu e pista sottile, come il cursore della vetrina del KIT HTML; è l’input nativo.",
   "<strong>Segmentato</strong>: il markup delle chip del kit, con la scelta piena di blu e il testo bianco."], cambia=[
   "<strong>Stepper − n +</strong>: nel KIT HTML non c’è; un numero si scrive in un campo → box con − e + ai lati del valore, frecce della tastiera come un controllo nativo, − spento al minimo e + al massimo; un valore fuori intervallo resta scritto e prende l’errore all’uscita («Al massimo 10 pezzi»).",
-  "<strong>Cursore</strong>: nel KIT HTML c’è solo in vetrina, con la bolla del valore sopra il pomello; il focus del pomello è spento (da tastiera non si vede dove si è) e la parte piena della pista è giusta solo da 0 a 100; due esempi su tre puntano a un elenco di tacche che non esiste → niente bolla: il valore sta in un campo collegato con l’€, cursore e campo si muovono insieme; focus ring sul pomello; minimo e massimo sotto la pista.",
+  "<strong>Cursore</strong>: nel KIT HTML c’è solo in vetrina, con la bolla del valore sopra il pomello e il focus ring arancione attorno al pomello (sotto 3:1 sul fondo pagina); la parte piena della pista è giusta solo da 0 a 100; due esempi su tre puntano a un elenco di tacche che non esiste → niente bolla: il valore sta in un campo collegato con l’€, cursore e campo si muovono insieme; focus ring sul pomello; minimo e massimo sotto la pista.",
   "<strong>Controllo segmentato</strong>: nel KIT HTML c’è solo lo stile di una pillola azzurra, senza nessuna pagina che lo usi → una barra alta 48 con raggio 8, segmenti larghi uguali; è un gruppo di radio e cambia quale campo compilare (codice fiscale o partita IVA).",
   "<strong>Hover della scelta fatta</strong>: nel KIT HTML la chip scelta schiarisce (#4270E4) → il fondo resta #0047BB: un fondo più chiaro accanto a una chip scelta a riposo sembrava un secondo stato. A scelta multipla il testo si sottolinea, perché il clic toglie la scelta; a scelta singola (e nel segmentato) niente hover e cursore normale, perché il clic non cambia niente."], consiglio=[
   "Stepper per piccole quantità, con le frecce della tastiera (" + A('https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/quantity-spinbutton/', 'W3C APG, Quantity Spin Button') + "); per intervalli ampi un campo o il cursore (" + A('https://carbondesignsystem.com/components/number-input/usage/', 'Carbon, Number input') + ").",
@@ -90,7 +90,7 @@ SEZIONI = [
   "<strong>Chip</strong>, a scelta singola e multipla: alte 35, a pillola, testo da 14 → alte 48, raggio 8, testo da 16.",
   "<strong>Risposta singola</strong>: nel KIT HTML le chip restano tutte in vista → dopo la scelta resta solo la chip scelta, con la × per cambiarla, e sotto compare la domanda che ne dipende.",
   "<strong>Sì / No</strong>: nel KIT HTML due radio in linea, senza box → due scelte in box affiancate.",
-  "<strong>Tessere quadrate con l’icona</strong>: ci sono nel KIT HTML, la nuova UI non le usa in questo modulo."], consiglio=[
+  "<strong>Tessere quadrate con l’icona</strong>: ci sono nel KIT HTML (solo vetrina); qui non servono, la nuova UI le usa come primo livello del pannello dei filtri («Prove da decidere · filtri»)."], consiglio=[
   "Chip alte 48, per l’area di tocco (" + A('https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html', 'WCAG 2.5.8') + "; " + A('https://m3.material.io/components/chips/overview', 'Material 3, Chips') + ").",
   "Domanda che dipende dalla risposta subito sotto (" + A('https://design-system.service.gov.uk/components/radios/', 'GOV.UK, Radios: conditionally revealing') + ")."]),
  dict(titolo='Movimenti da scaricare', kit=True, comune=[
@@ -104,7 +104,7 @@ SEZIONI = [
   "<strong>Dal e Al</strong>: due campi affiancati con la nota «gg/mm/aaaa», come nel filtro di bacheca.",
   "<strong>Calendario</strong>: quello del modulo (stessi giorni, stessa tastiera), con in più la fascia del periodo."], cambia=[
   "<strong>Apertura del calendario</strong>: in bacheca l’icona a destra è un link «Apri il calendario» che non apre niente → l’icona sta a sinistra e indica; toccando il box (o con Freccia giù) si apre un calendario solo per i due campi.",
-  "<strong>Due tocchi</strong>: nel KIT HTML non ci sono → il primo tocco fissa l’inizio, il secondo la fine; la fascia mostra il periodo e segue il puntatore; Esc o «Annulla» rimettono le date di prima. La fascia è azzurra con un filo blu da 1 sopra e sotto (#4270E4, 4,5:1 sul bianco): il solo azzurro fa 1,07:1 e la forma del periodo non si vedrebbe; il cerchio sotto il puntatore è azzurro, come la fascia.",
+  "<strong>Due tocchi</strong>: nel KIT HTML non ci sono → il primo tocco fissa l’inizio, il secondo la fine; la fascia mostra il periodo e segue il puntatore; Esc, il tocco fuori o «Annulla» (in fondo al calendario) rimettono le date di prima. La fascia è azzurra con un filo blu da 1 sopra e sotto (#4270E4, 4,5:1 sul bianco): il solo azzurro fa 1,07:1 e la forma del periodo non si vedrebbe; il cerchio sotto il puntatore è azzurro, come la fascia.",
   "<strong>Limiti ed errori</strong>: nel KIT HTML non ci sono → i giorni fuori dai limiti sono barrati e non si scelgono; il messaggio va sul campo che sbaglia (data che non esiste, dopo oggi, più di 12 mesi indietro, «Al» prima di «Dal») ed entra nel riepilogo in cima al modulo.",
   "<strong>Rispetto ad «Altro periodo»</strong>: quello resta senza calendario (chi sceglie un periodo suo sa già le date); questo serve quando ci sono giorni non disponibili.",
   "<strong>Chiusura del calendario, A o B</strong>: <em>A, chiusura automatica</em> (nel modulo): il secondo tocco scrive Dal e Al e chiude — un tocco in meno, ma un tocco sbagliato chiude e per correggere si riapre il calendario. <em>B, con conferma</em> (in «Prove da decidere»): il secondo tocco fissa la fine e il periodo resta in vista; «Conferma» scrive e chiude, «Annulla» lascia le date di prima — un tocco in più, ma si vede il periodo prima di applicarlo e un tocco sbagliato si corregge toccando di nuovo.",
@@ -136,10 +136,11 @@ SEZIONI = [
   "Selezione multipla: le scelte fuori dal box, ognuna col suo bottone, e annunci espliciti (" + A('https://www.24a11y.com/2019/select-your-poison/', 'Sarah Higley, Select your poison') + "; " + A('https://carbondesignsystem.com/components/dropdown/usage/', 'Carbon, Dropdown') + "); da provare con i lettori di schermo.",
   "Codice: il campo unico, che funziona anche senza JavaScript per il riempimento dall’SMS, per incollare e per il lettore di schermo (" + A('https://design-system.service.gov.uk/patterns/confirm-a-phone-number/', 'GOV.UK, Confirm a phone number') + "; " + A('https://web.dev/articles/sms-otp-form', 'web.dev, SMS OTP form') + ")."]),
  dict(titolo='Consensi e preferenze', kit=True, comune=[
-  "<strong>Messaggi</strong> grande, medio e piccolo: uguali al kit.",
+  "<strong>Messaggi</strong> grande, medio e piccolo: forme, colori e icone del kit.",
   "<strong>Checkbox</strong>: uguali al kit."], cambia=[
   "<strong>Domanda sopra le checkbox</strong>: in semibold da 16, come la domanda sopra le radio.",
-  "<strong>Interruttore</strong>: nel KIT HTML un binario chiaro di 36 × 16 con il pomello da 20 che sporge sopra e sotto → binario di 28 × 18 col pomello dentro, blu pieno con la spunta quando è acceso; la descrizione va sotto l’etichetta, in grigio da 14.",
+  "<strong>× dei messaggi</strong>: nel KIT HTML la × c’è sui messaggi grandi e su un solo medio della vetrina (il successo), mai sui piccoli → nel modulo grande e medio con la ×, il piccolo senza (con 8 di margine la × non ci sta); la × chiude e porta il focus al titolo della sezione.",
+  "<strong>Interruttore</strong>: nel KIT HTML un binario chiaro di 36 × 16 con il pomello da 20 che sporge sopra e sotto → binario di 28 × 14 col pomello da 18 dentro (come casella e radio), blu pieno con la spunta quando è acceso; la descrizione va sotto l’etichetta, in grigio da 14.",
   "<strong>Salvataggio dell’interruttore</strong>: nel KIT HTML non c’è → scatta subito e, mentre salva, un anello nel pomello e «Salvataggio…» sotto; poi uno di tre esiti: «Salvato» in verde, che torna alla descrizione dopo un attimo; un esito neutro che resta, in testo scuro («Salvato: gli SMS partono entro 24 ore»); se non riesce, l’interruttore torna com’era e sotto compare il messaggio rosso.",
   "<strong>× dei messaggi</strong>: nel KIT HTML in hover non cambia → un disco del colore del messaggio, al 10%, centrato sulla ×."], consiglio=[
   "Interruttore per le impostazioni che valgono subito (" + A('https://www.w3.org/WAI/ARIA/apg/patterns/switch/', 'W3C APG, Switch') + "; " + A('https://m3.material.io/components/switch/overview', 'Material 3, Switch') + ").",

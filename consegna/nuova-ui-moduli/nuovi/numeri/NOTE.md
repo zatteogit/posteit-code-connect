@@ -122,7 +122,7 @@ pomello e `utilita.js` → `rangeBar()`). Non l’ho riusato:
   percentuale (`range.value + '%'`): giusto solo con minimo 0 e massimo 100. Con 50–500 la pista si riempirebbe oltre la
   fine. Il cursore nuovo ha la sua classe (`.cursore-boxed .cursore-range`) e la parte piena la calcola lo script;
 - la bolla sopra il pomello ripete il valore che il campo collegato già mostra, e copre la legenda;
-- nel kit il focus del pomello è commentato (`core.css:6377-6384`): da tastiera non si vede dove si è;
+- ~~nel kit il focus del pomello è commentato (`core.css:6377-6384`)~~ — **corretto il 02/10 notte**: quel blocco è un doppione morto, il focus vero c'è a `core.css:1458-1464` (anello `#E47701` da 4 px attorno al pomello, verificato da tastiera su `ui-elements-form`); resta il contrasto dell'arancione sotto 3:1 sul fondo pagina (`CENSIMENTO.md` §50);
 - segnalato già nel censimento: due esempi su tre puntano a un `datalist` che non esiste (`marcator0` contro `marcatori0`).
 
 Restano del kit pomello 24 blu `#0047BB` e pista sottile.

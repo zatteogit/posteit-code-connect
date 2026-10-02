@@ -1287,7 +1287,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
 .form-group-boxed .btn.btn-addon.btn-addon-elenco { overflow: visible; }   /* il .btn del kit ritagliava la sottolineatura e la «E» */
 @media (hover: hover) {
   .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover .apri-elenco-testo { text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
-  .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(26, 28, 30, 0.1); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.1); }
+  .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); }
   .aiuto-icona:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); }
   .aiuto-icona[aria-expanded=true] { background-color: rgba(26, 28, 30, 0.12); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.12); }
   .form-ui-boxed .box-messages-dismiss:hover { background-color: color-mix(in srgb, var(--tinta) 10%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--tinta) 10%, transparent); }
@@ -1372,7 +1372,7 @@ form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { ma
   display: inline-flex; align-items: center; justify-content: center; }
 .allegato .allegato-togli::after { content: ""; position: absolute; inset: -0.25rem; }   /* 48 di tocco */
 .allegato .allegato-togli .icon, .allegato .allegato-togli svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
-@media (hover: hover) { .allegato .allegato-togli:hover { background: rgba(26, 28, 30, 0.1); } .dragging-upload-boxed .dragging-upload-percentage:hover:not(.is-sopra) { background: #f2f8ff; } }
+@media (hover: hover) { .allegato .allegato-togli:hover { background: rgba(26, 28, 30, 0.08); } .dragging-upload-boxed .dragging-upload-percentage:hover:not(.is-sopra) { background: #f2f8ff; } }
 @media (prefers-reduced-motion: no-preference) {
   .allegato-barra > span { transition: width .08s linear; }
   .allegato { animation: mi-compare .15s ease-out; }
