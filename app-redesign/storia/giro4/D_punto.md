@@ -1,0 +1,13 @@
+# Brief D · Dare un senso al «punto» blu di Punto, linea, campo
+Leggi prima regole.md. Carica le skill "resource:figma-use" e "resource:figma-use-motion" (animazioni).
+Sezione 2103:4659. Oggi nel pre-login un cerchio blu Ø136 (#0047BB, «ambiente · punto Ø136») entra da sinistra e si ferma nel vuoto sopra «Accedi»: è decorativo, non significa niente. L'utente: «diamo un senso a quella palla blu che entra».
+Idea da realizzare (il nome della proposta È la narrazione): PUNTO → LINEA → CAMPO.
+1. Punto: il punto entra (da sinistra, rotolando/scivolando con molla iOS misurata, niente rimbalzi cartoon) all'altezza del bottone e si posa dove nascerà «Accedi», con il diametro del bottone (altezza del bottone, 56 circa).
+2. Linea: il punto si allunga orizzontalmente e diventa la pillola blu «Accedi» (stessa misura e posizione del bottone attuale); l'etichetta «Accedi» appare quando la pillola è formata. Il punto quindi è il punto d'accesso.
+3. Campo: nel tour, al tocco su Accedi la pillola si comprime nel trattino blu corto (40×4) che sta sopra il primo titolo di sezione della Home («Patrimonio») mentre la Home entra sul campo giallo: la linea diventa la firma dei titoli.
+Frame da aggiornare:
+- Pre-login statici t0 2110:4209, t1 2110:4254, t2 2110:4299: t0 marchio (come ora, il punto non c'è ancora o sta entrando dal bordo); t1 il punto Ø≈56 posato nella posizione di sinistra del bottone, la frase già su; t2 pillola «Accedi» completa (come ora). Togli il cerchio Ø136 decorativo. Aggiorna la nota 2110:4346 (animazione, pausa, riduci movimento: con riduci movimento il bottone appare in dissolvenza breve, niente viaggio del punto) e la riga/didascalia del pre-login (testo che spiega Punto → Linea → Campo).
+- Tour 2255:14188 (Figma Motion): sostituisci l'animazione del cerchio ambiente con la sequenza 1-2-3 sopra, raccordata con il resto del tour (non spostare i tempi delle scene successive più del necessario; se allunghi, sposta in blocco le tracce successive). Niente rampe di opacità su grandi campi gialli, niente giallo pallido nei fotogrammi.
+- Se un altro frame della sezione ha lo stesso cerchio ambiente (cercalo per nome «ambiente · punto»), allinealo.
+Verifica: screenshot dei tre statici; per il tour, get_motion_context/rilettura delle tracce e, se possibile, export_video (uno alla volta) con controllo leggero di 12 fotogrammi (ffmpeg) per verificare la sequenza e l'assenza di giallo pallido (criterio: pixel R>225, G>210, 70<B<205, R−B>40 sotto il 12% del fotogramma). Non riportare URL.
+Non toccare: righe iPhone Duo, Stampa notte, Percorso (li sta lavorando un altro agente).

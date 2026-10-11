@@ -1,6 +1,6 @@
 # HANDOFF — restyling poste.it e card prenotazione (11/10)
 
-Esperimento **fuori dal perimetro della library** (non tocca `h5vaYJomRGgEPKXR1LsfYu`): si lavora
+Capitolo laterale del redesign app, **fuori dal perimetro della library** (non tocca `h5vaYJomRGgEPKXR1LsfYu`): si lavora
 sul file **UI - APP - Benchmark Store Preview**, fileKey **`S0ylugrYCEhHT8Y7YB0bu0`**, page **H**
 (`4055:30`). Sessione precedente chiusa perché i tool Figma (`use_figma`, `get_screenshot`) erano
 spariti dalla sessione pur col connettore «connesso».

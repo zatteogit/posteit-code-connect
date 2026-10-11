@@ -1,0 +1,129 @@
+// ================= TIMELINE · scene12 (multidevice, 64 s) =================
+// temi: 0 QW · 1 Minimal chiara · 2 Minimal scura · 3 Glass chiara · 4 Glass scura · 5 Aurora · 6 Premium · 7 Rosa · 8 Gialla · 9 Nazionale · 10 Peanuts · 11 BH6 · 12 One Piece · 13 Trilli
+
+const OPEN=[7.6,11.4];
+const openC=bez(0.42,0,0.38,1), popE=bez(0.2,0,0.1,1), whipOut=bez(0.6,0,1,1), whipIn=bez(0,0,0.2,1);
+function alphaAt(t){
+ if(t<OPEN[0]) return 0;
+ if(t<OPEN[1]) return 180*openC(seg(t,OPEN[0],OPEN[1]));
+ return track([[OPEN[1],180],[17.4,180],[18.6,75],[64,75]],t);
+}
+const K={
+ Y:[[0,0],[6.0,0],[6.8,-10],[7.6,0],[11.8,3],[13.0,3],[13.8,0],[15.4,-3],[16.8,-3],[17.4,0],[18.6,65],[22.9,58],[64,58]],
+ pn:[[0,0],[7.6,0],[11.4,1],[64,1]],
+ rz:[[0,0],[17.4,0],[18.6,90],[64,90]],
+ rx:[[0,0],[17.4,0],[18.6,-10],[22.9,-7],[64,-7]],
+ wy:[[0,0],[17.4,0],[18.6,32],[22.9,20],[64,20]],
+ s:[[0,0.6],[6.0,0.6],[7.4,1],[11.8,1],[13.0,1.03],[13.8,1],[17.4,1],[18.6,0.86],[22.9,0.89],[64,0.89]],
+ ty:[[0,0],[17.4,0],[18.6,-150],[64,-150]],
+ persp:[[0,2000],[64,2000]],
+};
+const SW=[[13.9,15.4,3,5]];
+const WH=[23.0,27.6,32.2,36.8,48.0]; // frustate fra un eroe e il successivo
+function velN(e,p){const h=0.008,a=Math.max(0,p-h),b=Math.min(1,p+h);return (e(b)-e(a))/(b-a);}
+let _PIN=null,_POUT=null; function mbIn(p){if(_PIN==null)_PIN=velN(whipIn,0);return Math.min(22,22*velN(whipIn,p)/_PIN);} function mbOut(p){if(_POUT==null)_POUT=velN(whipOut,1);return Math.min(22,22*velN(whipOut,p)/_POUT);}
+function whipX(t,tin,tout){ // x e mosso per un dispositivo visibile fra tin e tout
+ if(t<tin||t>=tout) return null;
+ if(t<tin+0.32){const p=seg(t,tin,tin+0.32);return {x:1900*(1-whipIn(p)),mb:mbIn(p)};}
+ if(t>=tout-0.18){const p=seg(t,tout-0.18,tout);return {x:-1900*whipOut(p),mb:mbOut(p)};}
+ return {x:0,mb:0};}
+
+// ---- flussi di schermo (tempo locale τ in s dall'ingresso del telefono)
+function tapA(t,t0){ return seg(t,t0,t0+0.45); }
+function flowHero(nm,tau,vh){
+ if(nm==='IP') return {scroll:0, pg:'pat', mode:'zoom', r0:[16,228,370,118], rad0:24, p:seg(tau,1.0,1.6), pscroll:520*io(seg(tau,1.95,3.9)), tap:{x:201,y:287,a:tapA(tau,0.82)}, barDown:sm(seg(tau,1.0,1.4))};
+ if(nm==='B2') return {scroll:360*io(seg(tau,0.55,1.45)), pg:'ope', mode:'tab', p:seg(tau,1.85,2.25), pscroll:900*io(seg(tau,2.55,3.95)), tap:{x:128,y:vh-51,a:tapA(tau,1.68)}};
+ if(nm==='B1') return {scroll:0, pg:'bac', mode:'zoom', r0:[232,66,36,36], rad0:18, p:seg(tau,1.0,1.6), pscroll:280*io(seg(tau,1.95,3.6)), tap:{x:250,y:84,a:tapA(tau,0.82)}, barDown:sm(seg(tau,1.0,1.4))};
+ return {scroll:0};}
+function TL12(t){
+ const P={}; for(const k in K) P[k]=track(K[k],t,io);
+ P.alpha=alphaAt(t); P.mb=0; P.floor=1;
+ // ---- libro (pieghevole a libro): line-up, eroe, tenda, uscita
+ const enterB=popE(seg(t,2.54,3.24)); P.devO=enterB; P.ty+=60*(1-enterB); P.tx=0;
+ if(t>=WH[0]-0.18){ const p=seg(t,WH[0]-0.18,WH[0]); P.tx=-1900*whipOut(p); if(t<WH[0]) P.mb=mbOut(p); else P.devO=0; }
+ P.k=3; if(t>=14.35) P.k=5; P.k2=P.k; P.pr=0; P.pl=0; P.pc=0; P.qi=1; P.zi=1; P.dk=0; P.qc=1; P.zc=1; P.sbk=P.k;
+ for(const [sa,sb_,from,to] of SW){ if(t>=sa && t<sb_){ const p=seg(t,sa,sb_); P.k=from; P.k2=to; P.pr=P.pl=P.pc=sm(p); P.gp=sm(p); P.qi=1; P.dk=0;
+   P.zi=p<0.3?1:1+0.035*(1-sm(seg(p,0.74,1))); } }
+ P.win=0;
+ { const w0=OPEN[0]-0.05, w1=13.8; P.winFade=Math.max(sm(seg(t,13.35,13.8)),1-sm(seg(t,w0,w0+0.4))); P.wcB=sm(seg(t,w0+0.45,w0+1.1)); P.bsH=sm(seg(t,7.25,7.65))*(1-sm(seg(t,13.85,14.25))); if(t>=w0 && t<w1){ P.win=1; const al=P.alpha; const u=cl(al/90,0,1); P.cB=18*sm(u); P.cV=0.75*sm(cl(u*1.15,0,1));
+   let v=cl((al-90)/90,0,1); const tail=seg(t,OPEN[1]-0.2,OPEN[1]+1.0);
+   P.wE=Math.max(380*(1-sm(tail)),700*(1-sm(v))); if(al>=179.9) P.wE=380*(1-sm(tail)); P.wV= al>=179.9 ? 0.45*(1-sm(tail)) : 0.45+0.35*(1-v); P.zi=1+0.10*(1-sm(al>=179.9?1:v))*(al>=179.9?(1-sm(tail)):1);
+   P.wE=0; P.cB=0; P.zi=1+0.12*(1-sm(cl(al/180,0,1))); { const dA=(alphaAt(t+0.02)-alphaAt(t-0.02))/0.04; P.wMB=0; P.cMB=0; } P.k2=P.k; P.pr=P.pl=P.pc=0; P.qi=1; P.qc=1; } }
+ P.sb = sm(seg(t,18.6,19.1));
+ // alone colorato del tema in primo piano
+ P.glow = sm(seg(t,6.4,7.4));
+ // ---- testi: solo «45 milioni di esperienze» in apertura, logo su grigio chiaro in chiusura
+ P.tag = sm(seg(t,0.15,0.75))*(1-sm(seg(t,1.75,2.25))); P.tagS=1.06-0.06*soft(seg(t,0.15,2.2)); P.tagY=455; P.intro = 1-sm(seg(t,1.85,2.6));
+ P.fade=0; P.cap=''; P.capO=0; P.gp=P.pr;
+ // ---- line-up multidevice (con il libro chiuso al centro)
+ P.FL={};
+ const LU=[['L0',210,0],['L1',505,1],['L3',1095,3],['L4',1390,4]];
+ for(const [nm,x,i] of LU){ const e=popE(seg(t,2.3+i*0.12,2.3+i*0.12+0.7)); if(e<=0) continue;
+  const ex=Math.pow(seg(t,5.9,6.75),2.2), dir=x<800?-1:1; const o=e; if(ex>=1) continue;
+  P.FL[nm]={x:x+dir*1250*ex, y:529+70*(1-e), s:0.545, o, F:{scroll:150*io(seg(t,3.7+i*0.15,5.7+i*0.15)), cas:seg(t,2.42+i*0.12,3.5+i*0.12)}}; }
+ // ---- telefoni classici 3D: Premium, Rosa, Gialla
+ P.B={};
+ const HERO=[['IP',6,WH[0],WH[1],-16,10],['B2',7,WH[1],WH[2],14,-10],['B1',8,WH[2],WH[3],-12,8]];
+ for(const [nm,th,a,b,y0,y1] of HERO){ const w=whipX(t,a,b); if(!w) continue; P.mb=Math.max(P.mb,w.mb);
+  P.B[nm]={tx:w.x, ty:-8, s:0.92, rx:3, ry:y0+(y1-y0)*io(seg(t,a,b)), th, F:flowHero(nm,t-a,DEVS[nm].vh)}; P.k=th; }
+ // ---- telefono a conchiglia: chiuso (display esterno), apertura, scroll, posa flex col titolo PST
+ { const w=whipX(t,WH[3],WH[4]); if(w){ P.mb=Math.max(P.mb,w.mb); P.k=9;
+   const fold= t<38.6?180 : t<40.6? 180*(1-openC(seg(t,38.6,40.6))) : track([[40.6,0],[43.0,0],[44.4,62],[49,62]],t);
+   P.F={tx:w.x, ty:-6, th:9, fold,
+    rx:track([[36.8,0],[43.0,0],[44.4,62],[49,62]],t),
+    ry:track([[36.8,-18],[38.6,-6],[40.6,0],[43.0,0],[44.4,-14],[47.9,-7]],t),
+    s:track([[36.8,1.15],[38.6,1.15],[40.6,0.9],[43.0,0.9],[44.4,1.1],[47.9,1.13]],t),
+    F:{scroll:0, pg:'pat', mode:'zoom', r0:[16,228,370,185], rad0:24, p:seg(t,41.15,41.75), pscroll:500*io(seg(t,41.95,43.0)), tap:{x:201,y:320,a:tapA(t,40.95)}, barDown:sm(seg(t,41.15,41.55))}, flex:sm(seg(t,44.2,44.7))}; } }
+ return P;}
+
+window.renderPose=renderPose; window.render=render;
+
+// ================= scene13: tempo nuovo (griglia 120 BPM) =================
+const TEND=74.5;
+const MAP=[[0,0],[8,7.6],[12,11.4],[14,13.8],[15.2,15.0],[18,17.4],[23,22.5],[24,23.0],[28,27.6],[32,32.2],[36,36.8],[47,48.0]];
+const lin=x=>x;
+function mapOld(t){ return t>=47 ? 48.0+(t-47) : track(MAP,t,lin); }
+const PAIRS=[[47.0,52.0,['P0','P1'],10],[52.0,57.0,['P2','P3'],12]];
+function TLb(t){
+ const P=TL12(mapOld(t));
+ // ---- extra a coppie, grandi
+ for(const [a,b,nms,k] of PAIRS){ if(t<a-0.01||t>=b+0.6) continue;
+  const last=(b>=57.0);
+  let gx=0, o=1, s=0.9, sp=0;
+  if(t<a+0.32){const p=seg(t,a,a+0.32); gx=1900*(1-whipIn(p)); P.mb=Math.max(P.mb,mbIn(p));}
+  if(!last && t>=b) continue;
+  if(!last && t>=b-0.18){const p=seg(t,b-0.18,b); gx=-1900*whipOut(p); P.mb=Math.max(P.mb,mbOut(p));}
+  if(last){ const e=sm(seg(t,56.6,57.3)); o=1-e; s=0.9*(1-0.35*e); sp=e; }
+  P.k=k; P.k2=k;
+  nms.forEach((nm,i)=>{ const x=i?1060:540; const cas=seg(t,a+0.22+i*0.18,a+1.25+i*0.18);
+  if(nm==='P0') P.FL[nm]={x:x+gx+(x-800)*0.6*sp, y:505, s, o, F:{scroll:0, cas, pg:'ope', mode:'tab', p:seg(t,a+2.05,a+2.45), pscroll:760*io(seg(t,a+2.7,b-0.35)), tap:{x:128,y:DEVS.B3.vh-51,a:tapA(t,a+1.88)}}};
+  else P.FL[nm]={x:x+gx+(x-800)*0.6*sp, y:505, s, o, F:{scroll:420*io(seg(t,a+1.3+i*0.35,b-0.9+i*0.2)), cas}}; });
+ }
+ if(t>=47 && t<57.3) P.glow=1;
+ // ---- muro finale
+ if(t>=56.9){ if(!WL) WL=wallLayout(); let r=0;
+  for(const nm in WL){ const st=WL[nm]; const p=popE(seg(t,57.0+r*0.14,57.0+r*0.14+0.5)); r++; if(p<=0) continue;
+   P.FL[nm]={x:st.x, y:st.y+30*(1-p), s:WALL_S*(0.85+0.15*p), o:p, sc:0}; }
+  P.glow=1-sm(seg(t,57.0,57.8)); }
+ // ---- chiusura: il muro si sfoca, torna «45 milioni di esperienze» con il logo
+ P.wallDim=sm(seg(t,61.5,62.5));
+ if(t>=62.0){ P.tag=sm(seg(t,62.3,63.0)); P.tagY=372; P.tagS=1.04-0.04*soft(seg(t,62.3,64.5)); }
+ P.logo=sm(seg(t,63.0,63.7));
+ return P;}
+window.TEND=TEND;
+
+// ================= v23: apertura nello smartphone Android (zoom dentro lo schermo), chiusura su giallo =================
+const OFF=6.0, EI=0.2, E0=68.75;
+function TL(u){
+ const P=TLb(u-OFF);
+ P.intro=0; P.ic0=0; P.logo=0;
+ // apertura: lo smartphone su giallo lancia l'app (intro 1C), si entra nello schermo, «Un'unica app» → «45 milioni di esperienze», il giallo si chiude a iride sul line-up
+ if(u<8.7){ const z=io(seg(u,3.0,4.5)), iris=bez(0.55,0,0.85,1)(seg(u,7.9,8.55));
+  P.ph={t:u-EI, z:1-z, S0:4.7, w:1-iris, fade:1-sm(seg(u,4.55,4.9)), bare:false};
+  P.endBg = u<7.9?1:0; }
+ P.t1=sm(seg(u,4.85,5.3))*(1-sm(seg(u,5.75,6.1))); P.t1Y=455+14*(1-sm(seg(u,4.85,5.3)))-12*sm(seg(u,5.75,6.1));
+ // chiusura
+ P.wallDim=sm(seg(u,66.4,67.2));
+ if(u>=66.0){ P.tag=sm(seg(u,66.6,67.3))*(1-sm(seg(u,68.25,68.65))); P.tagY=455; P.tagS=1.04-0.04*soft(seg(u,66.6,68.6)); }
+ if(u>=68.3){ P.ph={t:u-E0, z:0, S0:2.6, w:1, fade:1, bare:true}; P.endBg=1; P.endBgW=bez(0.55,0,0.35,1)(seg(u,68.35,68.95)); }
+ return P;}
