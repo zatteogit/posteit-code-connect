@@ -19,4 +19,6 @@ l'esperimento di restyling di poste.it con lo stesso linguaggio.
 | `video/` | sorgente del multidevice v26 e note di tutte le versioni |
 | `restyling-poste-it/` | handoff e motore dell'esperimento sul sito |
 
+Nel repo dedicato, `CLAUDE.repo-nuovo.md` va rinominato `CLAUDE.md` (qui no: in questo repo un CLAUDE.md in sottocartella diventerebbe memoria di directory).
+
 File Figma: `S0ylugrYCEhHT8Y7YB0bu0` («UI - APP - Benchmark Store Preview»).
