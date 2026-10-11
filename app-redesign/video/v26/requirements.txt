@@ -1,4 +1,0 @@
-# versioni usate per il render originale (Python 3.11)
-numpy==2.4.6
-scipy==1.17.1
-Pillow==12.3.0
