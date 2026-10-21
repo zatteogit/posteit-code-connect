@@ -1022,5 +1022,199 @@
     "Una lista per gruppo di documenti: quelli da leggere non si mescolano con quelli caricati."
    ]
   }
+ },
+ {
+  "page": "Box",
+  "sezione": "Media",
+  "guida": "media",
+  "set": [
+   "media",
+   "media_wizard"
+  ],
+  "occhiello": "DISPLAY  ·  COMPONENT",
+  "titolo": "Media",
+  "intro": "Un’illustrazione accanto a un messaggio breve. `media` è il blocco semplice, con l’illustrazione a sinistra; `media_wizard` è la versione per i contenitori dei percorsi guidati, che a xs va in colonna e può avere un bottone.",
+  "classi": ".media · .media-left · .media-right · .media-object · .media-wizard",
+  "anatomia": {
+   "blocchi": [
+    "media anatomy",
+    "media_wizard anatomy"
+   ],
+   "intro": "Illustrazione e testo ci sono in tutti e due; `media_wizard` aggiunge il bottone e la scelta del layout."
+  },
+  "configurazioni": {
+   "intro": "Quattro configurazioni: una per `media` e tre per `media_wizard`, dove si scelgono layout, misura dell’illustrazione e bottone.",
+   "voci": [
+    {
+     "nome": "Media base",
+     "set": "media",
+     "valori": {
+      "family": "object"
+     },
+     "chip": [
+      "family=object"
+     ],
+     "testo": "Titolo e frase con l’illustrazione a sinistra. Rimanda altrove, e nel kit HTML ha accanto la lista dei link."
+    },
+    {
+     "nome": "Wizard senza bottone",
+     "set": "media_wizard",
+     "valori": {
+      "layout": "media",
+      "image-size": "small",
+      "has-button": false,
+      "breakpoint": "sm"
+     },
+     "chip": [
+      "layout=media",
+      "image-size=small",
+      "has-button:off"
+     ],
+     "testo": "Illustrazione piccola e link nel testo, per dire all’utente che quella non è la strada giusta per lui."
+    },
+    {
+     "nome": "Wizard in colonna",
+     "set": "media_wizard",
+     "valori": {
+      "layout": "grid",
+      "image-size": "large",
+      "has-button": true,
+      "breakpoint": "sm"
+     },
+     "chip": [
+      "layout=grid",
+      "image-size=large",
+      "has-button:on"
+     ],
+     "testo": "Illustrazione grande sopra e bottone sotto il testo, quando il blocco chiede di fare una cosa."
+    },
+    {
+     "nome": "Wizard affiancato con bottone",
+     "set": "media_wizard",
+     "valori": {
+      "layout": "media",
+      "image-size": "large",
+      "has-button": true,
+      "breakpoint": "sm"
+     },
+     "chip": [
+      "layout=media",
+      "image-size=large",
+      "has-button:on"
+     ],
+     "testo": "Testo e bottone accanto all’illustrazione grande, per proporre una scorciatoia dentro un percorso."
+    }
+   ]
+  },
+  "uso": {
+   "intro": "Sono blocchi rari: ognuno compare in una o due pagine.",
+   "righe": [
+    {
+     "voce": "Media base",
+     "pagine": "Assistenza · Chiamaci, Homepage: 2 pagine",
+     "perche": "«Cliente business?»: rimanda all’assistenza dedicata."
+    },
+    {
+     "voce": "Wizard senza bottone",
+     "pagine": "Assistenza · Recupero credenziali: 1 pagina",
+     "perche": "«Sei un utente business?»: manda al sito giusto chi è entrato nel recupero sbagliato."
+    },
+    {
+     "voce": "Wizard in colonna",
+     "pagine": "Cerca · Risultati: 1 pagina",
+     "perche": "«Aiutaci a migliorare»: in fondo ai risultati propone il sondaggio."
+    },
+    {
+     "voce": "Wizard affiancato con bottone",
+     "pagine": "Nessuna pagina del kit: compare solo nella vetrina dei componenti applicativi.",
+     "perche": "Propone il login, per non compilare i dati a mano."
+    }
+   ]
+  },
+  "bande": {
+   "xs": "In `media_wizard` illustrazione e testo vanno in colonna, centrati; `media` resta affiancato.",
+   "sm": "In tutti e due l’illustrazione sta accanto al testo.",
+   "md": "Come sm.",
+   "lg": "Come sm."
+  },
+  "da_fare": {
+   "intro": null,
+   "coppie": [
+    {
+     "fare": {
+      "testo": "Nei percorsi guidati metti `media_wizard` dentro un contenitore: bordo, fondo e margini li dà il contenitore.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "set": "media_wizard",
+       "valori": {
+        "layout": "media",
+        "image-size": "small",
+        "has-button": false,
+        "breakpoint": "xs"
+       }
+      }
+     },
+     "evitare": {
+      "testo": "Ricavarlo da `media`: a xs `media` non va in colonna e il testo resta schiacciato accanto all’illustrazione.",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "set": "media",
+       "valori": {},
+       "modo": "xs",
+       "larghezza": 336
+      }
+     }
+    },
+    {
+     "fare": {
+      "testo": "Con `has-button` acceso, porta a un’azione sola, come «Accedi» o «Partecipa».",
+      "fonte": "Dal kit HTML",
+      "esempio": {
+       "set": "media_wizard",
+       "valori": {
+        "layout": "grid",
+        "image-size": "large",
+        "has-button": true,
+        "breakpoint": "xs"
+       }
+      }
+     },
+     "evitare": {
+      "testo": "Due bottoni nel blocco: diventa una scelta, e un messaggio così breve non la regge.",
+      "fonte": "Raccomandazione",
+      "esempio": {
+       "pezzi": [
+        {
+         "set": "media_wizard",
+         "valori": {
+          "layout": "grid",
+          "image-size": "large",
+          "has-button": true,
+          "breakpoint": "xs"
+         }
+        },
+        {
+         "set": "button-solid",
+         "valori": {
+          "Label Text": "Scopri di più",
+          "Type": "secondary",
+          "Size": "xs",
+          "Has Icon": false
+         }
+        }
+       ],
+       "gap": -8,
+       "allinea": "centro"
+      }
+     }
+    }
+   ],
+   "buone_pratiche": [
+    "L’illustrazione dà il tema e il testo il contenuto: non ripetono la stessa cosa.",
+    "Scrivi un titolo breve, una domanda o un invito.",
+    "`media` occupa mezza riga: nel kit HTML l’altra metà porta i link a cui rimanda.",
+    "Prendi le illustrazioni dalla library; se manca quella esatta, usa un’equivalente alla stessa misura."
+   ]
+  }
  }
 ]

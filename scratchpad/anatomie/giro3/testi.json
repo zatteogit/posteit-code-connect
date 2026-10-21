@@ -4531,7 +4531,7 @@
   "set": "11777:62",
   "desc": {
    "id": "24036:174103",
-   "t": "La foto della sezione vetrina nei due tagli; è uguale a tutti i breakpoint."
+   "t": "La foto della sezione vetrina: taglio largo a xs, taglio verticale da sm. Il punto focale sceglie quale parte della foto resta visibile."
   },
   "parts": [
    {

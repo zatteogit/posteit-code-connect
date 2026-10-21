@@ -72,7 +72,7 @@ istanze della library.
 
 Il −2 / −1 sta **fuori** dal pannello, ed è del guscio: `abstract-funnel` senza breadcrumb
 rende 168 contro 169 a lg, e lo stacco stepper → pannello è 1 px corto a entrambe le bande.
-Non tocca i campi (RESIDUI §134-c). Affiancati a scala 1: `scatti/affianca-lg.png`,
+Non tocca i campi (RESIDUI §136-c). Affiancati a scala 1: `scatti/affianca-lg.png`,
 `scatti/affianca-xs.png`; l'unica differenza visibile è il logo «Crescere sostenibili»,
 censurato di proposito in Figma.
 
@@ -224,7 +224,7 @@ ripuliti dalla virgola doppia, zero istanze su main morte.
 
 ## 8. Commenti di Marina (01/10, notte)
 
-Quattro commenti sul branch, letti con la REST. Esiti in `RESIDUI.md` §134-m; in breve: due set paralleli
+Quattro commenti sul branch, letti con la REST. Esiti in `RESIDUI.md` §136-m; in breve: due set paralleli
 (confermato), **OTP con caselle tutte uguali** (applicato: raggio 16 come la bozza, asse `position` tolto; stacco
 riportato a 4 dall'utente; rovescia la proposta del 01/10, quindi resta fra le decisioni aperte), **«manca la €»** (istanza in
 `content=none` dove serviva `placeholder`: corretta, ed era l'unica), **icone in testa come sull'app** (applicato su

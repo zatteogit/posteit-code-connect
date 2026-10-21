@@ -629,7 +629,7 @@
  },
  {
   "xid": "23846:2172",
-  "testo": "Da sm l’asse `picture-position` mette l’immagine a sinistra o a destra. A xs l’immagine va sempre sopra il testo, a tutta larghezza."
+  "testo": "Da sm l’asse `picture-position` mette l’immagine a sinistra o a destra. A xs l’immagine va sempre sopra il testo, a tutta larghezza. La foto e la sua area focus si scelgono sull’immagine annidata, con `asset` e `focus`."
  },
  {
   "xid": "23846:2175",
@@ -649,7 +649,7 @@
  },
  {
   "xid": "24036:174176",
-  "testo": "L’asse `focus` sceglie la parte della foto che resta visibile: `focus=top`, `focus=center` o `focus=bottom`. Nel kit HTML il ritaglio parte sempre dall’alto."
+  "testo": "L’asse `focus` sceglie la parte della foto che resta visibile: `focus=top`, `focus=center` o `focus=bottom`. Nel kit HTML sono le classi `mode-img-top`, `mode-img-middle` e `mode-img-bottom`, attive da sm; a xs la foto larga parte sempre dall’alto."
  },
  {
   "xid": "24036:177643",

@@ -26214,6 +26214,25 @@ più vecchio del file, e `guida_prep.py --corto` si ferma finché non si ricaric
 - **Code Connect**: tolti i template di `.media-trendy-background` e `.media-trendy-subject` (set cancellati), il soggetto di `card-trendy-*` ora è in linea; `.carousel-b` ripuntato al componente vivo 6428:97579 (slot `Dots` unico, via il marcatore di nodo assente); nuovi `drilldown-section` (tone → `drilldown-section-dashboard`, e `detail` è la stessa classe dentro `#layer-03`), `drilldown-section-obj` (h3/h4/none) e `ico-pin` (sfondo del `.box-wrap`, non `<img>`). Fotografie `nomi-set.txt` (272) e `varianti-vive.txt` aggiornate. Gate: nomi, props, enum, varianti a 0 problemi, `tsc` e `parse` puliti; copertura 270/271 — scoperti solo i tre atom di documentazione (`.doc-*`) e le due barre Safari, che non hanno markup.
 - Il vecchio `.doc-prop` (23872:150114) è marcato `⛔ DEPRECATO`: lo cancella l'utente dall'interfaccia.
 
+## 01/10 — `.doc-prop`: il glifo dello swap è quello di Figma
+
+Su indicazione dell'utente (icone del Corporate incollate in `.backup`) la variante `type=swap` di `.doc-prop`
+(`24093:327`, page Extra) non usa più ⇄: porta il vettore del pannello Properties di Figma (rombo con freccia,
+`24568:3621`), scalato 12/14 come gli altri glifi (11,13 nel riquadro 14), fill legato allo stesso token del
+rombo della variante. 24 istanze su 24 lo seguono; descrizione del set e commento di `pillole.js` aggiornati,
+zero testi di tavola che nominavano ⇄. Le altre icone di `.backup` (toggle del Boolean, «Nested instances»)
+restano da valutare: v. RESIDUI.
+Cancello REST identico: 2416421249 · 1939563854 · 1220566705 · 760457131 (196 frame).
+
+## 01/10 — `.doc-prop`: valori in Regular e variante `nested`
+
+Rilievo dell'utente («poca differenza fra "Padding" e i valori»): nome e valori erano tutti e due
+`.documentation/tag` Semi Bold 10, distinti solo dal grigio. Il valore passa a `.documentation/caption` (Regular 10)
+in `ink/muted`, come nel pannello di Figma; `ink/faint` sulla tinta `prop/surface` starebbe sotto 4,5:1. 982
+istanze su 982 seguono. Poi la variante `type=nested` (RESIDUI §135): 13 set espongono istanze annidate, cinque
+anatomie ne descrivevano la configurazione senza nominarla. Cancello REST identico (2416421249 · 1939563854 ·
+1220566705 · 760457131); `verifica_doc.py` senza sbordi nuovi.
+
 ## 30/09 — Campi «boxed»: prova di fattibilità sul kit e ricostruzione in WIP
 
 Richiesta dell'utente: ricostruire con la library, nella page **WIP**, la bozza `test-form`
@@ -26231,7 +26250,7 @@ fattibilità nel kit. Verbale completo: `scratchpad/campi-boxati/README.md`.
   library; due bande clonate da `form-01` (xs compilata, lg vuota). Costruite da zero e non per
   clone (il clone perde i `componentPropertyReferences`).
 - **Confronto a scala 1**: pannello **670 = 670** (lg) e **914 = 914** (xs), ogni blocco interno a
-  Δ 0; −2 / −1 fuori dal pannello, del guscio (RESIDUI §134-c).
+  Δ 0; −2 / −1 fuori dal pannello, del guscio (RESIDUI §136-c).
 - ⚠ **Il bordo della bozza non passa WCAG 1.4.11**: `#CACCCE` fa 1,61:1 sul bianco, e il fondo
   `#F5F5F7` non delimita (1,1:1). Portato a `color/neutral/60` `#909194`, il bordo della
   `.form-control` del kit: 3,15:1.
@@ -26304,7 +26323,7 @@ per il kit: `docs/campi-boxati-adeguamento-kit.md` (pubblicate anche come pagina
 ## 01/10 (3) — Campi boxed in parallelo coi set a filetto (WIP)
 
 Indicazione dell'utente: *«i due set di campi devono poter viaggiare parallelamente»*. Verbale in
-`scratchpad/campi-boxati/README.md` §7, voci in `INVENTARIO.md` §L, residuo in `RESIDUI.md` §134-l.
+`scratchpad/campi-boxati/README.md` §7, voci in `INVENTARIO.md` §L, residuo in `RESIDUI.md` §136-l.
 
 - **Prima di toccare, la prova**: istanze usa-e-getta del set a filetto scambiate col boxed. Lo scambio conserva le
   property **per nome**, quindi i difetti erano tutti di nome: `Icon Type` con due significati opposti (in coda / in
@@ -26321,14 +26340,14 @@ Indicazione dell'utente: *«i due set di campi devono poter viaggiare parallelam
 - ⚠ **Lo scambio d'istanza aggancia per nome anche un INSTANCE_SWAP**: due property `Icon Type` su due nodi diversi
   sono la stessa property per lo scambio. *Un nome uguale con un ruolo diverso è peggio di un nome diverso.*
 - **Aperti**: la `text-area` a filetto chiama il fuoco `focused` (gli altri `active`), da rinominare in libreria; i
-  commenti di Marina, che senza la REST non si leggono (§134-m).
+  commenti di Marina, che senza la REST non si leggono (§136-m).
 - **Id**: guida 24519:138839; tavola 24521:46, sezione L 24529:52; property nuove `placeholder` su
   `text-field_boxed` e `text-area_boxed`, `Focus Ring` sui tre set.
 
 ## 01/10 (4) — Commenti di Marina sui campi boxed (WIP)
 
 Letti con la REST (`FIGMA_TOKEN` solo nell'ambiente del comando). Quattro sul branch, tutti di Marina, 01/10
-mattina. Esiti in `RESIDUI.md` §134-m, verbale in `scratchpad/campi-boxati/README.md` §8.
+mattina. Esiti in `RESIDUI.md` §136-m, verbale in `scratchpad/campi-boxati/README.md` §8.
 
 - **OTP con caselle tutte uguali** (applicato): raggio 16 su ogni casella, stacco 8 (`spacing/gap/small`), come la
   bozza. Asse `position` tolto da `.input-otp_boxed`: 68 caselle ripuntate su `middle` (passata idempotente, due
@@ -26394,7 +26413,7 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 
 - Commento nuovo di Marina, letto via REST: confrontare i campi dei consulenti (app «POLO — Nuovo Conto», sezione
   «Prova preferita») con i nostri e stabilire le razionali. Letti i nodi (`draft_input v1`, `input/validation`,
-  `input-discount`), non gli screenshot: INVENTARIO §M, RESIDUI §134 n.
+  `input-discount`), non gli screenshot: INVENTARIO §M, RESIDUI §136 n.
 - **La bozza `test-form` da cui siamo partiti è il loro `draft_input v1`**: stessa scatola, stessi padding, stessa
   tipografia. Quindi le differenze non sono due proposte a confronto, sono le correzioni che il web ha chiesto: bordo
   (2,79:1 non passa 1.4.11), fuoco a 2 px con l'anello del kit, OTP a 66 di altezza e stacco 4 (con 44 + 16 un codice da
@@ -26410,7 +26429,7 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   sintesi per la chiamata. ⚠ Rileggendola sono venuti fuori **tre errori miei**: il carattere del kit è **Inter**
   (`core.css:24`), quindi M1 non è una differenza di carattere; la nota in errore nel boxed resta **grigia** come nel
   kit (il rosso va su `.help-block`, non sulla `.note`); e nel set `text-field_boxed` l'importo **non** porta né l'intero
-  a destra (D7) né lo stacco 0 fra intero e centesimi — sulla tavola sono override d'istanza dichiarati (RESIDUI §134 o).
+  a destra (D7) né lo stacco 0 fra intero e centesimi — sulla tavola sono override d'istanza dichiarati (RESIDUI §136 o).
 - **Etichette delle misure senza righine** (rilievo dell'utente): fuori dalla striscia l'etichetta è solo il badge.
   Lo script spegneva il `fondo` ma non le `righe` del componente: 479 etichette sul main e 15 in WIP, e
   `anatomia_misure.js` spegne tutte e due.
@@ -26437,7 +26456,7 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   le 16 varianti di `text-field_boxed` con `has-action` sulla tavola di confronto (sezione «M14 casistiche»): stato ×
   esito × contenuto, più gli stati dell'azione (riposo, hover, premuto, fuoco da tastiera). Nel disabilitato l'azione
   ora è grigia (`color/interaction/default/label/disabled`, come `.btn-default[disabled]`); «Rimuovi» solo con un codice
-  scritto. ⚠ Il `link` della library in hover non sottolinea, il kit sì: RESIDUI §134 q.
+  scritto. ⚠ Il `link` della library in hover non sottolinea, il kit sì: RESIDUI §136 q.
 
 ## 01/10 (11) — Guida e confronto aggiornati: fuoco da click e da tastiera, consigli, spaziature
 
@@ -26462,7 +26481,7 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 - ⚠ **Col testo di Android si rompevano tutti e due**: il filetto del kit (campo fermo a 40) e il boxed (fermo a 66).
   Corretto `boxed.css`: `min-height` al posto di `height`, padding del valore e `top` dell'etichetta in `em`. Regressione:
   vetrina 37 campi × 4 larghezze identica al pixel (confronto con `stress-vetrina.json` di prima). Dopo, il boxed cresce
-  a 130 e regge; il filetto resta rotto (difetto del kit, RESIDUI §134 r).
+  a 130 e regge; il filetto resta rotto (difetto del kit, RESIDUI §136 r).
 
 ## 01/10 (13) — Selettore boxed, altri controlli, piano degli interventi
 
@@ -26523,9 +26542,9 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
   a tempi fissi. Hanno trovato un difetto del foglio: l'anello arancio compariva al clic sui box con addon; corretto
   (`:not(.focus-mouse)`), verificato: al clic niente anello, col Tab 3 px `#E47701`.
 - **Residui**: cartigli del selettore fatti; `text-area` a filetto `focused` → `active` nel branch (template aggiornato, gate
-  rosso finché la fotografia del principale non vede il merge); §135 chiusa (due etichette spostate a mano). ⚠ Il `link`
+  rosso finché la fotografia del principale non vede il merge); §137 chiusa (due etichette spostate a mano). ⚠ Il `link`
   nel branch: ogni scrittura sulla sottolineatura si propaga alle sei varianti, ora nessuna è sottolineata; da sistemare a
-  mano prima del merge (RESIDUI §134 q).
+  mano prima del merge (RESIDUI §136 q).
 - **Interruttore**: l'utente l'ha messo a sinistra, attaccato all'etichetta; M19 aggiornata (vicinanza etichetta–controllo,
   W3C Low Vision §3.6.2).
 
@@ -26743,7 +26762,7 @@ tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura
 
 Il resto del 02/10 sul pacchetto `consegna/nuova-ui-moduli/` (artefatto fino alla v45). Stato richiesta per richiesta in
 `PIANO-02-10.md` §7 (righe 141–179) e §8; differenze dal KIT HTML attuale in `scratchpad/campi-boxati/INVENTARIO.md` §Q
-(Q1–Q55); voci aperte in `RESIDUI.md` §136.
+(Q1–Q55); voci aperte in `RESIDUI.md` §138.
 
 - **Controlli mancanti**: censimento in `CENSIMENTO-CONTROLLI.md` (60 controlli, poi 63), costruiti in parallelo in
   `nuovi/` (date, numeri, ricerca, selezione) e integrati nel modulo: stepper, cursore col campo collegato, segmentato,

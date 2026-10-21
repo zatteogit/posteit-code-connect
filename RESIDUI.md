@@ -866,7 +866,7 @@ campionate riga per riga contro il kit — **conteggi di pixel identici, scarto 
   descrizione (`border-sm-left` a `core.css:2628`/`:2773`; `ps-sm-4` + `ps-md-5`). Gate identico
   alla cifra: una rinomina non muove un pixel.
 
-### 12-bis. La mappa delle famiglie dei bottoni — ridotta il 04/09: **il grosso era altrove**
+### 12-bis. La mappa delle famiglie dei bottoni — ridotta il 04/09: **il grosso era altrove** — ✅ chiusa il 25/09 (giro 422, v. indice)
 
 Ri-censita prima di eseguirla, e i tre casi che la voce citava come «Figma **0**» erano tutti e
 tre descritti male:
@@ -1311,7 +1311,7 @@ riga, perché spostare una SECTION muove i frame con sé e le altezze non cambia
 
 </details>
 
-### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09
+### 14-quater. 32 blocchi di libreria in cui il campione sborda di 32-36 — misurata il 04/09 — ✅ chiusa il 25/09 (giro 422: erano 8 su 221, v. indice)
 
 Il commento «quando c'e' cosi' poco spazio, spostiamo la didascalia sotto» ha aperto un censimento
 che dice due cose diverse. La prima e' che **la colonna della didascalia e' 332 su 193 blocchi su
@@ -1669,7 +1669,7 @@ ogni bottone è avvolto in un altro FRAME grezzo **che porta il nome del compone
 default, quindi convertirla in istanza del building block è un lavoro **per schermata**, non uno
 scambio meccanico.
 
-### 25. 12 sottolineature di nodo intero a `textDecorationOffset: AUTO`
+### 25. 12 sottolineature di nodo intero a `textDecorationOffset: AUTO` — ✅ chiusa il 25/09 (giro 422, v. indice)
 
 Da calibrare al loro tier di componente. ⚠ La calibrazione **si misura sul render**, non si
 deriva: non segue l'em ma dove cade la baseline del nodo.
@@ -11217,7 +11217,234 @@ pallini lì (xs/sm sotto le frecce, md/lg sopra la lista) non hanno un riferimen
   `drilldown-section`: toglie il margine sopra e il padding sotto degli oggetti. Da aggiungere se una composizione lo
   chiede.
 
-## §134 — Campi «boxed» in prova (30/09, WIP) — aperta
+## §134 — Ri-censimento delle voci aperte di §130–§133 (28/09, via REST)
+
+Cancello alla base prima e dopo: **2416421249 · 1939563854 · 1220566705 · 760457131**, 196/196.
+
+**Chiuse dalla misura** (lo stato del file non descrive più il difetto):
+- §133 vecchio `.doc-prop` (23872:150114): **non esiste più**; l'unico set è 24093:327 su Extra.
+- §133 schede dell'indice nelle testate che elencano le guide come voci separate: **zero** testi `guide ·` nelle
+  testate di categoria (letta `page-header · NAVIGATION`: famiglie e componenti, niente guide).
+- §130 `.top-menu-item` main alta 1,33 FIXED: le tre varianti sono **HUG 44**.
+- §130 blocchi con `@` nel nome: **zero**.
+- §130 `link anatomy` che nomina `title-link`: **zero** testi.
+
+**Chiuse eseguendole** (piccole, cancello identico):
+- §133 copia di `guida.js` in Figma stantia: ricaricata (`guida_prep.py --carica`), hash **4272552b7274** = quello del
+  file. ⚠ Il runtime **riformatta** il sorgente di `LIB.toString()` (27 476 caratteri salvati contro 25 842 scritti):
+  la lunghezza non è una verifica, lo sono l'hash e la presenza delle funzioni (`ripete`, `affianca`, `raffigura`).
+- §130 `figure-table` Figcaption «FIXED 100 nella main»: il sospetto era giusto ma sull'**asse sbagliato** — l'altezza
+  è HUG, la **larghezza** dello slot `Figcaption Top` era FIXED 100 con dentro una didascalia larga 800, e lo slot
+  ritaglia: la variante `placement=top` rendeva «Confronto pia…». Slot e istanza a `FILL`, come `placement=bottom`.
+  Render rifatto: didascalia intera.
+- §130 testo residuo nel cartiglio di `abstract-advantage` («· nome col punto ⇒ fuori dalla library…», falso su un
+  building block pubblicato): rimosso.
+- §130 `.atom/user` dentro `header` e `.atom/breadcrumbs-item` nei default dello slot `Items` di `.breadcrumbs`: nomi
+  di layer stantii, portati a `.user` e `.breadcrumbs-item` sulle main (4 nodi).
+
+**Restano aperte, ri-misurate**:
+- §130 testi segnaposto negli esempi delle guide: **193 in 16 guide** (`Button` 150, `Lorem ipsum*` 33, `Label` 5,
+  `Value` 4, `Link` 1). ⚠ Non tutti i «Lorem» sono segnaposto: `mea examine`, `consectetur adipiscing elit.` e
+  `sit amet consectetur` stanno nel markup del kit (2, 4 e 5 file) — quelli restano.
+- §132 caroselli +8 / −8: non ri-misurata (chiede il DOM).
+- §133 verifica visiva di guide e anatomie, passata finale `testate → impagina → indice`, `.carousel-b`,
+  `drilldown-section tone=detail` e `-pinned`: invariate.
+- Trovato di passaggio: nella scheda Offcanvas della testata NAVIGATION compare fra i componenti
+  `offcanvas · esempio · offcanvas-item in uso`, che è un esempio di documentazione — `indice.js`/`testate.js` lo
+  prendono per un set. Da escludere nello script.
+
+### §134-bis — I nove dubbi di §130 misurati sul kit (28/09, sola lettura)
+
+**Figma già giusto → chiusi** (sette):
+- `text-field-otp`: il `wrap` lega `itemSpacing` a `component/input/otp/gap` = **4 · 4 · 8 · 8** (kit `core.css:5700-5705`
+  8 di base, 4 a xs `:6710` e sm `:6750`). «Figma: costante» era la variabile **letta al modo di default** — la
+  trappola di CLAUDE.md. Caselle 32×40, sempre 8.
+- `.breadcrumbs` a lg: `breadcrumb-md-trim-b` vive solo in `@media (992–1199)` (`:14224`); in Figma il `maxWidth` di
+  `label-clamp` è `component/breadcrumbs/item/max-width` = 9999 · 9999 · **60** · 9999, quindi `trim=clamp` a lg non
+  tronca. Già fedele.
+- `navigation-lever-strip mode-center`: sulla strip solo `brand.shtml:229` e `hub-indice.shtml:98`; nessuna regola
+  CSS, solo lo scorrimento JS (`utilita.js:950`). Anatomia e template dicono già così.
+- tab item 16/22,857 (`bootstrap.css:4010`, `1.42857143`): Figma identico, scatola 23 per il float32 documentato.
+- `footer_co-branding`: `.partnership-area` max 260 a xs e 210 da sm (`milano-cortina.css:7/14/30/46`) = Figma.
+- `hero-content-double` 30/20 (`:8884`) e `.offer-box` 8/16 (`:11581`): ordine dei lati giusto.
+- `pagination`: «Prima»/«Ultima» nel kit e in Figma; le property sono `has-first`/`has-last`, `has-dopo` non esiste.
+
+**Difetti Figma confermati → aperti**:
+- **`offcanvas` a xs**: `component/offcanvas/width` = **414** · 548 · 548 · 548, larghezza `FIXED` del componente
+  11315:454. Nel kit a xs è `width: 100% !important` (`core.css:12831`; `100vw` con `.pi-xs.pi-mobile`, `:12014`):
+  414 è la misura di un **dispositivo**, contro la direttiva del 26/09. Oggi non si vede perché le tavole xs del drawer
+  sono larghe 414; a 360 o 767 sbaglia. Correzione: a xs il pannello `FILL` della board, e il valore xs del token
+  esce dal modello.
+- **`.progress-bar-circle` 64×64**: ancorato a `.circle-progress`, che nel kit rende **32** (`2rem`, `:8356`); l'altra
+  taglia vera è 50 (`profile-completion-ring`, `profilo.shtml:94`). Una taglia 64 nel kit non esiste. Tre istanze,
+  tutte in tavole di documentazione: portarlo a 32 o marcarlo deprecato (decisione).
+
+**Piccoli, trovati di passaggio**:
+- anatomia `text-field-otp`: badge «r 4», ma il kit dà `border-radius: 0 !important` (`:5704`) e la main non ha raggio;
+- anatomia `pagination`: layer `prop · has-prima` (24210:48960) e `prop · has-dopo` (24210:48965) coi nomi vecchi;
+- `footer_co-branding`: layer `Mi-Co` e `logo-milano-cortina-2026`, contro la regola del 28/09 sul nome del partner;
+- `hero-content-double`: raggio del pannello 24 in Figma contro `border-radius: 30px` nel kit (da misurare sul DOM:
+  su un pannello basso potrebbe saturare).
+
+### §134-ter — I residui di §134/§134-bis eseguiti (28/09 sera)
+
+Cancello alle 196 bande identico alla base dopo ogni lotto (2416421249 · 1939563854 · 1220566705 · 760457131).
+
+- ✅ **`offcanvas` a xs**: `component/offcanvas/width` a xs ora **aliasa `tech/viewport/default-width`** (il pannello è
+  il viewport, non un 414 scritto a mano); `side-offcanvas-content-fixed` da FIXED a **FILL** nella main; sulle quattro
+  tavole drawer xs l'istanza ha la larghezza **slegata** e il constraint **STRETCH**. Stress test (board portata a 360 e
+  a 767 e riportata indietro in una transazione annullata): pannello, testata fissa, contenuto e `close-wrap` seguono la
+  board **360/360/360/360** e **767/767/767/767**. Da sm resta 548. ⚠ Il `side-offcanvas-content-fixed` letto a 414 su
+  una tavola sm era un nodo **nascosto** (assistenza, bacheca, siti): dove si vede (profilo) era già 548.
+- ✅ **`.progress-bar-circle`**: ⛔ **DEPRECATO** (descrizione del set). Era un secondo modello dell'anello
+  dell'avatar (`.circle-progress`, 32 px con l'iniziale), a 64 px e con una percentuale che il kit non ha; `.user` lo
+  disegna già da sé e non lo istanzia. Tre istanze, tutte di documentazione: la guida `profile-completion-ring`
+  («da fare/da evitare» rigenerato: ora cita `.user` da 32 px) e l'anatomia. Template: `atom-user` emette l'anello del
+  kit direttamente invece di cercare un figlio che non c'è mai stato; `progress-bar-circle.figma.ts` porta la marcatura.
+  **La cancellazione del set resta all'utente dall'interfaccia**, e il template va tolto insieme.
+- ✅ `text-field-otp`: il raggio 4/4/0/0 della radice (non dipinge, non ritaglia: inerte) a 0 su sei varianti, tolto il
+  badge «r 4» dall'anatomia. Il kit ha `border-radius: 0 !important`.
+- ✅ Layer rinominati: `prop · has-prima/has-dopo` → `has-first/has-last` (anatomia pagination); `Mi-Co` →
+  `partnership-area` (la classe del kit) e `logo-milano-cortina-2026` → `partner-logo` nelle tre main del footer.
+- ✅ `hero-content-double`: il `Media panel` è dipinto (fondo bianco) e il kit rende **30** a sm, md e lg
+  (`.carousel-obj-sublayer`, `core.css:8883`, misurato sul DOM di `hub-scheda`: 596×372,75 · 458×295,125 ·
+  558×351,375, lontano dalla saturazione). Figma aveva 24: portato a 30 letterale, fuori scala e di un pannello solo
+  (§«quando serve una variabile», punto 2). Altezze identiche al kit alla cifra.
+- ✅ **Quattro blocchi d'esempio con la pill sbagliata** (`offcanvas · esempio`, `card-default · esempio`,
+  `file-upload · esempio` in COMPONENT, `button-group · esempio` in BUILDING BLOCK) portati a **DOCUMENTATION**
+  (nome, pill, superficie), come dice la decisione del 28/09. Era questo a far comparire l'esempio offcanvas fra i
+  componenti della testata NAVIGATION.
+- ✅ **Passata finale** `testate.js` → `impagina.js` → `indice.js`: testate Δ0 salvo NAVIGATION −36 (la voce
+  d'esempio uscita), impaginazione idempotente. ⚠ **`indice.js` non conosceva il tier COMPOSITION**: i quattro
+  contenuti pronti del drawer non comparivano nell'Indice. Aggiunto (mappa dei tier, contatore, legenda «Da usare»):
+  ora l'Indice conta 55 guide, 17 fasce, **4 composizioni**, 85 componenti, 43 building block, 17 strutture, 48 interni.
+  ⚠ La chiamata è andata in timeout **ed era applicata**: riletta via REST prima di rilanciare.
+- ✅ **Segnaposto nelle guide**: contati sulla **visibilità effettiva** (nodo e antenati) sono **43**, non 193 — il
+  censimento di §134 guardava solo il `visible` del nodo, e 150 stavano in rami spenti. Sostituiti 41 con testi del kit
+  o plausibili (`(iva inclusa)` del `price-subinfo`, «Assistenza», «Contattaci», «Operazione completata», «Torna alla
+  home», «Posta · Pacchi · Telegrammi»…); i 2 restanti sono i nomi delle property `Label` e `Value` di `tile` nelle
+  pillole, e sono giusti. ⚠ Le scritture stanno sulle **istanze delle guide**, non nelle specifiche: una
+  rigenerazione di quelle guide le perde finché i testi non passano nei `testi` di `scratchpad/guide/*.json`.
+  Restano anche i lorem in forme diverse dal default (`Lorem ipsium dolor sit amet`, `Quisque ut massa…`).
+
+### §134-quater — I tre commenti aperti del 28/09 (sera): lavorati e con risposta
+
+Radici aperte al momento del giro: **3**, tutte dell'utente, tutte del 28/09. Risposte scritte sui thread (la spunta
+resta all'utente). Cancello identico alla base dopo ogni scrittura.
+
+- ✅ `1944096906` «deformate!» su `card-picture_stretch` md: **difetto vero**. La variante `format=estesa` dell'atom
+  `.media-picture-image` (8820:26692) aveva l'immagine in `CROP` con trasformazione identità, cioè **stirata**: alla main
+  larga 743 non si vedeva, ma ogni istanza a 556 o 470 (le quattro `layout=stacked`) schiacciava l'asset 743×195 di un
+  quarto. Nel kit `.panel-cards-picture .picture-wrap` è alta 195, ritaglia, e la `picture` sta centrata alla misura
+  naturale (`core.css:9332-9348`): in Figma è `FILL`. Corretta la main, render verificato.
+  ⚠ **La REST chiama `STRETCH` quello che il Plugin API chiama `CROP`**: un censimento scritto su un lato non trova
+  l'altro.
+- ✅ `1944096826` sul Comportamento di `card-picture`: immagine sostituita con quella a nuvole e razzo (stesso formato,
+  `6e6bd066…`) nei cinque nodi del blocco. ⚠ È una sostituzione **sulla tavola**: se `comportamento.js` rigenera il
+  blocco, torna l'immagine dell'esemplare. Per renderla stabile va scambiata l'immagine dell'esemplare dell'anatomia.
+- ✅ `1944203434` su `panel-showcase` (casi più rappresentativi e focus top/center/bottom): costruito il Comportamento
+  (`scratchpad/comportamento/panel-showcase.json`) — asset verticale 310×650 con focus 278×270 in alto, al centro, in
+  basso (ASSET-GRAFICI p.50), e tre vetrine vere a sm. ⚠ **Difetto trovato facendolo**: il `Title` di tutte e quattro le
+  varianti era `WIDTH_AND_HEIGHT`, quindi non andava mai a capo e `panel-wrap` lo ritagliava («…risparmi, pagan»). Ora
+  `FILL` + `HEIGHT`: con testo lungo la vetrina cresce **270 → 310** e la cornice scopre più immagine, come fa il kit
+  con `min-height: 270` sulle due colonne più `equalize-wrap`. Nessuna banda cambia (i titoli veri stanno su una riga).
+- `comportamento.js`: due chiavi nuove per un caso `istanza` — `annidati` (property di un'istanza annidata, per nome di
+  layer) e `layer` (un testo per nome di layer, anche dentro uno slot); e titolo/corpo della parte si prendono **per
+  tipo**, non per posizione, perché `pillole.js` ha messo la riga `props` in mezzo (la corsa cadeva su un FRAME).
+  ⚠ Le sovrapposizioni lette nella **stessa chiamata** che cambia i testi usano la scatola vecchia: sono state
+  ricalcolate in una chiamata separata.
+
+### §134-quinquies — Quello che restava (28/09, notte)
+
+Cancello alla base dopo ogni lotto (2416421249 · 1939563854 · 1220566705 · 760457131).
+
+**§132 — ✅ chiusa: i caroselli di card erano 8 px più in basso, e la causa era un padding scambiato.** Misurati sul
+DOM `home`, `brand`, `a02`, `scheda-default` e `index` alle quattro larghezze (lista slick contro `carousel-track`):
+- `a02`, `scheda-default`, `index` combaciano già (liste e frecce alla cifra);
+- `home` sm/md/lg e `brand` xs/sm/md/lg: la `row` che contiene la pista aveva **8 in più sopra e 8 in meno sotto**
+  (xs 16/24 su home, ma 24/16 a sm e 32/16 a md-lg; brand 24/16 anche a xs). Otto righe portate a 16/24 (xs-sm) e
+  24/24 (md-lg): liste a **Δ 0** su brand e home md/lg, **+1** sul primo carosello di home a xs e sm (c'era già a xs,
+  è costante: il `padding-y` 1 del multiwrap, nominato). Altezze invariate per costruzione (guardia per riga).
+  ⚠ **Il layout non si è ricalcolato**: padding 16 letto, figlio ancora a 24. Sbloccato con la procedura del repo
+  (±1 in una chiamata, rimesso nella successiva) e riletto in chiamata pulita.
+- ⚠ **La frase «il kit HTML non ha il carosello su `index`» era falsa**: `index` ne ha tre (`slick-h-scroll`), e i
+  puntini ci sono sul terzo. Il difetto vero era un altro: a **md e lg** i puntini (ABSOLUTE, constraint BOTTOM) erano
+  fermi a y 47,41, cioè **sopra** le card; portati a lista + 421,41 come a xs e sm (kit +422).
+
+**§133 — `.carousel-b` ✅**: il nome non esisteva nel kit; ora il set è **`.hero-h-scroll-controls`** (la classe del
+contenitore dei controlli), con blocco, cartiglio, anatomia, coppia, `nomi-set.txt` e template allineati (l'id Code
+Connect `atoms-carousel-b` resta). Le altre quattro divergenze del template sono **⚪ dichiarate**: il glifo di pausa è
+l'icona di library equivalente (15 contro 15,5 di inchiostro), il bottone nel DOM sta altrove ma rende nello stesso
+punto, i puntini sono modellati perché il disegno li deve mostrare, `.hero-h-scroll` come contenitore non ha un
+componente perché lo porta `hero-homepage`.
+
+**§133 — `drilldown-section` ⚪ dichiarate**: `tone=detail` resta una comodità di Figma (dichiarata nel template);
+`drilldown-section-pinned` (`drilldown-menu.html:144/229`, il bottone «indietro» a xs-sm) è **già reso** sulla tavola
+`menu-detail` da una `drilldown-section` col padding sotto azzerato per override (26 di altezza, come il kit). Il
+carrier giusto sarebbe un valore `pinned` dell'asse `tone`, ma il set ha uno SLOT e clonare una variante lo degrada a
+FRAME: si fa quando la famiglia, dichiarata WIP, viene rimodellata.
+
+**Stabilità delle correzioni fatte sulle tavole ✅**:
+- i 14 «Lorem ipsum dolet» del `price-subinfo` erano il **default della main** `.advantage-detail-spec-container`: ora
+  «(iva inclusa)», il testo del kit, su sei varianti;
+- `guida.js` applica ora `testi` anche alle **configurazioni** (prima solo agli esempi), con un elenco di valori per le
+  occorrenze ripetute (`"Button": ["Vai all’area personale", "Torna alla home"]`); i 18 testi corretti stanno nelle
+  specifiche di 10 page;
+- `card-picture`: l'immagine con i dettagli ai lati è ora anche nell'**esemplare** dell'anatomia, da cui
+  `comportamento.js` la prende.
+
+**Verifica di guide e anatomie su tutte le page ✅** — `tools/gate/verifica_doc.py` (nuovo), perimetro dichiarato:
+45 page, 55 guide, 209 anatomie, 220 blocchi, 17 225 testi. Esiti:
+- ⚠ **Il primo controllo del taglio era cieco**: la REST restituisce `absoluteRenderBounds` **già ritagliati** dagli
+  antenati, quindi confrontarli col ritaglio non scatta mai (zero su 13 229 testi). Il controllo positivo sul caso noto
+  (la didascalia di `figure-table`, fotografia di stamattina) ha detto zero; con la scatola non ritagliata dice 2.
+- **taglio**: 157 grezzi, quasi tutti **voluti** (finestre di scorrimento, piste dei caroselli, viewport della tabella
+  responsive, i due esempi «da evitare» di `banner-campaign` e `content-showcase`, che mostrano apposta il testo che
+  sborda) o **inerti** (scatole di testo più larghe della cella con l'inchiostro dentro: «Valore» in una cella da 200).
+  Uno vero: il badge «xs 16 · sm 24» della misura `padding left` di `drilldown-item`, tagliato dalla banda da 24 —
+  l'etichetta è ora fuori dalla banda (istanza `kind=radius`, come fa `strette()`).
+- **sovrapposizioni** 4, tutte volute (il ripple sopra il bottone, i richiami sopra il wireframe di `composizione`);
+- **segnaposto** 3 veri: i tre «Link» di `offcanvas-assistenza-content`, corretti **sulla main** coi testi del kit
+  («Chatta ora», «Richiedi contatto», «Chiama», `right-side-offcanvas.html`); il resto erano nomi di property nelle
+  pillole, ora esclusi dal controllo; i sottotitoli «Lorem ipsium…» visibili di Abstract corretti e portati in spec;
+- **apostrofi** al posto degli accenti: zero.
+
+**`famiglie.json` rigenerata** (la fotografia su cui `guida_prep.py` valida le specifiche era di prima delle page al
+singolare). ⚠ Con `depth=9` la REST calcola i `variantOptions` **solo dalle varianti lette**: `footer.area` perdeva
+`funnel`, `link.Icon Position` perdeva `trailing`, e i set di Abstract sparivano. `famiglie.py` legge ora senza
+`depth`. Le specifiche di `media` e `object-related` puntavano alle page vecchie: spostate in `Box.json` e `Link.json`.
+Tutte le specifiche validano.
+
+### §134-sexies — Sette commenti del 28/09 sera su `Pill showcase`: lavorati e con risposta
+
+- foto dei tre casi «asset» del Comportamento: prendevano tutti la foto del focus in basso; ora ognuno la sua variante
+  dell'atom (`sorgente` in `comportamento.js`), con la faccia dentro l'area focus;
+- «perché trasparente?»: il caso clonava l'esemplare dell'anatomia con la foto a 0,35; `comportamento.js` rimette a 1
+  le foto dei cloni;
+- «più testo»: l'esemplare dell'anatomia ha quattro righe; poi «sistemare la guida dei padding»: misure ridisegnate con
+  `anatomia_misure.js` sul solo blocco;
+- «riordinare la section»: l'anatomia allargata dal Comportamento aveva spinto il componente fuori dal gruppo;
+  `impagina.js` rilanciato sulla page;
+- «non è vero»: due frasi false nell'anatomia di `.panel-showcase-image` — «uguale a tutti i breakpoint» (il taglio
+  cambia fra xs e sm) e «nel kit il ritaglio parte sempre dall'alto» (ci sono `mode-img-top/-middle/-bottom` da sm).
+  Corrette in Figma e nei file dei testi. ⚠ **Quella frase finale è aggiunta in automatico a ogni set senza asse
+  `breakpoint`**, e il criterio non regge dove la banda la porta un altro asse o una classe (`.carousel-b-item`: a xs
+  la barra dentro la pill non c'è, `.prog-dots { display: none }`, `core.css` nel media fino a 767). Restano 11
+  occorrenze in Figma: da verificare una per una, non da dare per buone.
+
+## §135 — Icone di `.backup` non ancora usate (01/10) — ✅ chiusa
+
+- **Boolean**: resta l'occhio (decisione dell'utente, 01/10).
+- **Nested instances**: fatta la variante `type=nested` di `.doc-prop` (`24591:693`), col glifo `24568:3709`.
+  Necessaria: il censimento REST dà **13 set** con istanze annidate esposte (65 nodi), e in cinque anatomie la
+  configurazione passa da lì. `pillole.js` riconosce le property degli `exposedInstances` dell'esemplare (se il set
+  non ne ha una omonima) e scrive la pillola col nome dell'istanza e la property come valore; `pillole_prep.py`
+  costruisce `CASI` con gli `annidati` e gli assi che cambiano della `sorgente`. Testi riscritti su abstract-funnel
+  (`Items`), panel-showcase (`asset`, `focus`), navigation-lever-item (`Label Text`, `State`), modal (`title`):
+  11 pillole nested, 6 sui casi del Comportamento di panel-showcase. ⚠ Il `clone()` della variante aveva perso i
+  `componentPropertyReferences` dei testi (le pillole dicevano «property value»): rimessi per nome di nodo.
+
+## §136 — Campi «boxed» in prova (30/09, WIP) — aperta
 
 Verbale: `scratchpad/campi-boxati/README.md`. I quattro set stanno nella page WIP e **non** sono
 pubblicabili così: decidere prima i punti a–b.
@@ -11314,7 +11541,7 @@ pubblicabili così: decidere prima i punti a–b.
   `scratchpad/campi-boxati/riferimenti-kit-tolti-da-figma.md` (82 nodi). Le descrizioni dei set boxed non chiudono più con
   la riga `Kit:`, contro la regola del 19/09: da ripristinare quando l’utente lo dirà.
 
-## §135 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — ✓ chiusa il 01/10
+## §137 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — ✓ chiusa il 01/10
 
 Rimisurato il 01/10: restavano due sovrapposizioni, tutte e due fra etichetta e pallino («4.5» su `.level-range`, «120» su
 `banner-campaign-slide`), spostate a mano e guardate. Il filo del pallino 5 di `banner-campaign-slide` attraversa la banda
@@ -11335,7 +11562,7 @@ Da guardare anche `card-bg-default` (`23843:38`): due «8» vicini, leggibili ma
 - **Callout (01/10)**: passata `anatomia_callout_fuori.js` applicata, zero violazioni. Resta un filo che corre per il lungo
   dentro una fascia che non contiene il bersaglio: `banner-campaign-slide` #5 (padding interno). Da guardare a mano.
 
-## §136 — Nuova UI dei moduli: che cosa lascia aperto il giro del 02/10 — aperta
+## §138 — Nuova UI dei moduli: che cosa lascia aperto il giro del 02/10 — aperta
 
 Il giro è in `DIARIO.md` (02/10, «Nuova UI dei moduli»); stato richiesta per richiesta in
 `consegna/nuova-ui-moduli/PIANO-02-10.md` §7–§8. Qui solo ciò che resta da fare, verificato il 02/10 notte contro il modulo.
@@ -11360,6 +11587,6 @@ Il giro è in `DIARIO.md` (02/10, «Nuova UI dei moduli»); stato richiesta per 
 - **e. Figma ↔ HTML**: dei pezzi del 02/10 sera e notte in Figma mancano calendario del periodo (anche con conferma),
   barra di ricerca, i quattro pattern Zenit, stati hover dei comandi, specifica motion, aree di tocco 48 nei set, l'asse
   `control=radio|checkbox` su `toggle-boxed-group` (fermo: page di libreria fuori dal WIP). Lo segue l'agente in Figma.
-- **f. ~~CSS da allineare~~ — chiusa il 02/10**: i dischi d'hover dei comandi a icona sono ora tutti all'8% (12% premuto).
-  del messaggio, all'8% su «i» e − / + dello stepper (regole aggiunte dopo l'unificazione del censimento). Una riga.
+- **f. ~~CSS da allineare~~ — chiusa il 02/10**: i dischi d'hover dei comandi a icona sono ora tutti all'8% (12% premuto),
+  compresi «i» e − / + dello stepper (regole aggiunte dopo l'unificazione del censimento).
 - **g. Difetti del KIT HTML attuale** trovati nel giro: `CENSIMENTO.md` §54–§60 (da segnalare a chi mantiene il kit).

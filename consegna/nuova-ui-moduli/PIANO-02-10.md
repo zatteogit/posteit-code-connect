@@ -122,7 +122,7 @@ matrice stati → microinterazioni, che si fanno sull’insieme completo degli s
 | P2 | accessibilità dei pezzi custom con lettori di schermo veri | prova con NVDA/VoiceOver/TalkBack non fattibile da qui: preparo il protocollo di prova (passi e atteso) per chi la fa |
 | P2 | aree di tocco a 48 portate nei componenti Figma | comandi nel campo 48 × 64, × del messaggio 48, stacco titolo → opzioni 8: nei set boxed |
 | P2 | stress della larghezza del campo in Figma | scatti di `audit/stress-campi-*.png` nella tavola stress (era §1 riga 7) |
-| P3 | etichette delle misure delle anatomie: regola raffinata per i gap, 5 conflitti residui | censimento dei casi e regola, sul main (RESIDUI §135) |
+| P3 | etichette delle misure delle anatomie: regola raffinata per i gap, 5 conflitti residui | censimento dei casi e regola, sul main (RESIDUI §137) |
 | P3 | residui del branch | etichette del `link` in hover allo stile `.component/link/medium-hover`; gate Code Connect rosso per `focused` → `active` della text-area |
 | P3 | segnalazioni al kit | focus ring #E47701 sotto 3:1 su #FDFDFD; scroll orizzontale di 6 px su form-01 a 360/414: voci in CENSIMENTO.md |
 | P3 | difetti dei centesimi in `text-field_boxed` e cartiglio del «selettore boxed» (aperti il 01/10) | verifica se sono chiusi; se no, si chiudono |
@@ -365,4 +365,4 @@ Riletti README, CENSIMENTO-CONTROLLI, ZENIT-PATTERN, le `NOTE.md` di `nuovi/`, l
 - fonti del confronto: v. `scratchpad/campi-boxati/confronto-dati.py` (link verificati);
 - difetti del KIT HTML attuale portati in `CENSIMENTO.md` (radice).
 
-Resta: Figma ↔ HTML (lo fa l'agente in Figma) e le voci in `RESIDUI.md` §136.
+Resta: Figma ↔ HTML (lo fa l'agente in Figma) e le voci in `RESIDUI.md` §138.

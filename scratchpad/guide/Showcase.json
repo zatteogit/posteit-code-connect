@@ -1,349 +1,223 @@
-[
- {
-  "page": "Showcase",
-  "sezione": "Object related",
-  "guida": "object-related",
-  "set": [
-   "object-related"
+{
+ "page": "Showcase",
+ "sezione": "Pill showcase",
+ "guida": "panel-showcase",
+ "set": [
+  "panel-showcase"
+ ],
+ "occhiello": "DISPLAY  ·  COMPONENT",
+ "titolo": "Panel showcase",
+ "intro": "La sezione vetrina affianca una foto grande a un panel con titolo, testo e bottone. Presenta un servizio o il marchio e dà respiro fra i blocchi informativi. Si sceglie il lato della foto con l’asse `picture-position`; il breakpoint decide se foto e testo stanno affiancati o in colonna.",
+ "classi": ".main-pills-showcase · .picture-wrap · .main-pills-wrap-left · .main-pills-wrap-right",
+ "anatomia": {
+  "blocchi": [
+   "panel-showcase anatomy"
   ],
-  "occhiello": "DISPLAY  ·  COMPONENT",
-  "titolo": "Object related",
-  "intro": "Il rimando a un contenuto correlato: una freccia e un testo che porta altrove, per approfondire. Può avere un titolo, con l’asse `heading`. Nel kit HTML il markup esiste, ma nessuna pagina lo usa.",
-  "classi": ".object-related · .object-related-wrap · .object-text-heading · .object-text-body",
-  "anatomia": {
-   "blocchi": [
-    "object-related anatomy"
-   ],
-   "intro": "La freccia sta a sinistra del testo, che va a capo allineato a sé stesso."
-  },
-  "configurazioni": {
-   "intro": "Due configurazioni, con o senza titolo. Cambia la parte che fa da link.",
-   "voci": [
-    {
-     "nome": "Rimando",
-     "set": "object-related",
-     "valori": {
-      "heading": "no"
-     },
-     "chip": [
-      "heading=no"
-     ],
-     "testo": "Con `heading=no` tutto il testo è il link. Si usa per un rimando breve, che si capisce da solo."
-    },
-    {
-     "nome": "Rimando con titolo",
-     "set": "object-related",
-     "valori": {
-      "heading": "yes"
-     },
-     "chip": [
-      "heading=yes"
-     ],
-     "testo": "Con `heading=yes` il link è il titolo, e il testo sotto lo descrive: si usa quando serve spiegare dove si arriva."
-    }
-   ]
-  },
-  "uso": {
-   "intro": "Nessuna delle 51 schermate censite lo usa.",
-   "righe": [
-    {
-     "voce": "Rimando",
-     "pagine": "Nessuna pagina.",
-     "perche": "Nel kit HTML compare solo in tre frammenti che nessuna pagina include."
-    },
-    {
-     "voce": "Rimando con titolo",
-     "pagine": "Nessuna pagina.",
-     "perche": "Nel kit HTML compare solo in tre frammenti che nessuna pagina include."
-    }
-   ]
-  },
-  "bande": null,
-  "da_fare": {
-   "intro": null,
-   "coppie": [
-    {
-     "fare": {
-      "testo": "Usalo per portare a un contenuto affine: un approfondimento, un servizio simile.",
-      "fonte": "Raccomandazione",
-      "esempio": {
-       "set": "object-related",
-       "valori": {
-        "heading": "no"
-       },
-       "testi": {
-        "Lorem ipsum dolor sit amet conse adipisicing elit.": "Come preparare il pacco prima di spedirlo"
-       }
-      }
-     },
-     "evitare": {
-      "testo": "Usarlo per un’azione, come inviare o pagare: la freccia fa pensare a una lettura. Per le azioni c’è il bottone.",
-      "fonte": "Raccomandazione",
-      "esempio": {
-       "set": "object-related",
-       "valori": {
-        "heading": "no"
-       },
-       "testi": {
-        "Lorem ipsum dolor sit amet conse adipisicing elit.": "Paga il bollettino"
-       }
-      }
-     }
-    },
-    {
-     "fare": {
-      "testo": "Con il titolo, il link è solo il titolo: il testo sotto spiega e non è cliccabile.",
-      "fonte": "Raccomandazione",
-      "esempio": {
-       "set": "object-related",
-       "valori": {
-        "heading": "yes"
-       }
-      }
-     },
-     "evitare": {
-      "testo": "Rendere link anche la descrizione: ci sono due link verso la stessa pagina, e chi naviga da tastiera li incontra due volte.",
-      "fonte": "Raccomandazione",
-      "esempio": {
-       "set": "object-related",
-       "valori": {
-        "heading": "yes"
-       },
-       "tinte": {
-        "Body": "#0047BB"
-       }
-      }
-     }
-    }
-   ],
-   "buone_pratiche": [
-    "Scrivi dove si arriva, mai «clicca qui».",
-    "Metti più rimandi in colonna, uno per riga, con le frecce allineate.",
-    "Se non c’è un contenuto affine che lo meriti, non metterlo: non è un riempitivo."
-   ]
-  }
+  "intro": "L’immagine e il panel del testo sono due box, e il panel si sovrappone al bordo dell’immagine."
  },
- {
-  "page": "Showcase",
-  "sezione": "Pill showcase",
-  "guida": "panel-showcase",
-  "set": [
-   "panel-showcase"
+ "configurazioni": {
+  "intro": "Il lato della foto, più la variante in colonna per xs. Il body è uno slot diverso per ogni breakpoint e per ogni lato.",
+  "voci": [
+   {
+    "nome": "Foto a sinistra",
+    "set": "panel-showcase",
+    "valori": {
+     "picture-position": "left",
+     "breakpoint": "sm-md-lg"
+    },
+    "chip": [
+     "picture-position=left"
+    ],
+    "testo": "Con `picture-position=left` la sezione si apre con l’immagine e il testo la segue."
+   },
+   {
+    "nome": "Foto a destra",
+    "set": "panel-showcase",
+    "valori": {
+     "picture-position": "right",
+     "breakpoint": "sm-md-lg"
+    },
+    "chip": [
+     "picture-position=right"
+    ],
+    "testo": "Con `picture-position=right` si legge prima il testo. È la forma più usata."
+   },
+   {
+    "nome": "In colonna a xs",
+    "set": "panel-showcase",
+    "valori": {
+     "picture-position": "left",
+     "breakpoint": "xs"
+    },
+    "chip": [
+     "breakpoint=xs"
+    ],
+    "testo": "Con `breakpoint=xs` la foto va sopra, full width, qualunque sia il lato, e il testo è centrato sotto."
+   }
+  ]
+ },
+ "uso": {
+  "intro": "La vetrina compare in 2 pagine, una di marca e una di prodotto.",
+  "righe": [
+   {
+    "voce": "Foto a destra",
+    "pagine": "Pagina Brand, Scheda prodotto: 2 pagine.",
+    "perche": "Crea una pausa visiva fra i blocchi di testo."
+   },
+   {
+    "voce": "Foto a sinistra",
+    "pagine": "Scheda prodotto: 1 pagina.",
+    "perche": "Sta vicino a una vetrina con la foto a destra, per alternare i lati."
+   }
+  ]
+ },
+ "bande": {
+  "xs": "La foto sta sopra, full width, alta 275 px e tagliata al centro; testo e bottone sono centrati sotto.",
+  "sm": "La foto sta in una colonna di 278 px sul lato scelto; il panel prende il resto, è alto almeno 270 px e si sovrappone alla foto per 10 px.",
+  "md": "Come sm, con più spazio per il testo.",
+  "lg": "Come sm."
+ },
+ "da_fare": {
+  "intro": null,
+  "coppie": [
+   {
+    "fare": {
+     "testo": "Fra due vetrine vicine alterna il lato della foto.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "panel-showcase",
+        "valori": {
+         "breakpoint": "sm-md-lg",
+         "picture-position": "left",
+         "Title": "Conto BancoPosta"
+        },
+        "testi": {
+         "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
+        },
+        "larghezza": 544
+       },
+       {
+        "set": "panel-showcase",
+        "valori": {
+         "breakpoint": "sm-md-lg",
+         "picture-position": "right",
+         "Title": "Postepay Evolution"
+        },
+        "testi": {
+         "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
+        },
+        "larghezza": 544
+       }
+      ],
+      "gap": 24
+     }
+    },
+    "evitare": {
+     "testo": "Due vetrine con la foto sullo stesso lato: la pagina diventa una colonna di immagini e perde ritmo.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": "panel-showcase",
+        "valori": {
+         "breakpoint": "sm-md-lg",
+         "picture-position": "left",
+         "Title": "Conto BancoPosta"
+        },
+        "testi": {
+         "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
+        },
+        "larghezza": 544
+       },
+       {
+        "set": "panel-showcase",
+        "valori": {
+         "breakpoint": "sm-md-lg",
+         "picture-position": "left",
+         "Title": "Postepay Evolution"
+        },
+        "testi": {
+         "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
+        },
+        "larghezza": 544,
+        "annidati": {
+         ".panel-showcase-image": {
+          "asset": "02",
+          "preview": "desktop",
+          "focus": "top"
+         }
+        }
+       }
+      ],
+      "gap": 24
+     }
+    }
+   },
+   {
+    "fare": {
+     "testo": "Scegli una foto con il soggetto al centro: da sm si vede un taglio verticale largo 278 px, a xs un taglio orizzontale centrato.",
+     "fonte": "Dal kit HTML",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": ".panel-showcase-image",
+        "valori": {
+         "asset": "01",
+         "preview": "mobile",
+         "focus": "top"
+        },
+        "larghezza": 480,
+        "altezza": 200
+       },
+       {
+        "set": ".panel-showcase-image",
+        "valori": {
+         "asset": "01",
+         "preview": "desktop",
+         "focus": "center"
+        }
+       }
+      ],
+      "gap": 16,
+      "allinea": "centro"
+     }
+    },
+    "evitare": {
+     "testo": "Un soggetto sul bordo della foto: a uno dei breakpoint esce dal taglio.",
+     "fonte": "Raccomandazione",
+     "esempio": {
+      "pezzi": [
+       {
+        "set": ".panel-showcase-image",
+        "valori": {
+         "asset": "02",
+         "preview": "mobile",
+         "focus": "top"
+        },
+        "larghezza": 480,
+        "altezza": 200
+       },
+       {
+        "set": ".panel-showcase-image",
+        "valori": {
+         "asset": "02",
+         "preview": "desktop",
+         "focus": "top"
+        }
+       }
+      ],
+      "gap": 16,
+      "allinea": "centro"
+     }
+    }
+   }
   ],
-  "occhiello": "DISPLAY  ·  COMPONENT",
-  "titolo": "Panel showcase",
-  "intro": "La sezione vetrina affianca una foto grande a un panel con titolo, testo e bottone. Presenta un servizio o il marchio e dà respiro fra i blocchi informativi. Si sceglie il lato della foto con l’asse `picture-position`; il breakpoint decide se foto e testo stanno affiancati o in colonna.",
-  "classi": ".main-pills-showcase · .picture-wrap · .main-pills-wrap-left · .main-pills-wrap-right",
-  "anatomia": {
-   "blocchi": [
-    "panel-showcase anatomy"
-   ],
-   "intro": "L’immagine e il panel del testo sono due box, e il panel si sovrappone al bordo dell’immagine."
-  },
-  "configurazioni": {
-   "intro": "Il lato della foto, più la variante in colonna per xs. Il body è uno slot diverso per ogni breakpoint e per ogni lato.",
-   "voci": [
-    {
-     "nome": "Foto a sinistra",
-     "set": "panel-showcase",
-     "valori": {
-      "picture-position": "left",
-      "breakpoint": "sm-md-lg"
-     },
-     "chip": [
-      "picture-position=left"
-     ],
-     "testo": "Con `picture-position=left` la sezione si apre con l’immagine e il testo la segue."
-    },
-    {
-     "nome": "Foto a destra",
-     "set": "panel-showcase",
-     "valori": {
-      "picture-position": "right",
-      "breakpoint": "sm-md-lg"
-     },
-     "chip": [
-      "picture-position=right"
-     ],
-     "testo": "Con `picture-position=right` si legge prima il testo. È la forma più usata."
-    },
-    {
-     "nome": "In colonna a xs",
-     "set": "panel-showcase",
-     "valori": {
-      "picture-position": "left",
-      "breakpoint": "xs"
-     },
-     "chip": [
-      "breakpoint=xs"
-     ],
-     "testo": "Con `breakpoint=xs` la foto va sopra, full width, qualunque sia il lato, e il testo è centrato sotto."
-    }
-   ]
-  },
-  "uso": {
-   "intro": "La vetrina compare in 2 pagine, una di marca e una di prodotto.",
-   "righe": [
-    {
-     "voce": "Foto a destra",
-     "pagine": "Pagina Brand, Scheda prodotto: 2 pagine.",
-     "perche": "Crea una pausa visiva fra i blocchi di testo."
-    },
-    {
-     "voce": "Foto a sinistra",
-     "pagine": "Scheda prodotto: 1 pagina.",
-     "perche": "Sta vicino a una vetrina con la foto a destra, per alternare i lati."
-    }
-   ]
-  },
-  "bande": {
-   "xs": "La foto sta sopra, full width, alta 275 px e tagliata al centro; testo e bottone sono centrati sotto.",
-   "sm": "La foto sta in una colonna di 278 px sul lato scelto; il panel prende il resto, è alto almeno 270 px e si sovrappone alla foto per 10 px.",
-   "md": "Come sm, con più spazio per il testo.",
-   "lg": "Come sm."
-  },
-  "da_fare": {
-   "intro": null,
-   "coppie": [
-    {
-     "fare": {
-      "testo": "Fra due vetrine vicine alterna il lato della foto.",
-      "fonte": "Dal kit HTML",
-      "esempio": {
-       "pezzi": [
-        {
-         "set": "panel-showcase",
-         "valori": {
-          "breakpoint": "sm-md-lg",
-          "picture-position": "left",
-          "Title": "Conto BancoPosta"
-         },
-         "testi": {
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
-         },
-         "larghezza": 544
-        },
-        {
-         "set": "panel-showcase",
-         "valori": {
-          "breakpoint": "sm-md-lg",
-          "picture-position": "right",
-          "Title": "Postepay Evolution"
-         },
-         "testi": {
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
-         },
-         "larghezza": 544
-        }
-       ],
-       "gap": 24
-      }
-     },
-     "evitare": {
-      "testo": "Due vetrine con la foto sullo stesso lato: la pagina diventa una colonna di immagini e perde ritmo.",
-      "fonte": "Raccomandazione",
-      "esempio": {
-       "pezzi": [
-        {
-         "set": "panel-showcase",
-         "valori": {
-          "breakpoint": "sm-md-lg",
-          "picture-position": "left",
-          "Title": "Conto BancoPosta"
-         },
-         "testi": {
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "Il conto per pagare, risparmiare e ricevere lo stipendio, anche dall’app."
-         },
-         "larghezza": 544
-        },
-        {
-         "set": "panel-showcase",
-         "valori": {
-          "breakpoint": "sm-md-lg",
-          "picture-position": "left",
-          "Title": "Postepay Evolution"
-         },
-         "testi": {
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.": "La carta con IBAN per pagare online e nei negozi, e ricevere bonifici."
-         },
-         "larghezza": 544,
-         "annidati": {
-          ".panel-showcase-image": {
-           "asset": "02",
-           "preview": "desktop",
-           "focus": "top"
-          }
-         }
-        }
-       ],
-       "gap": 24
-      }
-     }
-    },
-    {
-     "fare": {
-      "testo": "Scegli una foto con il soggetto al centro: da sm si vede un taglio verticale largo 278 px, a xs un taglio orizzontale centrato.",
-      "fonte": "Dal kit HTML",
-      "esempio": {
-       "pezzi": [
-        {
-         "set": ".panel-showcase-image",
-         "valori": {
-          "asset": "01",
-          "preview": "mobile",
-          "focus": "top"
-         },
-         "larghezza": 480,
-         "altezza": 200
-        },
-        {
-         "set": ".panel-showcase-image",
-         "valori": {
-          "asset": "01",
-          "preview": "desktop",
-          "focus": "center"
-         }
-        }
-       ],
-       "gap": 16,
-       "allinea": "centro"
-      }
-     },
-     "evitare": {
-      "testo": "Un soggetto sul bordo della foto: a uno dei breakpoint esce dal taglio.",
-      "fonte": "Raccomandazione",
-      "esempio": {
-       "pezzi": [
-        {
-         "set": ".panel-showcase-image",
-         "valori": {
-          "asset": "02",
-          "preview": "mobile",
-          "focus": "top"
-         },
-         "larghezza": 480,
-         "altezza": 200
-        },
-        {
-         "set": ".panel-showcase-image",
-         "valori": {
-          "asset": "02",
-          "preview": "desktop",
-          "focus": "top"
-         }
-        }
-       ],
-       "gap": 16,
-       "allinea": "centro"
-      }
-     }
-    }
-   ],
-   "buone_pratiche": [
-    "Scrivi il testo nello slot della variante in uso: ce n’è uno per breakpoint e lato (`Body XS Left`, `Body SM Right`…).",
-    "Metti un titolo, due o tre righe e un solo bottone: la vetrina presenta, non spiega.",
-    "Cambia il titolo dalla property `Title`, non dentro lo slot."
-   ]
-  }
+  "buone_pratiche": [
+   "Scrivi il testo nello slot della variante in uso: ce n’è uno per breakpoint e lato (`Body XS Left`, `Body SM Right`…).",
+   "Metti un titolo, due o tre righe e un solo bottone: la vetrina presenta, non spiega.",
+   "Cambia il titolo dalla property `Title`, non dentro lo slot."
+  ]
  }
-]
+}
