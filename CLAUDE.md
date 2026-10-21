@@ -1136,6 +1136,12 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   c'era, ed era **lui** a legare un primitivo. *Il discriminante costa un campo: `textStyleId`* — e
   il censimento onesto sui token di tipografia si fa sugli STILI, dove `getLocalTextStylesAsync()`
   dà i legami veri, e sui nodi solo per quelli senza stile.
+- ⚠⚠ **Un COMPONENT_SET in stato d’errore («Component set has existing errors») risponde con
+  `componentPropertyDefinitions` INCOMPLETO, e i nodi con `componentPropertyReferences` vuoti** (01/10): dopo un
+  `combineAsVariants` fallito, il set di `text-field-otp_boxed` leggeva la sola `feedback`, e la «riparazione» ha
+  creato tre property doppione e spento la nota su cinque consumatori. Le property vere erano intatte. *Su un set
+  che ha appena dato errore non si ripara niente: prima si rilegge in una chiamata pulita, e se la lettura
+  cambia, la prima era la cache dell’errore.*
 - ⚠ **`layoutSizingHorizontal` di un nodo INVISIBILE si LEGGE `FIXED` anche quando è `FILL`** (11/09, `link` di
   `summary-field`): acceso legge `FILL`, spento `FIXED`. Un censimento dei sizing che non salta gli invisibili
   accusa ogni nodo spento.
@@ -1237,7 +1243,9 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   ⚠ E con `skipInvisibleInstanceChildren` al default `children` di quell'istanza è **vuoto**:
   «no slot» dove lo slot c'è.
 - **`clone()`**: perde i `componentPropertyReferences` dei discendenti (si rimettono **per
-  nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); ⚠ e **porta i LEGAMI
+  nome di nodo**, mai per posizione, con la guardia `rimessi === attesi`); ⚠ **e il clone di una VARIANTE
+  nasce sulla page, dove scriverli solleva** («Could not find a component property»): si inserisce prima
+  nel set (`set.insertChild`), poi si rimettono (01/10); ⚠ e **porta i LEGAMI
   del modello, che vanno ri-puntati TUTTI, non quello a cui stavi pensando** (17/09): ogni riga
   della Token List di Color porta il colore due volte — nel `fill` del quadratino e
   nell'`effects` dell'ombra che getta — e ri-puntando solo il secondo le cinque righe nuove
@@ -1347,6 +1355,10 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   variante d'origine (`flat → nested → flat` restituisce il nodo, non lo distrugge). *La
   prova costa quattro chiamate su nodi usa-e-getta e dice quale delle due cose sta per
   succedere: senza, è una scommessa su centinaia di consumatori.*
+  ⚠ **Ma vale per slot NATI omonimi, non per slot già esistenti con property diverse** (01/10, OTP boxed):
+  tre varianti con `Digits`, `Digits2`, `Digits3` rinominate a `Digits` e ricombinate mandano il set **in errore**
+  e la chiamata si annulla. La leva che regge è la voce «✓ Come si aggiunge uno SLOT»: una variante per chiamata,
+  slot NUOVO con lo stesso nome, figli spostati, slot vecchio tolto, riappensione.
   ⚠ **`deleteComponentProperty` si chiama sul SET, non sulla variante**: su un `COMPONENT`
   dentro un `COMPONENT_SET` solleva «Can only delete component property definitions on a
   product component». Stessa famiglia della regola 18 di `figma-use` — `componentPropertyDefinitions`
@@ -1518,6 +1530,11 @@ Il cancello delle altezze, confrontato frame per frame con la versione di prima,
   famiglia.** Su `link` una scrittura ne cambiava sei, su `list` (17 varianti, stesso nome di
   layer) nessuna. Il test è controllato: una scrittura, una rilettura in **call pulita**,
   si conta quante varianti si sono mosse.
+  ⚠⚠ **E su `link` non c'è modo di differenziarle dall'API** (01/10, branch): sottolineatura, stile di testo e perfino un
+  nodo `label` **nuovo** al posto del vecchio sono tornati uguali su tutte e sei le varianti, e la prima scrittura ha
+  portato con sé le cinque che avevano lo stesso valore. Lo stato misto del file principale (hover sottolineato) l'API non
+  lo ricrea: *prima di scrivere uno stile su un set che propaga, si legge lo stato di tutte le sorelle e si verifica su una
+  sola variante in chiamata pulita; se propaga, ci si ferma e si fa a mano* (RESIDUI §136 q).
 
 ## Fatti del kit trasversali — non ri-derivare
 

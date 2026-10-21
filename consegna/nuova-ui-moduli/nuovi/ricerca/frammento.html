@@ -1,0 +1,392 @@
+<!-- ===================== Ricerca e indirizzo ===================== -->
+<!-- Tre controlli: la barra di ricerca della pagina nel box dei campi, l'indirizzo cercato e scritto nei campi
+     (GOV.UK «Addresses»), i filtri a chip con i filtri applicati. Richiede form-boxed.js (autocomplete, × che svuota,
+     validazione) e lo script di questa cartella. Senza script: la ricerca resta un campo con «Cerca», l'indirizzo
+     mostra i soli campi, i filtri restano checkbox e radio che si inviano col modulo. -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Ricerca e indirizzo</h2>
+            </div>
+        </div>
+
+        <!-- 1. Barra di ricerca della pagina (nel kit: .form-searchbar, pillola alta 60 col bottone tondo blu).
+             Qui sta dentro il modulo, quindi è un <div role="search"> e «Cerca» è type="button"; nella pagina vera il
+             contenitore è <form role="search" action="…/cerca-risultati.shtml"> e «Cerca» è type="submit". -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ricerca-pagina" role="search" aria-label="Poste Italiane" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="ricerca-sito">Cerca in Poste Italiane</label>
+                        <div class="input-group">
+                            <!-- lente in testa: dice che è una ricerca, non si clicca -->
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="ricerca-sito" name="q" placeholder="" enterkeyhint="search"
+                                data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="input-group-addon">
+                                <button type="button" class="btn-addon-text ricerca-avvia" data-ricerca-avvia>Cerca</button>
+                            </div>
+                        </div>
+                        <script type="application/json" id="ricerche-poste">[
+                            {"testo": "Spedire un pacco", "dettaglio": "Spedizioni"},
+                            {"testo": "Seguire una spedizione", "dettaglio": "Spedizioni · codice di tracciamento"},
+                            {"testo": "Ritirare una raccomandata", "dettaglio": "Spedizioni · avviso di giacenza"},
+                            {"testo": "Cercare un ufficio postale", "dettaglio": "Uffici e orari"},
+                            {"testo": "Prenotare un appuntamento in ufficio", "dettaglio": "Uffici e orari"},
+                            {"testo": "Pagare un bollettino", "dettaglio": "Pagamenti"},
+                            {"testo": "Ricaricare la Postepay", "dettaglio": "Carte"},
+                            {"testo": "PosteID abilitato a SPID", "dettaglio": "Identità digitale"},
+                            {"testo": "Aprire un Conto BancoPosta", "dettaglio": "Conti"},
+                            {"testo": "Libretto Smart", "dettaglio": "Risparmio postale"},
+                            {"testo": "Buoni fruttiferi postali", "dettaglio": "Risparmio postale"},
+                            {"testo": "Pacco ordinario", "dettaglio": "Spedizioni · Italia"}
+                        ]</script>
+                    </div>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+        </div>
+        <!-- stato: compilato (la × compare, «Cerca» resta) -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ricerca-pagina" role="search" aria-label="Glossario" data-ricerca-pagina="ricerche-poste">
+                    <div class="form-group form-group-abs form-group-boxed form-group-ricerca">
+                        <label class="control-label" for="ricerca-glossario">Cerca nel glossario</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="ricerca-glossario" name="q" placeholder="" enterkeyhint="search"
+                                value="Libretto" data-autocomplete="ricerche-poste" data-autocomplete-max="6">
+                            <div class="input-group-addon input-group-addon-cancella">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="input-group-addon">
+                                <button type="button" class="btn-addon-text ricerca-avvia" data-ricerca-avvia>Cerca</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="ricerca-esito" role="status"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Indirizzo: ricerca + campi (GOV.UK «Addresses»). Senza script si vedono i soli campi; con lo script il
+             campo di ricerca compare in testa, i campi restano nascosti finché non si sceglie un indirizzo o si tocca
+             «Inseriscilo a mano». Le voci (fittizie) stanno nel JSON: titolo + dettaglio e i quattro campi. -->
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices form-indirizzo" data-indirizzo="indirizzi-esempio">
+                    <legend>Indirizzo di residenza</legend>
+                    <div class="form-group form-group-abs form-group-boxed indirizzo-cerca" hidden>
+                        <label class="control-label" for="residenza-cerca">Cerca l’indirizzo</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="residenza-cerca" placeholder="" enterkeyhint="search"
+                                data-autocomplete="indirizzi-esempio" data-autocomplete-attesa="600" data-autocomplete-attesa-testo="Cerco l’indirizzo…"
+                                data-errore-richiesto="Cerca l’indirizzo e sceglilo dall’elenco, oppure inseriscilo a mano"
+                                aria-describedby="residenza-cerca-nota">
+                            <div class="input-group-addon">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca dell’indirizzo">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <small class="note" id="residenza-cerca-nota">Scrivi la via, il numero civico o il CAP e scegli l’indirizzo</small>
+                        <button type="button" class="indirizzo-a-mano" aria-expanded="false" aria-controls="residenza-campi" hidden>Inseriscilo a mano</button>
+                    </div>
+                    <div class="indirizzo-campi" id="residenza-campi">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="residenza-via">Via e numero civico</label>
+                                    <input type="text" class="form-control" id="residenza-via" name="residenza-via" placeholder=""
+                                        autocomplete="address-line1" data-indirizzo-campo="via" required
+                                        data-errore-richiesto="Inserisci via e numero civico">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="residenza-cap">CAP</label>
+                                    <input type="text" class="form-control" id="residenza-cap" name="residenza-cap" placeholder=""
+                                        inputmode="numeric" maxlength="5" autocomplete="postal-code" data-indirizzo-campo="cap"
+                                        required pattern="[0-9]{5}" data-errore-richiesto="Inserisci il CAP"
+                                        data-errore-formato="Il CAP deve avere 5 cifre" aria-describedby="residenza-cap-nota">
+                                    <small class="note" id="residenza-cap-nota">5 cifre, per esempio 02100</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-5">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="residenza-comune">Comune</label>
+                                    <input type="text" class="form-control" id="residenza-comune" name="residenza-comune" placeholder=""
+                                        autocomplete="address-level2" data-indirizzo-campo="comune" required
+                                        data-errore-richiesto="Inserisci il comune">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="residenza-provincia">Provincia</label>
+                                    <input type="text" class="form-control" id="residenza-provincia" name="residenza-provincia" placeholder=""
+                                        autocomplete="address-level1" autocapitalize="characters" spellcheck="false" data-maiuscolo
+                                        data-indirizzo-campo="provincia" required data-errore-richiesto="Inserisci la sigla della provincia"
+                                        data-errore-formato="Scrivi la sigla della provincia, per esempio RI" aria-describedby="residenza-provincia-nota">
+                                    <small class="note" id="residenza-provincia-nota">Sigla, per esempio RI</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <script type="application/json" id="indirizzi-esempio">[
+                    {"testo": "Via Garibaldi 12", "dettaglio": "02100 Rieti RI", "via": "Via Garibaldi 12", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Via Garibaldi 12", "dettaglio": "02032 Fara in Sabina RI", "via": "Via Garibaldi 12", "cap": "02032", "comune": "Fara in Sabina", "provincia": "RI"},
+                    {"testo": "Via Garibaldi 21", "dettaglio": "02100 Rieti RI", "via": "Via Garibaldi 21", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Via Garibaldi 7", "dettaglio": "01100 Viterbo VT", "via": "Via Garibaldi 7", "cap": "01100", "comune": "Viterbo", "provincia": "VT"},
+                    {"testo": "Viale Maraini 12", "dettaglio": "02100 Rieti RI", "via": "Viale Maraini 12", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Piazza Mazzini 4", "dettaglio": "02100 Rieti RI", "via": "Piazza Mazzini 4", "cap": "02100", "comune": "Rieti", "provincia": "RI"},
+                    {"testo": "Via Roma 3", "dettaglio": "02015 Cittaducale RI", "via": "Via Roma 3", "cap": "02015", "comune": "Cittaducale", "provincia": "RI"},
+                    {"testo": "Via Roma 45", "dettaglio": "01100 Viterbo VT", "via": "Via Roma 45", "cap": "01100", "comune": "Viterbo", "provincia": "VT"},
+                    {"testo": "Via Cavour 30", "dettaglio": "00184 Roma RM", "via": "Via Cavour 30", "cap": "00184", "comune": "Roma", "provincia": "RM"},
+                    {"testo": "Via dei Mille 7", "dettaglio": "00185 Roma RM", "via": "Via dei Mille 7", "cap": "00185", "comune": "Roma", "provincia": "RM"},
+                    {"testo": "Corso Tacito 101", "dettaglio": "05100 Terni TR", "via": "Corso Tacito 101", "cap": "05100", "comune": "Terni", "provincia": "TR"},
+                    {"testo": "Via Salaria 40", "dettaglio": "02100 Rieti RI", "via": "Via Salaria 40", "cap": "02100", "comune": "Rieti", "provincia": "RI"}
+                ]</script>
+            </div>
+        </div>
+        <!-- stato: compilato (i campi si vedono già: l'indirizzo viene dal profilo o da una scelta precedente) -->
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices form-indirizzo" data-indirizzo="indirizzi-esempio">
+                    <legend>Indirizzo di spedizione</legend>
+                    <div class="form-group form-group-abs form-group-boxed indirizzo-cerca" hidden>
+                        <label class="control-label" for="spedizione-cerca">Cerca un altro indirizzo</label>
+                        <div class="input-group">
+                            <div class="input-group-addon" aria-hidden="true">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <input type="search" class="form-control" id="spedizione-cerca" placeholder="" enterkeyhint="search"
+                                data-autocomplete="indirizzi-esempio" data-autocomplete-attesa="600" data-autocomplete-attesa-testo="Cerco l’indirizzo…"
+                                data-errore-richiesto="Cerca l’indirizzo e sceglilo dall’elenco, oppure inseriscilo a mano"
+                                aria-describedby="spedizione-cerca-nota">
+                            <div class="input-group-addon">
+                                <button type="button" class="btn btn-addon" data-cancella hidden aria-label="Cancella la ricerca dell’indirizzo">
+                                    <span class="icon" aria-hidden="true">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <small class="note" id="spedizione-cerca-nota">Scrivi la via, il numero civico o il CAP e scegli l’indirizzo</small>
+                        <button type="button" class="indirizzo-a-mano" aria-expanded="false" aria-controls="spedizione-campi" hidden>Inseriscilo a mano</button>
+                    </div>
+                    <div class="indirizzo-campi" id="spedizione-campi">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="spedizione-via">Via e numero civico</label>
+                                    <input type="text" class="form-control" id="spedizione-via" name="spedizione-via" placeholder=""
+                                        value="Viale Maraini 12" autocomplete="shipping address-line1" data-indirizzo-campo="via" required
+                                        data-errore-richiesto="Inserisci via e numero civico">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="spedizione-cap">CAP</label>
+                                    <input type="text" class="form-control" id="spedizione-cap" name="spedizione-cap" placeholder=""
+                                        value="02100" inputmode="numeric" maxlength="5" autocomplete="shipping postal-code" data-indirizzo-campo="cap"
+                                        required pattern="[0-9]{5}" data-errore-richiesto="Inserisci il CAP"
+                                        data-errore-formato="Il CAP deve avere 5 cifre" aria-describedby="spedizione-cap-nota">
+                                    <small class="note" id="spedizione-cap-nota">5 cifre, per esempio 02100</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-5">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="spedizione-comune">Comune</label>
+                                    <input type="text" class="form-control" id="spedizione-comune" name="spedizione-comune" placeholder=""
+                                        value="Rieti" autocomplete="shipping address-level2" data-indirizzo-campo="comune" required
+                                        data-errore-richiesto="Inserisci il comune">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="spedizione-provincia">Provincia</label>
+                                    <input type="text" class="form-control" id="spedizione-provincia" name="spedizione-provincia" placeholder=""
+                                        value="RI" autocomplete="shipping address-level1" autocapitalize="characters" spellcheck="false" data-maiuscolo
+                                        data-indirizzo-campo="provincia" required data-errore-richiesto="Inserisci la sigla della provincia"
+                                        data-errore-formato="Scrivi la sigla della provincia, per esempio RI" aria-describedby="spedizione-provincia-nota">
+                                    <small class="note" id="spedizione-provincia-nota">Sigla, per esempio RI</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <!-- stato: errore (risposta del server: CAP di 4 cifre; esito sopra la nota) -->
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="form-choices form-indirizzo" data-indirizzo="indirizzi-esempio">
+                    <legend>Indirizzo di fatturazione</legend>
+                    <div class="indirizzo-campi" id="fatturazione-campi">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="fatturazione-via">Via e numero civico</label>
+                                    <input type="text" class="form-control" id="fatturazione-via" name="fatturazione-via" placeholder=""
+                                        value="Via Cavour 30" autocomplete="billing address-line1" data-indirizzo-campo="via" required
+                                        data-errore-richiesto="Inserisci via e numero civico">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short has-error">
+                                    <label class="control-label" for="fatturazione-cap">
+                                        <span class="icon">
+                                            <img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:">
+                                        </span>
+                                        CAP</label>
+                                    <input type="text" class="form-control" id="fatturazione-cap" name="fatturazione-cap" placeholder=""
+                                        value="0184" inputmode="numeric" maxlength="5" autocomplete="billing postal-code" data-indirizzo-campo="cap"
+                                        required pattern="[0-9]{5}" data-errore-richiesto="Inserisci il CAP"
+                                        data-errore-formato="Il CAP deve avere 5 cifre" aria-invalid="true"
+                                        aria-describedby="fatturazione-cap-errore fatturazione-cap-nota">
+                                    <span class="help-block" id="fatturazione-cap-errore">Il CAP deve avere 5 cifre</span>
+                                    <small class="note" id="fatturazione-cap-nota">5 cifre, per esempio 02100</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-5">
+                                <div class="form-group form-group-abs form-group-boxed">
+                                    <label class="control-label" for="fatturazione-comune">Comune</label>
+                                    <input type="text" class="form-control" id="fatturazione-comune" name="fatturazione-comune" placeholder=""
+                                        value="Roma" autocomplete="billing address-level2" data-indirizzo-campo="comune" required
+                                        data-errore-richiesto="Inserisci il comune">
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group form-group-abs form-group-boxed form-group-short">
+                                    <label class="control-label" for="fatturazione-provincia">Provincia</label>
+                                    <input type="text" class="form-control" id="fatturazione-provincia" name="fatturazione-provincia" placeholder=""
+                                        value="RM" autocomplete="billing address-level1" autocapitalize="characters" spellcheck="false" data-maiuscolo
+                                        data-indirizzo-campo="provincia" required data-errore-richiesto="Inserisci la sigla della provincia"
+                                        data-errore-formato="Scrivi la sigla della provincia, per esempio RI" aria-describedby="fatturazione-provincia-nota">
+                                    <small class="note" id="fatturazione-provincia-nota">Sigla, per esempio RI</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <!-- 3. Filtri di ricerca a chip (nel kit: #collapseFilter di conti e carte, chip radio con un name diverso per
+             ciascuna in cerca-mappa). Tipo: checkbox (scelta multipla); periodo: radio (una scelta, «Ultimi 3 mesi» di
+             partenza). Sotto: il conteggio dei risultati annunciato, i filtri applicati rimovibili con la ×, «Azzera filtri». -->
+        <div class="row">
+            <div class="col-sm-12">
+                <section class="filtri" data-filtri="movimenti-esempio" data-filtri-oggi="2026-10-02" aria-labelledby="filtri-titolo">
+                    <h3 class="filtri-titolo" id="filtri-titolo">Movimenti del conto</h3>
+                    <fieldset class="form-choices">
+                        <legend>Tipo di movimento</legend>
+                        <div class="container-switch switch-boxed">
+                            <ul class="list-inline-basic mt-0">
+                                <li><label class="relative switch" for="filtro-bonifici"><input type="checkbox" name="filtri-tipo" value="bonifico" id="filtro-bonifici" checked><span class="lever">Bonifici</span></label></li>
+                                <li><label class="relative switch" for="filtro-carta"><input type="checkbox" name="filtri-tipo" value="carta" id="filtro-carta"><span class="lever">Pagamenti con carta</span></label></li>
+                                <li><label class="relative switch" for="filtro-bollettini"><input type="checkbox" name="filtri-tipo" value="bollettino" id="filtro-bollettini" checked><span class="lever">Bollettini</span></label></li>
+                                <li><label class="relative switch" for="filtro-ricariche"><input type="checkbox" name="filtri-tipo" value="ricarica" id="filtro-ricariche"><span class="lever">Ricariche</span></label></li>
+                                <li><label class="relative switch" for="filtro-prelievi"><input type="checkbox" name="filtri-tipo" value="prelievo" id="filtro-prelievi"><span class="lever">Prelievi</span></label></li>
+                            </ul>
+                        </div>
+                    </fieldset>
+                    <fieldset class="form-choices">
+                        <legend>Periodo</legend>
+                        <div class="container-switch switch-boxed">
+                            <ul class="list-inline-basic mt-0">
+                                <li><label class="relative switch" for="filtri-periodo-7"><input type="radio" name="filtri-periodo" value="7" id="filtri-periodo-7"><span class="lever">Ultimi 7 giorni</span></label></li>
+                                <li><label class="relative switch" for="filtri-periodo-30"><input type="radio" name="filtri-periodo" value="30" id="filtri-periodo-30"><span class="lever">Ultimo mese</span></label></li>
+                                <li><label class="relative switch" for="filtri-periodo-90"><input type="radio" name="filtri-periodo" value="90" id="filtri-periodo-90" checked data-filtro-partenza><span class="lever">Ultimi 3 mesi</span></label></li>
+                            </ul>
+                        </div>
+                    </fieldset>
+                    <div class="filtri-applicati" hidden>
+                        <h4 class="filtri-applicati-titolo" id="filtri-applicati-titolo">Filtri applicati: <span data-filtri-quanti>0</span></h4>
+                        <ul class="filtri-applicati-elenco" aria-labelledby="filtri-applicati-titolo"></ul>
+                        <button type="button" class="filtri-azzera">Azzera filtri</button>
+                    </div>
+                    <p class="filtri-conteggio" data-filtri-conteggio></p>
+                    <p class="sr-only" role="status" data-filtri-annuncio></p>
+                    <ul class="filtri-risultati" aria-labelledby="filtri-titolo"></ul>
+                    <script type="application/json" id="movimenti-esempio">[
+                        {"data": "2026-10-01", "tipo": "carta", "testo": "Pagamento con carta · Supermercato, Rieti", "importo": -46.30},
+                        {"data": "2026-09-30", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di settembre", "importo": 1850.00},
+                        {"data": "2026-09-29", "tipo": "bollettino", "testo": "Bollettino · TARI Comune di Rieti", "importo": -128.00},
+                        {"data": "2026-09-27", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -50.00},
+                        {"data": "2026-09-24", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Rieti Centro", "importo": -100.00},
+                        {"data": "2026-09-18", "tipo": "carta", "testo": "Pagamento con carta · Farmacia, Rieti", "importo": -12.90},
+                        {"data": "2026-09-10", "tipo": "bonifico", "testo": "Bonifico in uscita · Affitto di ottobre", "importo": -550.00},
+                        {"data": "2026-09-03", "tipo": "bollettino", "testo": "Bollettino · Fornitura luce", "importo": -64.20},
+                        {"data": "2026-08-25", "tipo": "carta", "testo": "Pagamento con carta · Carburante", "importo": -60.00},
+                        {"data": "2026-08-12", "tipo": "ricarica", "testo": "Ricarica Postepay Evolution", "importo": -25.00},
+                        {"data": "2026-07-31", "tipo": "bonifico", "testo": "Bonifico in entrata · Stipendio di luglio", "importo": 1850.00},
+                        {"data": "2026-07-15", "tipo": "prelievo", "testo": "Prelievo ATM Postamat · Cittaducale", "importo": -200.00},
+                        {"data": "2026-07-04", "tipo": "bollettino", "testo": "Bollettino · Fornitura gas", "importo": -88.40},
+                        {"data": "2026-06-05", "tipo": "bollettino", "testo": "Bollettino · Tassa automobilistica", "importo": -214.60}
+                    ]</script>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>

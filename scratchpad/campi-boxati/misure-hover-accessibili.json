@@ -1,0 +1,2810 @@
+{
+ "pagina": "http://localhost:8091/prova.html",
+ "larghezza": 1024,
+ "temi": {
+  "chiaro": {
+   "righe": [
+    {
+     "nome": "campo di testo",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "input.form-control borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "input.form-control borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "campo con suggerimenti (box con addon)",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "tendina di sistema",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "select.form-control borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "select.form-control borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "tendina custom",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "div.form-control borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.form-control borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "data con calendario",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ora",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "area di testo",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "textarea.form-control borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "textarea.form-control borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "890×138",
+     "areaHover": "890×138",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "caricamento file",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "OTP",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "input.form-control borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "input.form-control borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×66",
+     "areaHover": "48×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "stepper (box)",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "200×66",
+     "areaHover": "200×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× che svuota",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.1)",
+      "button.btn borderTopColor: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn borderBottomColor: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn boxShadow: none → rgba(26, 28, 30, 0.1) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.09,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 11.81
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×32",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "occhio della password",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.1)",
+      "button.btn boxShadow: none → rgba(26, 28, 30, 0.1) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.09,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 11.81
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "50×64",
+     "areaHover": "42×42",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«i» d’aiuto",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.aiuto-icona backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08)",
+      "button.aiuto-icona boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.64,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.17,
+      "controFondo": 1.17
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "56×64",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× che svuota (prova icona)",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.1)",
+      "button.btn boxShadow: none → rgba(26, 28, 30, 0.1) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.09,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 11.81
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "50×64",
+     "areaHover": "42×42",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× del messaggio grande",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.close color: rgb(0, 0, 0) → rgb(0, 71, 187)",
+      "button.close backgroundColor: rgba(0, 0, 0, 0) → color(srgb 0 0.278431 0.733333 / 0.1)",
+      "button.close borderTopColor: rgb(0, 0, 0) → rgb(0, 71, 187)",
+      "button.close borderBottomColor: rgb(0, 0, 0) → rgb(0, 71, 187)",
+      "button.close boxShadow: none → color(srgb 0 0.278431 0.733333 / 0.1) 0px 0px 0px 8px",
+      "button.close borderTopColor::after: rgb(0, 0, 0) → rgb(0, 71, 187)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 5.99,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 2.62,
+      "controFondo": 7.5
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×48",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× del messaggio medio",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.close color: rgb(0, 0, 0) → rgb(0, 71, 187)",
+      "button.close backgroundColor: rgba(0, 0, 0, 0) → color(srgb 0 0.278431 0.733333 / 0.1)",
+      "button.close borderTopColor: rgb(0, 0, 0) → rgb(0, 71, 187)",
+      "button.close borderBottomColor: rgb(0, 0, 0) → rgb(0, 71, 187)",
+      "button.close boxShadow: none → color(srgb 0 0.278431 0.733333 / 0.1) 0px 0px 0px 8px",
+      "button.close borderTopColor::after: rgb(0, 0, 0) → rgb(0, 71, 187)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 5.99,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 2.62,
+      "controFondo": 7.5
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×48",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "+ dello stepper",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "span.icon backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.08)",
+      "span.icon boxShadow: none → rgba(26, 28, 30, 0.08) 0px 0px 0px 8px"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.64,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.17,
+      "controFondo": 1.17
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "56×64",
+     "areaHover": "56×64",
+     "e": "ok",
+     "f": "n/a (− e + fuori dalla sequenza del Tab, come APG: le frecce del campo fanno lo stesso; il focus ring è sul box)"
+    },
+    {
+     "nome": "cestino dell’allegato",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.1)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.98,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.22,
+      "controFondo": 1.22
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "40×40",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ricerca D: lente come comando",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.1)",
+      "button.btn boxShadow: none → rgba(26, 28, 30, 0.1) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.09,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 11.81
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "50×64",
+     "areaHover": "42×42",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Applica»",
+     "famiglia": "testo",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "button.btn-addon-text textDecorationLine: none → underline"
+     ],
+     "segnale": [
+      "bordo",
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.06
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "92×62",
+     "areaHover": "58×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Elenco»",
+     "famiglia": "testo",
+     "tema": "chiaro",
+     "cambia": [
+      "span.apri-elenco-testo textDecorationLine: none → underline",
+      "span.apri-elenco-testo textDecorationThickness: auto → 1px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 7.49,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "106×64",
+     "areaHover": "80×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Cerca» (A, nel box)",
+     "famiglia": "testo",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "button.btn-addon-text textDecorationLine: none → underline"
+     ],
+     "segnale": [
+      "bordo",
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.06
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "78×64",
+     "areaHover": "46×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ricerca B: lente + «Cerca»",
+     "famiglia": "testo",
+     "tema": "chiaro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "button.btn-addon-text textDecorationLine: none → underline"
+     ],
+     "segnale": [
+      "bordo",
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 7.49,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.06
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "106×64",
+     "areaHover": "74×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "link d’aiuto",
+     "famiglia": "link",
+     "tema": "chiaro",
+     "cambia": [
+      "button.aiuto-campo textDecorationThickness: auto → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 6.06,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "160×44",
+     "areaHover": "158×44",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Azzera filtri»",
+     "famiglia": "link",
+     "tema": "chiaro",
+     "cambia": [
+      "button.filtri-azzera textDecorationThickness: 1px → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 8.02,
+     "iconaHover": 17.09,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "106×48",
+     "areaHover": "105×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Inseriscilo a mano»",
+     "famiglia": "link",
+     "tema": "chiaro",
+     "cambia": [
+      "button.indirizzo-a-mano textDecorationThickness: 1px → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "174×48",
+     "areaHover": "173×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "bottone primario",
+     "famiglia": "bottone",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn backgroundColor: rgb(0, 71, 187) → rgb(20, 86, 192)",
+      "button.btn borderTopColor: rgb(0, 71, 187) → rgb(20, 86, 192)",
+      "button.btn borderBottomColor: rgb(0, 71, 187) → rgb(20, 86, 192)"
+     ],
+     "segnale": [
+      "fondo",
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.73,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.19,
+      "controFondo": 6.61
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "128×52",
+     "areaHover": "126×52",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ricerca C: bottone «Cerca»",
+     "famiglia": "bottone",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn backgroundColor: rgb(0, 71, 187) → rgb(20, 86, 192)",
+      "button.btn borderTopColor: rgb(0, 71, 187) → rgb(20, 86, 192)",
+      "button.btn borderBottomColor: rgb(0, 71, 187) → rgb(20, 86, 192)"
+     ],
+     "segnale": [
+      "fondo",
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 15.97,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.19,
+      "controFondo": 6.73
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "96×66",
+     "areaHover": "96×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "bottone secondario «Scegli i file»",
+     "famiglia": "bottone",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn backgroundColor: rgb(255, 255, 255) → rgb(242, 248, 255)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 7.5,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.07,
+      "controFondo": 1
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "116×36",
+     "areaHover": "115×36",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Filtri (n)»",
+     "famiglia": "bottone",
+     "tema": "chiaro",
+     "cambia": [
+      "button.btn backgroundColor: rgb(255, 255, 255) → rgb(242, 248, 255)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": 17.09,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.07,
+      "controFondo": 1.07
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "112×52",
+     "areaHover": "111×52",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip non scelta",
+     "famiglia": "chip",
+     "tema": "chiaro",
+     "cambia": [
+      "span.lever backgroundColor: rgb(255, 255, 255) → rgb(242, 248, 255)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 7.5,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.07,
+      "controFondo": 1.07
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "192×48",
+     "areaHover": "192×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip scelta (multipla)",
+     "famiglia": "chip",
+     "tema": "chiaro",
+     "cambia": [
+      "span.lever textDecorationLine: none → underline",
+      "span.lever textDecorationThickness: auto → 2px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 8.02,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "122×48",
+     "areaHover": "122×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip scelta (singola)",
+     "famiglia": "chip",
+     "tema": "chiaro",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
+     "testoHover": 8.02,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "132×48",
+     "areaHover": "132×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "segmento non scelto",
+     "famiglia": "chip",
+     "tema": "chiaro",
+     "cambia": [
+      "span.lever backgroundColor: rgb(255, 255, 255) → rgb(242, 248, 255)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 7.5,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.07,
+      "controFondo": 1.07
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "216×48",
+     "areaHover": "217×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "segmento scelto",
+     "famiglia": "chip",
+     "tema": "chiaro",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
+     "testoHover": 8.02,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "218×48",
+     "areaHover": "217×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip applicata con la ×",
+     "famiglia": "chip",
+     "tema": "chiaro",
+     "cambia": [
+      "button.filtro-applicato backgroundColor: rgba(0, 0, 0, 0) → rgb(242, 248, 255)",
+      "button.filtro-applicato borderTopColor: rgb(144, 145, 148) → rgb(93, 94, 97)",
+      "button.filtro-applicato borderBottomColor: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "fondo",
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 8.02,
+     "iconaHover": 15.99,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "114×48",
+     "areaHover": "114×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip della scelta multipla con la ×",
+     "famiglia": "chip",
+     "tema": "chiaro",
+     "cambia": [
+      "button.risposta-annulla backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.16)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 5.6,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.43,
+      "controFondo": 1.43
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×48",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "scelta in box non scelta",
+     "famiglia": "box",
+     "tema": "chiaro",
+     "cambia": [
+      "div.box-wrap borderTopColor::before: rgb(144, 145, 148) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 17.09,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::before",
+      "controRiposo": 2.06,
+      "controFondo": 6.48
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "890×94",
+     "areaHover": "890×94",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "checkbox",
+     "famiglia": "scelta",
+     "tema": "chiaro",
+     "cambia": [],
+     "segnale": [],
+     "c": "ok (nessun hover, per scelta: basta il puntatore)",
+     "testoHover": 17.09,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "286×48",
+     "areaHover": "285×28",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "radio",
+     "famiglia": "scelta",
+     "tema": "chiaro",
+     "cambia": [],
+     "segnale": [],
+     "c": "ok (nessun hover, per scelta: basta il puntatore)",
+     "testoHover": 17.09,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "112×48",
+     "areaHover": "112×28",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "interruttore spento",
+     "famiglia": "scelta",
+     "tema": "chiaro",
+     "cambia": [
+      "span.lever boxShadow: rgb(93, 94, 97) 0px 0px 0px 2px inset → rgb(26, 28, 30) 0px 0px 0px 2px inset",
+      "span.lever backgroundColor::after: rgb(93, 94, 97) → rgb(26, 28, 30)"
+     ],
+     "segnale": [
+      "disco o bordo",
+      "backgroundColor::after"
+     ],
+     "c": "ok",
+     "testoHover": 17.09,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor::after",
+      "controRiposo": 2.64,
+      "controFondo": 17.09
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "176×48",
+     "areaHover": "175×28",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "interruttore acceso",
+     "famiglia": "scelta",
+     "tema": "chiaro",
+     "cambia": [
+      "span.lever backgroundColor: rgb(0, 71, 187) → rgb(20, 86, 192)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 6.48,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.19,
+      "controFondo": 6.73
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "166×68",
+     "areaHover": "165×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "cursore",
+     "famiglia": "scelta",
+     "tema": "chiaro",
+     "cambia": [],
+     "segnale": [],
+     "c": "ok (nessun hover, per scelta: basta il puntatore)",
+     "testoHover": null,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "362×48",
+     "areaHover": "361×48",
+     "e": "ok",
+     "f": "ok (anello sul pomello, ::-webkit-slider-thumb: non si legge da getComputedStyle; scatto in audit)"
+    },
+    {
+     "nome": "voce dell’elenco (autocomplete)",
+     "famiglia": "voce",
+     "tema": "chiaro",
+     "cambia": [
+      "li backgroundColor: rgba(0, 0, 0, 0) → rgb(245, 245, 247)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 15.7,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.09,
+      "controFondo": 1.09
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "432×48",
+     "areaHover": "431×48",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "voce della tendina custom",
+     "famiglia": "voce",
+     "tema": "chiaro",
+     "cambia": [
+      "li backgroundColor: rgba(0, 0, 0, 0) → rgb(245, 245, 247)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 15.7,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.09,
+      "controFondo": 1.09
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "432×48",
+     "areaHover": "431×48",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "giorno del calendario",
+     "famiglia": "voce",
+     "tema": "chiaro",
+     "cambia": [
+      "button.calendario-giorno backgroundColor: rgba(0, 0, 0, 0) → rgb(245, 245, 247)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 15.7,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.09,
+      "controFondo": 1.09
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "mese successivo del calendario",
+     "famiglia": "icona",
+     "tema": "chiaro",
+     "cambia": [
+      "button.calendario-nav backgroundColor: rgba(0, 0, 0, 0) → rgb(242, 248, 255)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 7.5,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.07,
+      "controFondo": 1.07
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "ora del pannello orari",
+     "famiglia": "voce",
+     "tema": "chiaro",
+     "cambia": [
+      "button.orario-ora backgroundColor: rgba(0, 0, 0, 0) → rgb(245, 245, 247)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 15.7,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.09,
+      "controFondo": 1.09
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "74×44",
+     "areaHover": "73×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "giorno del periodo fuori dalla fascia",
+     "famiglia": "voce",
+     "tema": "chiaro",
+     "cambia": [
+      "button.calendario-giorno backgroundColor: rgba(0, 0, 0, 0) → rgb(242, 248, 255)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 15.99,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.07,
+      "controFondo": 1.07
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "giorno del periodo nella fascia",
+     "famiglia": "voce",
+     "tema": "chiaro",
+     "cambia": [
+      "button.calendario-giorno backgroundColor: rgba(0, 0, 0, 0) → rgb(242, 248, 255)",
+      "button.calendario-giorno boxShadow: none → rgb(0, 71, 187) 0px 0px 0px 2px inset"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": 15.99,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.07,
+      "controFondo": 1.07
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "link del riepilogo errori",
+     "famiglia": "link",
+     "tema": "chiaro",
+     "cambia": [
+      "a textDecorationThickness: 1px → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 14.68,
+     "iconaHover": 5.53,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "154×28",
+     "areaHover": "154×28",
+     "e": "ok",
+     "f": "ok"
+    }
+   ],
+   "disabilitati": [
+    {
+     "sel": "#codice-cliente",
+     "reagisce": false
+    },
+    {
+     "sel": ".form-group:has(#copie-ricevuta) [data-stepper-piu]",
+     "reagisce": false
+    },
+    {
+     "sel": "#spese-dal",
+     "reagisce": false
+    }
+   ]
+  },
+  "scuro": {
+   "righe": [
+    {
+     "nome": "campo di testo",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "input.form-control borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "input.form-control borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "campo con suggerimenti (box con addon)",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "tendina di sistema",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "select.form-control borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "select.form-control borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "tendina custom",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "div.form-control borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.form-control borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "data con calendario",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ora",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "area di testo",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "textarea.form-control borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "textarea.form-control borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "890×138",
+     "areaHover": "890×138",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "caricamento file",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(93, 94, 97)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(93, 94, 97)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.32,
+      "controFondo": 2.34
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "434×66",
+     "areaHover": "433×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "OTP",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "input.form-control borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "input.form-control borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×66",
+     "areaHover": "48×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "stepper (box)",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "200×66",
+     "areaHover": "200×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× che svuota",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.12)",
+      "button.btn borderTopColor: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn borderBottomColor: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn boxShadow: none → rgba(255, 255, 255, 0.12) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 8.69,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 1
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×32",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "occhio della password",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.12)",
+      "button.btn boxShadow: none → rgba(255, 255, 255, 0.12) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 8.69,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 1
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "50×64",
+     "areaHover": "42×42",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«i» d’aiuto",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.aiuto-icona backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.12)",
+      "button.aiuto-icona boxShadow: none → rgba(255, 255, 255, 0.12) 0px 0px 0px 8px"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 8.69,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.46,
+      "controFondo": 1.46
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "56×64",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× che svuota (prova icona)",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.12)",
+      "button.btn boxShadow: none → rgba(255, 255, 255, 0.12) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 8.69,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 1
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "50×64",
+     "areaHover": "42×42",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× del messaggio grande",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.close backgroundColor: rgba(0, 0, 0, 0) → color(srgb 0.623529 0.752941 1 / 0.1)",
+      "button.close boxShadow: none → color(srgb 0.623529 0.752941 1 / 0.1) 0px 0px 0px 8px"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.11,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×48",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "× del messaggio medio",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.close backgroundColor: rgba(0, 0, 0, 0) → color(srgb 0.623529 0.752941 1 / 0.1)",
+      "button.close boxShadow: none → color(srgb 0.623529 0.752941 1 / 0.1) 0px 0px 0px 8px"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 13.11,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×48",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "+ dello stepper",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "span.icon backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.12)",
+      "span.icon boxShadow: none → rgba(255, 255, 255, 0.12) 0px 0px 0px 8px"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 8.69,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.46,
+      "controFondo": 1.46
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "56×64",
+     "areaHover": "56×64",
+     "e": "ok",
+     "f": "n/a (− e + fuori dalla sequenza del Tab, come APG: le frecce del campo fanno lo stesso; il focus ring è sul box)"
+    },
+    {
+     "nome": "cestino dell’allegato",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.12)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 8.69,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.46,
+      "controFondo": 1.46
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "40×40",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ricerca D: lente come comando",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn color: rgb(255, 255, 255) → rgb(51, 51, 51)",
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(255, 255, 255, 0.12)",
+      "button.btn boxShadow: none → rgba(255, 255, 255, 0.12) 0px 0px 0px 8px",
+      "button.btn borderTopColor::after: rgb(255, 255, 255) → rgb(51, 51, 51)"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo",
+      "borderTopColor::after"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 8.69,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::after",
+      "controRiposo": 12.63,
+      "controFondo": 1
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "50×64",
+     "areaHover": "42×42",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Applica»",
+     "famiglia": "testo",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "button.btn-addon-text textDecorationLine: none → underline"
+     ],
+     "segnale": [
+      "bordo",
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 7.44
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "92×62",
+     "areaHover": "58×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Elenco»",
+     "famiglia": "testo",
+     "tema": "scuro",
+     "cambia": [
+      "span.apri-elenco-testo textDecorationLine: none → underline",
+      "span.apri-elenco-testo textDecorationThickness: auto → 1px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 8.98,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "106×64",
+     "areaHover": "80×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Cerca» (A, nel box)",
+     "famiglia": "testo",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "button.btn-addon-text textDecorationLine: none → underline"
+     ],
+     "segnale": [
+      "bordo",
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 7.44
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "78×64",
+     "areaHover": "46×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ricerca B: lente + «Cerca»",
+     "famiglia": "testo",
+     "tema": "scuro",
+     "cambia": [
+      "div.input-group borderTopColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "div.input-group borderBottomColor: rgb(152, 155, 159) → rgb(198, 198, 201)",
+      "button.btn-addon-text textDecorationLine: none → underline"
+     ],
+     "segnale": [
+      "bordo",
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 8.98,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 1.64,
+      "controFondo": 7.44
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "106×64",
+     "areaHover": "74×24",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "link d’aiuto",
+     "famiglia": "link",
+     "tema": "scuro",
+     "cambia": [
+      "button.aiuto-campo textDecorationThickness: auto → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 4.54,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "160×44",
+     "areaHover": "158×44",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Azzera filtri»",
+     "famiglia": "link",
+     "tema": "scuro",
+     "cambia": [
+      "button.filtri-azzera textDecorationThickness: 1px → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 10.73,
+     "iconaHover": 15.15,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "106×48",
+     "areaHover": "105×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Inseriscilo a mano»",
+     "famiglia": "link",
+     "tema": "scuro",
+     "cambia": [
+      "button.indirizzo-a-mano textDecorationThickness: 1px → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "174×48",
+     "areaHover": "173×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "bottone primario",
+     "famiglia": "bottone",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn backgroundColor: rgb(238, 220, 0) → rgb(218, 201, 0)",
+      "button.btn borderTopColor: rgb(238, 220, 0) → rgb(218, 201, 0)",
+      "button.btn borderBottomColor: rgb(238, 220, 0) → rgb(218, 201, 0)"
+     ],
+     "segnale": [
+      "fondo",
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 10.04,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.21,
+      "controFondo": 8.9
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "128×52",
+     "areaHover": "126×52",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "ricerca C: bottone «Cerca»",
+     "famiglia": "bottone",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn backgroundColor: rgb(238, 220, 0) → rgb(218, 201, 0)",
+      "button.btn borderTopColor: rgb(238, 220, 0) → rgb(218, 201, 0)",
+      "button.btn borderBottomColor: rgb(238, 220, 0) → rgb(218, 201, 0)"
+     ],
+     "segnale": [
+      "fondo",
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 12.68,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.21,
+      "controFondo": 8.9
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "96×66",
+     "areaHover": "96×66",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "bottone secondario «Scegli i file»",
+     "famiglia": "bottone",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(238, 220, 0, 0.14)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 5.41,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.41,
+      "controFondo": 1.41
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "116×36",
+     "areaHover": "115×36",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "«Filtri (n)»",
+     "famiglia": "bottone",
+     "tema": "scuro",
+     "cambia": [
+      "button.btn backgroundColor: rgba(0, 0, 0, 0) → rgba(238, 220, 0, 0.14)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": 15.15,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.42,
+      "controFondo": 1.42
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "112×52",
+     "areaHover": "111×52",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip non scelta",
+     "famiglia": "chip",
+     "tema": "scuro",
+     "cambia": [
+      "span.lever backgroundColor: rgba(0, 0, 0, 0) → rgba(238, 220, 0, 0.14)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 7.55,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.42,
+      "controFondo": 1.42
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "192×48",
+     "areaHover": "192×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip scelta (multipla)",
+     "famiglia": "chip",
+     "tema": "scuro",
+     "cambia": [
+      "span.lever textDecorationLine: none → underline",
+      "span.lever textDecorationThickness: auto → 2px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 12.1,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "122×48",
+     "areaHover": "122×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip scelta (singola)",
+     "famiglia": "chip",
+     "tema": "scuro",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
+     "testoHover": 12.1,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "132×48",
+     "areaHover": "132×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "segmento non scelto",
+     "famiglia": "chip",
+     "tema": "scuro",
+     "cambia": [
+      "span.lever backgroundColor: rgba(0, 0, 0, 0) → rgba(238, 220, 0, 0.14)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 7.55,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.42,
+      "controFondo": 1.42
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "216×48",
+     "areaHover": "217×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "segmento scelto",
+     "famiglia": "chip",
+     "tema": "scuro",
+     "cambia": [],
+     "segnale": [],
+     "c": "nessun cambio",
+     "testoHover": 12.1,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "218×48",
+     "areaHover": "217×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip applicata con la ×",
+     "famiglia": "chip",
+     "tema": "scuro",
+     "cambia": [
+      "button.filtro-applicato backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)",
+      "button.filtro-applicato borderTopColor: rgb(152, 155, 159) → rgb(255, 255, 255)",
+      "button.filtro-applicato borderBottomColor: rgb(152, 155, 159) → rgb(255, 255, 255)"
+     ],
+     "segnale": [
+      "fondo",
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 10.56,
+     "iconaHover": 10.56,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor",
+      "controRiposo": 2.79,
+      "controFondo": 15.15
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "114×48",
+     "areaHover": "114×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "chip della scelta multipla con la ×",
+     "famiglia": "chip",
+     "tema": "scuro",
+     "cambia": [
+      "button.risposta-annulla backgroundColor: rgba(0, 0, 0, 0) → rgba(26, 28, 30, 0.12)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 9.6,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.26,
+      "controFondo": 1.26
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "48×48",
+     "areaHover": "40×40",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "scelta in box non scelta",
+     "famiglia": "box",
+     "tema": "scuro",
+     "cambia": [
+      "div.box-wrap borderTopColor::before: rgb(152, 155, 159) → rgb(198, 198, 201)"
+     ],
+     "segnale": [
+      "bordo"
+     ],
+     "c": "ok",
+     "testoHover": 15.15,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "borderTopColor::before",
+      "controRiposo": 1.64,
+      "controFondo": 8.89
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "890×94",
+     "areaHover": "890×94",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "checkbox",
+     "famiglia": "scelta",
+     "tema": "scuro",
+     "cambia": [],
+     "segnale": [],
+     "c": "ok (nessun hover, per scelta: basta il puntatore)",
+     "testoHover": 15.15,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "286×48",
+     "areaHover": "285×28",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "radio",
+     "famiglia": "scelta",
+     "tema": "scuro",
+     "cambia": [],
+     "segnale": [],
+     "c": "ok (nessun hover, per scelta: basta il puntatore)",
+     "testoHover": 15.15,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "112×48",
+     "areaHover": "112×28",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "interruttore spento",
+     "famiglia": "scelta",
+     "tema": "scuro",
+     "cambia": [
+      "span.lever boxShadow: rgb(152, 155, 159) 0px 0px 0px 2px inset → rgb(255, 255, 255) 0px 0px 0px 2px inset",
+      "span.lever backgroundColor::after: rgb(152, 155, 159) → rgb(255, 255, 255)"
+     ],
+     "segnale": [
+      "disco o bordo",
+      "backgroundColor::after"
+     ],
+     "c": "ok",
+     "testoHover": 15.15,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor::after",
+      "controRiposo": 2.79,
+      "controFondo": 15.15
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "176×48",
+     "areaHover": "175×28",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "interruttore acceso",
+     "famiglia": "scelta",
+     "tema": "scuro",
+     "cambia": [
+      "span.lever backgroundColor: rgb(238, 220, 0) → rgb(218, 201, 0)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 5.43,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.21,
+      "controFondo": 8.9
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "166×68",
+     "areaHover": "165×48",
+     "e": "ok",
+     "f": "ok"
+    },
+    {
+     "nome": "cursore",
+     "famiglia": "scelta",
+     "tema": "scuro",
+     "cambia": [],
+     "segnale": [],
+     "c": "ok (nessun hover, per scelta: basta il puntatore)",
+     "testoHover": null,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "362×48",
+     "areaHover": "361×48",
+     "e": "ok",
+     "f": "ok (anello sul pomello, ::-webkit-slider-thumb: non si legge da getComputedStyle; scatto in audit)"
+    },
+    {
+     "nome": "voce dell’elenco (autocomplete)",
+     "famiglia": "voce",
+     "tema": "scuro",
+     "cambia": [
+      "li backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 10.56,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.2,
+      "controFondo": 1.2
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "432×48",
+     "areaHover": "431×48",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "voce della tendina custom",
+     "famiglia": "voce",
+     "tema": "scuro",
+     "cambia": [
+      "li backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 10.56,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.2,
+      "controFondo": 1.2
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "432×48",
+     "areaHover": "431×48",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "giorno del calendario",
+     "famiglia": "voce",
+     "tema": "scuro",
+     "cambia": [
+      "button.calendario-giorno backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 10.56,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.2,
+      "controFondo": 1.2
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "mese successivo del calendario",
+     "famiglia": "icona",
+     "tema": "scuro",
+     "cambia": [
+      "button.calendario-nav backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": null,
+     "iconaHover": 7.48,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.2,
+      "controFondo": 1.2
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "ora del pannello orari",
+     "famiglia": "voce",
+     "tema": "scuro",
+     "cambia": [
+      "button.orario-ora backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 10.56,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.2,
+      "controFondo": 1.2
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "74×44",
+     "areaHover": "73×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "giorno del periodo fuori dalla fascia",
+     "famiglia": "voce",
+     "tema": "scuro",
+     "cambia": [
+      "button.calendario-giorno backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)"
+     ],
+     "segnale": [
+      "fondo"
+     ],
+     "c": "ok",
+     "testoHover": 10.56,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.2,
+      "controFondo": 1.2
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "giorno del periodo nella fascia",
+     "famiglia": "voce",
+     "tema": "scuro",
+     "cambia": [
+      "button.calendario-giorno backgroundColor: rgba(0, 0, 0, 0) → rgb(61, 63, 66)",
+      "button.calendario-giorno boxShadow: none → rgb(238, 220, 0) 0px 0px 0px 2px inset"
+     ],
+     "segnale": [
+      "fondo",
+      "disco o bordo"
+     ],
+     "c": "ok",
+     "testoHover": 10.56,
+     "iconaHover": null,
+     "a": "ok",
+     "indicatore": {
+      "prop": "backgroundColor",
+      "controRiposo": 1.2,
+      "controFondo": 1.2
+     },
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "44×44",
+     "areaHover": "44×44",
+     "e": "ok",
+     "f": "n/a (voce: il focus è il cursore attivo dell’elenco o della griglia)"
+    },
+    {
+     "nome": "link del riepilogo errori",
+     "famiglia": "link",
+     "tema": "scuro",
+     "cambia": [
+      "a textDecorationThickness: 1px → 3px"
+     ],
+     "segnale": [
+      "sottolineatura"
+     ],
+     "c": "ok",
+     "testoHover": 12.34,
+     "iconaHover": 6.33,
+     "a": "ok",
+     "indicatore": null,
+     "unicoSegnale": false,
+     "b": "ok (non è l’unico segno)",
+     "d": "ok",
+     "area": "154×28",
+     "areaHover": "154×28",
+     "e": "ok",
+     "f": "ok"
+    }
+   ],
+   "disabilitati": [
+    {
+     "sel": "#codice-cliente",
+     "reagisce": false
+    },
+    {
+     "sel": ".form-group:has(#copie-ricevuta) [data-stepper-piu]",
+     "reagisce": false
+    },
+    {
+     "sel": "#spese-dal",
+     "reagisce": false
+    }
+   ]
+  }
+ },
+ "cssFuoriMedia": [
+  "neutra (ripete la forma a riposo (raggio)) · form-boxed.css · .container-switch.switch-boxed .switch input + span.lever:hover { border-radius: 0.5rem; }",
+  "neutra (tiene il colore a riposo (annulla il #4270E4 del kit)) · form-boxed.css · .form-group-boxed .btn-addon-text:hover { color: rgb(0, 71, 187); }",
+  "neutra (annulla l’hover del kit) · form-boxed.css · .dragging-upload-boxed .dragging-upload-percentage:hover { background: rgb(247, 247, 249); border: 0px; cursor: default; }",
+  "neutra (ripete la forma a riposo (raggio)) · form-boxed.css · .container-switch.switch-boxed.switch-segmentato .switch input + span.lever, .container-switch.switch-boxed.switch-segmentato .switch input  { flex: 1 1 auto; min-width: 0px; justify-content: center; text-align: center; ove }",
+  "neutra (ripete la forma a riposo (raggio)) · form-boxed.css · .container-switch.switch-boxed.switch-segmentato li:first-child .switch input + span.lever, .container-switch.switch-boxed.switch-segmentato { border-radius: 0.5rem 0px 0px 0.5rem; }",
+  "neutra (ripete la forma a riposo (raggio)) · form-boxed.css · .container-switch.switch-boxed.switch-segmentato li:last-child .switch input + span.lever, .container-switch.switch-boxed.switch-segmentato  { border-radius: 0px 0.5rem 0.5rem 0px; }",
+  "neutra (tiene il colore a riposo (annulla il #4270E4 del kit)) · hover-proposta.css · a:hover, a:focus { color: rgb(0, 71, 187); }",
+  "neutra (tema scuro: tiene il colore a riposo contro l’hover del kit) · tema-scuro-proposta.css · :scope a:hover, :scope a:focus { color: rgb(238, 220, 0); }",
+  "neutra (tema scuro: tiene il colore a riposo contro l’hover del kit) · tema-scuro-proposta.css · :scope .form-group-boxed .btn-addon-text, :scope .form-group-boxed .btn-addon-text:hover, :scope .form-group-boxed .btn.btn-addon.btn-addon- { color: rgb(238, 220, 0); }",
+  "neutra (tema scuro: tiene il colore a riposo contro l’hover del kit) · tema-scuro-proposta.css · :scope .box-messages a, :scope .box-messages-large.box-messages a:hover, :scope .box-messages-medium.box-messages a:hover { color: rgb(255, 255, 255); }"
+ ]
+}

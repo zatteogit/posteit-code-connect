@@ -11443,3 +11443,150 @@ Tutte le specifiche validano.
   (`Items`), panel-showcase (`asset`, `focus`), navigation-lever-item (`Label Text`, `State`), modal (`title`):
   11 pillole nested, 6 sui casi del Comportamento di panel-showcase. ⚠ Il `clone()` della variante aveva perso i
   `componentPropertyReferences` dei testi (le pillole dicevano «property value»): rimessi per nome di nodo.
+
+## §136 — Campi «boxed» in prova (30/09, WIP) — aperta
+
+Verbale: `scratchpad/campi-boxati/README.md`. I quattro set stanno nella page WIP e **non** sono
+pubblicabili così: decidere prima i punti a–b.
+
+- **a. Colori e pesi della bozza contro la library** (decisione dell'utente/del design): fondo
+  `#F9F9FA` → `neutral/97`, etichetta e valore Medium → Regular, valore `#000` → `#1A1C1E`, nota
+  14/20 → nota del kit 12/18 corsivo. Oggi i componenti seguono la library; la tabella delle
+  differenze sta nel verbale §4.
+- **b. Dove vive**: un asse `appearance=underline|boxed` su `text-field`, `select`, `text-field-otp`
+  (una famiglia, regola «assi ortogonali») o set `_boxed` separati come adesso. L'asse tocca le istanze vive
+  di `text-field` (224 al 07/09, §6: da ricensire): va provato con la guardia per nodo sulle altezze.
+  ⚠ **Indicazione dell'utente (01/10 sera): «i due set devono poter viaggiare parallelamente»** — i set
+  convivono e si scambiano senza perdite (v. l). Non chiude b: il contratto comune vale per tutte e due le forme.
+- **c. Il guscio di `form-01`**: `abstract-funnel has breadcrumb=false` rende 168 contro 169 del kit a
+  lg, e lo stacco stepper → pannello è 1 corto a xs e lg. Non riguarda i campi; da misurare sulla
+  banda `form-01` originale prima di attribuirlo.
+- **d. Da provare** — ✓ **chiusa il 01/10** per anello di fuoco (ora sul box, `.input-group:has(:focus-visible)`) e
+  stati warning/valid in Figma (anche su `select_boxed`, che non li aveva). ✓ E il `Focus Ring` come property
+  (01/10 sera, v. l).
+- **e. Letterali dichiarati**: padding 7/15 negli stati a bordo 2, `minHeight` 66, i 20 sopra
+  l'`hr.separator` portati dal `paddingBottom` della riga precedente; il `paddingTop` 15 che centra il
+  bottone xs sul box (09.03).
+- **f. (01/10) Etichetta in attenzione `#DF7400` = 3,16:1**: non passa 1.4.3 nel kit. Proposta applicata
+  nel boxed (etichetta neutra, arancio su bordo e icona); da decidere per `.has-warning` di tutto il kit.
+- **g. (01/10) Ritmo del form boxed**: oggi è un override di composizione su `toggle-group` e
+  `form-fieldset` nelle schermate WIP; carrier da decidere (densità del gruppo o regola di form).
+- **h. (01/10) Documentazione** — ✓ **fatta in WIP il 01/10 senza prendere le decisioni a–b** (direttiva
+  dell’utente): descrizioni dei 5 set, 4 anatomie con quote e «Comportamento e motion», `guide · campi boxed`,
+  tavola `differenze · campi boxed` (60 voci in 10 sezioni). Se a–b cambiano il nome dei pezzi (asse
+  `appearance` invece dei set `_boxed`) vanno rigenerate anatomie e guida (`scratchpad/campi-boxati/guida/WIP.json`).
+- **i. (01/10) Decisioni aperte per il gruppo di design**, scritte in testa alla tavola delle differenze e in
+  `docs/campi-boxati-adeguamento-kit.md` §8: dove vivono (b), etichetta in attenzione (f), ritmo (g), intero a
+  destra nei centesimi, sola lettura senza box; dal 01/10 sera anche lo stato `focused` della `text-area` a filetto (l).
+- **j. (01/10) Fatti del kit da segnalare a prescindere dal boxed**: `html, body { font-size: 16px }`
+  (`core.css:133`) blocca la «dimensione caratteri» del browser su tutto il sito; `prefers-reduced-motion`
+  ferma solo lo slider (`core.css:6514`); addon con corpo in px (`core.css:5156`).
+- **k. (01/10) Composizione dei colleghi**: in 05.02 «Provincia di nascita» è un `text-field-otp` a 3 caselle.
+  Non è un codice: nella guida è il «da evitare». Lasciato com’era, da segnalare a chi ha fatto la tavola VOL.
+- **l. (01/10 sera) In parallelo coi set a filetto** — ✓ **fatto in WIP**: stessi nomi di property e di varianti
+  di `text-field`, `select`, `text-area`, `text-field-otp`, `.input-otp`; `content` none·placeholder·value come nel
+  kit (`label.stable` + segnaposto, misurato con `sonda-placeholder.mjs`), `Icon Type` = icona in coda (quella in
+  testa è `Prefix Icon Type`), `has-cents-field`/`cents` con virgola fissa, `Focus Ring`, OTP con `valid` e
+  `disabled`. Scambio d'istanza provato nei due versi sulle quattro coppie. ⚠ Resta **aperto**: lo stato `focused`
+  della `text-area` a filetto (gli altri set a filetto dicono `active`) non passa nello scambio — ✓ **rinominato `active` nel
+  branch il 01/10** (id invariati, template aggiornato); `check_template_enums` resta rosso su questa voce finché la
+  fotografia del principale non vede il merge. Ciò che non passa per scelta del modello è dichiarato in `INVENTARIO.md` §L9.
+- **m. (01/10 notte) Commenti di Marina** — letti via REST (quattro sul branch, 01/10 mattina):
+  1. *«saremo costretti a mantenerli entrambi perché non abbiamo l'ok di propagazione sul web»* → è l'indicazione
+     che regge l: due set paralleli.
+  2. *«preferivo la versione con tutte le buche uguali»* (OTP) → ✓ **applicato in WIP**: caselle tutte uguali,
+     raggio 16, asse `position` tolto (68 caselle ripuntate, 22 varianti rimosse); lo stacco, portato a 8 come
+     la bozza, l'utente l'ha riportato a 4 lo stesso giorno. ⚠ Rovescia la
+     proposta dell'utente del 01/10 (tondo solo all'esterno): resta **decisione aperta** (INVENTARIO I.7).
+     A 320 con 8 caselle la casella è 33,5 × 66 e il raggio non satura.
+  3. *«manca la €»* → ✓ **corretto**: il campo «Importo» di `form-boxed` lg era `content=none`, che spegne la riga
+     del valore; nel kit con un'unità in coda l'etichetta è già alzata e l'€ si vede (misurato). Ora è
+     `content=placeholder` col suggerimento vuoto; la regola è nella descrizione del set. Censimento: era l'unico.
+  4. *«sull'app stanno dall'altra parte per fare spazio alla i»* (calendario in coda su 05.02) → ✓ **applicato** su
+     indicazione dell'utente: calendario in testa nei 4 campi data di 05.02 e 10.02, coda alla «i» e ai comandi sul
+     valore; guida, anatomia, esempi di motion e descrizione del set aggiornati (INVENTARIO D3, I.8).
+  Le risposte sui thread non sono state pubblicate: si scrivono col nome dell'utente, quindi le decide lui.
+- **n. (01/10 pomeriggio) Campi dei consulenti** — commento di Marina (*«guardiamo insieme i campi che avevano disegnato
+  i consulenti? … vorrei stabilire le razionali»*, thread `1949080159`). Confronto fatto sul file dell'app
+  (`SIfKRy1bIsBDh6EUelAXR9`, sezione «Prova preferita»): INVENTARIO §M, 15 righe. La struttura coincide (66, raggio 16,
+  padding 8/16, 14/20 + 16/24); le differenze sono fondamenta (K), accessibilità (bordo `#989B9F` 2,79:1, fuoco da 1 px,
+  OTP 44 × 54 con stacco 16 che non contiene 8 cifre) e **cinque decisioni per la chiamata**: colore della «i» (M9) e della
+  freccia (M10), filetto del prefisso a tendina (M11), importo (M12), codice sconto con «Applica» e stato validato (M14).
+- **o.** ✓ **chiusa per decisione il 01/10**: l’importo non si fa più coi centesimi nello stesso box (INVENTARIO M12 e §P: centesimi fissi in grigio dopo la cifra, oppure un campo solo, oppure due box). `has-cents-field` resta solo per lo scambio col set a filetto. Testo di allora: **(01/10 sera) Due difetti del set `text-field_boxed` trovati facendo la tavola di confronto**: con `has-cents-field`
+  (1) l'intero sta a sinistra, mentre la proposta (INVENTARIO D7, `boxed.css`) lo vuole a destra; (2) fra intero e
+  «,00» c'è lo stacco 8 della `value-row` («10 ,00»). Sulla tavola sono override d'istanza. Da correggere sulle varianti
+  (stacco 0 col gruppo dei centesimi e allineamento a destra del valore) senza toccare i campi senza centesimi.
+- **p. (01/10 notte) Codice sconto nel boxed** — fatto su richiesta dell'utente: `text-field_boxed` ha `has-action` (link
+  della library in coda, «Applica» / «Rimuovi»). Aperti: lo stato «applicato» col fondo azzurro dell'app (oggi è l'esito
+  valid del kit) e l'ancora nel kit (`.btn-link` dentro `.input-group`, da proporre a chi adegua il kit). Nel set a
+  filetto non c'è: nello scambio non passa (INVENTARIO L9).
+- **q.** ⚠ **aggiornata il 01/10**: nel file principale l’hover del `link` è già sottolineato; il difetto era solo nel branch (variante con icona in testa). Provando a correggerlo, nel branch ogni scrittura su sottolineatura o stile dell’etichetta si è propagata a tutte e sei le varianti, anche sostituendo il nodo: **oggi nel branch nessuna variante è sottolineata**. Da sistemare a mano in Figma prima del merge (stile `.component/link/medium-hover` sulle due varianti hover), o l’hover perde la sottolineatura anche nel principale. Testo di allora: **(01/10 notte) Il `link` della library in hover non sottolinea** (`9187:15713`, `State=hover`: `textDecoration`
+  NONE, colore `#4270E4`), mentre nel kit il link in hover è sottolineato (`.btn.btn-link:hover`, `core.css:10332`, e
+  le 21 regole di hover sui link). Fuori dalla page WIP: non toccato. Trovato facendo le casistiche del codice sconto.
+  Il `link` non ha nemmeno uno stato disabilitato: nel boxed il grigio dell'azione disabilitata è un override sulle due
+  varianti `state=disabled`.
+- **r. (01/10 sera) Zoom e testo ingrandito, scatti reali** — tavola di stress, colonna «vista · zoom e testo reali»
+  (sonda `scratchpad/campi-boxati/sonda-zoom-reale.mjs`). Da segnalare al kit: il campo a filetto si rompe col testo al
+  200% di Android (altezze fisse in px); `form-01` a 414 scorre in orizzontale di 6 px (una `.row` più larga del
+  contenitore); il «torna su» copre l’angolo del campo al 400% solo mentre si scorre (sparisce dopo 2 s, `poste-it.js:79-112`); `html, body { font-size: 16px }` blocca la dimensione caratteri.
+- **s. (01/10 sera) Selettore boxed e altri controlli** — set in WIP (`block · selettore boxed`: `button-group-chip_boxed`,
+  `-single_boxed`, `-multiple_boxed`), modificatore `.switch-boxed` in `boxed.css`, sezioni M17–M21 e piano degli
+  interventi nel confronto, configurazione nella guida. Aperti: le opzioni lunghe in box invece che chip su più righe
+  (N6, da decidere). ✓ Cartigli fatti il 01/10 (un blocco per set: COMPONENT il gruppo, BUILDING BLOCK le due chip).
+
+- **t. (01/10) Da sviluppare, non da disegnare**: il calendario con giorni non disponibili e con intervallo (INVENTARIO P3)
+  richiede un componente JavaScript nuovo; l’esempio W3C dichiara di non essere pronto per la produzione. Prima di farlo:
+  censire nei servizi quanti casi hanno davvero date con disponibilità (se le date sono poche bastano le chip).
+- **u. (01/10) Riferimenti al CSS del kit tolti dalle tavole** su indicazione dell’utente («per ora»): gli originali sono in
+  `scratchpad/campi-boxati/riferimenti-kit-tolti-da-figma.md` (82 nodi). Le descrizioni dei set boxed non chiudono più con
+  la riga `Kit:`, contro la regola del 19/09: da ripristinare quando l’utente lo dirà.
+
+## §137 — Etichette delle misure: cinque conflitti da sistemare a mano (01/10) — ✓ chiusa il 01/10
+
+Rimisurato il 01/10: restavano due sovrapposizioni, tutte e due fra etichetta e pallino («4.5» su `.level-range`, «120» su
+`banner-campaign-slide`), spostate a mano e guardate. Il filo del pallino 5 di `banner-campaign-slide` attraversa la banda
+da 120: è l’unico percorso dal testo al margine destro, accettato. Gli altri tre conflitti non c’erano più.
+
+La regola «catene di quote» (`tools/gate/anatomia_misure.js`, DIARIO 01/10 (7)) non trova posto a cinque etichette
+sul file principale; restano nella prima posizione candidata, sovrapposte. Da spostare a mano, guardandole:
+
+- `.level-range` · gap 4.5
+- `text-field` · padding interno 8
+- `content-multiwrap` · gap + margin (`28 + 32 + xs 16 · sm 24 · md 32`): etichetta lunga, non sta nella banda
+- `content` · padding bottom (`xs 16 · sm 24 · md 32`)
+- `.grid-row` · padding top (`xs 16 · md 24`)
+
+Le ultime tre hanno la stessa causa: un valore per banda scritto per esteso è più lungo della banda. Se ricorre, la
+leva è nella regola (permettere il ripiego fuori anche alle quote dei padding esterni), non a mano.
+Da guardare anche `card-bg-default` (`23843:38`): due «8» vicini, leggibili ma stretti.
+- **Callout (01/10)**: passata `anatomia_callout_fuori.js` applicata, zero violazioni. Resta un filo che corre per il lungo
+  dentro una fascia che non contiene il bersaglio: `banner-campaign-slide` #5 (padding interno). Da guardare a mano.
+
+## §138 — Nuova UI dei moduli: che cosa lascia aperto il giro del 02/10 — aperta
+
+Il giro è in `DIARIO.md` (02/10, «Nuova UI dei moduli»); stato richiesta per richiesta in
+`consegna/nuova-ui-moduli/PIANO-02-10.md` §7–§8. Qui solo ciò che resta da fare, verificato il 02/10 notte contro il modulo.
+
+- **a. Prove con i lettori di schermo veri** (NVDA, VoiceOver iOS e macOS, TalkBack). axe e le prove da tastiera
+  (`verifica-js.mjs`, 321 OK) non le sostituiscono. Valgono soprattutto per i pezzi custom: tendina custom, autocomplete e
+  selezione multipla, calendario e intervallo, pannello degli orari, stepper, cursore, segmentato, scelta non disponibile,
+  codice a caselle contro campo unico, riepilogo degli errori. Da qui non si fanno: va preparato il protocollo (passi e
+  atteso) per chi le fa.
+- **b. Asset alla library per l'icona d'errore**, solo se il gruppo sceglie la forma **A** (pillola rossa col «!») o **C**
+  (ottagono): `SEGNALAZIONE-LIBRARY.md` §26. Con **B** (consiglio) bastano le icone del kit. Restano comunque da chiedere le
+  icone d'esito per fondo scuro (§25) e le mini illustrazioni delle carte (§23).
+- **c. Tema scuro in Figma**: dove c’è, è a colori scritti, non a variabili con un modo «scuro».
+  Se la proposta passa, il tema va portato su un modo delle collection colore (il KIT HTML attuale non ha un tema scuro:
+  `tema-scuro-proposta.css` è la sola fonte).
+- **d. Decisioni del gruppo di design, coi riquadri M della tavola di confronto**: la «i» dentro o fuori dal box (M9, prove
+  A/B/C, consiglio C); stacco fra i campi 16 o 24 (M0, consiglio «16 a xs, 24 da sm»); icona dell'errore (M5, consiglio
+  B); segmentato sì o no (M37); pomello dell'interruttore 28 × 14 / 18 (M44); fondo azzurro del codice applicato (M14);
+  barra di ricerca A–D (consiglio C nelle pagine di ricerca, A nei moduli); filtri A o B; calendario del periodo con
+  conferma (consiglio B); codice a caselle o campo unico. Già aperte da prima e valide per tutto il kit: focus ring blu con
+  distacco, hover di link e bottoni, raggio 16, fondo dei campi `#F7F7F9`.
+- **e. Figma ↔ HTML**: dei pezzi del 02/10 sera e notte in Figma mancano calendario del periodo (anche con conferma),
+  barra di ricerca, i quattro pattern Zenit, stati hover dei comandi, specifica motion, aree di tocco 48 nei set, l'asse
+  `control=radio|checkbox` su `toggle-boxed-group` (fermo: page di libreria fuori dal WIP). Lo segue l'agente in Figma.
+- **f. ~~CSS da allineare~~ — chiusa il 02/10**: i dischi d'hover dei comandi a icona sono ora tutti all'8% (12% premuto),
+  compresi «i» e − / + dello stepper (regole aggiunte dopo l'unificazione del censimento).
+- **g. Difetti del KIT HTML attuale** trovati nel giro: `CENSIMENTO.md` §54–§60 (da segnalare a chi mantiene il kit).

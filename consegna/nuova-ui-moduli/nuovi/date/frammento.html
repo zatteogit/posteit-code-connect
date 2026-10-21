@@ -1,0 +1,262 @@
+<!-- ===================== Date: periodo e scadenza (nuovi/date, 02/10 — IN PROVA) ===================== -->
+<!-- 1. Intervallo di date con UN calendario: i due campi Dal e Al restano scrivibili in cifre (gg/mm/aaaa, le barre le
+        mette il campo); toccando uno dei due box, o con Freccia giù, si apre un solo calendario: il primo tocco fissa
+        l'inizio, il secondo la fine. Limiti dal fieldset (data-intervallo="oggi-12m/oggi"): i giorni fuori sono barrati.
+     2. Mese e anno (scadenza della carta): due box come la data di nascita, autocomplete cc-exp-month / cc-exp-year.
+     Script: nuovi/date/script.js (dopo form-boxed.js). -->
+<div class="main-pills main-pills-xs-basic separator">
+    <div class="main-pills-wrap">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 class="area-heading mt-sm-0">Date: periodo e scadenza</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Intervallo vuoto, richiesto: un calendario, due tocchi -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="estratto" data-intervallo="oggi-12m/oggi"
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo dell’estratto conto</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="estratto-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="estratto-dal" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio aria-required="true" data-errore-richiesto="Inserisci la data di inizio" aria-describedby="estratto-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="estratto-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="estratto-al" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine aria-required="true" data-errore-richiesto="Inserisci la data di fine" aria-describedby="estratto-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="estratto-nota">gg/mm/aaaa, al massimo 12 mesi indietro<span class="sr-only">. Freccia giù apre il calendario</span></small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Intervallo compilato -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="movimenti" data-intervallo="oggi-12m/oggi"
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo dei movimenti</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="movimenti-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="movimenti-dal" placeholder="" value="01/07/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio aria-describedby="movimenti-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="movimenti-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="movimenti-al" placeholder="" value="30/09/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine aria-describedby="movimenti-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="movimenti-nota">gg/mm/aaaa, al massimo 12 mesi indietro<span class="sr-only">. Freccia giù apre il calendario</span></small>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Errore: «Al» prima di «Dal» (risposta del server: lo script lo rilegge dai valori) -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="ricevute" data-intervallo="oggi-12m/oggi"
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo delle ricevute</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed">
+                            <label class="control-label" for="ricevute-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="ricevute-dal" placeholder="" value="15/09/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio aria-describedby="ricevute-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed has-error">
+                            <label class="control-label" for="ricevute-al"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="ricevute-al" placeholder="" value="01/09/2026" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine aria-invalid="true" aria-describedby="ricevute-errore-ordine ricevute-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="help-block date-errore" id="ricevute-errore-ordine">La data di fine viene prima di quella di inizio</span>
+                    <small class="note" id="ricevute-nota">gg/mm/aaaa, al massimo 12 mesi indietro<span class="sr-only">. Freccia giù apre il calendario</span></small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Disabilitato: si sceglie dopo il conto -->
+                <fieldset class="form-fieldset-boxed form-intervallo" id="spese" data-intervallo="oggi-12m/oggi"
+                    data-errore-min="Puoi andare indietro al massimo di 12 mesi" data-errore-max="La data non può essere dopo oggi">
+                    <legend>Periodo delle spese</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed disabled">
+                            <label class="control-label" for="spese-dal">Dal</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="spese-dal" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-inizio disabled aria-describedby="spese-nota">
+                            </div>
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed disabled">
+                            <label class="control-label" for="spese-al">Al</label>
+                            <div class="input-group">
+                                <div class="input-group-addon" aria-hidden="true">
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#012a-calendar-month-m"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" id="spese-al" placeholder="" inputmode="numeric" autocomplete="off" maxlength="10"
+                                    data-data-testo data-intervallo-fine disabled aria-describedby="spese-nota">
+                            </div>
+                        </div>
+                    </div>
+                    <small class="note" id="spese-nota">Scegli prima il conto</small>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Mese e anno vuoti, richiesti -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza" data-scadenza>
+                    <legend>Scadenza della carta</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-m">Mese</label>
+                            <input type="text" class="form-control" id="scadenza-m" placeholder="" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese aria-required="true" data-errore-richiesto="Inserisci la data di scadenza della carta" aria-describedby="scadenza-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-a">Anno</label>
+                            <input type="text" class="form-control" id="scadenza-a" placeholder="" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno aria-required="true" aria-describedby="scadenza-nota">
+                        </div>
+                    </div>
+                    <small class="note" id="scadenza-nota">Come sulla carta, per esempio 08 28</small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Compilato -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza-pp" data-scadenza>
+                    <legend>Scadenza della carta Postepay</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-pp-m">Mese</label>
+                            <input type="text" class="form-control" id="scadenza-pp-m" placeholder="" value="08" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese aria-describedby="scadenza-pp-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-pp-a">Anno</label>
+                            <input type="text" class="form-control" id="scadenza-pp-a" placeholder="" value="28" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno aria-describedby="scadenza-pp-nota">
+                        </div>
+                    </div>
+                    <small class="note" id="scadenza-pp-nota">Come sulla carta, per esempio 08 28</small>
+                </fieldset>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <!-- Errore: mese che non esiste -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza-cc" data-scadenza>
+                    <legend>Scadenza della carta di credito</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4 has-error">
+                            <label class="control-label" for="scadenza-cc-m"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Mese</label>
+                            <input type="text" class="form-control" id="scadenza-cc-m" placeholder="" value="13" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese aria-invalid="true" aria-describedby="scadenza-cc-errore-mese scadenza-cc-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4">
+                            <label class="control-label" for="scadenza-cc-a">Anno</label>
+                            <input type="text" class="form-control" id="scadenza-cc-a" placeholder="" value="27" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno aria-describedby="scadenza-cc-nota">
+                        </div>
+                    </div>
+                    <span class="help-block date-errore" id="scadenza-cc-errore-mese">Il mese deve essere un numero da 1 a 12</span>
+                    <small class="note" id="scadenza-cc-nota">Come sulla carta, per esempio 08 28</small>
+                </fieldset>
+            </div>
+            <div class="col-sm-6">
+                <!-- Errore: carta scaduta (oggi è ottobre 2026) -->
+                <fieldset class="form-fieldset-boxed form-scadenza" id="scadenza-bp" data-scadenza>
+                    <legend>Scadenza della carta BancoPosta</legend>
+                    <div class="form-boxed-row">
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4 has-error">
+                            <label class="control-label" for="scadenza-bp-m"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Mese</label>
+                            <input type="text" class="form-control" id="scadenza-bp-m" placeholder="" value="09" inputmode="numeric" maxlength="2"
+                                autocomplete="cc-exp-month" data-scadenza-mese aria-invalid="true" aria-describedby="scadenza-bp-errore-scaduta scadenza-bp-nota">
+                        </div>
+                        <div class="form-group form-group-abs form-group-boxed form-group-w-4 has-error">
+                            <label class="control-label" for="scadenza-bp-a"><span class="icon" data-stato="errore"><img src="/assets-da/app/generic/img/input-state-error.svg" alt="Errore:"></span>Anno</label>
+                            <input type="text" class="form-control" id="scadenza-bp-a" placeholder="" value="26" inputmode="numeric" maxlength="4"
+                                autocomplete="cc-exp-year" data-scadenza-anno aria-invalid="true" aria-describedby="scadenza-bp-errore-scaduta scadenza-bp-nota">
+                        </div>
+                    </div>
+                    <span class="help-block date-errore" id="scadenza-bp-errore-scaduta">La carta è scaduta a settembre 2026: usa un’altra carta</span>
+                    <small class="note" id="scadenza-bp-nota">Come sulla carta, per esempio 08 28</small>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>

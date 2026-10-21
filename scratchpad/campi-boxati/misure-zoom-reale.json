@@ -1,0 +1,158 @@
+{
+ "finestra-1280-zoom100-filetto": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   436,
+   40
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 7,
+  "larghezzaCSS": 1280,
+  "orizzontale": false
+ },
+ "finestra-1280-zoom100-boxed": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   436,
+   66
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 7,
+  "larghezzaCSS": 1280,
+  "orizzontale": false
+ },
+ "finestra-1280-zoom200-filetto": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   616,
+   40
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 2,
+  "larghezzaCSS": 640,
+  "orizzontale": true
+ },
+ "finestra-1280-zoom200-boxed": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   616,
+   66
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 3,
+  "larghezzaCSS": 640,
+  "orizzontale": true
+ },
+ "finestra-1280-zoom400-filetto": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   296,
+   40
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 2,
+  "larghezzaCSS": 320,
+  "orizzontale": true
+ },
+ "finestra-1280-zoom400-boxed": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   296,
+   66
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 2,
+  "larghezzaCSS": 320,
+  "orizzontale": true
+ },
+ "telefono-414-filetto": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   390,
+   40
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 5,
+  "larghezzaCSS": 414,
+  "orizzontale": true
+ },
+ "telefono-414-boxed": {
+  "root": "16px",
+  "etichetta": "16px",
+  "valore": "16px",
+  "scatola": [
+   390,
+   66
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 6,
+  "larghezzaCSS": 414,
+  "orizzontale": true
+ },
+ "telefono-414-testo200-android-filetto": {
+  "root": "16px",
+  "etichetta": "32px",
+  "valore": "32px",
+  "scatola": [
+   390,
+   40
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 4,
+  "larghezzaCSS": 414,
+  "orizzontale": true
+ },
+ "telefono-414-testo200-android-boxed": {
+  "root": "16px",
+  "etichetta": "32px",
+  "valore": "32px",
+  "scatola": [
+   390,
+   130
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 4,
+  "larghezzaCSS": 414,
+  "orizzontale": true
+ },
+ "telefono-414-testo200-browser-filetto": {
+  "root": "32px",
+  "etichetta": "32px",
+  "valore": "32px",
+  "scatola": [
+   390,
+   80
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 3,
+  "larghezzaCSS": 414,
+  "orizzontale": true
+ },
+ "telefono-414-testo200-browser-boxed": {
+  "root": "32px",
+  "etichetta": "32px",
+  "valore": "32px",
+  "scatola": [
+   390,
+   132
+  ],
+  "etichettaTagliata": false,
+  "campiVisibili": 3,
+  "larghezzaCSS": 414,
+  "orizzontale": true
+ }
+}

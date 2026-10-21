@@ -1,0 +1,76 @@
+{
+ "testo": {
+  "id": "001b",
+  "scatti": [
+   "00-riposo",
+   "01-fuoco-000ms",
+   "01-fuoco-050ms",
+   "01-fuoco-100ms",
+   "01-fuoco-150ms",
+   "01-fuoco-200ms",
+   "01-fuoco-300ms",
+   "02-scrive-01",
+   "02-scrive-03",
+   "02-scrive-05",
+   "03-compilato"
+  ],
+  "transizioni": [
+   "200ms font-size",
+   "200ms line-height",
+   "200ms top",
+   "200ms z-index",
+   "150ms border-bottom-color",
+   "150ms border-left-color",
+   "150ms border-right-color",
+   "150ms border-top-color",
+   "150ms box-shadow"
+  ]
+ },
+ "prefisso": {
+  "id": "phone01a",
+  "scatti": [
+   "00-riposo",
+   "01-fuoco-000ms",
+   "01-fuoco-050ms",
+   "01-fuoco-100ms",
+   "01-fuoco-150ms",
+   "01-fuoco-200ms",
+   "01-fuoco-300ms",
+   "02-scrive-01",
+   "02-scrive-05",
+   "02-scrive-10",
+   "03-compilato"
+  ],
+  "transizioni": [
+   "200ms z-index",
+   "150ms border-bottom-color",
+   "150ms border-left-color",
+   "150ms border-right-color",
+   "150ms border-top-color",
+   "150ms box-shadow"
+  ]
+ },
+ "importo": {
+  "id": "004a",
+  "scatti": [
+   "00-riposo",
+   "01-fuoco-000ms",
+   "01-fuoco-050ms",
+   "01-fuoco-100ms",
+   "01-fuoco-150ms",
+   "01-fuoco-200ms",
+   "01-fuoco-300ms",
+   "02-scrive-01",
+   "02-scrive-02",
+   "02-scrive-04",
+   "03-compilato"
+  ],
+  "transizioni": [
+   "150ms border-bottom-color",
+   "150ms border-left-color",
+   "150ms border-right-color",
+   "150ms border-top-color",
+   "150ms box-shadow"
+  ]
+ }
+}

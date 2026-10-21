@@ -1,0 +1,666 @@
+{
+ "360": {
+  "16": {
+   "altezza": 659,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cognome",
+     16
+    ],
+    [
+     "pst-cognome",
+     "pst-cf",
+     16
+    ],
+    [
+     "pst-cf",
+     "pst-email",
+     16
+    ],
+    [
+     "pst-email",
+     "pst-cell",
+     16
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     16
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     22
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "24": {
+   "altezza": 707,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cognome",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "16-24": {
+   "altezza": 659,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cognome",
+     16
+    ],
+    [
+     "pst-cognome",
+     "pst-cf",
+     16
+    ],
+    [
+     "pst-cf",
+     "pst-email",
+     16
+    ],
+    [
+     "pst-email",
+     "pst-cell",
+     16
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     16
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     22
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  }
+ },
+ "414": {
+  "16": {
+   "altezza": 659,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cognome",
+     16
+    ],
+    [
+     "pst-cognome",
+     "pst-cf",
+     16
+    ],
+    [
+     "pst-cf",
+     "pst-email",
+     16
+    ],
+    [
+     "pst-email",
+     "pst-cell",
+     16
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     16
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     22
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "24": {
+   "altezza": 707,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cognome",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "16-24": {
+   "altezza": 659,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cognome",
+     16
+    ],
+    [
+     "pst-cognome",
+     "pst-cf",
+     16
+    ],
+    [
+     "pst-cf",
+     "pst-email",
+     16
+    ],
+    [
+     "pst-email",
+     "pst-cell",
+     16
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     16
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     22
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "prima-896-24": {
+   "titoloSezione": 270,
+   "campiInteri": 5,
+   "su": 6,
+   "primoCampo": 366,
+   "bottoneTop": 996,
+   "bottoneBottom": 1048,
+   "bottoneVisibile": false
+  },
+  "prima-896-16": {
+   "titoloSezione": 270,
+   "campiInteri": 5,
+   "su": 6,
+   "primoCampo": 366,
+   "bottoneTop": 948,
+   "bottoneBottom": 1000,
+   "bottoneVisibile": false
+  },
+  "prima-896-16-24": {
+   "titoloSezione": 270,
+   "campiInteri": 5,
+   "su": 6,
+   "primoCampo": 366,
+   "bottoneTop": 948,
+   "bottoneBottom": 1000,
+   "bottoneVisibile": false
+  },
+  "prima-748-24": {
+   "titoloSezione": 270,
+   "campiInteri": 3,
+   "su": 6,
+   "primoCampo": 366,
+   "bottoneTop": 996,
+   "bottoneBottom": 1048,
+   "bottoneVisibile": false
+  },
+  "prima-748-16": {
+   "titoloSezione": 270,
+   "campiInteri": 4,
+   "su": 6,
+   "primoCampo": 366,
+   "bottoneTop": 948,
+   "bottoneBottom": 1000,
+   "bottoneVisibile": false
+  },
+  "prima-748-16-24": {
+   "titoloSezione": 270,
+   "campiInteri": 4,
+   "su": 6,
+   "primoCampo": 366,
+   "bottoneTop": 948,
+   "bottoneBottom": 1000,
+   "bottoneVisibile": false
+  }
+ },
+ "768": {
+  "16": {
+   "altezza": 467,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     16
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     16
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     16
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     122
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     16
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     22
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "24": {
+   "altezza": 499,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     138
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "16-24": {
+   "altezza": 499,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     138
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  }
+ },
+ "1024": {
+  "16": {
+   "altezza": 467,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     16
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     16
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     16
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     122
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     16
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     22
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "24": {
+   "altezza": 499,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     138
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "16-24": {
+   "altezza": 499,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     138
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  }
+ },
+ "1440": {
+  "16": {
+   "altezza": 467,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     16
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     16
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     16
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     122
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     16
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     22
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "24": {
+   "altezza": 499,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     138
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  },
+  "16-24": {
+   "altezza": 499,
+   "stacchi": [
+    [
+     "pst-nome",
+     "pst-cf",
+     24
+    ],
+    [
+     "pst-cognome",
+     "pst-email",
+     24
+    ],
+    [
+     "pst-cf",
+     "pst-cell",
+     24
+    ],
+    [
+     "pst-email",
+     "pst-contatto-legenda",
+     138
+    ],
+    [
+     "pst-cell",
+     "pst-contatto-legenda",
+     24
+    ],
+    [
+     "pst-contatto-legenda",
+     "btn-container btn-container-xs-center btn-container-flow clearfix",
+     30
+    ]
+   ],
+   "interni": [
+    8,
+    4,
+    8
+   ]
+  }
+ }
+}

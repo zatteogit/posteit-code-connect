@@ -1,0 +1,57 @@
+/* ==========================================================================
+   PROPOSTA — hover di link e bottoni (02/10). In prova, da validare.
+   Per tutto il kit: si carica DOPO core.css. Va decisa insieme al focus ring
+   di focus (focus-ring-proposta.css).
+
+   Regola attuale (core.css)
+   - a:hover, a:focus (riga 153): il link passa da #0047BB a #4270E4. Sul fondo
+     #F2F8FF (footer, messaggi) fa 4,21:1: sotto il 4,5:1 del testo (WCAG 1.4.3).
+   - .btn-primary:hover e .btn-secondary:hover (riga 10196): fondo #4270E4. Il
+     testo bianco scende da 8,02 a 4,50:1, e il secondario in hover diventa
+     identico al primario in hover: per un attimo i due bottoni sono uguali.
+   - .btn-primary:focus, .btn-secondary:focus (riga 10204): stesso #4270E4 al
+     focus, quindi dopo un clic col mouse il bottone resta schiarito finché non
+     si clicca altrove. Il focus lo dice già il focus ring.
+   - nessuna regola è dentro @media (hover: hover): sul telefono, dopo un tocco,
+     l'hover resta «incollato».
+
+   Proposta
+   - link: in hover il colore NON cambia; la sottolineatura c'è e si ispessisce
+     (GOV.UK: max(3px, .1875rem, .12em)). Contrasto invariato: 7,5–8:1. Nel
+     footer il kit toglie la sottolineatura anche in hover: senza il cambio di
+     colore il link resterebbe muto, quindi qui si rimette (!important: batte
+     la regola del footer, più specifica).
+   - bottoni: strato di stato all'8% del colore del contenuto (Material,
+     hover-state-layer-opacity 0.08): primario #0047BB → #1456C0 (bianco 6,73:1),
+     secondario bianco → #F2F8FF (surface/hover, l’azzurro già usato per l’hover del calendario) con testo e bordo blu (7,5:1): resta secondario.
+   - focus: il fondo non cambia (lo segnala il focus ring).
+   - touch: l'hover si applica solo dove il puntatore sa stare sopra.
+   ========================================================================== */
+
+/* link */
+a:hover,
+a:focus { color: #0047BB; }
+@media (hover: hover) {
+  /* la sottolineatura è il segnale, ora che il colore resta: anche dove il kit la toglie (footer) */
+  a:not(.btn):hover { text-decoration-line: underline !important; text-decoration-thickness: max(3px, .1875rem, .12em); }
+}
+
+/* bottoni: focus senza cambio di fondo */
+.btn-primary:focus:not(:hover),
+.btn-primary.focus:not(:hover) { background-color: #0047BB; border-color: #0047BB; }
+.btn-secondary:focus:not(:hover),
+.btn-secondary.focus:not(:hover) { background-color: #FFFFFF; border-color: #0047BB; color: #0047BB; }
+
+/* bottoni: hover solo col mouse, strato di stato all’8% (fuori dalle fasce scure e dal tema scuro, che hanno regole loro) */
+@media (hover: hover) {
+  .btn-primary:hover:not(:active, .active):not(.mode-dark .btn-primary, .tema-scuro .btn-primary) { background-color: #1456C0; border-color: #1456C0; }
+  .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary, .tema-scuro .btn-secondary) { background-color: #F2F8FF; border-color: #0047BB; color: #0047BB; }
+  .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary, .tema-scuro .btn-secondary) svg { fill: #0047BB; color: #0047BB; }
+}
+/* sui touch l'hover del kit si annulla: torna l'aspetto a riposo */
+@media (hover: none) {
+  .btn-primary:hover:not(:active, .active):not(.mode-dark .btn-primary, .tema-scuro .btn-primary) { background-color: #0047BB; border-color: #0047BB; }
+  .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary, .tema-scuro .btn-secondary) { background-color: #FFFFFF; border-color: #0047BB; color: #0047BB; }
+  .btn-secondary:hover:not(:active, .active):not(.mode-dark .btn-secondary, .tema-scuro .btn-secondary) svg { fill: #0047BB; color: #0047BB; }
+}
+

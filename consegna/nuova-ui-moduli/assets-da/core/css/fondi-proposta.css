@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Campi su fondi diversi (sezione 9 del modulo di prova) e PROPOSTA di tema scuro.
+   IN PROVA, DA VALIDARE DAL GRUPPO DI DESIGN. Il kit non ha un tema scuro (nessun prefers-color-scheme in core.css) e
+   mette i campi solo su bianco, fondo pagina, fondo a motivo, azzurro e grigio chiaro (tools/gate/sonda_fondi_campi.mjs,
+   51 pagine). Contrasti misurati con la formula WCAG 2.2.
+   ========================================================================== */
+
+/* --- vetrina: i fondi -------------------------------------------------------- */
+.fondi-campi .fondo-desc { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; margin: 0 0 0.75rem; }
+.fondi-campi .fondo-prova { padding: 1.5rem 1rem 0.5rem; border-radius: 1rem; margin-bottom: 1.5rem; }
+/* riquadri della stessa riga allineati in alto anche quando le descrizioni vanno a capo su un numero di righe diverso:
+   la griglia ha una riga per titolo, descrizione e riquadro, e ogni colonna la condivide (subgrid). Colonne come la
+   griglia del kit: 1 a xs, 2 da sm (col-sm-6), 3 da lg (col-lg-4). */
+.fondi-campi .fondi-griglia { display: grid; grid-template-columns: minmax(0, 1fr); }
+.fondi-campi .fondi-griglia::before, .fondi-campi .fondi-griglia::after { content: none; }
+.fondi-campi .fondi-griglia > [class*="col-"] { float: none; width: auto; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.fondi-campi .fondi-griglia > [class*="col-"] > .fondo-prova { align-self: start; }
+@media (min-width: 768px) { .fondi-campi .fondi-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .fondi-campi .fondi-griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* i riquadri dei fondi chiari restano chiari anche a pagina scura (tema-scuro-proposta.css si ferma a .tema-chiaro):
+   qui si ripristina ciò che si eredita dalla pagina (colore del testo, focus ring, controlli nativi) */
+.tema-chiaro { color: #1a1c1e; color-scheme: light; --focus-ring: #0047BB; --focus-ring-alone: #FFFFFF; }
+/* la descrizione della vetrina segue il tema della pagina */
+.tema-scuro .fondi-campi .fondo-desc { color: #989b9f; }
+.fondo-bianco { background: #ffffff; box-shadow: inset 0 0 0 1px #e2e2e6; }
+.fondo-pagina { background: #fdfdfd; box-shadow: inset 0 0 0 1px #e2e2e6; }
+.fondo-motivo { background: #fdfdfd url(/assets-da/core/img/bg/bg-poste-simple-01.svg) center top / cover; box-shadow: inset 0 0 0 1px #e2e2e6; }
+.fondo-azzurro { background: #f2f8ff; }
+.fondo-giallo { background: #eedc00; }
+.fondo-blu { background: #0047bb; }
+.fondo-scuro { background: #252628; }   /* surfaces/base del kit dell'app, come il tema scuro */
+.tema-scuro .fondo-scuro, .fondo-scuro.tema-scuro { box-shadow: inset 0 0 0 1px #3d3f42; }   /* a pagina scura il riquadro ha lo stesso fondo del pannello: il filetto lo stacca */
+/* sui fondi saturi i campi stanno nel pannello bianco del kit (fondo bianco, raggio 16, padding 24 → qui 16 per stare nella vetrina) */
+.fondo-pannello { background: #fff; border-radius: 1rem; padding: 1.5rem 1rem 0.5rem; }
+
+/* --- azzurro: il bordo #909194 fa 2,95:1 su #F2F8FF (sotto il 3:1 di WCAG 1.4.11). Proposta: #8A8B8E, 3,2:1. --- */
+.fondo-azzurro .form-group-boxed > .form-control,
+.fondo-azzurro .form-group-boxed > .select-wrapper > .form-control,
+.fondo-azzurro .form-group-boxed > .input-group { border-color: #8a8b8e; }
+
+/* --- tema scuro: PROPOSTA --------------------------------------------------- */
+/* Le regole del tema scuro stanno in tema-scuro-proposta.css (02/10), scritte sotto `.tema-scuro`: valgono per tutta la
+   pagina (html.tema-scuro) e per questo riquadro (.fondo-scuro.tema-scuro), anche a pagina chiara. */

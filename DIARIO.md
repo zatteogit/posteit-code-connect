@@ -26232,3 +26232,571 @@ in `ink/muted`, come nel pannello di Figma; `ink/faint` sulla tinta `prop/surfac
 istanze su 982 seguono. Poi la variante `type=nested` (RESIDUI §135): 13 set espongono istanze annidate, cinque
 anatomie ne descrivevano la configurazione senza nominarla. Cancello REST identico (2416421249 · 1939563854 ·
 1220566705 · 760457131); `verifica_doc.py` senza sbordi nuovi.
+
+## 30/09 — Campi «boxed»: prova di fattibilità sul kit e ricostruzione in WIP
+
+Richiesta dell'utente: ricostruire con la library, nella page **WIP**, la bozza `test-form`
+(`Kze7HM3YamkQdhAWe3rV2Q`, campi di input in scatola con l'etichetta dentro) e provarne la
+fattibilità nel kit. Verbale completo: `scratchpad/campi-boxati/README.md`.
+
+- **Kit: solo CSS, stesso markup.** Il kit ha già l'etichetta flottante in CSS puro
+  (`core.css:4896-4910`); il boxed è il modificatore `.form-group-boxed` su `.form-group-abs`
+  (`boxed.css`), provato su `form-01` con select, addon `€`, icona in testa, nota, radio e OTP.
+  Sonda a 360·414·767·768·1024·1440, vuoto e compilato: box 66 ovunque, etichetta a `17,21`
+  (riposo) e `17,9` (alzata). Due trappole di Bootstrap 3: `.input-group-addon { width: 1% }`
+  collassa in flex; `.form-otp .form-group` è 24 più stretto della colonna.
+- **Figma (WIP 24459:1303)**: `text-field_boxed` (5 varianti), `select_boxed` (3),
+  `.input-otp_boxed` (3), `text-field-otp_boxed`, tutti su variabili, stili e icone remote della
+  library; due bande clonate da `form-01` (xs compilata, lg vuota). Costruite da zero e non per
+  clone (il clone perde i `componentPropertyReferences`).
+- **Confronto a scala 1**: pannello **670 = 670** (lg) e **914 = 914** (xs), ogni blocco interno a
+  Δ 0; −2 / −1 fuori dal pannello, del guscio (RESIDUI §136-c).
+- ⚠ **Il bordo della bozza non passa WCAG 1.4.11**: `#CACCCE` fa 1,61:1 sul bianco, e il fondo
+  `#F5F5F7` non delimita (1,1:1). Portato a `color/neutral/60` `#909194`, il bordo della
+  `.form-control` del kit: 3,15:1.
+- ⚠ **`createInstance()` congela l'altezza anche delle `form-row`** (già scritto per `grid-column`):
+  le quattro righe nuove sono nate `FIXED` e si sovrapponevano; a `HUG` subito dopo l'`appendChild`.
+- ⚠ **Spostare un'istanza fra slot e rileggere l'albero nella stessa chiamata solleva** («node does
+  not exist» sui proxy del vecchio slot) e annulla tutto: sposta in una chiamata, togli la riga vuota
+  nella successiva.
+
+## 01/10 — Campi boxed sui form dello stress test VOL; ritmo, leggibilità, accessibilità
+
+Ricostruiti in WIP (componenti locali, niente import) i form di `provamatteoVOL`: 05.02 lg+xs, 10.02,
+09.03, 11.01, 04.01.02 (pannello password). Verbale e decisioni: `scratchpad/campi-boxati/README.md` §5.
+
+- **Componenti estesi**: warning e valid, `.input-state` nell'etichetta, icona in coda, prefisso testuale
+  sulla riga del valore; OTP con asse `digits=6|8` (il booleano non sapeva quale casella arrotondare),
+  caselle max 48, angoli solo all'esterno, stacco 4; nota 14/20 regolare.
+- **Asset**: `avatar-minore` in `Image assets`, dalla tavola dei colleghi (vettori incollati, non in library).
+- **Stress test etichette** (`stress.mjs`): a 320 con icona si vedono 34 caratteri alzati e 30 a riposo →
+  **do/don't «≤ 30 caratteri»**, l'asset non cambia.
+- **Ritmo** misurato sull'inchiostro: era piatto (25-33 ovunque). Ora gruppi 8-15, fra gruppi ≥ 32.
+- ⚠ **`.row:has(X)` aggancia ogni riga ANTENATA**, compresa quella che avvolge il form: +28 su ogni campo.
+  Un `:has()` su un contenitore ripetuto si scrive col figlio diretto (`> [class*="col-"] >`).
+- ⚠ **Un selettore più specifico di una regola di stato del kit la spegne**: `.form-group-boxed label`
+  (0,3,1) batteva `.has-error .control-label` (0,2,0). Gli stati vanno riscritti nel perimetro nuovo.
+- ⚠ **`createInstance()` di un componente remoto e `importComponentByKeyAsync` non servono a portare una
+  composizione da un altro file**: si serializza (varianti, property, slot, override) e si ricompone coi
+  componenti locali per nome. (Se la chiave pubblicata di un set coincida con quella del branch non è
+  stato verificato: la prova è stata fermata.)
+
+## 01/10 (2) — Campi boxed: stress su tutta la vetrina, motion, documentazione in WIP
+
+Direttive dell’utente nel giro: il kit **non si cambia** («solo studio e indicazioni»); le decisioni di design
+restano aperte per il gruppo; documentare **tutte** le differenze dal kit, anche di layout e delle parti non di
+input; specifiche anche del **motion**; OTP senza varianti per numero di caselle («slot con regole»); **lavorare
+solo nella page WIP**. Verbale: `scratchpad/campi-boxati/README.md` §6; inventario: `INVENTARIO.md`; indicazioni
+per il kit: `docs/campi-boxati-adeguamento-kit.md` (pubblicate anche come pagina).
+
+- **Stress**: vetrina del kit (37 campi) e matrice di 256 combinazioni a 320 · 414 · 640 · 1440, zoom pagina vero
+  (640×512 a ×2, 320×256 a ×4), fuoco da tastiera su ogni campo: zero anomalie non nominate. Casi chiusi nel
+  foglio di studio: text area, prefisso a tendina, centesimi, upload, addon disabilitati e in coda, sola lettura.
+- ⚠ **`:has()` dentro `:has()` non è CSS valido e il browser scarta la regola intera senza dirlo**: due regole del
+  primo giro non erano mai state applicate, e l’etichetta del «+39» stava dove la mette il JS del kit (58 e 120 px).
+  Lo ha trovato la sonda col controllo «etichetta a 17», non la verifica visiva.
+- ⚠ **`.form-group .form-control:focus { box-shadow: none !important }` (`core.css:4945`)** spegneva l’ombra del
+  secondo pixel: il fuoco sul campo nudo era a 1 px da due giri. Lo ha trovato solo la sonda motion, che campiona il
+  `box-shadow`; le sonde precedenti misuravano l’anello e la geometria.
+- ⚠ **La prima corsa «di zoom» misurava la larghezza, non lo zoom** (rilievo dell’utente): viewport 320/640 con
+  altezza 900 e numeri senza guardare. Rifatta con viewport e densità di un 1280×1024 zoomato, e provini guardati.
+  E il kit fissa `html, body { font-size: 16px }`: la «dimensione caratteri» del browser non agisce sul rem.
+- **Figma (solo WIP)**: `text-field_boxed` con prefisso a tendina, centesimi, unità sulla riga del valore;
+  `select_boxed` con `feedback`; nuovo `text-area_boxed`; OTP a slot `Digits` + asse `position` della casella,
+  asse `digits` tolto; descrizioni, 4 anatomie con quote e «Comportamento e motion», `guide · campi boxed`,
+  tavola `differenze · campi boxed`.
+- ⚠ **Un COMPONENT_SET in stato d’errore risponde con `componentPropertyDefinitions` incompleto**: dopo un
+  `combineAsVariants` fallito il set leggeva una sola property, e la «riparazione» ha creato doppioni e spento la
+  nota su cinque istanze. Riparato e verificato in chiamata pulita sui consumatori. *Una lettura su un set con
+  errori non è una misura.*
+- ⚠ **`combineAsVariants` con slot omonimi ma di property DIVERSE non li fonde: è un conflitto** (il set va in
+  errore e la chiamata si annulla). La fusione per nome vale per slot creati in quel momento; per tre slot già
+  esistenti la leva è estrarre la variante, crearle uno slot nuovo con lo stesso nome, spostarci i figli e
+  riappenderla — una variante per chiamata.
+- ⚠ **Una chiamata `use_figma` rifiutata dall’utente era già applicata** (seconda volta, la prima il 27/09).
+- **Id (branch `ML60V51le35kRiRZKb0O2u`, page WIP `24459:1303`)**: `text-area_boxed` 24502:180066 (coppia
+  24502:180056); anatomie 24513:38 (text-field, con comportamento) · 24513:337 (select) · 24513:595 (text area) ·
+  24514:38 (OTP); `guide · campi boxed` 24519:138839; `differenze · campi boxed` 24521:46. Proprietà nuove su
+  `text-field_boxed`: `has-prefix-select#24502:0`, `has-decimals#24502:8`, `decimals#24502:16`; OTP: slot
+  `Digits#24505:9`, testi `label#24509:6` · `has-supporting-text#24509:10` · `supporting-text#24509:14`.
+
+## 01/10 (3) — Campi boxed in parallelo coi set a filetto (WIP)
+
+Indicazione dell'utente: *«i due set di campi devono poter viaggiare parallelamente»*. Verbale in
+`scratchpad/campi-boxati/README.md` §7, voci in `INVENTARIO.md` §L, residuo in `RESIDUI.md` §136-l.
+
+- **Prima di toccare, la prova**: istanze usa-e-getta del set a filetto scambiate col boxed. Lo scambio conserva le
+  property **per nome**, quindi i difetti erano tutti di nome: `Icon Type` con due significati opposti (in coda / in
+  testa), `content=placeholder` che nel boxed voleva dire `none`, `decimals` «,30» contro `cents` «30».
+- **Fatto (solo WIP)**: rinomine con `editComponentProperty` (gli id restano, i 156 consumatori non si muovono),
+  varianti mancanti (`text-field_boxed` 16, `text-area_boxed` 15, caselle OTP 33, campo OTP con `valid`),
+  `Focus Ring`, valori preferiti di `Icon Type` copiati dal set a filetto, descrizioni, guida e tavola delle
+  differenze (sezione L). Prova finale nei due versi sulle quattro coppie.
+- **Nel kit**: `content=placeholder` = `label.stable` + `placeholder` vero, già gestito da `boxed.css`:
+  etichetta a 9, testo a 33, `#5D5E61`, nessuna sovrapposizione (`sonda-placeholder.mjs`, 414 e 1440).
+- ⚠ **Un clone di variante finisce sulla PAGE, e lì i suoi `componentPropertyReferences` non si possono scrivere**:
+  «Could not find a component property with name …». Si inserisce prima nel set, poi si rimettono i riferimenti
+  (per percorso d'indice, con la guardia sul conto).
+- ⚠ **Lo scambio d'istanza aggancia per nome anche un INSTANCE_SWAP**: due property `Icon Type` su due nodi diversi
+  sono la stessa property per lo scambio. *Un nome uguale con un ruolo diverso è peggio di un nome diverso.*
+- **Aperti**: la `text-area` a filetto chiama il fuoco `focused` (gli altri `active`), da rinominare in libreria; i
+  commenti di Marina, che senza la REST non si leggono (§136-m).
+- **Id**: guida 24519:138839; tavola 24521:46, sezione L 24529:52; property nuove `placeholder` su
+  `text-field_boxed` e `text-area_boxed`, `Focus Ring` sui tre set.
+
+## 01/10 (4) — Commenti di Marina sui campi boxed (WIP)
+
+Letti con la REST (`FIGMA_TOKEN` solo nell'ambiente del comando). Quattro sul branch, tutti di Marina, 01/10
+mattina. Esiti in `RESIDUI.md` §136-m, verbale in `scratchpad/campi-boxati/README.md` §8.
+
+- **OTP con caselle tutte uguali** (applicato): raggio 16 su ogni casella, stacco 8 (`spacing/gap/small`), come la
+  bozza. Asse `position` tolto da `.input-otp_boxed`: 68 caselle ripuntate su `middle` (passata idempotente, due
+  giri), 22 varianti rimosse, set da 33 a 11 varianti, zero istanze orfane, altezze invariate. Anatomia OTP rifatta
+  (blocco nuovo 24535:38) con le quote. ⚠ Rovescia la proposta dell'utente del mattino: decisione aperta I.7.
+- **«Manca la €»**: non era il modello, era l'istanza. Nel kit un'unità in coda alza già l'etichetta (misurato:
+  etichetta 14 px a 9, € sulla riga del valore), quindi il vuoto è `content=placeholder`, non `none`. Censimento sui
+  67 campi boxed della WIP: era l'unico.
+- **Icone in testa come sull'app**: da valutare insieme, non toccato (I.8).
+- ⚠ **Un commento sullo stesso nodo di una proposta dell'utente può rovesciarla**: «preferivo la versione con
+  tutte le buche uguali» cancella il tondo solo all'esterno che l'utente aveva chiesto lo stesso giorno. Si applica
+  perché è reversibile e torna alla bozza, ma si scrive fra le decisioni aperte, non fra le correzioni.
+
+## 01/10 (5) — OTP boxed: stacco riportato a 4 dall'utente
+
+Lo stacco fra le caselle, portato a 8 come la bozza dopo il commento di Marina, l'utente l'ha riportato a **4** in Figma
+(`spacing/gap/extrasmall` sulle quattro varianti di `text-field-otp_boxed`; gli 8 consumatori lo seguono). Il raggio
+resta uguale su ogni casella. Allineati `boxed.css` (`gap: .25rem`), inventario F1 e F7, guida per il kit, residui, verbale,
+tavola delle differenze, descrizione del campo e quote dell'anatomia OTP. Misura nel kit a 320: **46 × 66** con 6 caselle,
+**33,5 × 66** con 8; il raggio 16 resta sotto metà larghezza, quindi il residuo «pillola» del giro prima non c'è più.
+
+## 01/10 (6) — Icone come sull'app, centesimi fissi «,00»
+
+- **Commento 4 di Marina, applicato su indicazione dell'utente**: in testa l'icona che dice che cosa si scrive (il
+  calendario di una data), in coda solo la «i» o un comando sul valore (occhio, cartella). Calendario spostato in testa
+  sui 4 campi data di 05.02 (lg, xs) e 10.02 (emissione, scadenza), altezze di campi e bande invariate; guida («Icone in
+  testa e in coda», due pillole), anatomia (in coda la «i», `base/005a-info-m` remota), quattro esempi di motion,
+  descrizione del set, inventario D3 e decisione 8. Nel kit nessun CSS nuovo: la combinazione è già nella matrice.
+  ⚠ Sull'istanza il nodo dell'icona in testa prende il NOME dell'icona scambiata, non `prefix-icon`: la guardia scritta
+  sul nome è scattata su un nodo giusto (si cerca per posizione nel box).
+- **Centesimi fissi «,00»** (indicazione dell'utente): default di `cents` a «00», quattro importi della WIP portati a
+  «00», esempi di inventario, guida e tavola aggiornati.
+- **Etichette delle misure** riposizionate a mano dall'utente sull'anatomia di `text-field_boxed`, da portare in
+  `tools/gate/anatomia_misure.js` e sul file principale: regola ricavata e simulata (padding esatti al pixel, due gap da
+  chiarire con l'utente).
+
+## 01/10 (7) — Etichette delle misure: la regola «catene di quote», su tutte le anatomie
+
+- **Regola** (ricavata dall'anatomia di `text-field_boxed` sistemata a mano dall'utente, poi simulata su tutte le 209
+  anatomie del file principale prima di scrivere), in `tools/gate/anatomia_misure.js`, funzione `etichette()`:
+  - l'etichetta è **sempre un badge separato** (`misura · etichetta`), mai dentro la banda; il badge della banda si spegne;
+  - **una quota per valore**: sui padding esterni (ordine top, bottom, left, right) i valori uguali si scrivono una volta;
+    sui `padding interno` simmetrici pure;
+  - **famiglia V/H** dal nome del padding esterno, altrimenti dal lato della banda che vale la misura; le V stanno
+    sull'asse verticale della SUPERFICIE dipinta (non dell'istanza, che comprende la nota), le H sull'asse orizzontale,
+    sempre dentro la banda; i padding esterni stanno a cavallo del bordo esterno;
+  - **conflitti**: altre etichette; l'inchiostro dei TEXT (`absoluteRenderBounds`, margine 1); l'unione dei vettori delle
+    icone (margine −1: il riquadro dell'icona non conta, il glifo sì); il pallino e il filo dei richiami, presi come
+    parti separate; i bordi dello specimen;
+  - **ripiego**: scivolare lungo la banda a passi di 8, poi fuori dalla superficie con un filo tratteggiato
+    (`misura · filo etichetta`); ciò che non trova posto finisce nell'elenco `conflitti` restituito dallo script.
+  - Modo prova: `__PROVA__ = true` fa sollevare a fine corsa con i conti nel messaggio, quindi `use_figma` annulla tutto
+    (transazione) e la simulazione non scrive niente.
+- **Applicata sul file principale** (eccezione esplicita alla consegna «solo WIP»: l'ha chiesto l'utente): 209 blocchi,
+  **479 etichette** — 315 nella posizione prima, 143 scivolate, 16 fuori col filo, **5 conflitti** (prima della regola
+  erano 146 su 552). Applicata anche alle tre anatomie WIP rimaste (select, text-area, OTP): 11 etichette, zero conflitti.
+- **Fondo delle guide** dei campi boxed in WIP: i 12 stage grigi portati a `component-set/surface` (bianco), perché sul
+  grigio non si leggeva il fondo del campo (rilievo dell'utente).
+- **Stress test**: lo «zoom» non era uno zoom — le colonne strette erano casi a 360, non ingranditi (rilievo dell'utente).
+  Corrette le larghezze, aggiunta la colonna `vista · zoom 400%` (copia con `rescale(4)`), didascalie degli importi a «,00».
+
+## 01/10 (8) — Campi dei consulenti: le razionali
+
+- Commento nuovo di Marina, letto via REST: confrontare i campi dei consulenti (app «POLO — Nuovo Conto», sezione
+  «Prova preferita») con i nostri e stabilire le razionali. Letti i nodi (`draft_input v1`, `input/validation`,
+  `input-discount`), non gli screenshot: INVENTARIO §M, RESIDUI §136 n.
+- **La bozza `test-form` da cui siamo partiti è il loro `draft_input v1`**: stessa scatola, stessi padding, stessa
+  tipografia. Quindi le differenze non sono due proposte a confronto, sono le correzioni che il web ha chiesto: bordo
+  (2,79:1 non passa 1.4.11), fuoco a 2 px con l'anello del kit, OTP a 66 di altezza e stacco 4 (con 44 + 16 un codice da
+  8 non entra nemmeno a 414), più le fondamenta del kit (carattere, colori, pesi).
+- ⚠ Il secondo set dei consulenti (`345:100110`) è in stato d'errore («Component set has existing errors»): le property
+  non si leggono, si legge solo il nome delle varianti.
+
+## 01/10 (9) — Tavola di confronto coi consulenti, righine, callout
+
+- **Tavola `confronto · campi dei consulenti`** in WIP (`24569:38`, a destra dello stress test): per ogni voce di
+  INVENTARIO §M la replica del campo dell'app (frame ricostruiti dai valori letti nel loro file, icone equivalenti della
+  library col nome che lo dice) accanto all'istanza boxed, zoom ×4 su bordo e fuoco, OTP a 6 e 8 caselle, razionale e
+  sintesi per la chiamata. ⚠ Rileggendola sono venuti fuori **tre errori miei**: il carattere del kit è **Inter**
+  (`core.css:24`), quindi M1 non è una differenza di carattere; la nota in errore nel boxed resta **grigia** come nel
+  kit (il rosso va su `.help-block`, non sulla `.note`); e nel set `text-field_boxed` l'importo **non** porta né l'intero
+  a destra (D7) né lo stacco 0 fra intero e centesimi — sulla tavola sono override d'istanza dichiarati (RESIDUI §136 o).
+- **Etichette delle misure senza righine** (rilievo dell'utente): fuori dalla striscia l'etichetta è solo il badge.
+  Lo script spegneva il `fondo` ma non le `righe` del componente: 479 etichette sul main e 15 in WIP, e
+  `anatomia_misure.js` spegne tutte e due.
+- **Regola dei callout** (rilievo dell'utente sull'anatomia OTP: un pallino seduto sulla fascia del padding), in
+  `tools/gate/anatomia_callout_fuori.js`. Non ricalcola la posa (che viene dalle specifiche e da ritocchi a mano):
+  corregge solo le violazioni. Il pallino sta fuori dall'ingombro dell'esemplare — istanza, fasce di misura, etichetta
+  del raggio — a 16; a 8 da un altro pallino o da un filo sottile; si sposta solo in fuori lungo il proprio filo, che si
+  allunga, così il bersaglio resta quello; lo specimen si allarga. Il filo può attraversare le fasce di traverso.
+  Censimento prima: su 653 callout, 2 pallini sull'esemplare, 1 su una fascia, 2 sovrapposti, 1 fuori dallo specimen,
+  e 20 a meno di 16 dal filo del raggio. Applicata: **16 spostati**, dopo **zero** violazioni (più `.carousel-dots`,
+  specimen allungato a mano). In WIP 4 su 16. Le etichette delle misure non urtano i pallini spostati (verificato), quindi
+  non sono state rifatte: rifarle avrebbe cancellato eventuali ritocchi a mano.
+
+## 01/10 (10) — Codice sconto nel set boxed
+
+- Richiesta dell'utente dopo il confronto coi consulenti (M14). Nel kit non c'è un'ancora, e nel set a filetto `has-button`
+  vuol dire un'altra cosa (l'icona in coda è un bottone), quindi il nome nuovo è **`has-action`**: in ognuna delle 16
+  varianti di `text-field_boxed` un'istanza del `link` della library (`Has Icon` spento, `Is Link` spento perché è un
+  bottone) nella scatola fra il valore e l'icona in coda, esposta come `action` per scriverci «Applica» o «Rimuovi».
+  Spenta di default: 85 consumatori invariati, altezze 90 su 16 varianti prima e dopo, legame verificato 16/16 in
+  chiamata pulita. Stato applicato = esito valid del kit; il fondo azzurro dell'app resta una decisione aperta.
+- Tavola di confronto, sezione M14: al posto di «non modellato», le tre istanze vere (in scrittura, applicato, sbagliato).
+- **Casistiche del codice sconto** (richiesta dell'utente: «prevediamo tutte le casistiche già presenti oggi in kit»):
+  le 16 varianti di `text-field_boxed` con `has-action` sulla tavola di confronto (sezione «M14 casistiche»): stato ×
+  esito × contenuto, più gli stati dell'azione (riposo, hover, premuto, fuoco da tastiera). Nel disabilitato l'azione
+  ora è grigia (`color/interaction/default/label/disabled`, come `.btn-default[disabled]`); «Rimuovi» solo con un codice
+  scritto. ⚠ Il `link` della library in hover non sottolinea, il kit sì: RESIDUI §136 q.
+
+## 01/10 (11) — Guida e confronto aggiornati: fuoco da click e da tastiera, consigli, spaziature
+
+- **Guida** (`24519:138839`): dieci configurazioni — in più «Fuoco: da click e da tastiera» (active senza e con
+  `Focus Ring`) e «Codice sconto: azione in coda» (`has-action`, tre stati); `has-action` e `Focus Ring` fra le property;
+  due buone pratiche (il fuoco da click non ha l'anello; il codice applicato si toglie con «Rimuovi»). La guida è
+  cresciuta di 671: la tavola delle differenze è scesa a y 6378.
+- **Confronto** (`confronto · campi dei consulenti`): M4 separa il fuoco da click (bordo 2 px) da quello da tastiera
+  (più anello), contro l'unico fuoco dell'app; ogni sezione ha un riquadro **CONSIGLIO** con la soluzione ritenuta
+  migliore — dove è dell'app lo dice (M12: campo unico per l'importo; M5: nota rossa in errore, nel kit con
+  `.help-block`); **M16 · disposizione e spaziature** a 414: margini 24 contro 12 (griglia del kit), stacco fra i campi
+  16 (e 20 nella stessa schermata) contro 24 (`.form-group`), nota 8 in tutti e due, 1 px di scarto interno per il
+  border-box. Sintesi per la chiamata aggiornata.
+
+## 01/10 (12) — Zoom e testo ingrandito: scatti reali, e il boxed corretto per il testo di Android
+
+- Rilievo dell'utente: la vista ×4 della tavola di stress non era realistica, e zoom dell'interfaccia e ingrandimento del
+  testo sono due cose diverse. Nuova sonda `sonda-zoom-reale.mjs` su form-01 di produzione, filetto e boxed: finestra
+  1280×800 al 100/200/400% e telefono 414 col testo al 200% (Android: caratteri ×2, altezze ferme; rem: impostazione del
+  browser, che sul kit oggi non agisce). La colonna «vista · zoom 400%» è sostituita da «vista · zoom e testo reali»
+  con 9 scatti (upload sui riquadri, nessun nodo finito sulla Cover).
+- ⚠ **Col testo di Android si rompevano tutti e due**: il filetto del kit (campo fermo a 40) e il boxed (fermo a 66).
+  Corretto `boxed.css`: `min-height` al posto di `height`, padding del valore e `top` dell'etichetta in `em`. Regressione:
+  vetrina 37 campi × 4 larghezze identica al pixel (confronto con `stress-vetrina.json` di prima). Dopo, il boxed cresce
+  a 130 e regge; il filetto resta rotto (difetto del kit, RESIDUI §136 r).
+
+## 01/10 (13) — Selettore boxed, altri controlli, piano degli interventi
+
+- **Selettore** (asset dei consulenti `draft_chips`): nel kit c'è già, sono le chip `.switch` (radio o checkbox
+  veri). Misurate sul DOM (`sonda-chip.mjs`): 35 di altezza, pillola, 14/29, 12,5 fra le chip e 13 fra le righe,
+  spunta solo sulla multipla, etichetta mai a capo, anello da tastiera. Proposta: misura dell'app (48, raggio 8,
+  16/24, stacco 8), tutto il resto del kit; niente X; opzioni lunghe nelle scelte in box. In Figma tre set clonati
+  dalle chip della libreria (stessi nomi di property) più `Focus Ring`; nel foglio il modificatore `.switch-boxed`,
+  verificato a 360 e 414 (48 · 8 · 8 dopo aver reso flex `li` e `label`: col label inline lo stacco fra righe era 13).
+  ⚠ Il padding 12 non ha un semantico (la scala va da 8 a 16): letterale dichiarato, come i 7/15 dei campi.
+- **Altri controlli** nel confronto: checkbox e radio, interruttore, messaggi, bottoni (M18–M21), tutti con il
+  consiglio; **piano degli interventi** in tre colonne in testa alla tavola e in `docs/…-adeguamento-kit.md` §0.
+
+## 01/10 (14) — Selettore: quando la domanda si chiude; repliche app corrette; descrizioni IN COMUNE / DIFFERENZE / CONSIGLIO
+
+- **Il meccanismo del selettore** (rilievo dell'utente): letto il flusso QAV dei consulenti (file «UI - POLO - Nuovo
+  Conto»). Due componenti e tre comportamenti: `draft_chips` che si chiudono sulla risposta con la × (scelta unica), che
+  restano aperte con la × su ogni scelta (multipla), e i box Sì/No affiancati con la spunta nell'angolo, che restano
+  aperti. La regola non è scritta e i disegni non la seguono sempre (binaria «Vivo da solo/a · Convivo» che si chiude, ×
+  in due posizioni, tre × su una scelta unica). Proposta in INVENTARIO N9 e nel documento §9: binaria = due box sempre
+  aperti; unica fra tre o più = si chiude con la × che **annulla** e svuota le domande dipendenti; multipla = sempre
+  aperta con la spunta. Sul web non si chiude al `change` (le frecce di un gruppo di radio selezionano). In Figma:
+  `has-close` su `button-group-chip-single_boxed` (× remota `009a-close-m`, colore dell'etichetta risolto per variante),
+  sezione **M22** con sei scatti del flusso e la sequenza in cinque passi; la guida non dice più «niente X».
+- ⚠ La prima passata di colore sulla × non aveva toccato niente: l'icona è spenta di default e la camminata girava con
+  `skipInvisibleInstanceChildren` al suo default. Lo ha detto lo screenshot (× blu su blu), non l'API.
+- **Repliche app sbagliate** (rilievo dell'utente), rifatte sui valori dell'originale: toggle con la traccia **al 40% di
+  opacità** (nero → grigio, blu → azzurro), pomello con ombra e, da acceso, la spunta bianca; casella 16 col tratto 1,5
+  `#62656A` e raggio 2; il radio **nell'app non esiste**: quello mostrato è della «Prova Web COM». Codice sconto: lo
+  stato applicato dell'app ha solo il fondo azzurro, **senza bordo né spunta** (la spunta verde è della loro versione a
+  filetto) — la mia didascalia diceva il contrario.
+- **Descrizioni della tavola di confronto**: sempre IN COMUNE / DIFFERENZE (elenco, tema in grassetto) / CONSIGLIO, sigle
+  sciolte («lo decide il kit», «accessibilità», «decisione del gruppo di design»), «scatola» → «box» in tutta la page
+  WIP e nelle descrizioni dei set boxed. Il lavoro si chiama ora **«Nuova UI degli elementi di modulo»**: tavole, guida,
+  sezione e titolo del documento (il percorso dei file resta `campi-boxati`).
+- Controllo visivo di tutte le 24 sezioni della tavola via REST: corretti anche l'importo di M12 (l'intero non era
+  allineato a destra come diceva la didascalia), la riga a due scatti di M22, il trattino orfano di M15.
+
+## 01/10 (15) — Importi, disabilitato, casistiche dei campi, date e ore, fonti con link, riferimenti al kit tolti
+
+- **Importo** (M12): due casi, distinti dall'utente. Centesimi fissi: «,00» a 14 nel grigio dell'etichetta, attaccato alla
+  cifra. Centesimi da scrivere: un campo solo, oppure due box separati per bene. € sempre dopo la cifra (Manuale UE §7.3.3),
+  campo corto, cifre a destra: così il «,00» segue la cifra senza JS (`field-sizing` è Baseline solo da giugno 2026).
+  Verificato sul kit: i centesimi sono sempre un secondo input, l'€ cambia lato, `type="number"` mostra «540.00».
+- **Disabilitato** (M23): tratteggio del kit e tre alternative (fondo pieno senza bordo, 50% alla Carbon, sola lettura).
+  Consiglio: sola lettura se il valore serve; altrimenti fondo pieno senza bordo; il tratteggio nel box rischia di leggersi
+  come area di caricamento, che nel kit è tratteggiata.
+- **Casistiche dei campi** (tavola `casistiche · campi di modulo`, INVENTARIO §P): prefissi e suffissi fissi o compilabili
+  (regola: ciò che si sceglie ha il suo box, ciò che è fisso sta dentro, grigio), date e ore con tabella «sistema o nostro»,
+  accessibilità e fattibilità per ognuna, allineamento del valore, autocomplete, altre casistiche, il modulo intero. M11
+  (prefisso +39) portato a due box.
+- **Fonti**: ogni CONSIGLIO ha la riga «Fonti» con link verificati (24 indirizzi, tutti 200). Non citate le pagine che non si
+  leggono da script (Material 3: solo via ricerca).
+- **Riferimenti al CSS e al JS del kit tolti dalle tavole** (indicazione dell'utente, «per ora»): 70 testi riscritti, la riga
+  `Kit:` tolta dalle 8 descrizioni dei set boxed; originali in `scratchpad/campi-boxati/riferimenti-kit-tolti-da-figma.md`.
+  Censimento finale: zero.
+- **Motion, fotogrammi reali** (`sonda-motion-fotogrammi.mjs`): le transizioni fermate col protocollo di Chrome e fotografate
+  a tempi fissi. Hanno trovato un difetto del foglio: l'anello arancio compariva al clic sui box con addon; corretto
+  (`:not(.focus-mouse)`), verificato: al clic niente anello, col Tab 3 px `#E47701`.
+- **Residui**: cartigli del selettore fatti; `text-area` a filetto `focused` → `active` nel branch (template aggiornato, gate
+  rosso finché la fotografia del principale non vede il merge); §137 chiusa (due etichette spostate a mano). ⚠ Il `link`
+  nel branch: ogni scrittura sulla sottolineatura si propaga alle sei varianti, ora nessuna è sottolineata; da sistemare a
+  mano prima del merge (RESIDUI §136 q).
+- **Interruttore**: l'utente l'ha messo a sinistra, attaccato all'etichetta; M19 aggiornata (vicinanza etichetta–controllo,
+  W3C Low Vision §3.6.2).
+
+### 01/10 (16) — Nuova UI elementi di modulo: messaggio con la ×, switch accanto a checkbox e radio, ricognizione dei messaggi
+
+- **M20 confrontava mele con pere** (rilievo dell'utente): l'app ha la ×, e il piccolo del kit no. Il gemello è il
+  **medio con `box-messages-dismiss`**, vivo in produzione su `conti.shtml`; il grande ha anch'esso la × ed è quello col
+  titolo. Istanza sostituita (`box-message-default-medium`, `has-closing-btn`), testi riscritti. ⚠ La prima stesura
+  diceva «fascia colorata a sinistra», che il render del medio non ha: corretta guardando lo scatto.
+- **Switch accanto a checkbox e radio** (M19, pila nuova con due linee guida). Misurato sul kit (`.toggles`, 414): testo
+  dello switch a **40**, di checkbox e radio a **36**; riga dello switch 24 + 8/8, delle `form-check` 28. In Figma
+  `toggle-single-switch` left mette il testo a **45** e la riga a 32. ⚠ La sonda aveva reso l'etichetta dello switch in
+  grassetto: era il clone, il kit pesa 400 in tutti e due gli stati — tolta dalla tavola prima di lasciarla scritta.
+- **Ricognizione di tutti i messaggi dell'utente** della sessione (79), voce per voce contro inventario, documento e
+  residui: coperti; aperti solo i tre già noti (link del branch a mano, gate dei template fino al merge, risposte a
+  Marina non pubblicate).
+- **Freccia della tendina sulla riga del valore** (rilievo dell'utente sullo scatto di M11): `select_boxed` aveva il
+  chevron centrato sul box (21–45), cioè fra l'etichetta (centro 19) e il valore (centro 45), perché la tendina non ha
+  uno stato a riposo con l'etichetta al centro. `counterAxisAlignItems: MAX` sul `box` delle sei varianti: chevron
+  33–57, uguale al valore, come già il `prefix-chevron` del campo di testo. 17 istanze in WIP, due annidate in
+  `form-row` lette stantie e sbloccate col round-trip dei `characters`, poi 17 su 17 allineate. Le icone del campo di
+  testo restano centrate: a riposo è lì che sta l'etichetta.
+- **Switch nella colonna di checkbox e radio** (dopo la prova dell'utente, che aveva staccato e rimpicciolito lo switch
+  in M19: testo a 36, ma pomello a 4,5 dall'etichetta e riga 32). Rifatta la copia staccata: controllo largo 28
+  (binario 28×12, pomello 16, stesse proporzioni del kit: il pomello sporge di 2 sopra e sotto), centrato sull'asse
+  della casella da 18 (centro a 14), testo a 36, 8 fra pomello ed etichetta, riga 28 come le `form-check`: passo
+  regolare 36 sulla pila. Componente di libreria non toccato. Didascalia, differenza e consiglio di M19 riscritti.
+- **Switch della nuova UI come set in WIP** (rilievo dell'utente: «sistemare anche gli altri switch e checkbox»):
+  `toggle-element-switch_boxed` (4 varianti, binario 28×12, pomello 16) e `toggle-single-switch_boxed` (8 varianti,
+  riga 28, testo a 36, gap 8, property `value` e `Focus Ring`). Colori ri-letti contro `core.css:5978-6040`: identici
+  al kit su tutte e quattro (binario `#E2E2E6`/`#DAE2FF`, pomello `#0047BB` o bianco col filo, disabilitato acceso
+  `#4270E4`). ⚠ Errore mio trovato al controllo delle proporzioni: le icone del pomello erano rimaste alla misura del
+  pomello da 20 (spunta 14, «−» 10); riportate al rapporto del kit (70% e 50%: 11,2 e 8). I due switch di M19 puntati
+  al set nuovo, le due copie staccate della pila tornate istanze. Prova A/B pomello 16 contro 18 per il gruppo.
+- **M20 col messaggio grande** (rilievo dell'utente: «dovremmo avere anche il titoletto in kit»): il medio ha la × ma
+  non il titolo, il grande ha tutti e due. E nella versione col medio il grassetto di «Peso e formato:» non usciva.
+- **Raggio 8 o 16** (domanda dell'utente): tavola in WIP con quattro pannelli (kit oggi · proposta attuale · tutto il
+  modulo a 16 · tutto a 8) e valutazione con fonti, INVENTARIO §P-bis. ⚠ Due errori miei trovati qui: M20 e inventario
+  davano il messaggio a raggio **6,4**, che è il quadratino dell'icona del messaggio piccolo (il messaggio è 8, kit e
+  Figma); e nella nota avevo attribuito l'articolo sui raggi concentrici a un autore non verificato — corretto col nome
+  utente reale. Il `$radius_default` di `core.css:11407` sembrava un difetto del kit ed è dentro un commento.
+- **Glifi** (rilievo dell'utente): la checkbox ha la spunta in CSS da 2 px, lo switch l'icona sottile `010a-check-m`;
+  variante C nella prova con un glifo solo per la famiglia. Colonna «kit oggi» nella prova e pannello «kit oggi» in M19
+  (regola dell'utente: ogni cambiamento si confronta col kit così com'è).
+
+### 01/10 (17) — Anello al clic nella pagina, e il modulo pronto per il kit
+
+- **L'anello compariva al clic nella demo dal vivo della pagina di approfondimento** (rilievo dell'utente): la demo usava
+  `.fc:focus-visible` senza il JavaScript del kit, e per un campo di testo il browser considera `:focus-visible` anche il
+  clic. Aggiunta la stessa logica di `focusFormMouse` (`utilita.js:690`) e `:not(.focus-mouse)`; verificato (clic: niente,
+  Tab: anello). Corretti anche tre selettori stantii nel documento e nell'inventario, senza `:not(.focus-mouse)`.
+- **Pacchetto `consegna/nuova-ui-moduli/`** (richiesta dell'utente: «un form completo di tutti gli elementi, pronto per
+  essere innestato nel kit»): CSS di produzione, include, pagina, JS facoltativo, README, `verifica.mjs`. Verifica nel kit
+  vero con file `__*` temporanei: 24 campi × 5 larghezze, axe-core 0 violazioni. Trovati e corretti nel giro: lo switch a
+  −5 usciva dalla colonna a xs (ora a 0); la data nativa alta 78; il margine del messaggio d'errore di gruppo annullato da
+  una regola più tarda; l'hover `#4270E4` di «Applica» a 4,2:1 sul fondo del box; la scelta in box non selezionata senza
+  contorno. ⚠ Lo scroll orizzontale di 6 px a xs è del kit: lo fa anche `form-01.shtml` così com'è.
+- **Interruttore del tema nella pagina di approfondimento** (richiesta dell'utente): «Tema scuro» accanto allo stato, con
+  lo switch della nuova UI (pomello 18, binario 28 × 14), ricordato fra le visite se il browser lo permette, e sul sistema
+  vince la scelta della persona. Il «campo dal vivo» resta sempre chiaro: il kit non ha un tema scuro.
+
+### 01/10 (18) — Il JavaScript che mancava
+
+- Richiesta dell'utente: «se c'è bisogno di JS nuovo… fallo». `form-boxed.js` senza dipendenze, componenti accesi da
+  attributi: validazione + riepilogo (GOV.UK), contatore (GOV.UK), autocomplete (APG Combobox) con «cancella»,
+  calendario (APG Date Picker Dialog) con giorni chiusi e date consigliate, OTP, codice sconto, chiusura del messaggio.
+  Nel modulo due campi nuovi: «Comune di residenza» (autocomplete) e «Data dell’appuntamento» (calendario).
+- `verifica-js.mjs`: 38/38 a 1024 e 414, axe 0 con riepilogo, elenco e calendario aperti. Trovati nel giro: la
+  validazione cadeva sulle checkbox (cercava un `.form-group` che le `.form-check` non hanno) e, con l'eccezione, il
+  modulo partiva verso `/` — il `formaction="#"` del kit risolve sulla radice; colonne del calendario disuguali a 414.
+
+### 01/10 (19) — Il modulo diviso dalla spiegazione
+
+- Richiesta dell'utente: «dividi il form dallo spiegone e mettimi tutti i campi». Il modulo completo è ora un artifact a
+  sé (https://claude.ai/artifact/GT616fJre4XtbQF4n4YBRU), costruito dalla pagina del pacchetto con gli include risolti e
+  con il CSS, il JavaScript, i font e le icone VERI del kit (86 file, 4,9 MB, percorsi resi relativi, url() dei CSS
+  riscritti). L'invio è gestito nella pagina (l'artifact non può inviare): senza errori dice «Tutti i campi sono corretti».
+  La pagina di spiegazione perde la demo a 4 campi e la sostituisce col collegamento.
+- Copia locale in `scratchpad/campi-boxati/modulo/` (solo `index.html` in git; le risorse sono copie del kit).
+- Trovati nel giro: due icone d'errore sul codice fiscale (lo script toglieva solo la propria, non quella del markup) e
+  la classe dei diacritici dell'autocomplete scritta con caratteri letterali, che si rompe su una pagina servita senza
+  dichiarare la codifica: ora è con gli escape `̀-ͯ`.
+
+### 01/10 (20) — Il modulo usato come lo usa una persona
+
+- Rilievo dell'utente: «apertura calendario, apertura file, focus ring inaspettato su otp… e tanto altro». Nuovo
+  `scratchpad/campi-boxati/audit-modulo.mjs`: clic veri (coordinate) e tocchi su mobile, Tab su tutto, anello letto sui
+  quattro portatori possibili. Corretti: data di sistema che col mouse non si apriva (icona del kit come sfondo + clic che
+  apre `showPicker()`; il pulsante del selettore resta nascosto come nel kit, perché in Chrome è una fermata di Tab che
+  non si può segnare), anello mancante sulla data raggiunta col Tab, file che non si apriva cliccando a destra, anello
+  sulle caselle OTP mentre si scrive, errori mostrati al caricamento che non sparivano correggendo, icona mancante nel box
+  di conferma della demo, pagina mobile allargata a 396 dal guscio del kit (tagliato solo nella demo).
+- ⚠ **Due falsi rossi dello strumento, prima dei difetti veri**: il wrapper `prova.html` (la pagina con lo scheletro
+  doctype/viewport che la pubblicazione aggiunge) era una **copia ferma**, quindi tre giri di correzioni non arrivavano al
+  browser e l'audit rispondeva identico — ora la genera `costruisci-modulo.py`; e tre scelte di file di fila sulla stessa
+  pagina: Chrome ignora un secondo selettore finché il primo è aperto, quindi «l'icona non apre» era la terza prova, non
+  l'icona. *Un audit che dopo una correzione risponde identico va verificato sul file che serve, prima che sul codice.*
+- Esito: 18 campi cliccati senza anello, 43 fermate di Tab con l'anello, file aperto in tre punti, flusso intero
+  (correzione, autocomplete col tocco, calendario, invio) fino alla conferma su desktop e mobile; `verifica-js.mjs`
+  38/38, axe 0.
+- Rilievo successivo dell'utente: «il tap sui radio dovrebbe essere su tutto il box». Misurato con sei punti per
+  controllo: sulla scelta in box rispondeva **solo la riga dell'etichetta** (5 tocchi su 6 a vuoto, il box visibile è
+  l'`::before` di `.box-wrap` e copre il contenuto); radio semplici, chip e interruttori rispondevano già su tutta l'area,
+  le checkbox larghe solo sul testo come nel kit. Corretto stendendo l'input invisibile su tutto il `.box-rack`: 6 su 6,
+  bordi compresi, a desktop e mobile; anello e lettore di schermo invariati. Prova in `scratchpad/campi-boxati/tap.mjs`.
+- Rilievo dell'utente: «sistemare qualche iconcina nei campi, regolarne la dimensione, valutare l'allineamento degli
+  hint». Censimento misurato (`scratchpad/campi-boxati/icone.mjs`): icone di stato a 14 × 10 (il kit le rende a 20),
+  freccia della tendina sulla riga del valore (centro 45) e tutte le altre icone e testi a destra al centro (33) — 12 px
+  di sfalsamento fra Provincia e Comune —, hint a 0 contro etichetta e valore a 17. Regola scelta: **l'icona sta col testo
+  su cui agisce** (riga del valore con l'etichetta alzata, centro col campo vuoto, spostata col padding alla velocità
+  dell'etichetta), che conserva la decisione sulla tendina e la estende; icone di stato a 20; hint ed errori a 17, come
+  Material (`tokens/_md-comp-filled-field.scss`: `supporting-text-leading-space` 16 = `leading-space` 16). Misure dopo:
+  33/45 su tutti i campi, hint a 17 su tutti, 38/38, axe 0.
+- Rilievo dell'utente (scatto da iPhone, pagina pubblicata): **icone di stato rotte** («?») sui campi segnati dopo
+  l'invio. Causa: `form-boxed.js` scriveva le risorse con percorso assoluto `/assets-da/…` — giusto nel kit, rotto appena
+  la pagina vive sotto un'altra cartella o un altro dominio; lo stesso valeva per le frecce del calendario. Ora il JS
+  ricava la base dal proprio `src` (`…/assets-da/core/js/form-boxed.js` → `…/assets-da/`). Prova: modulo servito da una
+  sottocartella (`:8092/modulo/`), invio con campi vuoti e calendario aperto: zero immagini rotte, zero 404, zero `use`
+  assoluti. ⚠ *La prova locale servita dalla radice non poteva vederlo: lì il percorso assoluto coincide con quello giusto.*
+- **Figma (WIP)**: icone di stato già a 20 × 14,4; aggiunto il contenitore `trailing` (alto quanto il box, allinea in
+  fondo o al centro) all'icona in coda delle 16 varianti di `text-field_boxed`, e l'azione allungata in altezza con lo
+  stesso allineamento; hint a 17 su 41 contenitori di quattro set; descrizioni aggiornate; richiami 4 e 5
+  dell'anatomia e quello dell'hint della tendina spostati sulla geometria nuova. 140 istanze: scelte d'icona, visibilità
+  ed etichette conservate, icona e azione a 45 col valore; due istanze strette crescono di 20 (l'hint va a capo, come
+  nell'HTML); due tavole dell'azione (hover, premuto) avevano perso l'allineamento al cambio di stato del bottone e sono
+  state riscritte.
+
+### 02/10 (21) — Dimensioni e spaziature «secondo i più alti standard»
+
+- Richiesta dell'utente. Fonti verificate da un agente sulle primarie (WCAG 2.2, Apple HIG via feed JSON, Android/AndroidX,
+  material-web, govuk-frontend); la soglia dei 16px di iOS resta **fonte secondaria**. Scelto lo standard più severo:
+  area di tocco 48. Misurato lo stato (`scratchpad/campi-boxati/aree.mjs`, `passi.mjs`): campo 66, box→hint 8, campo→campo
+  24 (in linea con GOV.UK 20/30 e col kit ~26) — invariati; comandi nel campo e × del messaggio 24 × 24, righe di scelta 28
+  con passo 38, titolo→opzioni 16 su un gruppo e 8 sugli altri — corretti. Aree invisibili (pseudo-elemento sull'addon,
+  input già invisibile del kit steso sull'etichetta), passo delle scelte 48, titolo→opzioni 8.
+- ⚠ **La riga del checkbox era 38, non 28**: l'etichetta `inline-block` si portava dietro lo spazio della riga di testo e 4
+  di margine. Con quello spazio l'area da 48 sporgeva di 10 su quella della riga sotto. Trovato misurando le aree con
+  `elementFromPoint`, non guardando: a occhio le righe erano giuste.
+- Trovato di passaggio: l'anello `#E47701` fa 2,98:1 sul fondo pagina `#FDFDFD` (WCAG 1.4.11 chiede 3:1). Proposta per il
+  kit intero: `#DA7201` (3,03–3,30:1). Non applicata al solo modulo: due arancioni di fuoco sarebbero peggio.
+- Indicazione di esperti di accessibilità riportata dall'utente: anello «dello stesso colore del fuoco, con un padding interno
+  di un paio di pixel». Verificata: coincide con Material (`width 3px`, `outward-offset 2px`) e risolve il 3:1 che
+  l'arancione manca quasi ovunque (2,98 pagina, 2,78 campo, 2,14 giallo, 2,65 blu). Il distacco trasparente però lascia il
+  blu invisibile sui fondi blu: aggiunto l'alone bianco nel distacco (W3C C40); la coppia bianco/`#0047BB` fa 8,02 (sotto i
+  9:1 della garanzia generale), quindi verificata sui 28 fondi di `core.css` (peggiore 3,15). Proposta in
+  `focus-ring-proposta.css`, spenta di default, accesa da un bottone nella pagina di prova. Caselle OTP a 8: con 4
+  l'anello sporgente invadeva la vicina.
+- ⚠ Due falsi negativi di metodo: lo stile iniettato in testa alla pagina perdeva contro i CSS del kit che nella pagina di
+  prova stanno nel corpo (a pari peso vince chi viene dopo), e la regola OTP perdeva contro lo stesso selettore di
+  `form-boxed.css`. *Una proposta in CSS si prova caricata dove andrà davvero: dopo tutto il resto.*
+- Richiesta dell'utente: «un check sugli hover di link, button ecc.». Censimento col mouse vero su 21 elementi
+  (`hover.mjs`). Difetti: il chip non scelto in hover si riempiva di `#4270E4`, quasi il blu del chip scelto (WCAG,
+  Understanding 1.4.11: l'hover non deve confondere la selezione); ×, calendario e × del messaggio senza alcun hover
+  (l'icona ha il colore suo); cursore del testo sul box del caricamento; link del kit in hover a 4,21:1 su `#F2F8FF`;
+  secondario in hover identico al primario; bottone schiarito dopo il clic (`.btn:focus`); nessun `@media (hover:
+  hover)` nel kit, quindi hover incollato sul telefono. Nel modulo: strato di stato all'8% (Material), bordo più scuro
+  sui campi, cursori. Per il kit: `hover-proposta.css`, acceso insieme all'anello dall'interruttore della pagina di prova.
+- ⚠ Con il colore che non cambia più, il link del footer sarebbe rimasto **muto**: il kit gli toglie la sottolineatura
+  anche in hover. Visto solo leggendo `text-decoration` prima/dopo, non dal colore.
+- **Figma (WIP), richiesta dell'utente «va tutto messo anche su Figma»**: nuovo token
+  `color/interaction/default/surface/hover` (→ `ice-blue/97`, `#F2F8FF`): l'hover del chip non scelto (3 varianti in due
+  set) passa dal riempimento `#4270E4` al fondo azzurro con bordo e testo blu. L'HTML si allinea (`#EBF0FA` → `#F2F8FF`,
+  lo stesso azzurro dell'hover del calendario: un colore in meno). Stato `hover` nuovo su `text-field_boxed` (3),
+  `select_boxed` (1), `text-area_boxed` (3), bordo `color/gray/40`; ⚠ `clone()` ha perso **tutti** i legami alle property
+  (14 su 14), rimessi per percorso dopo il rientro nel set e verificati con un'istanza usa-e-getta; numero di property
+  invariato. Passo 48 sulla pila «NUOVA UI» (colonne «KIT OGGI» invariate, colonne di prova del pomello tornate a 8 perché
+  il primo figlio è la didascalia). Tavola nuova «interazione · misure, anello di fuoco, hover» con gli scatti dal
+  browser e i campioni riposo/hover; descrizioni dei cinque set aggiornate. Sistemate due sovrapposizioni di tavole di
+  primo livello che risalivano a giri precedenti.
+- Rilievo dell'utente: «le check dentro i toggle hanno un aspetto strano». Era vero solo nell'HTML, e il motivo era un
+  raggio ereditato: il kit dà `border-radius: 50%` al `::before` della leva (lì *è* il pomello); nel boxed il `::before`
+  è il segno, e la spunta usciva come una virgola curva, piccola e decentrata. Ridisegnata come la spunta della checkbox
+  (scala 0,86) e centrata sull'inchiostro misurato a 8× (`centro.py`): ⚠ la posizione si aggancia al pixel intero, quindi
+  la correzione per frazioni non si muove o salta di 1 — si prova per valori interi. Disabilitato-spento: bordo del pomello
+  grigio (era blu, nell'HTML e in Figma).
+- ⚠ **Figma e HTML non coincidevano**: il componente dell'interruttore era ancora la proposta A (16 / 28 × 12, spunta
+  sottile da icona) mentre l'HTML applicava C. Allineato a C clonando i glifi dal disegno C della tavola di prova (che
+  porta i legami di colore); le 5 istanze restano alte 28. Rigenerati e ricaricati i due scatti della tavola «interazione»
+  che contenevano l'interruttore.
+- Rilievo dell'utente: «il selected di OTP non dovrebbe avere bordo più spesso?». Sì, e il difetto era doppio: misurati in
+  pixel i box a fuoco erano **3** (campo semplice: bordo del kit a 2 + ombra 1), **2** (box con addon) e **1** (OTP: il kit
+  annulla l'ombra al fuoco con `!important`). Ora 2 su nove tipi di box e in ogni esito; il bordo resta a 1 al fuoco, quindi
+  il testo non salta di 1 px. Figma era già a 2 (`stroke/strong`). ⚠ *Lo spessore non si legge dal CSS calcolato — bordo e
+  ombra si sommano e le regole del kit con `!important` ne annullano una metà: si conta in pixel* (`spessore2.mjs`).
+  Riaggiornato lo scatto dell'anello nella tavola «interazione».
+
+## 02/10 (22) — Moduli: richieste a raffica dell'utente, HTML e Figma insieme
+
+- **«Non è kit oggi»**: le colonne che mostravano la nuova UI con le regole di oggi sono «regola attuale», quelle che
+  mostrano il kit vero «KIT HTML». Scatti di confronto rinominati (`focus-ring-attuale-proposta.png`, `hover-…`).
+  ⚠ La sostituzione dei termini («anello di fuoco» → «focus ring») ha toccato anche il **codice**: `--anello` era diventata
+  `--focus ring` (CSS rotto) e `const anello` in `verifica.mjs` un identificatore con lo spazio. *Una sostituzione di prosa su
+  file di codice va limitata ai commenti, e si verifica con `node --check` e una corsa.*
+- Focus ring blu attivo di default nella pagina (prima era opzionale: per questo l'utente vedeva ancora l'arancione);
+  in Figma i `focus-ring` dei sei set boxed sul token di proposta, staccati di 2.
+- Interruttore: 32 × 20 e poi **28 × 18** (alto come casella e radio, testo a 36 come loro), dopo il rilievo «allineare le
+  label»; tre varianti provate a 414 px.
+- Fondo dei campi: `#FDFDFD` scartato (sparisce sul fondo pagina), scelto **`#F7F7F9`** misurando ΔE00 su pagina e card;
+  in Figma primitiva `color/gray/97-5` e semantico `color/interaction/default/surface/field` (⚠ `color/gray/98` esisteva già,
+  `#FAFAFA`: non toccato).
+- Campi validi: conferma verde (`validation-text` in Figma, `.help-block-success` in HTML) sopra la nota grigia.
+- Stress sulla **larghezza del campo** (non della finestra): `stress-campi.mjs`, 20 tipi × 8 larghezze × 3 stati; corretti
+  etichetta sotto «Applica»/«Mostra», etichetta del caricamento fuori dal box, data di sistema, gruppi a più box (che a capo
+  lasciavano la virgola orfana: ora cedono fino a una minima). Allineamento delle righe: `allineamento-righe.mjs`, e le righe
+  da 3–4 colonne divise in coppie (il CSS non sa chi sta accanto a chi in una riga che va a capo).
+- Casi nuovi nell'HTML e in `casistiche` (C8–C15): ricerca con suggerimenti, campi misti con e senza autocomplete, orario,
+  password con l'icona, icone nel campo (scenari e consiglio, decisione: una regola sola), scelte in box a checkbox ed
+  evidenziate, messaggi con la ×, tendina custom con bandiera, icona e dati ricchi. M17 e M22 uniti nella tavola di confronto.
+  ⚠ `toggle-boxed-group`: titolo lungo + tag «Consigliato» non va a capo, il tag esce dal box (da segnalare sul componente).
+- Pagina WIP riordinata in sei sezioni (componenti, guida e casi, interazione, confronti, prove da decidere, schermate e
+  stress), controllo di sovrapposizione a zero.
+- Artefatto: contenuto cifrato con password (`proteggi.py`, AES-GCM + PBKDF2); la password non sta nel repo.
+
+## 02/10 (23) — Nuova UI dei moduli: sera e notte, controlli mancanti, Zenit, verifica di allineamento
+
+Il resto del 02/10 sul pacchetto `consegna/nuova-ui-moduli/` (artefatto fino alla v45). Stato richiesta per richiesta in
+`PIANO-02-10.md` §7 (righe 141–179) e §8; differenze dal KIT HTML attuale in `scratchpad/campi-boxati/INVENTARIO.md` §Q
+(Q1–Q55); voci aperte in `RESIDUI.md` §138.
+
+- **Controlli mancanti**: censimento in `CENSIMENTO-CONTROLLI.md` (60 controlli, poi 63), costruiti in parallelo in
+  `nuovi/` (date, numeri, ricerca, selezione) e integrati nel modulo: stepper, cursore col campo collegato, segmentato,
+  intervallo con un calendario a due tocchi, mese e anno, selezione multipla da elenco, reinvio del codice con attesa e
+  scadenza, barra di ricerca in box, indirizzo (ricerca + campi), filtri a chip. Al censimento rifatto: 52 sì, 1 in
+  parte (la «i»), 10 no, nessun P1 aperto.
+- **Pattern dalla libreria app Zenit** (`ZENIT-PATTERN.md`, file letto in sola lettura): scelta non disponibile col motivo,
+  indirizzi salvati con «Un altro indirizzo», importo «Da» / «A», tessere a icona come primo livello del pannello filtri.
+- **Decisioni dell'utente**: icone comando nel box tutte `#1A1C1E` come nel KIT HTML attuale (bianche in scuro); chip scelta
+  a scelta singola senza hover, a scelta multipla col testo sottolineato e il fondo che resta `#0047BB`; etichetta e
+  legenda d'attenzione `#A85700`; note (hint) solo dove servono (10 tolte); fascia del periodo col filo `#4270E4` (4,5:1) e
+  cerchio azzurro; calendario del periodo con conferma come alternativa (B); interruttore che salva in modo ottimista;
+  «Cerco…» sull'autocomplete; skeleton; cestino per togliere il file; footer semplice senza il marchio; tema scuro sui colori
+  dell'app con l'interruttore nella fascia dell'artefatto.
+- **Prove da decidere** (in fondo al modulo, il default non cambia): la «i» dentro o fuori dal box (A e B col popover del
+  KIT HTML attuale, C link sotto la nota); stacco fra i campi 16 o 24; icona dell'errore (consiglio B, icone del kit); barra
+  di ricerca A–D; filtri in pagina o nel pannello; calendario del periodo con conferma.
+- **Verifica di allineamento documenti ↔ HTML** (richiesta 144, PIANO §8): README, CENSIMENTO-CONTROLLI, ZENIT-PATTERN,
+  `NOTE.md`, INVENTARIO e `docs/campi-boxati-adeguamento-kit.md` riletti contro include, fogli e script. Corrette le frasi
+  superate (comandi blu, chip scelta `#1456C0`, etichetta d'attenzione neutra, `type=time` per l'ora, focus ring «non incluso»,
+  hover al 12%), la tabella delle sezioni del README (9 → 17 righe), 26 voci nuove nell'INVENTARIO (Q30–Q55); «box»,
+  «focus ring» e «KIT HTML attuale» anche in `pagina.html` e nei commenti di `boxed.css`. Confronto per sezione: testi
+  riletti, 58 link controllati (GitHub risponde 403 dal proxy, i file esistono: verificati via raw), `telephone-numbers` di
+  GOV.UK sostituito con `phone-numbers` (redirect); 20 sezioni, 20 blocchi di confronto.
+- ⚠ **Un difetto del kit che non c'era**: «il focus del pomello del cursore è commentato» (`core.css:6377-6384`) era scritto
+  in tre posti. Quel blocco è un doppione morto: il focus vero c'è a `core.css:1458-1464`, e da tastiera l'anello arancione
+  attorno al pomello si vede (scatto su `ui-elements-form`). *Una riga commentata nel CSS dice che QUELLA regola è spenta,
+  non che il comportamento manca: prima di scriverlo si guarda il DOM.* Corretto in `nuovi/numeri/NOTE.md`, nel confronto e
+  nell'INVENTARIO.
+- ⚠ E un secondo, a metà: i filtri di `cerca-mappa` erano descritti come «radiogroup di soli bottoni». Le radio ci sono, nove,
+  con un `name` diverso ciascuna: il difetto è quello (non si tolgono, non si naviga con le frecce).
+- **Difetti del KIT HTML attuale** portati in `CENSIMENTO.md`: §55 `datalist` del cursore (`marcator0` contro `marcatori0`,
+  `input.list` nullo sul DOM), §56 radio disabilitate senza motivo (e due `class` sulla stessa etichetta, `legend` fuori
+  posto), §57 pillola d'attenzione `#E47701` a 2,98:1 sul fondo pagina, §58 importo minimo/massimo `type="number"` senza
+  regola, §59 `radiogroup` di cerca-mappa, §60 comandi nel campo come `<a href="#">`. Già presenti: §44 `.btn:active:focus`,
+  `ctrl-btn-*` e segmentato senza markup (elenco iniziale, voce 3), §50 focus ring, §54 scroll di 6 px.
+- Verifica: `verifica-js.mjs` 321 OK con axe (variabile `AXE`), server su :8077 (kit) e :8091 (modulo).

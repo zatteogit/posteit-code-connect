@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <title>Poste.it</title>
+    <!--#include virtual="/includes-da/utilities/head-tag.html" -->
+    <link type="text/css" rel="stylesheet" href="/assets-da/core/css/form-boxed.css">
+    <!-- proposte per tutto il kit (focus ring blu con distacco, hover di link e bottoni): attive in questa pagina -->
+    <link type="text/css" rel="stylesheet" href="/assets-da/core/css/focus-ring-proposta.css">
+    <link type="text/css" rel="stylesheet" href="/assets-da/core/css/hover-proposta.css">
+    <link type="text/css" rel="stylesheet" href="/assets-da/core/css/fondi-proposta.css">
+    <!-- proposta di tema scuro (il kit non ne ha uno): si attiva con la classe «tema-scuro» su <html>, oppure su un
+         contenitore per scurire solo quello (riquadro scuro della sezione «Campi su fondi diversi») -->
+    <link type="text/css" rel="stylesheet" href="/assets-da/core/css/tema-scuro-proposta.css">
+</head>
+
+<body>
+<nav id="skiplink" aria-label="Navigazione di pagina"><ul>
+        <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
+        principale</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#assistenza-side">Passa all'help</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#footer">Passa al footer di pagina</a></li>
+    </ul></nav>
+  <header>
+        <!-- Content Navbar-->
+        <div class="content" id="content-navbar">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <!--#include virtual="/includes-da/header/navbar-content-app.html" -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="accessibility-anchor" tabindex="-1">
+
+        <h1 id="form-label-1" class="sr-only">Richiesta carta - modulo di esempio nella nuova UI degli elementi di modulo</h1>
+        <div class="content concept-app display-pop" id="content-abstract">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12 hidden-sm hidden-xs">
+                          <ol class="breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b">
+                            <li>
+                              <a href="#" title="Home privati">
+                                <span>Home privati</span>
+                              </a>
+                            </li>
+                            <li class="active" aria-current="page"><span>Richiesta carta</span></li>
+                          </ol>
+                        </div>
+                      </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="abstract">
+                                <div class="abstract-heading">
+                                    <h1 class="clearfix">Richiesta carta</h1>
+                                    <!--
+                                    <span class="abstract-subtitle">Compila il modulo e invialo online, lorem. Perferendis perspiciatis sequi rem in debitis! Nulla, reprehenderit libero unde natus facilis suscipit recusandae corporis illo.</span>
+                                    -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content mb-4" id="content-stepper">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row mt-sm-5">
+                        <div class="col-lg-10 col-lg-push-1">
+                            <!--#include virtual="/includes-da/object/funnel-stepper.html" -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="content-main">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xs-12 col-lg-10 col-lg-push-1 col-structure">
+                            <div id="main">
+
+                                <div class="row">
+  
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <form id="form-1" class="form-ui-boxed" aria-labelledby="form-label-1" novalidate data-valida>
+                                                <div class="col-sm-12">
+                                                    <!--#include virtual="/includes-da/object/pills-light-genericform-boxed.html" -->
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="btn-container btn-container-xs-center btn-container-flow clearfix">
+                                                        <button type="submit" form="form-1" formaction="#" class="btn btn-primary btn-xs-expand">Conferma</button>
+                                                        <button type="button" class="btn btn-secondary btn-xs-expand">Indietro</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside aria-labelledby="side-help-title">
+        <!--#include virtual="/includes-da/navigation/right-side-offcanvas.html" -->
+        <!--#include virtual="/includes-da/navigation/right-side-offcanvas-profilo.html" -->
+    </aside>
+
+    <footer id="footer">
+
+        <div class="content content-footer content-footer-extra">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <!-- Footer semplice del modulo: la riga in fondo del kit (footer-content-extra.html, come nelle pagine cerca e assistenza,
+                                 che non hanno la fascia col logo e i social) senza il marchio «Crescere sostenibili»: restano copyright e cookie. -->
+                            <div class="row my-4">
+                                <div class="col-sm-12">
+                                    <div class="base-footer">
+                                        <ul class="list-unstyled mb-0">
+                                            <li><span class="block fs-small text-xs-center text-sm-left">&copy; Poste Italiane 2025 - Partita iva : 01114601006</span></li>
+                                            <li><a class="block fs-small text-xs-center text-sm-left" href="#" title="Lorem ipsum Cookie">Preferenze Cookie</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-cta btn-primary back-to-top">
+                                <span class="icon">
+                                    <svg focusable="false">
+                                        <title>Torna su</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#007b-expand-less-m"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--#include virtual="/includes-da/utilities/footer-tag.html" -->
+        <script src="/assets-da/core/js/form-boxed.js"></script>
+        
+    </footer>
+
+
+</body>
+
+</html>

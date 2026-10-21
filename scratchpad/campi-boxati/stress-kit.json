@@ -1,0 +1,434 @@
+{
+ "320": [
+  {
+   "id": "nuda-lunga",
+   "box": 296,
+   "disp": 264,
+   "serve": 505,
+   "car": 81,
+   "visti": 41,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "nuda-media",
+   "box": 296,
+   "disp": 196,
+   "serve": 196,
+   "car": 28,
+   "visti": 28,
+   "troncata": false,
+   "gruppo": 158
+  },
+  {
+   "id": "icona-testa-lunga",
+   "box": 296,
+   "disp": 222,
+   "serve": 505,
+   "car": 81,
+   "visti": 34,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "coda-lunga",
+   "box": 296,
+   "disp": 222,
+   "serve": 505,
+   "car": 81,
+   "visti": 34,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "select-lunga",
+   "box": 296,
+   "disp": 222,
+   "serve": 505,
+   "car": 81,
+   "visti": 34,
+   "troncata": true,
+   "gruppo": 90
+  },
+  {
+   "id": "riposo-icona-26",
+   "box": 296,
+   "disp": 182,
+   "serve": 182,
+   "car": 26,
+   "visti": 26,
+   "troncata": false,
+   "gruppo": 158
+  },
+  {
+   "id": "riposo-icona-30",
+   "box": 296,
+   "disp": 213,
+   "serve": 213,
+   "car": 30,
+   "visti": 30,
+   "troncata": false,
+   "gruppo": 158
+  }
+ ],
+ "360": [
+  {
+   "id": "nuda-lunga",
+   "box": 336,
+   "disp": 304,
+   "serve": 505,
+   "car": 81,
+   "visti": 47,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "nuda-media",
+   "box": 336,
+   "disp": 196,
+   "serve": 196,
+   "car": 28,
+   "visti": 28,
+   "troncata": false,
+   "gruppo": 158
+  },
+  {
+   "id": "icona-testa-lunga",
+   "box": 336,
+   "disp": 262,
+   "serve": 505,
+   "car": 81,
+   "visti": 41,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "coda-lunga",
+   "box": 336,
+   "disp": 262,
+   "serve": 505,
+   "car": 81,
+   "visti": 41,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "select-lunga",
+   "box": 336,
+   "disp": 262,
+   "serve": 505,
+   "car": 81,
+   "visti": 41,
+   "troncata": true,
+   "gruppo": 90
+  },
+  {
+   "id": "riposo-icona-26",
+   "box": 336,
+   "disp": 182,
+   "serve": 182,
+   "car": 26,
+   "visti": 26,
+   "troncata": false,
+   "gruppo": 158
+  },
+  {
+   "id": "riposo-icona-30",
+   "box": 336,
+   "disp": 213,
+   "serve": 213,
+   "car": 30,
+   "visti": 30,
+   "troncata": false,
+   "gruppo": 158
+  }
+ ],
+ "414": [
+  {
+   "id": "nuda-lunga",
+   "box": 390,
+   "disp": 358,
+   "serve": 505,
+   "car": 81,
+   "visti": 56,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "nuda-media",
+   "box": 390,
+   "disp": 196,
+   "serve": 196,
+   "car": 28,
+   "visti": 28,
+   "troncata": false,
+   "gruppo": 138
+  },
+  {
+   "id": "icona-testa-lunga",
+   "box": 390,
+   "disp": 316,
+   "serve": 505,
+   "car": 81,
+   "visti": 49,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "coda-lunga",
+   "box": 390,
+   "disp": 316,
+   "serve": 505,
+   "car": 81,
+   "visti": 49,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "select-lunga",
+   "box": 390,
+   "disp": 316,
+   "serve": 505,
+   "car": 81,
+   "visti": 49,
+   "troncata": true,
+   "gruppo": 90
+  },
+  {
+   "id": "riposo-icona-26",
+   "box": 390,
+   "disp": 182,
+   "serve": 182,
+   "car": 26,
+   "visti": 26,
+   "troncata": false,
+   "gruppo": 138
+  },
+  {
+   "id": "riposo-icona-30",
+   "box": 390,
+   "disp": 213,
+   "serve": 213,
+   "car": 30,
+   "visti": 30,
+   "troncata": false,
+   "gruppo": 138
+  }
+ ],
+ "768": [
+  {
+   "id": "nuda-lunga",
+   "box": 323,
+   "disp": 291,
+   "serve": 505,
+   "car": 81,
+   "visti": 45,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "nuda-media",
+   "box": 323,
+   "disp": 196,
+   "serve": 196,
+   "car": 28,
+   "visti": 28,
+   "troncata": false,
+   "gruppo": 158
+  },
+  {
+   "id": "icona-testa-lunga",
+   "box": 323,
+   "disp": 249,
+   "serve": 505,
+   "car": 81,
+   "visti": 38,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "coda-lunga",
+   "box": 323,
+   "disp": 249,
+   "serve": 505,
+   "car": 81,
+   "visti": 38,
+   "troncata": true,
+   "gruppo": 158
+  },
+  {
+   "id": "select-lunga",
+   "box": 323,
+   "disp": 249,
+   "serve": 505,
+   "car": 81,
+   "visti": 38,
+   "troncata": true,
+   "gruppo": 90
+  },
+  {
+   "id": "riposo-icona-26",
+   "box": 323,
+   "disp": 182,
+   "serve": 182,
+   "car": 26,
+   "visti": 26,
+   "troncata": false,
+   "gruppo": 158
+  },
+  {
+   "id": "riposo-icona-30",
+   "box": 323,
+   "disp": 213,
+   "serve": 213,
+   "car": 30,
+   "visti": 30,
+   "troncata": false,
+   "gruppo": 158
+  }
+ ],
+ "1024": [
+  {
+   "id": "nuda-lunga",
+   "box": 433,
+   "disp": 401,
+   "serve": 505,
+   "car": 81,
+   "visti": 63,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "nuda-media",
+   "box": 433,
+   "disp": 196,
+   "serve": 196,
+   "car": 28,
+   "visti": 28,
+   "troncata": false,
+   "gruppo": 138
+  },
+  {
+   "id": "icona-testa-lunga",
+   "box": 433,
+   "disp": 359,
+   "serve": 505,
+   "car": 81,
+   "visti": 56,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "coda-lunga",
+   "box": 433,
+   "disp": 359,
+   "serve": 505,
+   "car": 81,
+   "visti": 56,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "select-lunga",
+   "box": 433,
+   "disp": 359,
+   "serve": 505,
+   "car": 81,
+   "visti": 56,
+   "troncata": true,
+   "gruppo": 90
+  },
+  {
+   "id": "riposo-icona-26",
+   "box": 433,
+   "disp": 182,
+   "serve": 182,
+   "car": 26,
+   "visti": 26,
+   "troncata": false,
+   "gruppo": 138
+  },
+  {
+   "id": "riposo-icona-30",
+   "box": 433,
+   "disp": 213,
+   "serve": 213,
+   "car": 30,
+   "visti": 30,
+   "troncata": false,
+   "gruppo": 138
+  }
+ ],
+ "1440": [
+  {
+   "id": "nuda-lunga",
+   "box": 436,
+   "disp": 404,
+   "serve": 505,
+   "car": 81,
+   "visti": 63,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "nuda-media",
+   "box": 436,
+   "disp": 196,
+   "serve": 196,
+   "car": 28,
+   "visti": 28,
+   "troncata": false,
+   "gruppo": 138
+  },
+  {
+   "id": "icona-testa-lunga",
+   "box": 436,
+   "disp": 362,
+   "serve": 505,
+   "car": 81,
+   "visti": 57,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "coda-lunga",
+   "box": 436,
+   "disp": 362,
+   "serve": 505,
+   "car": 81,
+   "visti": 57,
+   "troncata": true,
+   "gruppo": 138
+  },
+  {
+   "id": "select-lunga",
+   "box": 436,
+   "disp": 362,
+   "serve": 505,
+   "car": 81,
+   "visti": 57,
+   "troncata": true,
+   "gruppo": 90
+  },
+  {
+   "id": "riposo-icona-26",
+   "box": 436,
+   "disp": 182,
+   "serve": 182,
+   "car": 26,
+   "visti": 26,
+   "troncata": false,
+   "gruppo": 138
+  },
+  {
+   "id": "riposo-icona-30",
+   "box": 436,
+   "disp": 213,
+   "serve": 213,
+   "car": 30,
+   "visti": 30,
+   "troncata": false,
+   "gruppo": 138
+  }
+ ]
+}

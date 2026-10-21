@@ -1,0 +1,1892 @@
+/* ==========================================================================
+   form-boxed.css — Nuova UI degli elementi di modulo (Poste.it)
+   IN PROVA, DA VALIDARE DAL GRUPPO DI DESIGN.
+
+   Si aggiunge DOPO core.min.css. Non cambia nessuna regola del kit fuori dai
+   modificatori qui sotto, quindi i moduli che non li usano restano identici.
+
+     .form-group-boxed     sul .form-group.form-group-abs  -> il campo nel box
+     .form-otp-boxed       sul .form-inline.form-otp        -> caselle OTP
+     .switch-boxed         sul .container-switch            -> selettore a chip
+     .toggles-boxed        sul .container-toggles           -> interruttore
+     .form-ui-boxed        sul <form>                       -> scelte in box, ritmo
+     .form-fieldset-boxed  sul <fieldset> di un valore in più box (prefisso e
+                           numero, euro e centesimi, giorno/mese/anno)
+
+   Markup: quello del kit. Le sole strutture nuove sono il fieldset a più box,
+   il testo fisso dei centesimi (.input-group-decimals-fixed) e l'azione
+   testuale nel campo (.btn-addon-text): v. README.md.
+   JavaScript: nessuno di nuovo per la resa. form-boxed.js è facoltativo
+   (mostra/nascondi password, due decimali all'uscita dal campo importo).
+   Fonte delle misure: scratchpad/campi-boxati/ (sonde nel browser, 01/10).
+   ========================================================================== */
+
+.form-group.form-group-boxed {
+  margin-top: 0;               /* niente banda sopra: l'etichetta sta nel box */
+  padding-bottom: 1.5rem;      /* = kit .form-group */
+}
+
+/* --- la scatola ---------------------------------------------------------- */
+/* Il box sta sul controllo nudo o, se ci sono addon, sull'.input-group:
+   un bordo solo attorno a tutto, gli addon diventano trasparenti. */
+.form-group-boxed > .form-control,
+.form-group-boxed > .select-wrapper > .form-control,
+.form-group-boxed > .input-group {
+  height: auto;                        /* cresce col testo: Android ingrandisce i caratteri, non il rem (sonda-zoom-reale.mjs) */
+  min-height: 4.125rem;                /* 66 = 1 + 8 + 20 + 4 + 24 + 8 + 1 */
+  border: 1px solid #909194;           /* color/neutral/60 = bordo della .form-control del kit: 3,15:1 sul bianco (WCAG 1.4.11) */
+  border-radius: 1rem !important;      /* radius/large = 16 */
+  background-color: #f7f7f9;           /* color/neutral/98 (proposta 02/10: era neutral/97 #F5F5F7) */
+}
+.form-group-boxed > .form-control,
+.form-group-boxed > .select-wrapper > .form-control,
+.form-group-boxed > .input-group > .form-control {
+  padding: 2em 1rem 0.5em;             /* 32 sopra il valore: 8 + 20 + 4 — in em, così lo spazio per l'etichetta cresce col testo */
+  line-height: 1.5em;
+  color: #1a1c1e;
+}
+.form-group-boxed > .input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  overflow: hidden;
+}
+.form-group-boxed > .input-group > .form-control {
+  flex: 1 1 auto;
+  height: auto;                        /* stirato dal flex: segue la scatola */
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+.form-group-boxed > .input-group > .input-group-addon {
+  display: flex;
+  flex: 0 0 auto;
+  width: auto;                         /* bootstrap dà width: 1% (è una table-cell) */
+  align-items: center;
+  border: 0 !important;
+  background: transparent;
+  padding: 0 1rem;
+}
+.form-group-boxed > .input-group > .input-group-addon:first-child { padding-right: 0; }
+.form-group-boxed > .input-group > .input-group-addon:last-child  { padding-left: 0; }
+.form-group-boxed > .input-group > .input-group-addon:first-child + .form-control { padding-left: 1rem; }
+.form-group-boxed > .input-group > .form-control:has(+ .input-group-addon) { padding-right: 1rem; }
+.form-group-boxed .input-group-addon .icon { width: 1.5rem; }
+
+/* select: la freccia del kit, alla misura della bozza (24) e rientrata di 16 */
+.form-group-boxed select.form-control {
+  background-color: #f7f7f9;
+  background-size: 1.5rem;
+  background-position: right 1rem bottom 0.5rem;   /* sulla riga del valore, non al centro del box */
+  padding-right: 3.5rem;
+}
+/* il padding qui sopra perdeva contro «.form-group-boxed > .select-wrapper > .form-control» (più specifica, padding 16):
+   un valore lungo passava sotto la freccia. Stessa specificità più il tag, e i puntini. */
+.form-group-boxed > .select-wrapper > select.form-control { padding-right: 3.5rem; text-overflow: ellipsis; }
+
+/* --- l'etichetta --------------------------------------------------------- */
+/* A riposo: dentro il box, centrata, 16/24 grigio. */
+.form-group.form-group-boxed label.control-label,
+.form-group.form-group-boxed .label-like {
+  top: 1.3125em;                       /* (66 − 24) / 2 = 21, in em: segue il corpo dell'etichetta */
+  left: calc(1rem + 1px);              /* 16 dal bordo interno: allineata al valore */
+  max-width: calc(100% - 2rem);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #5d5e61;                      /* color/text/hint */
+  transform: none;
+}
+/* Alzata: resta DENTRO il box, 14/20, a 9 dalla cima (1 di bordo + 8).
+   Gli stessi selettori del kit (core.css:4868 e 4896-4903), più il focus
+   dentro l'.input-group che il kit copre già. */
+.form-group.form-group-boxed label.active,
+.form-group.form-group-boxed label.stable,
+.form-group.form-group-boxed label.control-label:has(+ .form-control:focus),
+.form-group.form-group-boxed label.control-label:has(+ .form-control:not([placeholder=""])),
+.form-group.form-group-boxed label.control-label:has(+ .form-control:not(:placeholder-shown)),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:focus),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:not([placeholder=""])),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:not(:placeholder-shown)),
+.form-group.form-group-boxed label.control-label:has(+ .form-control:-webkit-autofill),
+.form-group.form-group-boxed label.control-label:has(+ .input-group > .form-control:-webkit-autofill) {
+  top: 0.6429em;                      /* 9 */
+  left: calc(1rem + 1px) !important;   /* il kit forza 0 !important: qui 1 + 16 */
+  transform: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+/* Con un addon in testa l'etichetta si sposta dopo l'icona: il kit lo fa
+   in JS (utilita.js:738 labelrePosition, left = addon + 12). In CSS basta
+   il :has(), e il valore è quello della bozza: 1 + 16 + 24 + 16 = 57. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label {
+  left: calc(3.5rem + 1px) !important; /* 1 + 16 + 24 + 16 */
+}
+/* Prefisso TESTUALE (+39): sta sulla riga del valore, e l'etichetta resta a
+   sinistra come in tutti gli altri campi. Nel kit quel campo ha già la label
+   .stable (form-01), quindi a riposo non c'è sovrapposizione. Il JS del kit
+   (labelrePosition) scrive un left inline: lo batte l'!important. */
+
+.form-group-boxed > .input-group > .input-group-addon:first-child:not(:has(.icon), .input-group-addon-prefix) {
+  align-items: flex-end;
+  padding: 0 0 0.5rem 1rem;            /* sulla riga del valore: 32 sopra, 8 sotto */
+  line-height: 1.5rem;
+  color: #5d5e61;                      /* testo fisso: grigio dell'etichetta, 5,95:1 sul fondo del box */
+}
+.form-group-boxed > .input-group > .input-group-addon:first-child:not(:has(.icon), .input-group-addon-prefix) + .form-control { padding-left: 0.5rem; }
+
+/* --- stati: quelli del kit, portati sul box ------------------------------ */
+/* Bordo 1px colorato + ombra interna da 1px = 2px visivi, come il kit, ma la
+   scatola non cambia misura: valore ed etichetta non si spostano di un pixel
+   (col bordo a 2 si spostavano di 1 su tutti e quattro i lati). */
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .form-control:focus,
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .select-wrapper > .form-control:focus,
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .input-group:has(.form-control:focus),
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .input-upload > .input-group:has(.form-control:focus) {
+  border-color: #0047bb; box-shadow: inset 0 0 0 1px #0047bb;     /* = kit :focus, 2px */
+}
+.form-group-boxed.has-error > .form-control,   .form-group-boxed.has-error > .select-wrapper > .form-control,   .form-group-boxed.has-error > .input-group   { border-width: 1px !important; border-style: solid !important; border-color: #ba1b1b !important; box-shadow: inset 0 0 0 1px #ba1b1b; }
+.form-group-boxed.has-warning > .form-control, .form-group-boxed.has-warning > .select-wrapper > .form-control, .form-group-boxed.has-warning > .input-group { border-width: 1px !important; border-style: solid !important; border-color: #df7400 !important; box-shadow: inset 0 0 0 1px #df7400; }
+.form-group-boxed.has-success > .form-control, .form-group-boxed.has-success > .select-wrapper > .form-control, .form-group-boxed.has-success > .input-group { border-width: 1px !important; border-style: solid !important; border-color: #006d36 !important; box-shadow: inset 0 0 0 1px #006d36; }
+.form-group-boxed.disabled > .form-control,
+.form-group-boxed.disabled > .select-wrapper > .form-control,
+.form-group-boxed.disabled > .input-group { border: 1px solid transparent !important; background-color: #e8e8eb; box-shadow: none !important; color: #909194; }   /* fondo pieno, niente contorno: non è più un controllo (Carbon «Disabled states»). Il tratteggio del kit, nel box, sembrava un'area di caricamento */
+
+/* la nota: 14/20 regolare invece di 12/18 corsivo con 0,6 di spaziatura
+   (.note, core.css:4842). È il testo più piccolo della pagina e porta il
+   formato atteso («gg/mm/aaaa») o i tentativi: leggibilità prima del registro.
+   Stesso grigio del kit, 6,48:1 sul bianco. 8 di stacco dal box. */
+.form-group-boxed .note,
+.form-otp-boxed .note { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-style: normal; letter-spacing: 0; }
+
+/* --- OTP a caselle ------------------------------------------------------- */
+/* Stesso markup del kit (.form-otp .input-group-otp): le caselle si
+   dividono la colonna invece di stare a 2rem fisse. */
+.form-otp-boxed .form-group .input-group.input-group-otp {
+  display: flex;
+  gap: 0.25rem;                        /* 4 a ogni banda (scelta dell'utente, 01/10): caselle tutte uguali, raggio 16 */
+  width: 100%;
+}
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control {
+  flex: 0 1 3rem;                      /* 48 al massimo, si stringe solo se la colonna non basta */
+  max-width: 3rem;                     /* una cifra in una casella da 69-138 px si perde (01/10) */
+  min-width: 0;
+  width: auto;
+  height: 4.125rem;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  border: 1px solid #909194;
+  border-radius: 1rem !important;
+  background-color: #f7f7f9;
+}
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus {
+  border-color: #0047bb; box-shadow: inset 0 0 0 1px #0047bb;
+}
+/* il gruppo OTP del kit è 24 più stretto della colonna (412 su 436 a lg):
+   nel boxed le caselle si dividono la colonna intera, come nella bozza */
+.form-otp-boxed .form-group { width: 100%; }
+
+
+/* --- stati dell'etichetta ------------------------------------------------- */
+/* La regola dell'etichetta boxed (0,3,1) batte .has-error .control-label del
+   kit (0,2,0, core.css:5027): senza queste righe i colori di stato sparirebbero. */
+.form-group-boxed.has-error   label.control-label { color: #ba1b1b; }   /* 6,44:1 */
+.form-group-boxed.has-success label.control-label { color: #006d36; }   /* 6,48:1 */
+/* PROPOSTA per il kit (decisione del 02/10, M6·M7): in attenzione l'etichetta prende
+   la tinta del MESSAGGIO, #A85700 (4,9:1 sul fondo del box #F7F7F9, 5,3:1 sul
+   bianco), come l'errore e il valido prendono la loro. Non l'arancio del bordo del
+   kit, #DF7400, che come testo fa 2,9:1 sul box (sotto il 4,5:1 di WCAG 1.4.3):
+   era il motivo per cui prima l'etichetta restava neutra. Vale per l'etichetta,
+   la legenda dei gruppi e dell'OTP e la legenda del fieldset. */
+.form-group-boxed.has-warning label.control-label { color: #a85700; }
+
+/* l'icona di stato nell'etichetta alzata: 14 px, 8 di stacco (come text-field) */
+.form-group-boxed label .icon { width: auto; height: auto; }
+.form-group-boxed label .icon img { width: 0.875rem; padding: 0; margin-right: 0.5rem; vertical-align: -0.125rem; }
+
+/* OTP boxed negli stati: bordo a 2 come i campi */
+.form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control { border-color: #df7400 !important; box-shadow: inset 0 0 0 1px #df7400; }
+.form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control { border-color: #ba1b1b !important; box-shadow: inset 0 0 0 1px #ba1b1b; }
+.form-otp-boxed .form-group.has-success .input-group.input-group-otp input.form-control { border-color: #006d36 !important; box-shadow: inset 0 0 0 1px #006d36; }
+.form-otp-boxed .has-warning legend, .form-otp-boxed .form-group.has-warning legend.label-like { color: #a85700; }   /* 4,9:1 sul box, come il messaggio (la seconda batte .form-otp-boxed legend.label-like) */
+.form-otp-boxed legend .icon { display: inline-flex; align-items: center; width: auto; height: 1.5rem; vertical-align: top; }  /* la legenda resta 24 */
+.form-otp-boxed .form-group legend.label-like .icon img { width: 1.25rem; height: auto; padding: 0; margin-right: 0.5rem; }   /* come l'icona nell'etichetta dei campi (20 × 14,4): la regola del kit aggiungeva 2 di padding sotto e la pillola usciva 14 × 12, schiacciata */
+/* la legenda prende la tinta dello stato come l'etichetta dei campi (attenzione #A85700, sopra) */
+.form-otp-boxed .form-group.has-success legend.label-like { color: #006d36; }   /* 6,48:1 */
+.form-otp-boxed .form-group.has-error legend.label-like { color: #ba1b1b; }   /* 6,44:1 */
+
+/* --- allineamento fra etichetta esterna e interna ------------------------- */
+/* In una riga si allineano le SCATOLE, non le etichette: accanto a un
+   controllo con l'etichetta fuori (OTP), il campo boxed scende della banda
+   dell'etichetta, che è il margin-top di .form-group-abs (core.css:4820).
+   Solo da sm: a xs le colonne si impilano. In Figma:
+   component/form/boxed/align-offset (0 · 28 · 28 · 28). */
+@media (min-width: 768px) {
+  /* solo la riga DIRETTA: un .row antenato (il form intero sta in una .row)
+     agganciava tutti i campi della pagina, +28 a riga (sonda del 01/10) */
+  .row:has(> [class*="col-"] > .form-otp-boxed) > [class*="col-"] > .form-group.form-group-boxed { margin-top: 1.75rem; }
+}
+
+/* --- larghezza dell'etichetta con icone e freccia -------------------------- */
+/* Lo stress test (stress.mjs) l'ha trovato: con calc(100% - 2rem) un'etichetta
+   lunga passa SOTTO l'icona in coda o la freccia del select, e con l'icona in
+   testa esce dal box. L'etichetta finisce dove finisce la colonna del valore. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label {
+  max-width: calc(100% - 3.5rem - 1px - 1rem - 1px);   /* parte a 57, 16 + 1 a destra */
+}
+.form-group.form-group-boxed:has(> .input-group > .form-control + .input-group-addon) label.control-label,
+.form-group.form-group-boxed:has(select.form-control) label.control-label {
+  max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem);  /* 17 + (16 + 24 + 16 + 1) */
+}
+
+/* --- OTP: caselle tutte uguali -------------------------------------------- */
+/* Il 01/10 la prova aveva gli angoli tondi solo all'esterno della fila (proposta
+   dell'utente: si legge come UN valore). Marina (design) preferisce le caselle
+   tutte uguali, come nella bozza: raggio 16 su ogni casella; lo stacco l'utente
+   l'ha riportato a 4 (01/10). Vale
+   il raggio della regola sopra (1rem su tutti gli angoli); decisione da chiudere
+   col gruppo di design, v. INVENTARIO F2. */
+/* il bordo del focus (2px) deve stare sopra ai vicini */
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus { position: relative; z-index: 2; }
+
+/* --- ritmo del form boxed: vicinanza ---------------------------------------- */
+/* Misura del 01/10 su 05.02: gli stacchi d'inchiostro erano tutti 25-33 px, dentro
+   i gruppi come fra i gruppi. Regola: dentro un gruppo 8-12, fra gruppi >= 32.
+   La domanda di un gruppo di scelte si stringe alle sue opzioni e si stacca da
+   ciò che precede. Vale solo dove il form usa campi boxed. */
+form:has(.form-group-boxed) .form-inline:not(.form-otp) { margin-top: 0.5rem; margin-bottom: 0.5rem; }   /* l'OTP è anche .form-inline: escluso, o si disallinea di 8 */
+form:has(.form-group-boxed) .form-inline .form-check { margin-top: 0; }
+
+/* ==========================================================================
+   SECONDO STRESS — la vetrina del kit (ui-elements-form, 37 campi), 01/10.
+   Ogni regola qui sotto chiude un caso che stress-vetrina.mjs ha trovato rotto.
+   ========================================================================== */
+
+/* --- focus ring sul BOX quando il controllo sta in un .input-group ------ */
+/* Il kit mette l'outline 3px #E47701 sul .form-control (core.css:1437). Dentro il
+   box con addon l'input è un pezzo del box: il focus ring deve circondare il box
+   intero, o disegna un rettangolo a metà (e l'overflow lo taglierebbe). */
+.form-group-boxed > .input-group,
+.form-group-boxed > .input-upload > .input-group { overflow: visible; }
+.form-group-boxed > .input-group > .form-control:focus-visible,
+.form-group-boxed > .input-group > .input-group-addon > .form-control:focus-visible,
+.form-group-boxed > .input-upload > .input-group > .form-control:focus-visible { outline-color: transparent !important; }
+/* ⚠ Come il kit (core.css:1429): il focus ring solo da tastiera. Per un campo di testo il browser
+   rende vero :focus-visible anche al clic, quindi serve il :not(.focus-mouse) che il JS del kit
+   (utilita.js:690, focusFormMouse) mette al mousedown. Senza, al clic il focus ring compariva sui box
+   con addon (trovato coi fotogrammi di sonda-motion-fotogrammi.mjs, 01/10). */
+.form-group-boxed > .input-group:has(.form-control:focus-visible:not(.focus-mouse)),
+.form-group-boxed > .input-upload > .input-group:has(.form-control:focus-visible:not(.focus-mouse)) {
+  outline: 3px solid #E47701; outline-offset: 0;
+}
+
+/* --- prefisso visibile = etichetta sempre alzata --------------------------- */
+/* Un prefisso in testa (+39, €, il select del prefisso internazionale) è
+   contenuto già visibile sulla riga del valore: l'etichetta a riposo ci
+   finirebbe sopra. Si comporta come .stable, che è la scelta del kit stesso
+   (i campi importo della vetrina hanno già la label .stable). Il JS del kit
+   (labelrePosition) scrive un left inline: lo batte l'!important.
+   ⚠ Niente :has() dentro :has() — il CSS non lo ammette e il browser scarta
+   la regola intera senza dirlo (così era nata, 01/10): quindi la regola vale
+   per OGNI addon in testa, e quella dell'icona, più specifica, la ribatte. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child) label.control-label {
+  top: 0.6429em; left: calc(1rem + 1px) !important; font-size: 0.875rem; line-height: 1.25rem;
+}
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label {
+  top: 1.3125em; left: calc(3.5rem + 1px) !important; font-size: 1rem; line-height: 1.5rem;
+}
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.active,
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.stable,
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label:has(+ .input-group > .form-control:focus),
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label:has(+ .input-group > .form-control:not([placeholder=""])),
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label:has(+ .input-group > .form-control:not(:placeholder-shown)),
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon) label.control-label:has(+ .input-group > .form-control:-webkit-autofill) {
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
+}
+
+/* --- prefisso a tendina (+39 / +00 …) dentro l'addon ------------------------- */
+/* .input-group-addon-prefix > select.form-control: nel kit è una select con la
+   riga sotto, larga 5.725rem. Nel box diventa testo sulla riga del valore, con
+   la freccia accanto e un filetto che la separa dal numero. */
+.form-group-boxed > .input-group > .input-group-addon.input-group-addon-prefix {
+  align-items: stretch;
+  padding: 0 0 0 1rem;
+}
+.form-group-boxed > .input-group > .input-group-addon-prefix > select.form-control {
+  height: 100%;
+  min-width: 0;
+  width: auto;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent;
+  background-size: 1.5rem;
+  background-position: right 0.5rem bottom 0.5rem;
+  padding: 2rem 2.5rem 0.5rem 0;               /* 24 di freccia + 8 + 8 */
+  line-height: 1.5rem;
+  color: #1a1c1e;
+}
+.form-group-boxed > .input-group > .input-group-addon-prefix + .form-control { padding-left: 0.5rem; }   /* 8, come gli altri prefissi e come Figma */
+/* il filetto che separa prefisso e numero sta solo sulla riga del valore:
+   alto tutto il box tagliava l'etichetta alzata (provino del 01/10) */
+.form-group-boxed > .input-group > .input-group-addon.input-group-addon-prefix { position: relative; }
+.form-group-boxed > .input-group > .input-group-addon-prefix::after {
+  content: ""; position: absolute; right: 0; bottom: 0.5rem; height: 1.5rem;
+  border-right: 1px solid #c6c6c9;
+}
+
+/* --- centesimi (.input-group-addon-decimals) ---------------------------------- */
+/* Nel kit è un secondo input separato da un bordo bianco di 16 (border-left
+   usato come spaziatore) con la virgola in ::before. Nel box: la virgola sulla
+   riga del valore, il sotto-input trasparente, largo due cifre. */
+.form-group-boxed > .input-group > .input-group-addon.input-group-addon-decimals {
+  position: relative;
+  align-items: stretch;
+  padding: 0 1rem 0 0.75rem;
+}
+.form-group-boxed > .input-group > .input-group-addon-decimals::before {
+  left: 0; bottom: 0.5rem; width: 0.75rem; line-height: 1.5rem; color: #1a1c1e;
+}
+.form-group-boxed > .input-group > .input-group-addon-decimals > .form-control {
+  height: 100%;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  border: 0 !important;
+  background: transparent;
+  padding: 2rem 0 0.5rem;
+  line-height: 1.5rem;
+  text-align: left;
+  color: #1a1c1e;
+}
+.form-group-boxed > .input-group > .form-control:has(+ .input-group-addon-decimals) { padding-right: 0; }
+.form-group-boxed.disabled > .input-group > .input-group-addon-decimals > .form-control,
+.form-group-boxed.disabled > .input-group > .input-group-addon-decimals::before { color: #909194; }
+
+/* --- addon disabilitati -------------------------------------------------------- */
+/* .input-group-addon-disabled ha la riga tratteggiata del kit: il tratteggio
+   ora è il bordo del box, e l'addon è solo testo grigio. */
+.form-group-boxed > .input-group > .input-group-addon-disabled { color: #909194; }
+.form-group-boxed > .input-group > .input-group-addon-disabled:first-child:not(:has(.icon)) { color: #909194; }
+.form-group-boxed.disabled > .input-group > .form-control,
+.form-group-boxed.disabled > .form-control { color: #909194; -webkit-text-fill-color: #909194; }
+
+/* --- text area ---------------------------------------------------------------- */
+/* Stessa scatola, altezza dalle righe (rows), etichetta in cima come sui campi
+   alzati. Il kit la tiene alzata di suo (non ha placeholder). */
+.form-group-boxed > textarea.form-control {
+  height: auto;
+  min-height: 4.125rem;
+  padding: 2rem 1rem 0.5rem;
+  resize: vertical;
+}
+.form-group.form-group-boxed:has(> textarea.form-control) label.control-label {
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
+}
+.form-group-boxed.disabled > textarea.form-control,
+.form-group-boxed > textarea.form-control[disabled] { border: 1px solid transparent !important; background-color: #e8e8eb; }
+
+/* --- caricamento file (.input-upload) ------------------------------------------- */
+/* Struttura del kit: .form-group > .input-upload > label + .input-group +
+   input[type=file] nascosto. Il campo testo è di sola lettura e il click passa
+   dall'::after dell'etichetta, che va steso sul box. */
+.form-group-boxed > .input-upload > .input-group {
+  display: flex; align-items: stretch; width: 100%;
+  height: 4.125rem;
+  border: 1px solid #909194;
+  border-radius: 1rem !important;
+  background-color: #f7f7f9;
+}
+.form-group-boxed > .input-upload > .input-group > .form-control {
+  flex: 1 1 auto; height: 100%;
+  border: 0 !important; border-radius: 0 !important; background: transparent;
+  padding: 2rem 1rem 0.5rem; line-height: 1.5rem;
+}
+.form-group-boxed > .input-upload > .input-group > .input-group-addon {
+  display: flex; flex: 0 0 auto; width: auto; align-items: center;
+  border: 0 !important; background: transparent; padding: 0 1rem 0 0;
+}
+.form-group.form-group-boxed .input-upload label.control-label {
+  top: 0.6429em; left: calc(1rem + 1px) !important;
+  width: auto !important;
+  max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem);
+  font-size: 0.875rem; line-height: 1.25rem;
+}
+.form-group.form-group-boxed .input-upload label.control-label span { background: transparent; margin: 0; padding: 0; }
+.form-group.form-group-boxed .input-upload label.control-label::after {
+  top: -0.5625rem; left: calc(-1rem - 1px); width: calc(100% + 4rem); height: 4.125rem;
+}
+
+/* --- sola lettura (.label-like + .form-control-static) --------------------------- */
+/* Non è un controllo: niente box (un box promette un campo editabile). Etichetta
+   e valore si allineano al testo dei campi boxed, cioè rientrati di 17. */
+.form-group.form-group-boxed:has(> .form-control-static) { padding-top: 0; }
+.form-group.form-group-boxed > .label-like {
+  position: static; display: block; margin: 0; padding: 0 0 0 calc(1rem + 1px);
+  max-width: none; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61;
+}
+.form-group.form-group-boxed > .form-control-static {
+  min-height: 0; padding: 0.25rem 0 0 calc(1rem + 1px);
+  line-height: 1.5rem; color: #1a1c1e;
+}
+
+/* --- addon testuale IN CODA (€, unità) ---------------------------------------- */
+/* Come il prefisso, sta sulla riga del valore, non al centro del box. */
+.form-group-boxed > .input-group > .input-group-addon:last-child:not(:first-child, :has(.icon), .input-group-addon-decimals) {
+  align-items: flex-end; padding: 0 1rem 0.5rem 0.5rem; line-height: 1.5rem; color: #5d5e61;
+}
+
+/* --- importo con centesimi: si legge come UN numero ----------------------------- */
+/* PROPOSTA (01/10): nel kit l'intero è allineato a sinistra e i centesimi stanno
+   in fondo al campo («€ 21 ………… ,30»). Nel box la distanza si vede di più:
+   l'intero va a destra, contro la virgola, e il valore si legge «€ ……… 21,30». */
+.form-group-boxed > .input-group > .form-control:has(+ .input-group-addon-decimals) { text-align: right; }
+.form-group-boxed > .input-group > .input-group-addon.input-group-addon-decimals { padding-left: 0.5rem; }
+.form-group-boxed > .input-group > .input-group-addon-decimals::before { width: 0.5rem; }
+
+/* --- sola lettura: specificità ---------------------------------------------------- */
+/* Il kit ha .form-group.form-group-abs .control-label.label-like.stable (0,5,0,
+   core.css:4885): serve la stessa forza per riportarla in flusso. */
+.form-group.form-group-boxed > .label-like.control-label,
+.form-group.form-group-boxed > .label-like.control-label.stable {
+  position: static; display: block; top: auto; left: auto !important; transform: none;
+  margin: 0; padding: 0 0 0 calc(1rem + 1px); max-width: none;
+  font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; background: transparent;
+}
+/* le frecce dello spin di input[type=number] occupano spazio a destra anche
+   nascoste: fra «21» e «,30» restavano 15 px */
+.form-group-boxed input[type=number].form-control { -moz-appearance: textfield; appearance: textfield; }
+.form-group-boxed input[type=number].form-control::-webkit-inner-spin-button,
+.form-group-boxed input[type=number].form-control::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* --- addon in rem ---------------------------------------------------------------- */
+/* Il kit dà .input-group-addon { font-size: 16px } (core.css:5156): con il testo
+   ingrandito «+39», «€» e la virgola restavano piccoli accanto al valore (prova
+   col root a 32px, 01/10). Oggi il root del kit è fisso a 16px (core.css:133),
+   quindi non morde: ma un valore e il suo prefisso devono avere lo stesso corpo. */
+.form-group-boxed .input-group-addon { font-size: 1rem; }
+
+/* --- icona in testa E addon in coda: le due riduzioni si SOMMANO ------------------ */
+/* Le due regole di larghezza dell'etichetta si escludevano (vince l'ultima), e a
+   320 un'etichetta lunga passava sotto l'addon in coda (matrice, 20 casi su 256). */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon):has(> .input-group > .form-control + .input-group-addon) label.control-label {
+  max-width: calc(100% - 3.5rem - 1px - 1.5rem - 2rem - 1px);   /* parte a 57, finisce prima dei 57 dell'addon in coda */
+}
+/* centesimi in coda: l'addon è largo 8 + 36 + 16 = 60, non 56 */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon-decimals) label.control-label {
+  max-width: calc(100% - 1rem - 1px - 3.75rem - 1px);
+}
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon):has(> .input-group > .input-group-addon-decimals) label.control-label {
+  max-width: calc(100% - 3.5rem - 1px - 3.75rem - 1px);
+}
+
+/* --- centesimi in coda = etichetta sempre alzata ------------------------------------ */
+/* «,30» sta già sulla riga del valore anche con l'intero vuoto: come per il prefisso
+   (matrice, 8 casi su 256 a 320 e 414). Con l'icona in testa serve la coppia di :has
+   per battere la regola dell'icona, che riporta l'etichetta a riposo. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon-decimals) label.control-label,
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:first-child .icon):has(> .input-group > .input-group-addon-decimals) label.control-label {
+  top: 0.6429em; font-size: 0.875rem; line-height: 1.25rem;
+}
+
+/* --- icona di stato centrata sulla riga dell'etichetta ------------------------------ */
+/* Con vertical-align: -0.125rem l'icona (14×10) stava 4,6 px sotto il centro del testo
+   a riposo e 3,6 da alzata (misura del 01/10, stati della vetrina). Un contenitore alto
+   quanto l'interlinea la centra in tutti e due i corpi. */
+.form-group-boxed label .icon { display: inline-flex; align-items: center; height: 1.5rem; height: 1lh; vertical-align: top; }
+.form-group-boxed label .icon img { vertical-align: 0; display: block; }
+
+/* ==========================================================================
+   MOTION — misurato con sonda-motion.mjs (01/10)
+   Il boxed eredita dal kit: etichetta «transition: 0.2s ease-out» su tutto
+   (core.css:4865: sale da top 21 a 9 e da 16 a 14 px in 200 ms), campo
+   «border-color, box-shadow .15s ease-in-out» (Bootstrap). Tre correzioni.
+   ========================================================================== */
+
+/* 1. Il kit spegne l'ombra al focus con !important (core.css:4945,
+   «.form-group .form-control:focus { box-shadow: none !important }»): senza
+   questo il bordo del focus sul campo nudo restava da 1 px invece che da 2. */
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .form-control:focus,
+.form-group-boxed:not(.has-error, .has-warning, .has-success) > .select-wrapper > .form-control:focus { box-shadow: inset 0 0 0 1px #0047bb !important; }
+.form-group-boxed.has-error > .form-control,   .form-group-boxed.has-error > .select-wrapper > .form-control   { box-shadow: inset 0 0 0 1px #ba1b1b !important; }
+.form-group-boxed.has-warning > .form-control, .form-group-boxed.has-warning > .select-wrapper > .form-control { box-shadow: inset 0 0 0 1px #df7400 !important; }
+.form-group-boxed.has-success > .form-control, .form-group-boxed.has-success > .select-wrapper > .form-control { box-shadow: inset 0 0 0 1px #006d36 !important; }
+
+/* 2. Il box con addon cambiava bordo di colpo (transition 0s), il campo nudo
+   in 150 ms: stessa transizione per tutti e due. */
+.form-group-boxed > .input-group,
+.form-group-boxed > .input-upload > .input-group {
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* 3. Riduci movimento: il kit ferma solo lo slider (core.css:6514). Nel boxed
+   l'etichetta e il bordo cambiano senza animazione. */
+@media (prefers-reduced-motion: reduce) {
+  .form-group-boxed label.control-label,
+  .form-group-boxed .form-control,
+  .form-group-boxed > .input-group,
+  .form-group-boxed > .input-upload > .input-group,
+  .form-otp-boxed .form-control { transition: none; }
+}
+
+/* --- SELETTORE BOXED: le chip del kit (.switch) alla misura dei campi boxed ------------------------
+   Stesso markup del kit (.container-switch › ul › li › label.switch › input radio|checkbox + span.lever):
+   un modificatore sul contenitore. Dal disegno dell'app la geometria (alta 48, raggio 8, testo 16/24,
+   a capo con 8 fra chip e righe); dal kit colori, stati, spunta della scelta multipla e focus ring.
+   L'etichetta resta su una riga (nowrap del kit): le opzioni lunghe vanno nelle scelte in box. */
+.container-switch.switch-boxed ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+.container-switch.switch-boxed ul li { margin: 0 !important; display: flex; }   /* flex: niente spazio di riga sotto la chip inline */
+.container-switch.switch-boxed ul li label.switch { display: flex; margin: 0; }
+.container-switch.switch-boxed .switch input + span.lever {
+  min-height: 3rem;                    /* 48: area di tocco, alta come una riga di campi boxed */
+  padding: 0.6875rem 0.9375rem;        /* 11 / 15 + 1 di bordo = 12 / 16 */
+  font-size: 1rem; line-height: 1.5rem;
+  border-radius: 0.5rem;               /* radius/default */
+  display: inline-flex; align-items: center;
+}
+.container-switch.switch-boxed .switch input + span.lever:hover { border-radius: 0.5rem; }
+.container-switch.switch-boxed .switch.switch-round input + span.lever { min-width: 3rem; padding: 0.6875rem; justify-content: center; }
+/* la spunta della scelta multipla: 15 + 24 + 8 = 47 prima del testo */
+.container-switch.switch-boxed .switch input[type=checkbox]:checked + .lever { padding-left: 2.9375rem; }
+.container-switch.switch-boxed .switch input[type=checkbox]:checked + .lever:after { left: 0.9375rem; top: 0.6875rem; }
+.container-switch.switch-boxed .switch.switch-right input[type=checkbox]:checked + .lever { padding-left: 0.9375rem; padding-right: 2.9375rem; }
+.container-switch.switch-boxed .switch.switch-right input[type=checkbox]:checked + .lever:after { right: 0.9375rem; left: auto; }
+
+
+/* ==========================================================================
+   INTEGRAZIONI DEL 01/10 — le decisioni consigliate, applicate
+   ========================================================================== */
+
+/* --- etichetta del campo disabilitato --------------------------------------- */
+.form-group-boxed.disabled label.control-label { color: #909194; }
+
+/* --- campo corto, cifre a destra (importi e quantità) ------------------------- */
+/* Un numero si legge contro l'unità e i decimali: cifre a destra, ma solo in un
+   campo corto, o il valore finisce lontano dall'etichetta (W3C, Low Vision §3.6.2). */
+.form-group-boxed.form-group-short { max-width: 12.5rem; }                 /* 200 */
+.form-group-boxed.form-group-numeric > .form-control,
+.form-group-boxed.form-group-numeric > .input-group > .form-control { text-align: right; }
+.form-group-boxed.form-group-numeric > .input-group > .form-control:has(+ .input-group-addon) { padding-right: 0; }
+.form-group-boxed.form-group-numeric > .input-group > .input-group-addon:last-child { padding-left: 0.25rem; }
+/* centesimi fissi: «,00» attaccato alla cifra, più piccolo, nel grigio; «€» dopo */
+.form-group-boxed .input-group-decimals-fixed { font-size: 0.875rem; color: #5d5e61; margin-right: 0.25rem; }
+.form-group-boxed.form-group-numeric > .input-group > .input-group-addon:last-child:has(.input-group-decimals-fixed) { padding-left: 0; }
+
+/* --- un valore in più box: fieldset con la legenda sopra ---------------------- */
+/* Ciò che si compila sta sempre in un box proprio, con la sua etichetta e il suo
+   focus: prefisso e numero, euro e centesimi, giorno/mese/anno. */
+.form-fieldset-boxed { margin: 0; padding: 0; border: 0; min-width: 0; }
+.form-fieldset-boxed > legend {
+  display: block; width: auto; margin: 0 0 0.5rem; padding: 0; border: 0;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e;
+}
+.form-fieldset-boxed .form-boxed-row { display: flex; align-items: flex-start; gap: 0.5rem; }
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed { flex: 1 1 0; min-width: 0; }
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-prefix { flex: 0 0 8.75rem; }   /* 140 */
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-2 { flex: 0 1 5.5rem; min-width: 4rem; }   /* due cifre; sotto 328 px (zoom 400%) cede, fino a 64 */
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-4 { flex: 0 1 7rem; min-width: 5rem; }     /* quattro cifre, centesimi; cede come sopra */
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-euro { flex: 0 0 10rem; }
+.form-fieldset-boxed .form-boxed-row > .form-boxed-sep {
+  flex: 0 0 auto; padding-top: calc(2rem + 1px); line-height: 1.5rem; color: #1a1c1e;   /* sulla riga del valore */
+}
+.form-fieldset-boxed > .note,
+.form-fieldset-boxed > .help-block { display: block; margin: -1rem 0 1.5rem; }
+/* l'errore del gruppo colora tutti i box del gruppo */
+.form-fieldset-boxed.has-error > legend { color: #ba1b1b; }
+.form-fieldset-boxed.has-warning > legend, .scelta-multipla.has-warning label.control-label { color: #a85700; }   /* attenzione: la tinta del messaggio */
+
+/* --- messaggio d'errore sotto il campo: quello del kit (.help-block) ------------ */
+.form-group-boxed .help-block { display: block; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.25rem; }
+.form-fieldset-boxed > .help-block,
+.form-fieldset-boxed > .note { font-size: 0.875rem; line-height: 1.25rem; font-style: normal; letter-spacing: 0; }
+.form-fieldset-boxed > .note { color: #5d5e61; }
+.form-group-boxed.has-error .help-block, .form-fieldset-boxed.has-error .help-block { color: #ba1b1b; }
+/* attenzione: il kit colora il messaggio #DF7400 (core.css:5039), che come testo da 14 px fa 3,1:1 (WCAG 1.4.3 chiede
+   4,5). Il bordo e l'icona restano #DF7400; il testo scende a #A85700 (5,1:1), la stessa tinta più scura (proposta). */
+.form-group-boxed.has-warning .help-block, .form-fieldset-boxed.has-warning .help-block { color: #a85700; }
+
+/* --- azione testuale nel campo («Applica», «Mostra») ------------------------- */
+.form-group-boxed > .input-group > .input-group-addon:last-child:has(> .btn-addon-text) { align-items: center; padding: 0 1rem 0 0.5rem; }
+.form-group-boxed .btn-addon-text {
+  padding: 0; margin: 0; height: auto; border: 0; background: none;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #0047bb; text-decoration: none; white-space: nowrap;
+}
+.form-group-boxed .btn-addon-text:hover { color: #0047bb; }   /* annulla il #4270E4 dell'hover del kit, che sul fondo del box fa 4,2:1 (sotto il 4,5 del testo): resta fuori dal media perché la regola del kit non ci sta */
+@media (hover: hover) { .form-group-boxed .btn-addon-text:hover { text-decoration: underline; } }   /* il segno dell'hover: solo col puntatore (censimento hover del 02/10 sera) */
+.form-group-boxed.disabled .btn-addon-text { color: #909194; }
+.form-group.form-group-boxed:has(.btn-addon-text) label.control-label { max-width: calc(100% - 7rem); }
+
+/* --- data con un limite: il selettore di sistema ------------------------------ */
+.form-group-boxed > input[type=date].form-control { height: 4.125rem; }
+.form-group-boxed input[type=date].form-control::-webkit-datetime-edit { padding: 0; line-height: 1.5rem; color: #1a1c1e; }
+.form-group-boxed input[type=date].form-control::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+.form-group-boxed input[type=date].form-control::-webkit-calendar-picker-indicator { margin: 0; padding: 0; }
+.form-group-boxed input[type=date].form-control::-webkit-datetime-edit-day-field,
+.form-group-boxed input[type=date].form-control::-webkit-datetime-edit-month-field,
+.form-group-boxed input[type=date].form-control::-webkit-datetime-edit-year-field,
+.form-group-boxed input[type=date].form-control::-webkit-datetime-edit-text { color: #1a1c1e; padding: 0; }
+
+/* --- scelte in box: lo stesso raggio dei campi (16) --------------------------- */
+.form-ui-boxed .box-rack:has(.form-check.form-boxed),
+.form-ui-boxed .box-rack:has(.form-check.form-boxed) .box-wrap,
+.form-ui-boxed .box-rack:has(.form-check.form-boxed) .box-wrap::before { border-radius: 1rem; }
+
+/* --- interruttore nella colonna di checkbox e radio --------------------------- */
+/* Compromesso fra leggibilità e allineamento (02/10, due rilievi dell'utente: «su mobile poco visibile» e «allineare le
+   label dei controlli»). Il binario chiaro 28 × 14 col pomello sporgente si leggeva come un pallino: ora il binario è il
+   controllo, PIENO di blu da acceso e a contorno da 2 da spento, col pomello dentro (14 acceso con la spunta blu, 10
+   spento). Misura 28 × 18: alto 18 come la casella e il radio, così i tre controlli pesano uguale e il testo sta a 36
+   per tutti e tre, dove il kit mette già quello di checkbox e radio (8 fra binario ed etichetta). Provate anche: testo
+   a 40 per tutti (le checkbox si staccano di 22 dal testo) e controlli centrati su una colonna da 32 (casella e radio
+   rientrano di 7 e non stanno più a filo). Acceso e spento si distinguono anche senza colore: pomello a destra e più
+   grande, binario pieno contro contorno (WCAG 1.4.1). */
+.container-toggles.toggles-boxed .toggles { display: block; margin: 0 0 0.625rem; }   /* passo 38 come le .form-check */
+.container-toggles.toggles-boxed .toggles label {
+  position: relative; display: block; height: auto; min-height: 1.75rem; margin: 0;
+  padding: 0.125rem 0 0.125rem 2.25rem;  /* testo a 36, come checkbox e radio */
+  font-size: 1rem; line-height: 1.5rem; font-weight: 400;
+}
+.container-toggles.toggles-boxed .toggles label input[type=checkbox] { position: absolute; }
+.container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever {
+  position: absolute; left: 0; top: 0.3125rem;   /* centro a 14, come la riga del testo */
+  width: 1.75rem; height: 1.125rem; margin: 0; border-radius: 0.5625rem;
+  background: #fff; box-shadow: inset 0 0 0 2px #5D5E61;
+}
+/* ::after = il pomello, ::before = la spunta, sopra al pomello */
+.container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever::after {
+  width: 0.625rem; height: 0.625rem; top: 0.25rem; left: 0.25rem; background: #5D5E61; background-image: none; border: 0; box-shadow: none;
+}
+.container-toggles.toggles-boxed .toggles label input[type=checkbox] + .lever::before { display: none; }
+.container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever { background: #0047BB; box-shadow: none; }
+.container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::after {
+  left: 0.75rem; top: 0.125rem; width: 0.875rem; height: 0.875rem; background: #fff;
+}
+.container-toggles.toggles-boxed .toggles label input[type=checkbox]:checked + .lever::before {
+  /* la spunta della checkbox (tratto 2, raggio 1, 40°) alla scala del pomello da 14. Il kit dà 50% di raggio al
+     ::before (nel kit è il pomello): va riscritto, o le gambette diventano una virgola. */
+  display: block; z-index: 1; background: none; width: 0.25rem; height: 0.46875rem; margin: 0;
+  left: 17px; top: 4px;   /* 4 × 7,5: inchiostro 7,4 × 6,9 centrato sul pomello a 0,2 px (spunta.mjs + spunta.py, 8×); la posizione si aggancia al pixel intero */
+  border: solid #0047BB; border-width: 0 2px 2px 0; border-radius: 1px; transform: rotate(40deg); box-sizing: border-box;
+}
+/* disabilitato: tutto in grigio, la forma resta */
+.container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox] + .lever { box-shadow: inset 0 0 0 2px #C6C6C9; }
+.container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox] + .lever::after { background: #C6C6C9; }
+.container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox]:checked + .lever { background: #C6C6C9; box-shadow: none; }
+.container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox]:checked + .lever::after { background: #fff; }
+.container-toggles.toggles-boxed .toggles-disabled label input[type=checkbox]:checked + .lever::before { border-color: #909194; }
+.container-toggles.toggles-boxed .toggles label input[type=checkbox]:focus-visible:not(.focus-mouse) + .lever { outline: 3px solid #E47701; outline-offset: 4px; }
+.container-toggles.toggles-boxed .toggles .toggles-description { display: block; position: static; height: auto; color: #5d5e61; font-size: 0.875rem; line-height: 1.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  .container-toggles.toggles-boxed .toggles .lever, .container-toggles.toggles-boxed .toggles .lever::before, .container-toggles.toggles-boxed .toggles .lever::after { transition: none; }
+}
+
+/* --- ritmo del modulo ------------------------------------------------------------ */
+.form-ui-boxed fieldset.form-choices { margin: 0 0 1.5rem; padding: 0; border: 0; min-width: 0; }
+.form-ui-boxed fieldset.form-choices > legend {
+  display: block; width: auto; margin: 0 0 0.5rem; padding: 0; border: 0;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e;
+}
+
+/* --- legenda dell'OTP come le altre legende del modulo ------------------------- */
+.form-otp-boxed legend.label-like {
+  position: static; display: block; transform: none; margin: 0 0 0.5rem; padding: 0;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e;
+}
+
+/* --- scelte in box: il contorno anche da non selezionate ------------------------- */
+/* Nel kit la scelta non selezionata ha solo il contorno del pannello (#f3f3f3, a xs
+   #e2e2e6): accanto ai campi nel box sembra testo libero. Stesso bordo dei campi. */
+.form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=radio]:not(:checked)) .box-wrap::before { border: 1px solid #909194; }
+
+/* ==========================================================================
+   COMPONENTI CON JAVASCRIPT (form-boxed.js) — 01/10
+   ========================================================================== */
+
+/* --- legenda del gruppo in errore, contatore oltre il limite ------------------- */
+.form-fieldset-boxed > legend.ha-errore { color: #ba1b1b; }
+.form-group-boxed .note.note-errore { color: #ba1b1b; }
+
+/* --- autocomplete: l'elenco sotto il box --------------------------------------- */
+.form-group-autocomplete { position: relative; }
+.autocomplete-elenco {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(4.125rem + 0.25rem);
+  max-height: 18rem; overflow-y: auto; margin: 0; padding: 0.5rem 0; list-style: none;
+  background: #fff; border: 1px solid #909194; border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+.autocomplete-elenco [role=option] {
+  min-height: 3rem; padding: 0.75rem 1rem; font-size: 1rem; line-height: 1.5rem; color: #1a1c1e; cursor: pointer;
+}
+.autocomplete-elenco [role=option] mark { background: none; color: inherit; font-weight: 600; padding: 0; }
+@media (hover: hover) { .autocomplete-elenco [role=option]:hover { background: #f5f5f7; } }   /* solo col puntatore: sul telefono restava incollato */
+.autocomplete-elenco [role=option][aria-selected=true] { background: #f2f8ff; box-shadow: inset 3px 0 0 #0047bb; }
+.autocomplete-elenco .autocomplete-vuoto { padding: 0.75rem 1rem; color: #5d5e61; }
+.form-group-boxed .btn.btn-addon[data-cancella] { padding: 0; border: 0; background: none; height: auto; line-height: 1; }
+.form-group-boxed .btn.btn-addon[data-cancella][hidden] { display: none; }
+.form-group-boxed .btn.btn-addon .icon { color: #1a1c1e; }
+
+/* --- calendario in un dialogo ----------------------------------------------------- */
+.form-group-calendario { position: relative; }
+.calendario {
+  position: absolute; z-index: 30; left: 0; top: calc(4.125rem + 0.25rem);
+  width: max-content; max-width: 100%; padding: 0.75rem;
+  background: #fff; border: 1px solid #909194; border-radius: 1rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+.calendario-testa { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.calendario-titolo { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e; }
+.calendario-nav {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 50%; background: none; color: #0047bb; cursor: pointer;
+}
+.calendario-nav svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+@media (hover: hover) { .calendario-nav:hover { background: #f2f8ff; } }
+.calendario-nav:disabled { color: #c6c6c9; cursor: default; background: none; }
+.calendario-griglia { border-collapse: collapse; }
+.calendario-griglia th { width: 2.75rem; height: 2rem; padding: 0; text-align: center; font-size: 0.875rem; font-weight: 400; color: #5d5e61; text-transform: capitalize; }
+.calendario-griglia td { padding: 0; text-align: center; }
+.calendario-giorno {
+  position: relative; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;   /* 44: area di tocco piena */
+  background: none; color: #1a1c1e; font-size: 1rem; line-height: 1.5rem; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) { .calendario-giorno:hover { background: #f2f8ff; } }
+.calendario-giorno.is-oggi { box-shadow: inset 0 0 0 1px #909194; }
+.calendario-giorno.is-consigliata { font-weight: 600; }
+.calendario-giorno.is-consigliata::after,
+.calendario-punto { content: ""; display: inline-block; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: #0047bb; }
+.calendario-giorno.is-consigliata::after { position: absolute; left: 50%; bottom: 0.3125rem; margin-left: -0.1875rem; }
+.calendario-giorno.is-chiusa { color: #909194; text-decoration: line-through; cursor: not-allowed; background: none; }
+td[aria-selected=true] .calendario-giorno { background: #0047bb; color: #fff; }
+td[aria-selected=true] .calendario-giorno.is-consigliata::after { background: #fff; }
+.calendario-giorno:focus-visible:not(.focus-mouse),
+.calendario-nav:focus-visible:not(.focus-mouse) { outline: 3px solid #E47701; outline-offset: 0; }
+.calendario-legenda { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.calendario-piede { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
+.calendario-piede .btn { margin: 0; }
+/* --- orario: lo stesso pannello del calendario, orari in griglia da 4 (44 di tocco come i giorni) ------------ */
+.orario { width: min(20.5rem, 100%); }
+.orario .calendario-titolo { text-align: left; }
+.orario-gruppo { margin: 0.5rem 0 0.25rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #5d5e61; }
+.orario-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+.orario-ora { height: 2.75rem; padding: 0; border: 0; border-radius: 0.5rem; background: none; color: #1a1c1e; font-size: 1rem; line-height: 1.5rem;
+  cursor: pointer; font-variant-numeric: tabular-nums; }
+.orario-ora.is-chiusa { color: #909194; text-decoration: line-through; cursor: not-allowed; }
+.orario-ora[aria-pressed=true] { background: #0047bb; color: #fff; font-weight: 600; }
+.orario-ora:focus-visible:not(.focus-mouse) { outline: 3px solid #0047bb; outline-offset: 0; }
+@media (hover: hover) { .orario-ora:not(.is-chiusa):not([aria-pressed=true]):hover { background: #f5f5f7; } }
+@media (prefers-reduced-motion: no-preference) {
+  .orario:not([hidden]) { animation: mi-scala .15s ease-out; transform-origin: top left; }
+  .orario-ora { transition: background-color .1s ease-out; }
+}
+@media (max-width: 767px) {
+  .calendario { left: 0; right: 0; width: auto; padding: 0.5rem; }
+  .calendario-griglia { width: 100%; table-layout: fixed; }
+  .calendario-griglia th { width: auto; }
+  .calendario-giorno { width: 2.5rem; height: 2.5rem; }   /* 40: sette in una colonna da 336 */
+}
+
+/* messaggio d'errore sotto una checkbox: allineato al testo (36) */
+.form-ui-boxed .form-check > .help-block { display: block; margin: 0.25rem 0 0 2.25rem; font-size: 0.875rem; line-height: 1.25rem; color: #ba1b1b; }
+
+/* --- data di sistema: icona di tipo in testa, il clic sul campo apre il calendario --- */
+/* Regola dei campi (02/10): l'icona del calendario sta IN TESTA, è un'indicazione del tipo di campo e non si clicca;
+   a destra restano solo l'icona informativa e i comandi sul valore. Il pulsante del selettore resta nascosto come nel
+   kit (core.css:5098; in Chrome è una fermata di Tab su cui il focus ring non si disegna), e il clic su tutto il campo
+   apre il calendario di sistema: lo fa form-boxed.js con showPicker(). Da tastiera: Alt+Freccia giù (Chrome, Edge). */
+.form-group-boxed input[type=date].form-control { cursor: pointer; }
+.form-group-boxed input[type=date].form-control:disabled { cursor: default; }
+.form-group-boxed > .input-group:has(input[type=date]) > .input-group-addon:first-child { cursor: pointer; }
+
+/* --- caricamento: tutto il box apre la scelta del file ----------------------------- */
+/* L'area cliccabile è l'::after dell'etichetta del kit: era larga quanto l'etichetta + 64, e a destra (icona
+   compresa) il clic non faceva niente. Ora l'etichetta è larga quanto il box e l'::after lo copre tutto. */
+.form-group.form-group-boxed .input-upload label.control-label { width: calc(100% - 2rem - 2px) !important; max-width: calc(100% - 2rem - 2px - 1.5rem - 1rem); }
+.form-group.form-group-boxed .input-upload label.control-label::after { left: calc(-1rem - 1px); width: calc(100% + 2rem + 2px + 1.5rem + 1rem); }
+/* da tastiera il focus va sull'input file che il kit tiene fuori schermo: il focus ring va sul box */
+.form-group-boxed > .input-upload:has(input[type=file]:focus-visible:not(.focus-mouse)) > .input-group { outline: 3px solid #E47701; outline-offset: 0; }
+.form-group-boxed > .input-upload:has(input[type=file]:focus) > .input-group { border-color: #0047bb; box-shadow: inset 0 0 0 1px #0047bb; }
+/* La data nativa raggiunta col Tab: Chrome mette il focus nel sottocampo (giorno) e non sempre
+   accende :focus-visible sull'input, quindi il focus ring del kit non arriva. Il clic lo marca
+   .focus-mouse (logica del kit), perciò :focus senza .focus-mouse è esattamente «da tastiera». */
+.form-group-boxed > .input-group:has(input[type=date].form-control:focus:not(.focus-mouse)) { outline: 3px solid #E47701; outline-offset: 0; }
+
+/* --- scelta in box: si sceglie toccando QUALUNQUE punto del box ------------------- */
+/* Nel kit risponde solo la riga dell'etichetta: il box visibile è l'::before di .box-wrap, che sta sopra il contenuto,
+   quindi un tocco sul testo secondario, a destra o nei margini non seleziona niente. L'input (già assoluto e invisibile
+   nel kit) si stende su tutto il .box-rack: il tocco lo raggiunge direttamente, e focus, focus ring e lettore di schermo
+   restano quelli di prima. */
+.form-ui-boxed .box-rack:has(> .box-wrap .form-check.form-boxed) .form-check.form-boxed { position: static; }
+.form-ui-boxed .box-rack .form-check.form-boxed > input[type=radio],
+.form-ui-boxed .box-rack .form-check.form-boxed > input[type=checkbox] {
+  left: 0; top: 0; width: 100%; height: 100%; margin: 0; z-index: 2; cursor: pointer;
+}
+.form-ui-boxed .box-rack .form-check.form-boxed > input:disabled { cursor: default; }
+
+/* --- icone e testi a destra del campo: stanno col testo su cui agiscono ------------ */
+/* Regola unica (01/10): con l'etichetta alzata (c'è un valore, o il focus) l'addon a destra scende sulla riga del
+   valore, come la freccia della tendina; col campo vuoto l'etichetta è al centro e l'addon resta al centro con lei.
+   Si muove col padding, alla stessa velocità dell'etichetta. Centro dell'icona: 33 a vuoto, 45 col valore (= centro
+   della riga del valore: 1 + 32 + 12). */
+.form-group-boxed > .input-group > .form-control ~ .input-group-addon:last-child {
+  align-items: flex-end; padding-bottom: 1.25rem; transition: padding-bottom .2s ease-out;
+}
+.form-group-boxed:has(> label.control-label:is(.active, .stable)) > .input-group > .form-control ~ .input-group-addon:last-child,
+.form-group-boxed:has(> .input-group > .form-control:is(:focus, :not([placeholder=""]), :not(:placeholder-shown))) > .input-group > .form-control ~ .input-group-addon:last-child {
+  padding-bottom: 0.5rem;
+}
+/* il caricamento ha sempre «Seleziona il file» o il nome del file: riga del valore */
+.form-group-boxed > .input-upload > .input-group > .input-group-addon:last-child { align-items: flex-end; padding-bottom: 0.5rem; }
+@media (prefers-reduced-motion: reduce) { .form-group-boxed > .input-group > .input-group-addon { transition: none; } }
+
+/* --- icona di stato nell'etichetta: alla misura del kit -------------------------- */
+/* Era a 14 (10 di altezza): la × e il ! non si leggevano. Il kit la rende a 20 (core.css «label .icon img»,
+   1.25rem): 20 × 14,4, centrata sulla riga dell'etichetta (20). */
+.form-group-boxed label .icon img { width: 1.25rem; height: auto; }
+
+/* --- hint ed errori sotto il campo: allineati al testo, non al bordo -------------- */
+/* Etichetta e valore stanno a 17 dal bordo (1 + 16): l'hint a 0 rompeva l'asse del testo. Material fa lo stesso:
+   supporting-text-leading-space = leading-space = 16 (material-web, tokens/_md-comp-filled-field.scss). Vale anche
+   sotto i gruppi di box (data, importo, prefisso + numero, OTP), allineati al testo del primo box. */
+.form-group-boxed > .note, .form-group-boxed > .help-block,
+.form-group-boxed > .input-upload ~ .note, .form-group-boxed > .input-upload ~ .help-block,
+.form-fieldset-boxed > .note, .form-fieldset-boxed > .help-block {
+  padding-left: calc(1rem + 1px); padding-right: calc(1rem + 1px);
+}
+/* OTP: le cifre sono centrate nelle caselle, quindi non c'è un «testo del primo box» a cui allinearsi: esito e nota
+   stanno a filo della legenda e delle caselle */
+.form-otp-boxed .note, .form-otp-boxed .help-block { padding-left: 0; padding-right: 0; }
+
+/* --- aree di tocco a 48 (02/10) ------------------------------------------------- */
+/* Lo standard più severo fra quelli verificati: 48 × 48 (Material / Android: «touch targets at least 48 dp, even if
+   this extends past the UI element visual»); sopra WCAG 2.2 2.5.5 AAA (44 × 44) e Apple HIG (44 × 44 pt). Si allarga
+   l'area, non il disegno: icone, testi e caselle restano dove sono.
+   1. Comandi in coda al campo (×, calendario, «Applica», «Mostra»): l'area è tutto l'addon, alta quanto il box (64) e
+      larga almeno 48 — l'icona da 24 più i 16 di rientro più 8 verso il testo. */
+.form-group-boxed > .input-group > .input-group-addon:last-child { position: relative; z-index: 3; }   /* sopra input (2, Bootstrap) ed etichetta */
+.form-group-boxed > .input-group > .input-group-addon:last-child > :is(button, .btn) { position: static; }
+.form-group-boxed > .input-group > .input-group-addon:last-child > :is(button, .btn)::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; left: -0.5rem;
+}
+/* 2. La × del messaggio: 24 di disegno, 48 di area. */
+.form-ui-boxed .box-messages-dismiss::after { content: ""; position: absolute; inset: -0.75rem; }
+.form-ui-boxed .box-messages-dismiss:not([style*="position"]) { position: absolute; }
+/* hover centrato sulla × (02/10 sera): il kit spinge l'icona giù di 4 con .pt-1 dentro un bottone alto 24, quindi il
+   disco dell'hover (centrato sul bottone) stava 4 px sopra la ×. Si toglie lo spostamento all'icona e lo si dà al
+   bottone: la × resta esattamente dov'era, il disco le sta attorno. */
+.form-ui-boxed .box-messages-dismiss > .icon { padding-top: 0 !important; display: block; }
+.form-ui-boxed .box-messages-dismiss { margin-top: 0.25rem; }
+/* 3. Checkbox, radio e interruttori: la riga è 28, l'area 48 (10 sopra e 10 sotto), larga quanto l'etichetta. L'input,
+   già invisibile nel kit, si stende sull'area; glifi e focus ring restano sull'etichetta. */
+.form-ui-boxed .form-check:not(.form-boxed) { width: fit-content; }
+/* l'etichetta inline-block si portava dietro lo spazio della riga di testo e 4 di margine: la .form-check era 38 per
+   una riga di 28. Senza, riga = etichetta, e area (riga + 20) e passo (riga + 20) tornano esatti a 48. */
+.form-ui-boxed .form-check:not(.form-boxed) > label.control-label { vertical-align: top; margin-bottom: 0; }
+.form-ui-boxed .form-check:not(.form-boxed) > input:is([type=checkbox], [type=radio]) {
+  left: 0; top: -0.625rem; width: 100%; height: calc(100% + 1.25rem); margin: 0; z-index: 2; cursor: pointer;
+}
+.form-ui-boxed .toggles > label { position: relative; width: fit-content; }
+.form-ui-boxed .toggles > label > input[type=checkbox] {
+  position: absolute; left: 0; top: -0.625rem; width: 100%; height: calc(100% + 1.25rem); margin: 0; z-index: 2; cursor: pointer; opacity: 0;
+}
+/* 4. Passo delle righe di scelta impilate: 48 (28 di riga + 20), così le aree da 48 non si sovrappongono. Era 38. */
+.form-ui-boxed fieldset > .form-check:not(.form-boxed) + .form-check:not(.form-boxed) { margin-top: 1.25rem; }
+.form-ui-boxed fieldset > .form-check:not(.form-boxed) { margin-bottom: 0; }
+/* 5. Titolo del gruppo → prime opzioni: 8 per tutti (era 16 sul gruppo in riga, 8 sugli altri). */
+form:has(.form-group-boxed) fieldset > legend + .form-inline:not(.form-otp) { margin-top: 0; }
+.container-toggles.toggles-boxed .toggles { margin-bottom: 1.25rem; }   /* passo 48: vedi «aree di tocco a 48» */
+
+/* --- hover (02/10) ---------------------------------------------------------------- */
+/* WCAG (Understanding 1.4.11): l'hover non deve per forza contrastare 3:1 — lo indica già il puntatore — ma non deve
+   togliere contrasto al componente né confondere gli altri stati (focus, selezione). Modello: lo strato di stato di
+   Material all'8% (hover-state-layer-opacity 0.08). Tutto dentro (hover: hover): sui touch l'hover resta «incollato»
+   dopo il tocco, e un chip o un box che sembra puntato dopo che si è alzato il dito è un falso stato. */
+/* cursori: tutto il box del caricamento apre la scelta del file (era il cursore del testo); la tendina si sceglie */
+.form-group.form-group-boxed .input-upload label.control-label { cursor: pointer; }
+.form-group-boxed select.form-control:not(:disabled) { cursor: pointer; }
+@media (hover: hover) {
+  /* campi e scelte in box, non con il focus e senza esito: il bordo scurisce (#909194 → #5D5E61, 6,4:1 sulla pagina) */
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .form-control:hover:not(:focus, :disabled),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .select-wrapper > .form-control:hover:not(:focus, :disabled),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-group:hover:not(:focus-within),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-upload > .input-group:hover:not(:focus-within),
+  .form-group-boxed:not(.has-error, .has-warning, .has-success, .disabled) > .input-upload:hover > .input-group:not(:focus-within),
+  .form-otp-boxed .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #5D5E61; }
+  .form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=radio]:not(:checked, :disabled)):hover .box-wrap::before { border-color: #5D5E61; }
+  /* chip non scelto: nel kit si riempiva di #4270E4, quasi il blu del chip scelto (#0047BB) — un hover che sembra una
+     selezione. Ora fondo azzurro chiaro #F2F8FF (color/interaction/default/surface/hover → ice-blue/97, lo stesso dell’hover dei giorni del calendario), bordo e testo blu: resta un chip non scelto. */
+  .form-ui-boxed label.switch:hover > input[type=radio]:not(:checked, :disabled) + .lever,
+  .form-ui-boxed label.switch:hover > input[type=checkbox]:not(:checked, :disabled) + .lever { background-color: #F2F8FF; color: #0047BB; border-color: #0047BB; }
+  /* chip scelto: nel kit schiariva a #4270E4. Fino al 02/10 sera #1456C0 (lo strato del bottone primario), ma accanto a
+     una chip scelta a riposo (#0047BB) sembrava un secondo stato (rilievo dell'utente sui filtri: «due blu diversi»).
+     Ora il fondo resta #0047BB e il segno dell'hover è la sottolineatura del testo (2 px, scostata 3): non è solo un
+     colore e non si scambia per una scelta diversa.
+     Solo sulle chip a scelta MULTIPLA (checkbox): lì il clic toglie la scelta, quindi l'hover annuncia un'azione. Sulla
+     chip scelta di una scelta SINGOLA (radio, segmentato compreso) il clic non fa niente: niente hover e cursore normale
+     (rilievo dell'utente, 02/10). */
+  .form-ui-boxed label.switch:hover > input[type=checkbox]:checked:not(:disabled) + .lever { background-color: #0047bb; border-color: #0047bb; color: #fff;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1875rem; }
+  .form-ui-boxed label.switch:hover > input[type=radio]:checked:not(:disabled) + .lever { background-color: #0047bb; border-color: #0047bb; color: #fff; text-decoration: none; }
+  /* comandi a icona (× che svuota, calendario, × del messaggio): non cambiavano affatto — l'icona ha un colore suo.
+     Strato di stato all'8% del testo, tondo da 40 (24 di icona + 8 per lato), come le icone di Material. */
+  .form-group-boxed .input-group-addon > .btn-addon:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); border-radius: 50%; }
+  /* × del messaggio (02/10 sera, rilievo dell'utente): il grigio all'8% su un fondo colorato sporcava il colore del messaggio.
+     Il disco prende la TINTA DELLO STATO al 12% (il bordo del kit: info #0047BB, successo #006D36, attenzione #DF7400,
+     errore #BA1B1B) e la × diventa di quella tinta: si legge come parte del messaggio, non come una macchia. */
+  .form-ui-boxed .box-messages-dismiss:hover { --tinta: #1a1c1e; color: var(--tinta);
+    background-color: color-mix(in srgb, var(--tinta) 12%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--tinta) 12%, transparent); border-radius: 50%; }
+  .form-ui-boxed .box-info > .box-messages-dismiss:hover { --tinta: #0047bb; }
+  .form-ui-boxed .box-success > .box-messages-dismiss:hover { --tinta: #006d36; }
+  .form-ui-boxed .box-warning > .box-messages-dismiss:hover { --tinta: #df7400; }
+  .form-ui-boxed .box-danger > .box-messages-dismiss:hover { --tinta: #ba1b1b; }
+  .form-ui-boxed .box-messages-dismiss:hover svg { fill: currentColor; }
+  /* link d'aiuto sotto il campo: come i link della proposta, la sottolineatura si ispessisce (il colore non cambia) */
+  .form-group-boxed > .aiuto-campo:hover { text-decoration-thickness: max(3px, .1875rem, .12em); }
+  /* interruttore: spento, binario e pomello scuriscono (#5D5E61 → #1A1C1E, come il bordo dei campi in hover);
+     acceso, il binario passa a #1456C0, lo stesso hover del bottone primario (bianco 6,73:1) */
+  .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:not(:checked) + .lever { box-shadow: inset 0 0 0 2px #1a1c1e; }
+  .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:not(:checked) + .lever::after { background: #1a1c1e; }
+  .container-toggles.toggles-boxed .toggles:not(.toggles-disabled) label:hover input[type=checkbox]:checked + .lever { background: #1456c0; }
+}
+
+/* --- focus: 2 px di blu su ogni box (02/10) ------------------------------------- */
+/* Rilievo dell'utente sull'OTP. Misurato: campo semplice 3 px (il kit porta il bordo a 2 al focus e l'ombra interna ne
+   aggiunge 1), box con addon 2, casella OTP 1 (il kit annulla l'ombra al focus con !important). Ovunque 2: bordo 1 +
+   ombra interna 1, come il box con addon. Il bordo resta a 1 anche al focus, così il testo non si sposta di 1 px. */
+.form-group-boxed > .form-control:focus,
+.form-group-boxed > .select-wrapper > .form-control:focus { border-width: 1px !important; }
+.form-otp-boxed .form-group .input-group.input-group-otp input.form-control:focus { border-width: 1px !important; box-shadow: inset 0 0 0 1px #0047bb !important; }
+.form-otp-boxed .form-group.has-warning .input-group.input-group-otp input.form-control:focus { box-shadow: inset 0 0 0 1px #df7400 !important; }
+.form-otp-boxed .form-group.has-error .input-group.input-group-otp input.form-control:focus { box-shadow: inset 0 0 0 1px #ba1b1b !important; }
+
+/* --- stress sulla LARGHEZZA DEL CAMPO (02/10, stress-campi.mjs: 20 tipi × 8 larghezze da 120 a 560 × 3 stati) --- */
+/* 1. Comando testuale in coda («Applica», «Mostra»): a campo vuoto l'etichetta sta sulla riga del comando e ci
+      passava sotto fino a 280 px. Le si riserva lo spazio del comando più lungo («Nascondi», «Verifica…»: ~72)
+      con i suoi margini: 8 + 80 + 16 = 104. */
+.form-group.form-group-boxed:has(> .input-group > .input-group-addon:last-child :is(.btn-addon-text, .btn-addon-elenco)) label.control-label {
+  max-width: calc(100% - 1rem - 1px - 6.5rem);   /* anche «Elenco ⌄» (80) */
+}
+/* 2. Caricamento: il kit tiene l'etichetta in overflow visible (serve all'::after che copre il box), quindi
+      un'etichetta lunga in un box stretto usciva dal box. Si tronca il testo dentro (lo span), non l'etichetta. */
+.form-group.form-group-boxed .input-upload label.control-label span {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 3. Data di sistema: il campo nativo ha una larghezza minima sua (gg/mm/aaaa + margini) e sotto 160 px usciva
+      dal box. Nel gruppo cede come gli altri campi; la data resta leggibile fino a ~140 px di box. */
+.form-group-boxed > .input-group > input[type=date].form-control { min-width: 0; }
+/* 4. Gruppi a più box (prefisso + numero, euro + centesimi, data in tre box): le larghezze fisse sommate superavano
+      il contenitore sotto ~260 px. I box cedono fino a una minima che tiene ancora il valore (2 cifre, 4 cifre, «+39»
+      con la freccia); la riga NON va a capo: a capo la virgola e l'€ restavano orfani. Larghezze minime del gruppo:
+      data 208, prefisso + numero 184, euro + centesimi 200. */
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed { min-width: 5rem; }
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-2 { min-width: 3.5rem; }
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-4 { min-width: 4.5rem; }
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-prefix { flex: 0 1 8.75rem; min-width: 6rem; }
+/* prefisso a tendina con la bandiera: 160, così ci stanno 4 cifre («+353», «+1268») dopo bandiera e freccia (16 + 24 + 8 + 56 = 104 di contorno) */
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-prefix.form-group-tendina { flex: 0 1 10rem; min-width: 8.5rem; }
+.form-fieldset-boxed .form-boxed-row > .form-group-boxed.form-group-w-euro { flex: 0 1 10rem; min-width: 5rem; }
+
+/* --- campo valido: due testi sotto il box (02/10) --------------------------------- */
+/* La nota (grigia) dice che cosa scrivere e resta; la conferma (verde, .help-block-success) dice che il valore è
+   stato verificato. La conferma sta sopra la nota, dove sta il messaggio d'errore: l'esito si legge sempre per
+   primo. Fra i due testi 4 px (Material: supporting text), fra box e primo testo 8. */
+.form-group-boxed.has-success > .help-block,
+.form-group-boxed .help-block.help-block-success { color: #006d36; }   /* 6,48:1 sul fondo pagina */
+.form-group-boxed > .help-block + .note,
+.form-group-boxed > .help-block-success + .note { margin-top: 0.25rem; }
+/* codice via SMS: stesso doppio messaggio degli altri campi (esito sopra, nota sotto, 4 fra i due) e stessi colori dell'esito */
+.form-otp-boxed .form-group > .help-block { display: block; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.25rem; }
+.form-otp-boxed .form-group > .help-block + .note { margin-top: 0.25rem; }
+.form-otp-boxed .form-group.has-error > .help-block { color: #ba1b1b; }
+.form-otp-boxed .form-group.has-warning > .help-block { color: #a85700; }
+.form-otp-boxed .form-group.has-success > .help-block { color: #006d36; }
+
+/* --- allineamento nelle righe a due colonne (02/10, rilievo dell'utente) --------------- */
+/* Un gruppo con la domanda come legenda (data in tre box, prefisso + numero, euro + centesimi, chip, OTP) ha il box
+   32 px più in basso di un campo singolo (legenda 24 + 8). Affiancati, i box stavano a quote diverse. Da sm in su il
+   campo singolo accanto a un gruppo scende della stessa misura, così i box partono alla stessa quota. A xs le colonne
+   si impilano e la regola non serve. Vale per righe da due colonne: una riga che ne ha di più va a capo da sola e il
+   CSS non sa chi le sta accanto, quindi nel markup ogni coppia ha la sua .row. */
+@media (min-width: 768px) {
+  .form-ui-boxed .row:has(> [class*="col-sm-"] > :is(.form-fieldset-boxed, fieldset.form-choices, .form-otp-boxed)) > [class*="col-sm-"] > .form-group-boxed:first-child { margin-top: 2rem; }
+}
+
+/* ==========================================================================
+   PEZZI NUOVI DEL 02/10: ricerca con suggerimenti, orario, scelte in box a checkbox, risposta chiusa (M17 + M22),
+   messaggio medio con la ×
+   ========================================================================== */
+
+/* --- campo di ricerca: la × è la nostra (data-cancella), non quella del browser -------------------- */
+.form-group-boxed input[type=search].form-control { -webkit-appearance: none; appearance: none; }
+.form-group-boxed input[type=search].form-control::-webkit-search-cancel-button,
+.form-group-boxed input[type=search].form-control::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+
+/* --- orario di sistema: come la data (icona di tipo in testa, clic sul campo che apre il selettore) -- */
+.form-group-boxed input[type=time].form-control { cursor: pointer; }
+.form-group-boxed input[type=time].form-control:disabled { cursor: default; }
+.form-group-boxed input[type=time].form-control::-webkit-calendar-picker-indicator { display: none; }
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit { padding: 0; line-height: 1.5rem; color: #1a1c1e; }
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-hour-field,
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-minute-field,
+.form-group-boxed input[type=time].form-control::-webkit-datetime-edit-text { color: #1a1c1e; padding: 0; }
+.form-group-boxed > .input-group:has(input[type=time]) > .input-group-addon:first-child { cursor: pointer; }
+.form-group-boxed > .input-group:has(input[type=time].form-control:focus:not(.focus-mouse)) { outline: 3px solid #E47701; outline-offset: 0; }
+
+/* --- scelte in box a checkbox: gli stessi stati dei radio (il kit li scrive solo per [type=radio]) ------ */
+.form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=checkbox]:not(:checked)) .box-wrap::before { border: 1px solid #909194; }
+.form-ui-boxed .box-rack:has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):checked) { background-color: #f2f8ff; }
+.form-ui-boxed .box-rack:has(.form-check.form-boxed input:is([type=radio], [type=checkbox]):checked) .box-wrap::before { border: 2px solid #0047bb; }
+/* scelta evidenziata («consigliata», box-recommended): bordo giallo da 1 finché non è scelta; scelta, vince il blu */
+@media (hover: hover) {
+  .form-ui-boxed .box-rack:not(.box-recommended):has(.form-check.form-boxed input[type=checkbox]:not(:checked, :disabled)):hover .box-wrap::before { border-color: #5D5E61; }
+}
+
+/* --- scelta binaria: due box affiancati da sm in su ---------------------------------------------------- */
+@media (min-width: 768px) {
+  .form-ui-boxed .form-choices-binaria { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .form-ui-boxed .form-choices-binaria > .box-rack { margin-bottom: 0; }
+}
+
+/* --- risposta chiusa (M17 + M22): la chip scelta resta, con la × che annulla la risposta ---------------- */
+/* Stessa chip del selettore (alta 48, raggio 8, 16/24), piena di blu come una chip scelta; la × è un bottone
+   a sé dentro la chip («Annulla risposta: …»), con l'area di tocco a 48. */
+.risposta-chiusa { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 3rem; padding: 0 0.25rem 0 1rem;
+  border-radius: 0.5rem; background: #0047bb; color: #fff; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.risposta-chiusa[hidden] { display: none; }
+.risposta-annulla { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem;
+  padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.risposta-annulla svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.risposta-annulla::after { content: ""; position: absolute; inset: -0.25rem; }
+.risposta-annulla:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+@media (hover: hover) { .risposta-annulla:hover { background: rgba(255, 255, 255, 0.16); } }
+
+/* il messaggio piccolo resta SENZA la × (02/10 sera: con la × non regge, si toglie); la × resta su grande e medio */
+.form-ui-boxed .container-switch[hidden], .form-ui-boxed .row[hidden] { display: none; }
+
+/* --- tendina custom (prefisso con le bandiere) e campi misti scrittura/tendina ----------------------- */
+/* Il box è quello della tendina di sistema: stessa freccia del kit in coda, sulla riga del valore. */
+.form-group-boxed > .tendina-custom.form-control {
+  display: flex; align-items: center; gap: 1rem; cursor: pointer; padding-right: 3.5rem;   /* 16 dopo l’icona, come nei campi con l’icona in testa */
+  background-image: url("/assets-da/core/img/iconset/007a-expand-more-m.svg"); background-repeat: no-repeat;
+  background-size: 1.5rem; background-position: right 1rem bottom 0.5rem;
+  white-space: nowrap; overflow: hidden;
+}
+.form-group-boxed > .tendina-custom.form-control .bandiera { flex: 0 0 auto; border-radius: 2px; }
+.form-group-boxed > .tendina-custom.form-control:focus { outline: none; border-color: #0047bb; box-shadow: inset 0 0 0 1px #0047bb; }
+.form-group-boxed > .tendina-custom.form-control:focus-visible:not(.focus-mouse) { outline: 3px solid #E47701; outline-offset: 0; }
+.form-group-boxed > .tendina-custom[aria-expanded=true] { background-image: url("/assets-da/core/img/iconset/007b-expand-less-m.svg"); }
+.tendina-elenco { min-width: 16rem; }   /* larga quanto il box; il prefisso, stretto, si allarga a 256 */
+.tendina-elenco [role=option] { display: flex; align-items: center; gap: 1rem; }   /* stesso stacco del box: icona e testo in colonna fra box ed elenco */
+.tendina-elenco .tendina-paese { flex: 1 1 auto; }
+.tendina-elenco .tendina-codice { color: #5d5e61; }
+.tendina-elenco [role=option].is-attiva { background: #f2f8ff; box-shadow: inset 3px 0 0 #0047bb; }
+.tendina-elenco [role=option].is-scelta .tendina-paese { font-weight: 600; }
+/* la freccia dei campi misti: un comando sul valore, come la × */
+.form-group-boxed .btn.btn-addon[data-apri-elenco] { padding: 0; border: 0; background: none; height: auto; line-height: 1; }
+/* freccia con l'etichetta «Elenco» (facoltativa): comando testuale come «Mostra» e «Applica», quindi blu; la freccia
+   segue il testo e si gira quando l'elenco è aperto. L'area resta 48 di altezza. */
+.form-group-boxed .btn.btn-addon.btn-addon-elenco { display: inline-flex; align-items: center; gap: 0.25rem; color: #0047bb;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.form-group-boxed .btn-addon-elenco .icon svg { fill: #1a1c1e; }   /* nera come la freccia delle tendine: la freccia dice «elenco», il colore d'interazione sta sulla parola */
+.form-group-boxed .btn-addon-elenco[aria-expanded=true] .icon { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) { .form-group-boxed .btn-addon-elenco .icon { transition: transform .2s ease-out; } }
+@media (hover: hover) { .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover { background: none; box-shadow: none; }
+  .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover .apri-elenco-testo { text-decoration: underline; text-decoration-thickness: max(3px, .1875rem, .12em); text-underline-offset: 0.1875rem; } }
+
+/* --- aiuto sotto il campo: un link che apre la spiegazione (fuori dal box, mai una «i» dentro) ---------- */
+.form-group-boxed > .aiuto-campo {
+  display: inline-flex; align-items: center; min-height: 2.75rem; margin: 0; padding: 0 calc(1rem + 1px);
+  border: 0; background: none; color: #0047bb; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600;
+  text-decoration: underline; cursor: pointer;
+}
+.form-group-boxed > .aiuto-testo { margin: 0 calc(1rem + 1px) 0.5rem; padding: 0.75rem 1rem; border-left: 3px solid #0047bb;
+  background: #f2f8ff; font-size: 0.875rem; line-height: 1.25rem; color: #1a1c1e; }
+.form-group-boxed > .aiuto-testo[hidden] { display: none; }
+/* tendina custom: icona per voce e dati ricchi (titolo + dettaglio, valore a destra) */
+.form-group-boxed > .tendina-custom.form-control .tendina-icona { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; fill: #1a1c1e; color: #1a1c1e; }
+.form-group-boxed > .tendina-custom.form-control .tendina-valore { overflow: hidden; text-overflow: ellipsis; }
+.tendina-elenco .tendina-icona { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; fill: #1a1c1e; color: #1a1c1e; }
+/* mini illustrazione della carta (payments-*.png, 53 × 36): scatola fissa 36 × 24 così i testi restano allineati anche
+   con le immagini che hanno un altro rapporto (bp 48 × 32, ppevo 42 × 28) */
+.tendina-carta { flex: 0 0 auto; width: 2.25rem; height: 1.5rem; object-fit: contain; }
+/* con l'icona, la bandiera o la carta in testa l'etichetta parte dove parte il valore, come nei campi con l'icona.
+   Eccezione: il PREFISSO (data-tendina-mostra=valore) è stretto come il prefisso testuale: etichetta a sinistra e stacco 8,
+   o a 414 il «+33» si tronca. */
+.form-group-boxed > .tendina-custom.form-control[data-tendina-mostra=valore] { gap: 0.5rem; }
+.form-group.form-group-boxed:has(> .tendina-custom:not([data-tendina-mostra=valore]) :is(.tendina-icona, .bandiera)) label.control-label.stable { left: calc(3.5rem + 1px) !important; }   /* 1 + 16 + 24 + 16 */
+.form-group.form-group-boxed:has(> .tendina-custom .tendina-carta) label.control-label.stable { left: calc(4.25rem + 1px) !important; }   /* 1 + 16 + 36 + 16 */
+.tendina-elenco .tendina-testo { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.tendina-elenco .tendina-dettaglio { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.tendina-elenco [role=option].is-scelta .tendina-titolo { font-weight: 600; }
+.tendina-elenco [role=option].is-scelta .tendina-paese { font-weight: 400; }
+.tendina-elenco .tendina-codice { flex: 0 0 auto; align-self: center; }
+
+/* --- maiuscolo sui codici e requisiti della password (02/10) ------------------------------------- */
+.form-group-boxed input[data-maiuscolo] { text-transform: uppercase; }   /* nessun lampo minuscolo prima del JS */
+/* requisiti della password: i «box rack small» del kit (box-grey / box-green + object-state), uno per riga sotto il campo */
+.form-group-boxed > .requisiti { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.form-group-boxed > .requisiti li { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {   /* il passaggio grigio → verde si vede, non scatta */
+  .form-group-boxed > .requisiti .box-rack { transition: background-color .2s ease-out; }
+  .form-group-boxed > .requisiti .object-state::after { animation: requisito-fatto .2s ease-out; }
+}
+@keyframes requisito-fatto { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* --- riepilogo degli errori in cima (02/10 sera: «più elegante») -------------------------------------
+   Il kit dava un elenco puntato di link blu, rientrato di 16 rispetto al titolo, sul fondo rosa: tre allineamenti
+   e due colori in una scatola sola. Qui: niente pallini, il testo parte dove parte il titolo, la freccia sta nella
+   colonna dell'icona di errore (sotto il suo centro), il link è scuro, semibold e sottolineato (si riconosce senza
+   il colore, WCAG 1.4.1), come nell'Error summary di GOV.UK. */
+.form-ui-boxed [data-riepilogo-errori] .box-body ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.form-ui-boxed [data-riepilogo-errori] .box-body li { position: relative; margin: 0; padding: 0.125rem 0; }
+/* area attiva del link: 24 di altezza (WCAG 2.5.8; il censimento degli hover del 02/10 sera l’ha misurata 20); il passo fra le voci resta 28 */
+.form-ui-boxed [data-riepilogo-errori] .riepilogo-freccia { position: absolute; left: -2rem; top: 0.5rem; width: 1rem; height: 1rem; fill: #ba1b1b; }
+.form-ui-boxed [data-riepilogo-errori] .box-body li > a { display: inline-block; padding: 0.125rem 0; color: #1a1c1e; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
+@media (hover: hover) { .form-ui-boxed [data-riepilogo-errori] .box-body li > a:hover { text-decoration-thickness: max(3px, .1875rem, .12em); } }
+
+/* --- campo congelato (02/10 sera): il codice sconto applicato -------------------------------------
+   Grammatica del kit per un valore che non si modifica (.label-like + .form-control-static, come «Cittadinanza»):
+   niente box. «Rimuovi» sta sulla riga del valore, a destra come l'«Applica» che sostituisce; area di tocco 44. */
+.form-group.form-group-boxed.is-congelato { padding-top: 0; }
+.form-group.form-group-boxed.is-congelato > .congelato-nascosto { display: none !important; }   /* il kit forza il display di box ed etichetta */
+.form-group.form-group-boxed > .label-like > .label-like-stato { display: inline-block; width: 1.25rem; height: auto; margin-right: 0.25rem; vertical-align: -0.125rem; }
+.form-group.form-group-boxed.has-success > .label-like { color: #006d36; }
+.form-group.form-group-boxed > .form-control-static.sconto-applicato {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-right: calc(1rem + 1px);
+}
+.sconto-applicato .sconto-codice { font-weight: 600; letter-spacing: 0.02em; }
+.sconto-applicato .sconto-rimuovi { position: relative; min-height: 1.5rem; padding: 0; border: 0; background: none;
+  color: #0047bb; font-size: 1rem; line-height: 1.5rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.1875rem; cursor: pointer; }
+.sconto-applicato .sconto-rimuovi::after { content: ""; position: absolute; inset: -0.625rem -0.5rem; }   /* 44 di tocco */
+@media (hover: hover) { .sconto-applicato .sconto-rimuovi:hover { text-decoration-thickness: max(3px, .1875rem, .12em); } }
+
+/* --- prove della «i» (02/10 sera) e regola delle icone ---------------------------------------------
+   Icona INDICATIVA (di tipo: calendario, orologio, lente, bandiera): neutra #5D5E61, niente hover, niente focus, aria-hidden.
+   Icona COMANDO (cliccabile: «i», occhio, ×, cestino, − e +, freccia): #1A1C1E come nel KIT HTML attuale (decisione del
+   02/10: tutte nere, in scuro tutte bianche). Il comando lo dicono area 48, disco all'hover, cursore, focus ring e nome
+   accessibile; il blu, dentro il box, resta alle parole d'azione («Elenco», «Usa») e al focus. */
+.prove-da-decidere .prova-titolo { margin: 0 0 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #0047bb; }
+.aiuto-icona { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem;
+  padding: 0; border: 0; background: none; color: #1a1c1e; cursor: pointer; border-radius: 50%; }
+.aiuto-icona svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.aiuto-icona::after { content: ""; position: absolute; inset: -0.75rem; }   /* 48 di tocco */
+.aiuto-icona[aria-expanded=true] { background-color: rgba(26, 28, 30, 0.12); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.12); }
+@media (hover: hover) { .aiuto-icona:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); } }
+.aiuto-icona:focus-visible { outline: 3px solid #0047bb; outline-offset: 0.625rem; }
+.form-group-boxed .input-group-addon:has(> .aiuto-icona) { padding-right: 1rem; }
+/* B: la «i» sta fuori dal box, a destra, centrata sul box; la nota e la spiegazione restano sotto il box */
+.form-group.form-group-boxed.aiuto-fuori { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; column-gap: 0.25rem; }
+.form-group.form-group-boxed.aiuto-fuori > .input-group { grid-column: 1; grid-row: 1; }
+.form-group.form-group-boxed.aiuto-fuori > .aiuto-icona { grid-column: 2; grid-row: 1; align-self: center; justify-self: center; }
+.form-group.form-group-boxed.aiuto-fuori > .note,
+.form-group.form-group-boxed.aiuto-fuori > .aiuto-testo { grid-column: 1; }
+
+/* --- prove: stacco fra i campi, 16 o 24 (02/10 notte) ---------------------------------------------------------
+   Oggi lo stacco fra un campo e il successivo è 24 e sta nel CAMPO: padding-bottom del .form-group (come il KIT HTML
+   attuale, core.css .form-group), margin-bottom del fieldset.form-choices, e sotto i gruppi di box la nota rientra di 16
+   nei 24 (margin -16 0 24) per stare a 8 dal box. La prova cambia i tre portatori insieme; lo stacco interno resta 8.
+   Default del modulo invariato: vale solo dentro .prova-stacco-pezzo[data-stacco]. */
+.prova-intro { margin: 0 0 1rem; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.prova-stacco-misura { margin: -0.5rem 0 1.5rem; font-size: 0.875rem; line-height: 1.25rem; color: #1a1c1e; font-variant-numeric: tabular-nums; }
+.prova-stacco-pezzo { padding: 1rem 0 0; border-top: 1px dashed #c6c6c9; }
+.prova-stacco-pezzo[data-stacco="16"] .form-group.form-group-boxed { padding-bottom: 1rem; }
+.prova-stacco-pezzo[data-stacco="16"] .form-fieldset-boxed > :is(.note, .help-block) { margin: -0.5rem 0 1rem; }
+.form-ui-boxed .prova-stacco-pezzo[data-stacco="16"] fieldset.form-choices { margin-bottom: 1rem; }
+@media (max-width: 767px) {
+  .prova-stacco-pezzo[data-stacco="16-24"] .form-group.form-group-boxed { padding-bottom: 1rem; }
+  .prova-stacco-pezzo[data-stacco="16-24"] .form-fieldset-boxed > :is(.note, .help-block) { margin: -0.5rem 0 1rem; }
+  .form-ui-boxed .prova-stacco-pezzo[data-stacco="16-24"] fieldset.form-choices { margin-bottom: 1rem; }
+}
+
+/* --- prove: l'icona dell'errore (02/10 notte) -----------------------------------------------------------------
+   Tinte sul box (#F7F7F9): errore #BA1B1B 6,0:1; attenzione a triangolo #A85700 (il testo d'attenzione del modulo) 4,9:1 —
+   l'arancio #E47701 della pillola del kit sul box fa 2,8:1, sotto il 3:1 delle forme; valido #047B42 5,0:1. Segno bianco
+   sulla pillola rossa 6,4:1. Pillola 20 × 14,4 come quella del kit (core.css «label .icon img»); icone dell'iconset a 20;
+   ottagono 16. In scuro le tinte sono in tema-scuro-proposta.css. */
+.prove-da-decidere .esito-forma-errore { fill: #ba1b1b; }
+.prove-da-decidere .esito-segno { fill: #ffffff; }
+.prove-da-decidere svg:is(.esito-pillola, .esito-ottagono) { fill: #ba1b1b; }   /* la radice prende la tinta della forma (i figli la ridicono) */
+/* .prove-da-decidere davanti: core.css «.icon svg» (24 × 24) e il nero delle icone nel box vincerebbero */
+.prove-da-decidere .icon > svg.esito-icona, .prove-da-decidere .prova-esiti-icona > svg.esito-icona { display: block; width: 1.25rem; height: 1.25rem; }
+.prove-da-decidere svg.esito-tinta-errore { fill: #ba1b1b; }
+.prove-da-decidere svg.esito-tinta-attenzione { fill: #a85700; }
+.prove-da-decidere svg.esito-tinta-valido { fill: #047b42; }
+.prove-da-decidere .icon > svg.esito-pillola, .prove-da-decidere .prova-esiti-icona > svg.esito-pillola { display: block; width: 1.25rem; height: 0.9028rem; }
+.prove-da-decidere .icon > svg.esito-ottagono, .prove-da-decidere .prova-esiti-icona > svg.esito-ottagono { display: block; width: 1rem; height: 1rem; }
+.form-group-boxed label .icon > svg:is(.esito-icona, .esito-pillola) { margin-right: 0.5rem; }
+.form-group-boxed label .icon > svg.esito-ottagono { margin-right: 0.625rem; margin-left: 0.125rem; }   /* 20 di posto, come le altre */
+.prova-esiti { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: -0.75rem 0 0.5rem; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.25rem; color: #1a1c1e; }
+.prova-esiti li { display: inline-flex; align-items: center; gap: 0.375rem; }
+.prova-esiti-icona { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; }
+.prova-esiti-icona img { width: 1.25rem; height: auto; }
+.prova-spiegazione { margin: 0 0 1.5rem; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+
+/* --- caricamento file: la cartella in testa (02/10 sera) --------------------------------------------
+   Icona di tipo come il calendario: non si clicca, il tocco su tutto il box apre la scelta del file. L'etichetta e il
+   nome del file partono dopo l'icona (1 + 16 + 24 + 16 = 57), come nei campi con l'icona in testa. */
+.form-group.form-group-boxed .input-upload:has(> .input-group > .input-group-addon:first-child) label.control-label { left: calc(3.5rem + 1px) !important; }
+.form-group.form-group-boxed .input-upload:has(> .input-group > .input-group-addon:first-child) label.control-label::after { left: calc(-3.5rem - 1px); }
+.form-group-boxed > .input-upload > .input-group > .input-group-addon:first-child { padding: 0 0 0 1rem; align-items: center; }
+
+/* --- caricamento asincrono (02/10 notte) ------------------------------------------------------------
+   Il kit non ha né spinner né skeleton: grammatica minima nuova. L'anello è 16, tratto 2, traccia #C6C6C9 e arco
+   #0047BB (i colori del controllo e del focus); lo skeleton è #F0F0F3, il grigio di superficie del kit
+   (color/display/surface/grey). Con prefers-reduced-motion l'anello gira più piano e lo skeleton sta fermo. */
+@keyframes attesa-giro { to { transform: rotate(360deg); } }
+@keyframes scheletro-onda { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.attesa-anello { display: inline-block; flex: 0 0 auto; width: 1rem; height: 1rem; border: 2px solid #c6c6c9; border-top-color: #0047bb;
+  border-radius: 50%; box-sizing: border-box; animation: attesa-giro .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .attesa-anello { animation-duration: 2.4s; } }
+
+/* autocomplete che cerca: la riga «Cerco…» al posto delle voci */
+.autocomplete-elenco .autocomplete-attesa { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; padding: 0.75rem 1rem;
+  color: #5d5e61; cursor: default; }
+
+/* interruttore che salva: il pomello diventa un anello che gira, nel colore del pomello */
+.container-toggles.toggles-boxed .toggles.is-attesa label { cursor: progress; }
+.container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox] + .lever::after {
+  background: transparent; border: 2px solid #5D5E61; border-top-color: transparent; box-sizing: border-box; animation: attesa-giro .8s linear infinite; }
+.container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox]:checked + .lever::after { border-color: #fff; border-top-color: transparent; }
+.container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox]:checked + .lever::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .container-toggles.toggles-boxed .toggles.is-attesa label input[type=checkbox] + .lever::after { animation-duration: 2.4s; } }
+.container-toggles.toggles-boxed .toggles.is-salvato .toggles-description { color: #006d36; }
+/* tre esiti dopo il salvataggio: positivo (verde, «Salvato», torna alla descrizione dopo 2,5 s), negativo (rosso, sotto,
+   l'interruttore torna indietro), neutro (testo scuro, resta: porta un'informazione). Il significato sta nelle parole (WCAG 1.4.1). */
+.container-toggles.toggles-boxed .toggles.is-informato .toggles-description { color: #1a1c1e; }
+.container-toggles.toggles-boxed .toggles .toggles-description:empty { display: none; }   /* niente riga vuota sopra il messaggio d’errore */
+.container-toggles.toggles-boxed .toggles > .toggles-errore { display: block; margin: -0.125rem 0 0 2.25rem;   /* subito sotto il testo, come la descrizione */ font-size: 0.875rem; line-height: 1.25rem; color: #ba1b1b; }
+
+/* skeleton nel box: etichetta vera, il valore è una barra che pulsa; la freccia non c'è finché non si può aprire */
+.form-group-boxed.is-caricamento > .tendina-custom.form-control { position: relative; background-image: none; cursor: progress; }
+.form-group-boxed.is-caricamento > .tendina-custom.form-control > * { visibility: hidden; }
+.form-group-boxed.is-caricamento > .tendina-custom.form-control::after {
+  content: ""; position: absolute; left: calc(1rem + 1px); bottom: 0.875rem; width: min(60%, 14rem); height: 1rem; border-radius: 0.25rem;
+  background: linear-gradient(90deg, #f0f0f3 0%, #e2e2e6 50%, #f0f0f3 100%); background-size: 200% 100%; animation: scheletro-onda 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .form-group-boxed.is-caricamento > .tendina-custom.form-control::after { animation: none; background: #e2e2e6; } }
+/* durante lo skeleton l'etichetta sta a sinistra (non c'è ancora l'icona della voce) */
+.form-group.form-group-boxed.is-caricamento:has(> .tendina-custom) label.control-label.stable:not(.x) { left: calc(1rem + 1px) !important; }
+
+/* caricamento file: il cestino a destra solo con un file scelto, sopra l'area che apre la scelta */
+.form-group-boxed > .input-upload .input-upload-togli { position: relative; z-index: 3; padding: 0 1rem 0 0.5rem; }
+.form-group-boxed:not(.is-pieno) > .input-upload .input-upload-togli { display: none !important; }
+/* l'area che apre la scelta (label::after, stesa sul box) si ferma prima del cestino: senza, lo copre e il cestino non
+   si clicca (trovato dal test). clip-path ritaglia anche l'area cliccabile. */
+.form-group-boxed.is-pieno > .input-upload label.control-label::after { clip-path: inset(0 3.5rem 0 0); }
+
+/* tendina vuota (segnaposto) e autocomplete con voci ricche (titolo + dettaglio) */
+.form-group-boxed > .tendina-custom .tendina-segnaposto { color: #5d5e61; }
+.autocomplete-elenco [role=option].autocomplete-ricca { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.autocomplete-elenco .autocomplete-ricca .tendina-dettaglio { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+/* sezione «Stati dei campi» */
+.stati-campi .stati-intro { margin: 0 0 1rem; color: #5d5e61; }
+.stati-campi .stati-titolo { margin: 2rem 0 1rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+
+/* --- hover: una regola per famiglia (02/10 notte, censimento di 31 pezzi) ---------------------------
+   box (campi, tendine, data, OTP, caricamento, scelte in box) → il bordo scurisce #909194 → #5D5E61
+   comandi a icona (×, occhio, cestino, «i», × dei messaggi) → disco di 40 nel colore dell'icona al 10%
+   comandi testuali nel box («Applica», «Elenco») → compare la sottolineatura; link fuori dal box → si ispessisce
+   voci selezionabili (opzioni, giorni del calendario) → fondo grigio #F5F5F7; l'azzurro #F2F8FF resta a ciò che è
+   attivo o scelto e ai bottoni (chip, secondario). Solo con un puntatore che sta sopra: @media (hover: hover). */
+.form-group-boxed .btn.btn-addon.btn-addon-elenco { overflow: visible; }   /* il .btn del kit ritagliava la sottolineatura e la «E» */
+@media (hover: hover) {
+  .form-group-boxed .btn.btn-addon.btn-addon-elenco:hover .apri-elenco-testo { text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; }
+  .form-group-boxed .input-group-addon > .btn-addon:not(.btn-addon-elenco):hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); }
+  .aiuto-icona:hover { background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08); }
+  .aiuto-icona[aria-expanded=true] { background-color: rgba(26, 28, 30, 0.12); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.12); }
+  .form-ui-boxed .box-messages-dismiss:hover { background-color: color-mix(in srgb, var(--tinta) 10%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--tinta) 10%, transparent); }
+  .form-otp-boxed:not(.has-error, .has-warning) .input-group-otp > .form-control:hover:not(:focus, :disabled) { border-color: #5D5E61 !important; }
+  td:not([aria-selected=true]) > .calendario-giorno:hover:not([aria-disabled=true]) { background: #f5f5f7; }   /* lo scelto (aria-selected sta sulla cella) resta pieno */
+}
+
+/* periodo: l'errore di «Al» sotto la riga, rosso come gli altri messaggi d'errore; la legenda resta nera */
+.form-fieldset-boxed > .help-block:is(.periodo-errore, .date-errore) { color: #ba1b1b; margin-bottom: 0; }   /* stessa posizione della nota del gruppo; .date-errore: intervallo e scadenza */
+.form-fieldset-boxed > :is(.periodo-errore, .date-errore) + .note { margin-top: 0.25rem; }
+
+/* --- microinterazioni (02/10 notte) -----------------------------------------------------------------
+   Durate e curve dal repertorio di Foundations: risposte ≤ 0,2 s, ease-out in entrata (chi entra rallenta arrivando),
+   niente movimento per chi lo chiede al sistema. Si anima solo ciò che cambia sotto gli occhi della persona: elenchi e
+   pannelli che si aprono, messaggi che compaiono, stati che passano; mai il layout intorno (niente altezze animate). */
+@keyframes mi-apre { from { opacity: 0; transform: translateY(-0.25rem); } to { opacity: 1; transform: none; } }
+@keyframes mi-compare { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mi-scala { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* elenchi e pannelli: aprono scendendo di 4 px, 150 ms */
+  .autocomplete-elenco:not([hidden]) { animation: mi-apre .15s ease-out; }
+  .calendario:not([hidden]) { animation: mi-scala .15s ease-out; transform-origin: top left; }   /* il calendario cresce dal campo */
+  .form-group-boxed > .aiuto-testo:not([hidden]), #periodo-altro:not([hidden]) { animation: mi-apre .2s ease-out; }
+  /* messaggi sotto i campi e sotto l'interruttore: compaiono in dissolvenza, 150 ms (il posto è già loro: niente salto) */
+  .form-group-boxed > .help-block, .form-fieldset-boxed > .help-block, .container-toggles .toggles-errore { animation: mi-compare .15s ease-out; }
+  /* campo congelato: il valore in sola lettura compare al posto del box */
+  .form-group-boxed.is-congelato > .label-like, .form-group-boxed.is-congelato > .sconto-applicato { animation: mi-compare .2s ease-out; }
+  /* stati che passano: niente scatti di colore */
+  .form-group-boxed .input-group-addon > .btn-addon, .aiuto-icona, .form-ui-boxed .box-messages-dismiss { transition: background-color .1s ease-out, box-shadow .1s ease-out, color .1s ease-out; }
+  .form-ui-boxed .box-rack .box-wrap::before { transition: border-color .15s ease-out, border-width .15s ease-out, background-color .15s ease-out; }
+  .container-switch.switch-boxed .switch input + span.lever { transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out; }
+  .autocomplete-elenco [role=option], .calendario-giorno { transition: background-color .1s ease-out; }
+  .container-toggles .toggles-description { transition: color .2s ease-out; }
+  /* voce del riepilogo che esce quando il campo è corretto */
+  [data-riepilogo-errori] .box-body li { transition: opacity .15s ease-out; }
+  [data-riepilogo-errori] .box-body li.esce { opacity: 0; }
+}
+
+/* --- spunta dei chip senza ritardo (02/10) --------------------------------------- */
+/* Nel kit la spunta del chip scelto è un'immagine di sfondo che il browser scarica solo al primo clic: per un attimo il
+   chip è blu e vuoto. Qui la si carica con la pagina, in un pseudo-elemento invisibile da 1 px. */
+.form-ui-boxed::before {
+  content: url(/assets-da/core/img/iconset/010a-check-m-neutral100.svg);
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none;
+}
+
+/* --- caricamento di più file con l'area di trascinamento (02/10) ------------------- */
+/* La grammatica del kit (.dragging-upload: fondo #F6F6F6, bordo tratteggiato blu da 2, testo e bottone centrati) col
+   raggio dei box (16) e il fondo dei campi. Quando si trascinano sopra i file, l'area si accende: fondo #F2F8FF e bordo
+   pieno. Sul telefono (niente puntatore fine) il «Trascina qui» sparisce: resta il bottone. */
+.dragging-upload.dragging-upload-boxed { margin: 0; padding: 0; }
+.dragging-upload-boxed .dragging-upload-percentage { background: #f7f7f9; border: 0; border-radius: 1rem; padding: 0; }
+.dragging-upload-boxed .dragging-upload-bordered {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.5rem 1rem;
+  border: 2px dashed #0047bb; border-radius: 1rem; text-align: center;
+}
+.dragging-upload-boxed .caricamento-testo { margin: 0; font-size: 1rem; line-height: 1.5rem; color: #1a1c1e; }
+.dragging-upload-boxed .btn { margin: 0; }
+.dragging-upload-boxed .dragging-upload-percentage.is-sopra { background: #f2f8ff; }
+.dragging-upload-boxed .dragging-upload-percentage.is-sopra .dragging-upload-bordered { border-style: solid; }
+.dragging-upload-boxed .dragging-upload-percentage:hover { background: #f7f7f9; border: 0; cursor: default; }
+@media (hover: none), (pointer: coarse) { .dragging-upload-boxed .solo-trascina { display: none; } .dragging-upload-boxed .caricamento-testo { display: none; } }
+.caricamento-multiplo { margin-bottom: 1.5rem; }   /* 24 sotto, come la nota degli altri campi */
+.caricamento-multiplo > .note { display: block; margin: 0.5rem 0 0; padding: 0 calc(1rem + 1px); }
+/* un box per file: bordo dei box (#909194), raggio 8, nome, peso e stato, cestino a destra */
+.lista-allegati { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.lista-allegati:empty { display: none; }
+.allegato { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: #fff; border: 1px solid #909194; border-radius: 0.5rem; }   /* bordo dei box: 3,15:1 sul bianco (era #C6C6C9, 1,7:1) */
+.allegato-tipo { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; color: #5d5e61; }
+.allegato-tipo svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.allegato-testi { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.allegato-nome { font-size: 1rem; line-height: 1.5rem; color: #1a1c1e; overflow-wrap: anywhere; }
+.allegato-info { font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.allegato.is-fatto .allegato-info { color: #006d36; }
+.allegato.is-errore { border-color: #ba1b1b; }
+.allegato.is-errore .allegato-info { color: #ba1b1b; }
+.allegato.is-errore .allegato-tipo { color: #ba1b1b; }
+.allegato-barra { display: block; height: 0.25rem; margin-top: 0.25rem; background: #e2e2e6; border-radius: 0.125rem; overflow: hidden; }
+.allegato-barra > span { display: block; height: 100%; width: 0; background: #0047bb; }
+.allegato .allegato-togli { flex: 0 0 auto; position: relative; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: #1a1c1e;
+  display: inline-flex; align-items: center; justify-content: center; }
+.allegato .allegato-togli::after { content: ""; position: absolute; inset: -0.25rem; }   /* 48 di tocco */
+.allegato .allegato-togli .icon, .allegato .allegato-togli svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+@media (hover: hover) { .allegato .allegato-togli:hover { background: rgba(26, 28, 30, 0.08); } .dragging-upload-boxed .dragging-upload-percentage:hover:not(.is-sopra) { background: #f2f8ff; } }
+@media (prefers-reduced-motion: no-preference) {
+  .allegato-barra > span { transition: width .08s linear; }
+  .allegato { animation: mi-compare .15s ease-out; }
+  .dragging-upload-boxed .dragging-upload-percentage { transition: background-color .1s ease-out; }
+}
+
+/* ==========================================================================
+   CONTROLLI DEL 02/10 (integrati dalle consegne in nuovi/<nome>/; IN PROVA). Il tema scuro di ognuno sta in
+   tema-scuro-proposta.css, nella sezione con lo stesso nome; il comportamento in form-boxed.js.
+   ========================================================================== */
+
+/* ==========================================================================
+   Ricerca e indirizzo (nuovi/ricerca). Il box, l'etichetta che sale, la lente in testa, la ×, «Cerca» come comando
+   testuale, l'elenco dei suggerimenti e le chip sono quelli sopra: qui solo gli scarti e i pezzi che non c'erano.
+   ========================================================================== */
+
+/* --- 1. barra di ricerca della pagina ------------------------------------------------------------------- */
+/* Nel kit (.form-searchbar, core.css:5118) è una pillola alta 60, raggio 30, fondo bianco, col bottone tondo blu
+   sovrapposto a destra. Qui è un campo boxed: 66, raggio 16, la lente in testa che indica, in coda la × (solo con
+   del testo) e «Cerca». */
+.ricerca-pagina > .form-group-ricerca { padding-bottom: 0; }
+/* la × sta prima di «Cerca»: un addon suo, senza il rientro da 16 degli addon (la × e «Cerca» sono un gruppo) */
+.form-group-ricerca > .input-group > .input-group-addon.input-group-addon-cancella { position: relative; z-index: 3; padding: 0 0.25rem 0 0; }
+/* la × compare solo con un valore, quindi sta sempre sulla riga del valore, insieme a «Cerca» (regola unica di form-boxed.css) */
+.form-group-ricerca > .input-group > .input-group-addon.input-group-addon-cancella { align-items: flex-end; padding-bottom: 0.5rem; }
+.form-group-ricerca > .input-group > .input-group-addon-cancella:not(:has(> [data-cancella]:not([hidden]))) { display: none; }
+.form-group-ricerca > .input-group > .form-control:has(+ .input-group-addon-cancella) { padding-right: 0.5rem; }
+/* area di tocco della ×: 48 di larghezza, alta quanto il box (la stessa regola dei comandi in coda) */
+.form-group-ricerca > .input-group > .input-group-addon-cancella > .btn-addon { position: static; }
+.form-group-ricerca > .input-group > .input-group-addon-cancella > .btn-addon::after { content: ""; position: absolute; top: 0; bottom: 0; left: -0.75rem; right: 0; }
+/* «Cerca»: il comando testuale del box («Applica»), staccato dalla × di 8 + 4 */
+.form-group-ricerca > .input-group > .input-group-addon:last-child:has(> .ricerca-avvia) { padding-left: 0.5rem; }
+.form-group-ricerca .ricerca-avvia { cursor: pointer; }
+/* l'etichetta, lunga, non passa sotto × e «Cerca» (24 + 4 + 8 + «Cerca» ~48 + 16) */
+.form-group.form-group-ricerca:has(> .input-group > .input-group-addon:last-child .ricerca-avvia) label.control-label {
+  max-width: calc(100% - 3.5rem - 1px - 6.5rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* esito sotto la barra: 8 dal box, allineato al testo del campo, come le note */
+.ricerca-esito { margin: 0.5rem 0 1.5rem; padding: 0 calc(1rem + 1px); font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.ricerca-esito:empty { margin-top: 0; }
+/* prove della barra (Prove da decidere · la barra di ricerca) ---------------------------------------------------------
+   B: lente e «Cerca» un comando solo, a destra; niente lente in testa (l'etichetta parte a 16 come nei campi senza icona) */
+.form-group-ricerca .ricerca-avvia-lente { display: inline-flex; align-items: center; gap: 0.25rem; }
+.form-group-ricerca .ricerca-avvia-lente .ricerca-avvia-icona { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: 0 0 auto; }
+.form-group.form-group-ricerca:has(.ricerca-avvia-lente) label.control-label { max-width: calc(100% - 3.5rem - 1px - 8rem); }
+/* C: «Cerca» è il bottone primario del kit fuori dal box, alto come il box (66), a destra; il box si prende il resto */
+.ricerca-con-bottone { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; }
+.ricerca-con-bottone > .form-group-ricerca { grid-column: 1; }
+.ricerca-con-bottone > .ricerca-bottone { grid-column: 2; grid-row: 1; align-self: start; height: 4.125rem; margin: 0; padding: 0 1.5rem; }
+.ricerca-con-bottone > .ricerca-esito { grid-column: 1 / -1; }
+/* D: solo la lente, comando a icona (nome «Cerca»), come gli altri comandi a icona nel box: nera, disco in hover */
+.form-group-ricerca .ricerca-avvia-sola-lente svg { fill: #1a1c1e; }
+
+/* --- 2. indirizzo: ricerca + campi ----------------------------------------------------------------------- */
+.form-indirizzo > legend { margin-bottom: 1rem; }
+.form-indirizzo .indirizzo-campi[hidden],
+.form-indirizzo .indirizzo-cerca[hidden],
+.form-indirizzo .indirizzo-a-mano[hidden] { display: none; }
+.form-indirizzo .indirizzo-cerca { margin-bottom: 0; }
+/* «Inseriscilo a mano»: un link sotto la nota (lo stesso posto dell'aiuto sotto il campo), ma a 16/24 perché è
+   l'altra strada per rispondere, non una spiegazione. Area di tocco 48 di altezza; il testo sta a 17 dal bordo
+   come la nota. È un <button>: apre i campi nella pagina, non porta altrove. */
+.form-indirizzo .indirizzo-a-mano {
+  display: inline-flex; align-items: center; min-height: 3rem; margin: 0.25rem 0 -0.75rem; padding: 0 calc(1rem + 1px);
+  border: 0; background: none; color: #0047bb; font-size: 1rem; line-height: 1.5rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; cursor: pointer;
+}
+@media (hover: hover) { .form-indirizzo .indirizzo-a-mano:hover { text-decoration-thickness: max(3px, .1875rem, .12em); } }
+.form-indirizzo .indirizzo-a-mano:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 0.25rem; }
+/* CAP e provincia: corti anche a xs (form-group-short è 200), ma il testo resta a sinistra: sono codici, non quantità */
+.form-indirizzo .form-group-short { max-width: 12.5rem; }
+@media (min-width: 768px) { .form-indirizzo .form-group-short { max-width: none; } }
+
+/* --- 3. filtri a chip --------------------------------------------------------------------------------- */
+.filtri .filtri-titolo { margin: 0 0 1rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; color: #1a1c1e; }
+/* filtri applicati: titolo con il numero, le chip da togliere e «Azzera filtri» sulla stessa riga quando ci stanno */
+.filtri .filtri-applicati { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1rem; }
+.filtri .filtri-applicati[hidden] { display: none; }
+.filtri .filtri-applicati-titolo { flex: 0 0 100%; margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e; }
+.filtri .filtri-applicati-elenco { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.filtri .filtri-applicati-elenco > li { margin: 0; padding: 0; }
+/* chip del filtro applicato: la geometria delle chip (48, raggio 8, 16 semibold) ma neutra — bordo e testo come i
+   campi — perché dice uno stato già scelto e si tocca per toglierlo; la × in coda (24) è il segno del comando.
+   Così non si confonde con le chip dei filtri sopra, che sono blu: non scelte col bordo, scelte piene. */
+.filtri .filtro-applicato {
+  display: inline-flex; align-items: center; gap: 0.25rem; min-height: 3rem; margin: 0; padding: 0 0.6875rem 0 0.9375rem;
+  border: 1px solid #909194; border-radius: 0.5rem; background: transparent; color: #1a1c1e;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 600; cursor: pointer;
+}
+.filtri .filtro-applicato-x { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: 0 0 auto; }
+.filtri .filtro-applicato:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; }
+/* «Azzera filtri»: comando testuale fuori dal box, come i link; area 48 */
+.filtri .filtri-azzera {
+  display: inline-flex; align-items: center; min-height: 3rem; margin: 0; padding: 0 0.5rem; border: 0; background: none;
+  color: #0047bb; font-size: 1rem; line-height: 1.5rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; cursor: pointer;
+}
+.filtri .filtri-azzera:focus-visible { outline: 3px solid #0047bb; outline-offset: 2px; border-radius: 0.25rem; }
+@media (hover: hover) {
+  .filtri .filtro-applicato:hover { background: #f2f8ff; border-color: #5d5e61; }
+  .filtri .filtri-azzera:hover { text-decoration-thickness: max(3px, .1875rem, .12em); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filtri .filtro-applicato { transition: background-color .15s ease-out, border-color .15s ease-out; }
+}
+/* A (default): il conteggio e «Azzera filtri» sulla stessa riga, sotto le chip */
+.filtri .filtri-riepilogo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin: 0 0 0.5rem; }
+.filtri .filtri-riepilogo > .filtri-conteggio { margin: 0; }
+.filtri .filtri-riepilogo > .filtri-azzera[hidden] { display: none; }
+/* la legenda dice quante se ne scelgono: la spunta sta solo sulle chip a scelta multipla (filter chip di Material),
+   la scelta singola è piena senza spunta (choice chip) */
+.form-choices legend .legenda-quante { font-weight: 400; color: #5d5e61; }
+/* B (prova): «Filtri (n)» apre la sezione con le chip, sotto il comando */
+.filtri .filtri-apri { margin: 0 0 1rem; gap: 0.25rem; }   /* il bottone del kit è inline-flex: lo spazio fra «Filtri» e «(2)» lo dà il gap */
+.filtri .filtri-apri > [data-filtri-quanti-bottone]:empty { display: none; }
+.filtri .filtri-pannello { margin: 0 0 1rem; padding: 1rem 1rem 0; border: 1px solid #c6c6c9; border-radius: 1rem; }
+.filtri .filtri-pannello[hidden] { display: none; }
+/* conteggio dei risultati: si legge sopra l'elenco; l'annuncio lo fa la regione sr-only, una volta sola */
+.filtri .filtri-conteggio { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: #1a1c1e; }
+/* elenco dei movimenti: data sopra, descrizione sotto, importo a destra (cifre allineate) */
+.filtri .filtri-risultati { margin: 0 0 1.5rem; padding: 0; list-style: none; border-top: 1px solid #e2e2e6; }
+.filtri .filtri-risultati > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; margin: 0; padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e2e6;
+}
+.filtri .filtri-risultato-data { grid-column: 1; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.filtri .filtri-risultato-testo { grid-column: 1; font-size: 1rem; line-height: 1.5rem; color: #1a1c1e; }
+.filtri .filtri-risultato-importo { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1rem; line-height: 1.5rem;
+  font-weight: 600; color: #1a1c1e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.filtri .filtri-risultato-importo.is-entrata { color: #006d36; }
+
+/* ==========================================================================
+   Quantità e scelte brevi (nuovi/numeri). Solo regole nuove, ognuna sotto il modificatore del suo controllo:
+
+     .form-group-stepper   sul .form-group-boxed   -> stepper numerico «− n +»
+     .cursore-boxed        sul fieldset.form-choices -> cursore con campo collegato
+     .switch-segmentato    sul .container-switch.switch-boxed -> controllo segmentato
+
+   Decisioni e fonti: nuovi/numeri/NOTE.md.
+   ========================================================================== */
+
+/* --- 1. STEPPER NUMERICO ---------------------------------------------------- */
+/* Il box è quello dei campi (.input-group nel .form-group-boxed): bordo, raggio 16, stati, focus e tema scuro arrivano
+   da form-boxed.css. Qui: valore al centro, − a sinistra e + a destra come comandi a icona sulla riga del valore. */
+.form-group-boxed.form-group-stepper > .input-group > .form-control {
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;                  /* il numero sta fra i due comandi che lo cambiano */
+  font-variant-numeric: tabular-nums;  /* 9 → 10 non fa saltare le cifre */
+}
+/* corto il box, non il testo sotto: esito e nota prendono la colonna (a 200 andavano a capo ogni tre parole) */
+.form-group-boxed.form-group-short.form-group-stepper { max-width: none; }
+.form-group-boxed.form-group-stepper > .input-group { max-width: 12.5rem; }
+/* l'etichetta è sempre alzata (il valore c'è sempre) e non intercetta i tocchi: sopra il − c'è lei, e senza questa
+   riga l'area del − scendeva a 56 × 35 */
+.form-group.form-group-boxed.form-group-stepper label.control-label { pointer-events: none; }
+/* l'etichetta dentro il box non ferma il puntatore (censimento hover del 02/10 sera): col campo vuoto sta al centro del
+   box e, sopra di lei, il bordo non scuriva (data, ora, tendina); il clic arriva al campo sotto, che è ciò che l'etichetta
+   faceva già (for=…), e sulla tendina di sistema e sul calendario apre direttamente */
+.form-group.form-group-boxed > label.control-label, .form-group.form-group-boxed > .select-wrapper > label.control-label { pointer-events: none; }
+
+/* il comando: area 56 × 64 (tutta l'altezza del box), icona 24 sulla riga del valore, a 16 dal bordo come il testo */
+.form-group-stepper .stepper-comando {
+  position: relative; z-index: 3;      /* sopra l'input (Bootstrap gli dà z-index 2) */
+  display: flex; flex: 0 0 3.5rem; align-items: flex-end;
+  margin: 0; padding: 0 0 0.5rem 1rem;
+  border: 0; border-radius: 0; background: none;
+  color: #1a1c1e;                      /* come ×, occhio e cestino (decisione del 02/10: comandi nel box neri) */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.form-group-stepper .stepper-comando[data-stepper-piu] { justify-content: flex-end; padding: 0 1rem 0.5rem 0; }
+.form-group-stepper .stepper-comando .icon { display: block; width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.form-group.form-group-stepper .stepper-comando .icon svg { display: block; width: 1.5rem; height: 1.5rem; fill: currentColor; color: inherit; }
+/* spento al minimo (−) e al massimo (+): aria-disabled, così il bottone resta raggiungibile e il focus non si perde */
+.form-group-stepper .stepper-comando[aria-disabled="true"],
+.form-group-stepper .stepper-comando:disabled { color: #909194; cursor: default; }
+/* focus ring: attorno al disco dell'icona, non al rettangolo dell'area (il bottone è fuori dal Tab, ma il lettore di
+   schermo e il clic lo possono mettere a fuoco) */
+.form-group.form-group-stepper .stepper-comando:focus-visible { outline: 0; box-shadow: none; }
+.form-group.form-group-stepper .stepper-comando:focus-visible:not(.focus-mouse) .icon {
+  outline: 3px solid var(--focus-ring, #0047bb); outline-offset: 0.625rem;
+}
+/* hover: disco di 40 nel colore dell'icona all'8%, come gli altri comandi a icona del modulo; premuto al 12% */
+@media (hover: hover) {
+  .form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):hover .icon {
+    background-color: rgba(26, 28, 30, 0.08); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.08);
+  }
+}
+.form-group-stepper .stepper-comando:not([aria-disabled="true"], :disabled):active .icon {
+  background-color: rgba(26, 28, 30, 0.12); box-shadow: 0 0 0 0.5rem rgba(26, 28, 30, 0.12);
+}
+/* disabilitato: il valore prende il grigio del campo disabilitato */
+.form-group-boxed.disabled.form-group-stepper > .input-group > .form-control { color: #909194; -webkit-text-fill-color: #909194; }
+
+/* --- 2. CURSORE CON CAMPO COLLEGATO ------------------------------------------- */
+/* A xs il cursore sopra e il campo sotto; da sm il campo a destra, come il Slider di Carbon. */
+.cursore-boxed .cursore-riga { display: flex; flex-direction: column; gap: 0.5rem; }
+@media (min-width: 768px) {
+  .cursore-boxed .cursore-riga { flex-direction: row; align-items: flex-start; gap: 1.5rem; }
+  .cursore-boxed .cursore-pista { flex: 1 1 auto; min-width: 0; padding-top: 0.5625rem; }   /* 9: il centro del cursore (24) cade a 33, il centro del box */
+}
+.cursore-boxed .cursore-campo { flex: none; width: 12.5rem; max-width: 100%; margin: 0; padding-bottom: 0; }   /* 200, il campo corto */
+@media (min-width: 768px) { .cursore-boxed .cursore-campo { flex: 0 0 12.5rem; } }
+.cursore-boxed > .note { display: block; margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-style: normal; letter-spacing: 0; color: #5d5e61; }
+
+/* l'input range nativo, ridisegnato: pista 4, pomello 24, area 48 di altezza (l'input intero è alto 48) */
+.cursore-boxed .cursore-range {
+  --pieno: 0%;                         /* la parte piena della pista, la scrive script.js */
+  display: block; width: 100%; height: 3rem; margin: 0; padding: 0;
+  background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.cursore-boxed .cursore-range:focus { outline: 0; }
+.cursore-boxed .cursore-range:focus-visible { outline: 0; box-shadow: none; }   /* il focus ring sta sul pomello, non sul rettangolo */
+.cursore-boxed .cursore-range::-webkit-slider-runnable-track {
+  height: 0.25rem; border-radius: 0.125rem;
+  background: linear-gradient(to right, #0047bb 0 var(--pieno), #909194 var(--pieno) 100%);   /* #909194: 3,1:1 sul bianco, la pista si vede */
+}
+.cursore-boxed .cursore-range::-moz-range-track { height: 0.25rem; border-radius: 0.125rem; background: #909194; }
+.cursore-boxed .cursore-range::-moz-range-progress { height: 0.25rem; border-radius: 0.125rem; background: #0047bb; }
+.cursore-boxed .cursore-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 1.5rem; height: 1.5rem; margin-top: -0.625rem;   /* (4 − 24) / 2 */
+  border: 0; border-radius: 50%; background: #0047bb;
+}
+.cursore-boxed .cursore-range::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: #0047bb; }
+@media (hover: hover) {
+  .cursore-boxed .cursore-range:hover::-webkit-slider-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.1); }   /* disco di 48 */
+  .cursore-boxed .cursore-range:hover::-moz-range-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.1); }
+}
+.cursore-boxed .cursore-range:active::-webkit-slider-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.16); }
+.cursore-boxed .cursore-range:active::-moz-range-thumb { box-shadow: 0 0 0 0.75rem rgba(0, 71, 187, 0.16); }
+/* focus ring da tastiera: 3 px blu con 2 di distacco bianco, la forma della proposta di focus ring */
+.cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--focus-ring-alone, #fff), 0 0 0 5px var(--focus-ring, #0047bb);
+}
+.cursore-boxed .cursore-range:focus-visible:not(.focus-mouse)::-moz-range-thumb {
+  box-shadow: 0 0 0 2px var(--focus-ring-alone, #fff), 0 0 0 5px var(--focus-ring, #0047bb);
+}
+.cursore-boxed .cursore-range:disabled { cursor: default; }
+.cursore-boxed .cursore-range:disabled::-webkit-slider-thumb { background: #909194; }
+.cursore-boxed .cursore-range:disabled::-webkit-slider-runnable-track { background: #c6c6c9; }
+/* minimo e massimo sotto le estremità della pista */
+.cursore-boxed .cursore-limiti {
+  display: flex; justify-content: space-between; margin-top: -0.5rem;
+  font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61;      /* 6,48:1 sul bianco */
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cursore-boxed .cursore-range::-webkit-slider-thumb { transition: box-shadow 0.1s ease-out; }
+  .form-group-stepper .stepper-comando .icon { transition: background-color 0.1s ease-out, box-shadow 0.1s ease-out; }
+}
+
+/* --- 3. CONTROLLO SEGMENTATO ------------------------------------------------- */
+/* Le chip del kit (.switch-boxed: alte 48, raggio 8, testo 16 semibold, scelta piena #0047BB) fuse in UNA barra:
+   segmenti larghi uguali, bordi in comune, raggio solo agli estremi. */
+.container-switch.switch-boxed.switch-segmentato ul { flex-wrap: nowrap; gap: 0; }
+.container-switch.switch-boxed.switch-segmentato ul li { flex: 1 1 0; min-width: 0; }
+.container-switch.switch-boxed.switch-segmentato ul li + li { margin-left: -1px !important; }   /* un filo solo fra due segmenti */
+.container-switch.switch-boxed.switch-segmentato ul li label.switch { flex: 1 1 auto; min-width: 0; }
+.container-switch.switch-boxed.switch-segmentato .switch input + span.lever,
+.container-switch.switch-boxed.switch-segmentato .switch input + span.lever:hover {
+  flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center;
+  overflow: hidden; text-overflow: ellipsis;
+  border-radius: 0;
+}
+.container-switch.switch-boxed.switch-segmentato li:first-child .switch input + span.lever,
+.container-switch.switch-boxed.switch-segmentato li:first-child .switch input + span.lever:hover { border-radius: 0.5rem 0 0 0.5rem; }
+.container-switch.switch-boxed.switch-segmentato li:last-child .switch input + span.lever,
+.container-switch.switch-boxed.switch-segmentato li:last-child .switch input + span.lever:hover { border-radius: 0 0.5rem 0.5rem 0; }
+.container-switch.switch-boxed.switch-segmentato .switch input:checked + span.lever { z-index: 1; }
+.container-switch.switch-boxed.switch-segmentato .switch input:focus-visible + span.lever { z-index: 2; }   /* il focus ring sopra i vicini */
+/* scelto in hover: #1456C0 come tutte le chip (sezione hover sopra) */
+/* i campi che il segmentato mostra o nasconde */
+.form-ui-boxed [data-segmentato-pannello][hidden] { display: none; }
+
+/* ==========================================================================
+   Date: periodo e scadenza (nuovi/date). Riusa il calendario del modulo (.calendario, .calendario-giorno,
+   .is-chiusa, .is-oggi): qui solo ciò che l'intervallo aggiunge — la riga di stato, la fascia, inizio e fine.
+   ========================================================================== */
+
+/* --- 1. intervallo: un calendario sotto la riga dei due box -------------------------- */
+.form-intervallo .form-boxed-row.intervallo-riga { position: relative; }
+.form-intervallo .calendario.calendario-intervallo { top: calc(4.125rem + 0.25rem); }   /* 66 di box + 4, come il calendario del modulo */
+/* che cosa fare adesso: «Scegli il giorno di inizio», «Inizio 3 ottobre, scegli la fine» (è anche l'annuncio) */
+.calendario-intervallo .intervallo-stato {
+  margin: 0 0 0.5rem; min-height: 1.25rem; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61;
+}
+/* la fascia: i giorni in mezzo su #F2F8FF, inizio e fine pieni #0047BB (la regola del modulo su aria-selected) con
+   mezza fascia verso l'interno, così il periodo si legge come un pezzo solo.
+   Fascia percepibile (commento su Figma del 02/10, WCAG 1.4.11): il fondo #F2F8FF fa 1,07:1 sul bianco, quindi da solo
+   la forma del periodo non si vede. La fascia è una barra per settimana, alta quanto la cella meno 4 sopra e 4 sotto
+   (36 nelle celle da 44, 32 in quelle da 40 a xs), con un filo da 1 px sopra e sotto in #4270E4: 4,5:1 sul bianco del
+   calendario e 4,2:1 sul fondo della fascia. Il fondo resta chiaro: i numeri fanno 16:1, i giorni barrati restano
+   #909194 (2,95:1, testo di un comando spento) e gli estremi pieni 7,5:1. Fra due settimane restano 8 px di bianco:
+   le settimane non si fondono in una tabella a righe. */
+.calendario-intervallo { --banda-fondo: #f2f8ff; --banda-filo: #4270e4; --banda-margine: 0.25rem; }
+.calendario-intervallo td.is-banda,
+.calendario-intervallo td.is-banda-inizio,
+.calendario-intervallo td.is-banda-fine {
+  --banda-x: 0; --banda-w: 100%;
+  background:
+    linear-gradient(var(--banda-filo), var(--banda-filo)) var(--banda-x) var(--banda-margine) / var(--banda-w) 1px no-repeat,
+    linear-gradient(var(--banda-filo), var(--banda-filo)) var(--banda-x) calc(100% - var(--banda-margine)) / var(--banda-w) 1px no-repeat,
+    linear-gradient(var(--banda-fondo), var(--banda-fondo)) var(--banda-x) 50% / var(--banda-w) calc(100% - 2 * var(--banda-margine)) no-repeat;
+}
+.calendario-intervallo td.is-banda-inizio { --banda-x: 100%; --banda-w: 51%; }   /* 51: il pixel in più sta sotto il cerchio e copre l’arrotondamento delle celle frazionarie a xs */
+.calendario-intervallo td.is-banda-fine { --banda-x: 0; --banda-w: 51%; }
+.calendario-intervallo .calendario-giorno.is-inizio,
+.calendario-intervallo .calendario-giorno.is-fine { font-weight: 600; }
+/* anteprima dopo il primo tocco: la fascia segue il puntatore o il focus; la fine possibile è un cerchio azzurro (il
+   fondo della fascia) col contorno blu da 2. Prima il cerchio prendeva il grigio dell'hover del modulo (#F5F5F7). */
+.calendario-intervallo .calendario-giorno.is-anteprima-fine { background: var(--banda-fondo); box-shadow: inset 0 0 0 2px #0047bb; }
+/* un giorno barrato dentro il periodo resta barrato: la fascia passa sotto */
+.calendario-intervallo td.is-banda .calendario-giorno.is-chiusa { background: none; }
+@media (hover: hover) {
+  /* hover dei giorni nel calendario del periodo: cerchio azzurro (il fondo della fascia), non il grigio del calendario
+     del modulo; dentro la fascia il cerchio azzurro sborda dalla barra e prende anche il contorno blu da 2 */
+  .calendario-intervallo td:not([aria-selected=true]) > .calendario-giorno:not(.is-chiusa):hover { background: var(--banda-fondo); }
+  .calendario-intervallo td.is-banda .calendario-giorno:not(.is-chiusa):hover { background: var(--banda-fondo); box-shadow: inset 0 0 0 2px #0047bb; }
+}
+
+/* prova «con conferma» (data-intervallo-conferma): in fondo «Annulla» (secondario) e «Conferma» (primario), a destra, 8
+   fra i due. «Conferma» resta spento finché inizio e fine non ci sono: aria-disabled (raggiungibile col Tab, al tocco la
+   riga di stato spiega che cosa manca), con i colori del primario spento del kit (core.css:10341, #E2E2E6 / #909194). */
+.calendario-intervallo .calendario-piede { gap: 0.5rem; }
+.calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true],
+.calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:active {
+  background-color: #e2e2e6; border-color: #e2e2e6; color: #909194; cursor: not-allowed; text-decoration: none;
+}
+@media (hover: hover) {   /* spento: l'hover del primario non lo accende */
+  .calendario.calendario-intervallo .calendario-piede .btn-primary[aria-disabled=true]:hover { background-color: #e2e2e6; border-color: #e2e2e6; color: #909194; }
+}
+
+/* --- messaggi sotto la riga dei box (intervallo e scadenza): le regole di «Altro periodo» (.periodo-errore, sopra);
+   qui solo lo stacco fra due messaggi di fila --- */
+.form-fieldset-boxed > .help-block.date-errore + .help-block.date-errore { margin-top: 0.25rem; }
+
+/* --- 2. mese e anno: i box della data di nascita (.form-group-w-2) -------------------- */
+.form-scadenza .form-control { font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   Più scelte e codice (nuovi/selezione). Riusa: il box dei campi (.form-group-boxed), l'elenco dell'autocomplete (.autocomplete-elenco), la chip scelta con
+   la × (.risposta-chiusa / .risposta-annulla), le caselle OTP (.form-otp-boxed), l'anello d'attesa (.attesa-anello).
+   ========================================================================== */
+
+/* --- la sezione (titoli delle prove, come «Stati dei campi») --------------------------------------------------- */
+.selezione-sezione .selezione-intro { margin: 0 0 1rem; color: #5d5e61; }
+.selezione-sezione .selezione-titolo { margin: 2rem 0 1rem; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.selezione-sezione .selezione-titolo + .selezione-intro { margin-top: -0.5rem; }
+.selezione-sezione .prova-titolo { margin: 0 0 0.5rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #5d5e61; }
+
+/* ==========================================================================
+   1. SELEZIONE MULTIPLA DA ELENCO
+   ========================================================================== */
+/* il gruppo di chip di partenza resta nel DOM per l'invio, nascosto */
+.scelta-multipla > fieldset[hidden] { display: none; }
+
+/* --- l'elenco: quello dell'autocomplete, con la casella di spunta a sinistra --------------------------------- */
+/* In un elenco a scelta multipla aria-selected vuol dire «scelta», non «voce attiva»: la regola dell'autocomplete
+   (fondo azzurro + filetto a sinistra su aria-selected) qui passa alla voce attiva, .is-attiva. */
+.autocomplete-elenco.scelta-elenco [role=option] { display: flex; align-items: flex-start; gap: 0.75rem; }
+.autocomplete-elenco.scelta-elenco [role=option][aria-selected=true] { background: none; box-shadow: none; }
+.autocomplete-elenco.scelta-elenco [role=option].is-attiva { background: #f2f8ff; box-shadow: inset 3px 0 0 #0047bb; }
+.autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true] { color: #909194; cursor: not-allowed; }
+/* la casella: quella della checkbox del kit (18, raggio 4, bordo 1 #0047BB; scelta piena con la spunta bianca) */
+.scelta-segno { position: relative; flex: 0 0 1.125rem; width: 1.125rem; height: 1.125rem; margin-top: 0.1875rem;
+  border: 1px solid #0047bb; border-radius: 0.25rem; box-sizing: border-box; }
+[aria-selected=true] > .scelta-segno { background: #0047bb; }
+[aria-selected=true] > .scelta-segno::after {     /* la spunta della checkbox: 6,4 × 11,2, tratto 2, ruotata di 40° */
+  content: ""; position: absolute; left: 0.3125rem; top: 0.0625rem; width: 0.4rem; height: 0.7rem; box-sizing: border-box;
+  border: solid #fff; border-width: 0 2px 2px 0; border-radius: 0 0 1px 0; transform: rotate(40deg); }
+[aria-disabled=true] > .scelta-segno { border-color: #c6c6c9; }
+.scelta-voce-testo { min-width: 0; overflow-wrap: anywhere; }
+@media (hover: hover) {   /* l'hover delle voci è quello dell'autocomplete; una voce spenta non lo prende */
+  .autocomplete-elenco.scelta-elenco [role=option][aria-disabled=true]:hover { background: none; }
+}
+
+/* --- sotto il box: esito e nota (form-boxed.css), poi il contatore e le chip ---------------------------------- */
+/* 16 dalla nota: le chip sono il valore del campo, non un altro aiuto. Il contatore sta sull'asse del testo (17, come
+   la nota), le chip sull'asse dei box (0, come il campo). */
+.form-group-scelta > .scelta-scelte { margin-top: 1rem; }
+.form-group-scelta > .scelta-scelte[hidden] { display: none; }
+.scelta-conta { margin: 0 0 0.5rem; padding: 0 calc(1rem + 1px); font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: #1a1c1e; }
+.scelta-chip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.scelta-chip > li { display: flex; max-width: 100%; margin: 0; }
+/* la chip è la .risposta-chiusa del modulo (48, raggio 8, 16/24 semibold, piena di blu, × da 40 con 48 di tocco);
+   qui va a capo invece di uscire dalla colonna con un nome lungo */
+.scelta-chip .risposta-chiusa { max-width: 100%; }
+.scelta-chip .scelta-chip-testo { min-width: 0; padding: 0.75rem 0; overflow-wrap: anywhere; }
+.scelta-chip .risposta-annulla { flex: 0 0 auto; }
+/* da disabilitato: il valore resta leggibile, senza la × (come il campo disabilitato: fondo pieno, testo grigio) */
+.scelta-chip .risposta-chiusa.is-spenta { padding-right: 1rem; background: #e8e8eb; color: #5d5e61; }
+.form-group-scelta.disabled .scelta-conta { color: #5d5e61; }   /* non è un controllo: il testo resta a 4,5:1 */
+.form-group-scelta.disabled .btn-addon-elenco,
+.form-group-scelta.disabled .btn-addon-elenco .apri-elenco-testo { color: #909194; cursor: default; }
+
+@keyframes selezione-compare { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .scelta-chip > li { animation: selezione-compare .15s ease-out; }
+  .scelta-segno { transition: background-color .1s ease-out, border-color .1s ease-out; }
+}
+
+/* ==========================================================================
+   2. CODICE VIA SMS: REINVIO E SCADENZA
+   ========================================================================== */
+/* Sotto la nota, sull'asse del testo (17). «Non hai ricevuto il codice?» 14/20 grigio come la nota; sotto, l'attesa
+   (14/20, cifre a larghezza fissa: il conto non balla) o il bottone, che si legge come un link. */
+.otp-reinvio { margin-top: 0.75rem; padding: 0 calc(1rem + 1px); }
+.otp-reinvio p { margin: 0; font-size: 0.875rem; line-height: 1.25rem; color: #5d5e61; }
+.otp-reinvio p[hidden], .otp-reinvio-invia[hidden] { display: none; }
+.otp-reinvio-conto { font-variant-numeric: tabular-nums; font-weight: 600; color: #1a1c1e; }
+.otp-reinvio-attesa { margin-top: 0.25rem !important; }
+/* il comando: testo blu sottolineato (link fuori dal box), 16/24 semibold; area di tocco 48 senza spostare il disegno */
+.otp-reinvio-invia { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0 0; padding: 0;
+  border: 0; background: none; color: #0047bb; font: inherit; font-size: 1rem; line-height: 1.5rem; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1875rem; cursor: pointer; }
+.otp-reinvio-invia::after { content: ""; position: absolute; inset: -0.75rem -0.5rem; }   /* 48 di altezza */
+.otp-reinvio-domanda[hidden] + .otp-reinvio-attesa[hidden] + .otp-reinvio-invia { margin-top: 0; }
+.otp-reinvio-invia:focus-visible:not(.focus-mouse) { outline: 3px solid var(--focus-ring, #0047bb); outline-offset: 2px; border-radius: 0.125rem; }
+.otp-reinvio-invia[aria-disabled=true] { color: #5d5e61; text-decoration: none; cursor: progress; }
+@media (hover: hover) { .otp-reinvio-invia:not([aria-disabled=true]):hover { text-decoration-thickness: 3px; } }
+/* il campo unico ha il suo padding-bottom (24) dopo il reinvio: come ogni campo */
+
+/* ==========================================================================
+   3. PROVA: IL CODICE IN UN CAMPO UNICO
+   ========================================================================== */
+/* Un campo boxed largo quanto la fila delle sei caselle (6 × 48 + 5 × 4 = 308), cifre a larghezza fissa e spaziatura
+   larga, così le sei cifre si contano a occhio come nelle caselle e il confronto è alla pari. */
+.form-group-boxed.form-group-otp-unico { max-width: 19.25rem; }
+.form-group-boxed.form-group-otp-unico > .form-control { font-variant-numeric: tabular-nums; letter-spacing: 0.5em; }
+.form-group-boxed.form-group-otp-unico > .otp-reinvio { padding: 0 calc(1rem + 1px); }
+/* Affiancato alle caselle, il box scende alla riga delle caselle (legenda 24 + 8 = 32 sotto il titolo della prova).
+   La regola del modulo (28, sm+) qui non basta: il margine del titolo della prova (8) collassa con il suo. */
+@media (min-width: 768px) {
+  .selezione-sezione .row:has(> [class*="col-"] > .form-otp-boxed) > [class*="col-"] > .prova-titolo + .form-group-otp-unico { margin-top: 2.5rem; }
+}
+
+/* --- niente hover su ciò che è disabilitato (02/10 notte, rilievo dell'utente su «Elenco») ----------------------
+   Un controllo spento non deve reagire al puntatore: niente sottolineatura, niente disco, niente cursore a mano. */
+@media (hover: hover) {
+  :is(.form-group-boxed.disabled, .form-group-scelta.disabled, fieldset:disabled) .btn-addon:hover,
+  .form-group-boxed .btn-addon:is(:disabled, [aria-disabled=true]):hover,
+  :is(.form-group-boxed.disabled, fieldset:disabled) .aiuto-icona:hover { background: none !important; box-shadow: none !important; }
+  :is(.form-group-boxed.disabled, .form-group-scelta.disabled, fieldset:disabled) .btn-addon:hover .apri-elenco-testo,
+  .form-group-boxed .btn-addon:is(:disabled, [aria-disabled=true]):hover .apri-elenco-testo { text-decoration: none !important; }
+}
+:is(.form-group-boxed.disabled, .form-group-scelta.disabled, fieldset:disabled) :is(.btn-addon, .aiuto-icona),
+.form-group-boxed .btn-addon:is(:disabled, [aria-disabled=true]) { cursor: default; }
+
+/* chip scelta di una scelta singola: il clic non cambia niente, quindi il cursore non promette un'azione */
+.form-ui-boxed label.switch:has(> input[type=radio]:checked:not(:disabled)),
+.form-ui-boxed label.switch > input[type=radio]:checked:not(:disabled) + .lever { cursor: default; }
+
+/* ==========================================================================
+   PATTERN DALLA LIBRERIA APP ZENIT (02/10) — relazione in ZENIT-PATTERN.md. IN PROVA.
+   ========================================================================== */
+/* --- 1. scelta NON disponibile col motivo scritto (P1) -----------------------------------------------------------
+   Il motivo è un tag del kit (.tag: 12 semibold, raggio pieno) neutro: fondo bianco, bordo #909194, testo #1A1C1E (16:1).
+   Non è un errore (niente rosso) e non è solo grigio (WCAG 1.4.1): lo dice la parola. */
+.tag.tag-non-disponibile { background: #fff; color: #1a1c1e; border: 1px solid #909194; height: auto; min-height: 1.5rem; padding: 2px 9px;
+  white-space: normal; text-align: left; align-items: center; letter-spacing: 0; }
+/* nella tendina custom: la voce resta nell'elenco, titolo leggibile (#5D5E61, 6,5:1), icona spenta, il motivo sotto */
+.tendina-elenco [role=option].is-non-disponibile { cursor: default; }
+.tendina-elenco [role=option].is-non-disponibile .tendina-titolo { color: #5d5e61; }
+.tendina-elenco [role=option].is-non-disponibile .tendina-icona { fill: #909194; color: #909194; }
+.tendina-elenco [role=option].is-non-disponibile .tag-non-disponibile { align-self: flex-start; margin-top: 0.25rem; }
+@media (hover: hover) { .autocomplete-elenco [role=option][aria-disabled=true]:not(.is-attiva):hover { background: none; } }
+/* nelle scelte in box: il box spento del modulo (fondo #E8E8EB, niente bordo), testi #5D5E61 (5,6:1), radio grigio */
+.form-ui-boxed .box-rack.box-non-disponibile { background-color: #e8e8eb; }
+.form-ui-boxed .box-rack.box-non-disponibile .box-wrap::before { border: 1px solid transparent !important; }
+.form-ui-boxed .box-rack.box-non-disponibile .control-label,
+.form-ui-boxed .box-rack.box-non-disponibile .box-body .ms-5 { color: #5d5e61; }
+.form-ui-boxed .box-rack.box-non-disponibile .control-label::before { border-color: #909194 !important; background: #fff !important; }   /* il cerchio visibile è il ::before: blu sembrava una scelta possibile */
+.form-ui-boxed .box-rack .form-check.form-boxed > input[aria-disabled=true] { cursor: default; }
+.form-ui-boxed .box-rack.box-non-disponibile .motivo-riga { margin-top: 0.5rem; }
+@media (hover: hover) {
+  .form-ui-boxed .box-rack.box-non-disponibile:hover .box-wrap::before { border-color: transparent !important; }
+}
+
+/* --- 2. indirizzi salvati con «Un altro indirizzo» (P1) -----------------------------------------------------------
+   Badge testuali nell'etichetta dell'opzione, coi colori dei tag del kit: «Preferito» (scelta della persona) azzurro
+   come .tag-info, «Consigliato» (scelta del servizio) giallo come .tag-recommended. La domanda rivelata sta sotto
+   l'ultima scelta, rientrata e col filetto a sinistra che la lega al radio (GOV.UK, «conditional reveal»). */
+.tag.tag-preferito, .tag.tag-consigliato { margin-left: 0.5rem; vertical-align: 2px; letter-spacing: 0; height: auto; padding: 0 8px; line-height: 1.25rem; }
+.tag.tag-preferito { background: #dae2ff; color: #1a1c1e; }
+.tag.tag-consigliato { background: #eedc00; color: #1a1c1e; }
+.indirizzi-salvati .indirizzi-altro { margin: 0 0 0 1.25rem; padding: 0.5rem 0 0 1.25rem; border-left: 4px solid #c6c6c9; }
+.indirizzi-salvati .indirizzi-altro[hidden] { display: none; }
+.indirizzi-salvati .indirizzi-altro > .form-indirizzo { margin-bottom: 0; }
+
+/* --- 3. importo «Da» / «A» (P2) -----------------------------------------------------------------------------------
+   Due box importo affiancati (cifre a destra, € dopo la cifra), larghi 200 al massimo come gli importi corti; sotto i
+   144 a testa (320 px di pagina) vanno a capo uno sotto l'altro. */
+.form-fieldset-boxed.form-importo-intervallo { margin: 0; }
+.form-fieldset-boxed.form-importo-intervallo .form-boxed-row { flex-wrap: wrap; max-width: 25.5rem; }
+.form-fieldset-boxed.form-importo-intervallo .form-boxed-row > .form-group-boxed { flex: 1 1 9rem; min-width: 9rem; max-width: 12.5rem; }
+/* il messaggio del campo che sbaglia sta dove sta la nota del gruppo, sopra di lei (come «Dal» e «Al») */
+.form-fieldset-boxed.form-importo-intervallo > .help-block.importo-errore { color: #ba1b1b; margin-bottom: 0; }
+.form-fieldset-boxed.form-importo-intervallo > .importo-errore + .importo-errore { margin-top: 0.25rem; }
+.form-fieldset-boxed.form-importo-intervallo > .importo-errore + .note { margin-top: 0.25rem; }
+
+/* --- 4. tessere a icona come primo livello dei filtri (P2) -------------------------------------------------------
+   Scelte in box a checkbox in griglia: due per riga, tre da 768. L'icona di tipo sta in alto (indica: neutra, non si
+   clicca), il nome sotto, la casella in alto a destra: la spunta c'è sempre a fianco del colore (WCAG 1.4.1). Risponde
+   tutto il box, come le altre scelte in box. */
+.filtri-tessere .tessere { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+@media (min-width: 768px) { .filtri-tessere .tessere { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.form-ui-boxed .filtri-tessere .box-tessera { margin: 0; height: 100%; }
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; width: 100%; padding: 0 1.75rem 0 0 !important; }   /* il kit mette 36 a sinistra con !important */
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::after { left: calc(100% - 27.92px); top: -4.2px; }   /* centrata sull'icona: 19 dall'alto del box, 21 dal bordo destro */
+.form-ui-boxed .box-tessera .form-check.form-boxed > label.control-label::before { left: calc(100% - 26.72px); top: 3.24px; }
+.box-tessera .tessera-icona { width: 1.5rem; height: 1.5rem; fill: #5d5e61; color: #5d5e61; flex: 0 0 auto; }
+.box-tessera .tessera-testo { overflow-wrap: anywhere; }

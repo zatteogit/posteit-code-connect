@@ -1,0 +1,2527 @@
+{
+ "360": {
+  "coppie": [
+   {
+    "sez": "Dati personali",
+    "da": "nome",
+    "a": "cognome",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cognome",
+    "a": "codice-fiscale",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "codice-fiscale",
+    "a": "cittadinanza-etichetta",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 44
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cittadinanza-etichetta",
+    "a": "nascita-giorno",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "nascita-giorno",
+    "a": "provincia",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "provincia",
+    "a": "comune",
+    "coda": "div.select-wrapper+box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "comune",
+    "a": "paese-nascita",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "paese-nascita",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "email",
+    "a": "cell-prefisso",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "cell-prefisso",
+    "a": "estero-legenda",
+    "coda": "div.form-boxed-row+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 0
+   },
+   {
+    "sez": "Contatti",
+    "da": "estero-legenda",
+    "a": "telefono-fisso",
+    "coda": "div.form-boxed-row+div.form-group.form-group-abs",
+    "testa": "box",
+    "stacco": 0
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-sito",
+    "a": "ricerca-glossario",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-glossario",
+    "a": "residenza-cerca",
+    "coda": "box",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "residenza-cerca",
+    "a": "spedizione-cerca",
+    "coda": "div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "spedizione-cerca",
+    "a": "fatturazione-campi",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-3+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "fatturazione-campi",
+    "a": "filtro-bonifici",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-3+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 68
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "filtro-bonifici",
+    "a": "filtri-periodo-7",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "ricarica",
+    "a": "bollettino",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "bollettino",
+    "a": "importo-euro",
+    "coda": "box",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "importo-euro",
+    "a": "detrazione",
+    "coda": "errore",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "detrazione",
+    "a": "iban",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "iban",
+    "a": "codice-sconto",
+    "coda": "button.aiuto-campo",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "codice-sconto",
+    "a": "consegna-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "consegna-legenda",
+    "a": "pagamento-etichetta",
+    "coda": "div.box-rack+input.",
+    "testa": "box",
+    "stacco": 40
+   },
+   {
+    "sez": "Pagamento",
+    "da": "pagamento-etichetta",
+    "a": "conto-addebito-etichetta",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "conto-addebito-etichetta",
+    "a": "servizi-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "data-ritiro",
+    "a": "fascia-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "fascia-legenda",
+    "a": "ufficio",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ufficio",
+    "a": "appuntamento",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "appuntamento",
+    "a": "ora-appuntamento",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ora-appuntamento",
+    "a": "peso-valore",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "peso-valore",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-buste",
+    "a": "quantita-cartoline",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-cartoline",
+    "a": "pacchi-ritiro",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "pacchi-ritiro",
+    "a": "copie-ricevuta",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "copie-ricevuta",
+    "a": "rata-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "rata-legenda",
+    "a": "cliente-privato",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "cliente-privato",
+    "a": "campo-cf",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "professione-legenda",
+    "a": "interessi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "interessi-legenda",
+    "a": "convivi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "estratto",
+    "a": "movimenti",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "movimenti",
+    "a": "ricevute",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "ricevute",
+    "a": "spese",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "spese",
+    "a": "scadenza",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza",
+    "a": "scadenza-pp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza-pp",
+    "a": "scadenza-cc",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza-cc",
+    "a": "scadenza-bp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "motivo",
+    "a": "documento-nome",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "documento-nome",
+    "a": "password",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 12
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password",
+    "a": "password-ripeti",
+    "coda": "ul.requisiti+li.+div.box-rack.box-small",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password-ripeti",
+    "a": "allegati",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "allegati",
+    "a": "otp-legenda",
+    "coda": "ul.lista-allegati+li.allegato.is-errore",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "otp-legenda",
+    "a": "codice-cliente",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 0
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m1",
+    "a": "sel-m2",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m2",
+    "a": "sel-m3",
+    "coda": "div.scelta-scelte+ul.scelta-chip+li.",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m3",
+    "a": "sel-m4",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m4",
+    "a": "sel-m5",
+    "coda": "div.scelta-scelte+ul.scelta-chip+li.",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m5",
+    "a": "sel-o1-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip+li.",
+    "testa": "legenda",
+    "stacco": 156
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o1-legenda",
+    "a": "sel-o2-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o2-legenda",
+    "a": "sel-o3-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o3-legenda",
+    "a": "sel-pa-legenda",
+    "coda": "div.form-group.has-warning",
+    "testa": "legenda",
+    "stacco": 236
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pa-legenda",
+    "a": "sel-pb",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pb",
+    "a": "sel-pb2",
+    "coda": "div.otp-reinvio.is-attesa+p.otp-reinvio-attesa",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pb2",
+    "a": "sel-pb3",
+    "coda": "div.otp-reinvio+button.otp-reinvio-invia",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Consensi e preferenze",
+    "da": "consensi-legenda",
+    "a": "notifiche-app",
+    "coda": "input.",
+    "testa": "legenda",
+    "stacco": 14
+   }
+  ],
+  "interni": [
+   8,
+   4
+  ],
+  "altezzaForm": 30030.59375
+ },
+ "414": {
+  "coppie": [
+   {
+    "sez": "Dati personali",
+    "da": "nome",
+    "a": "cognome",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cognome",
+    "a": "codice-fiscale",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "codice-fiscale",
+    "a": "cittadinanza-etichetta",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 44
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cittadinanza-etichetta",
+    "a": "nascita-giorno",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "nascita-giorno",
+    "a": "provincia",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "provincia",
+    "a": "comune",
+    "coda": "div.select-wrapper+box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "comune",
+    "a": "paese-nascita",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "paese-nascita",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "email",
+    "a": "cell-prefisso",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "cell-prefisso",
+    "a": "estero-legenda",
+    "coda": "div.form-boxed-row+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 0
+   },
+   {
+    "sez": "Contatti",
+    "da": "estero-legenda",
+    "a": "telefono-fisso",
+    "coda": "div.form-boxed-row+div.form-group.form-group-abs",
+    "testa": "box",
+    "stacco": 0
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-sito",
+    "a": "ricerca-glossario",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-glossario",
+    "a": "residenza-cerca",
+    "coda": "box",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "residenza-cerca",
+    "a": "spedizione-cerca",
+    "coda": "div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "spedizione-cerca",
+    "a": "fatturazione-campi",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-3+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "fatturazione-campi",
+    "a": "filtro-bonifici",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-3+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 68
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "filtro-bonifici",
+    "a": "filtri-periodo-7",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "ricarica",
+    "a": "bollettino",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "bollettino",
+    "a": "importo-euro",
+    "coda": "box",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "importo-euro",
+    "a": "detrazione",
+    "coda": "errore",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "detrazione",
+    "a": "iban",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "iban",
+    "a": "codice-sconto",
+    "coda": "button.aiuto-campo",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "codice-sconto",
+    "a": "consegna-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "consegna-legenda",
+    "a": "pagamento-etichetta",
+    "coda": "div.box-rack+input.",
+    "testa": "box",
+    "stacco": 40
+   },
+   {
+    "sez": "Pagamento",
+    "da": "pagamento-etichetta",
+    "a": "conto-addebito-etichetta",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "conto-addebito-etichetta",
+    "a": "servizi-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "data-ritiro",
+    "a": "fascia-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "fascia-legenda",
+    "a": "ufficio",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ufficio",
+    "a": "appuntamento",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "appuntamento",
+    "a": "ora-appuntamento",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ora-appuntamento",
+    "a": "peso-valore",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "peso-valore",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-buste",
+    "a": "quantita-cartoline",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-cartoline",
+    "a": "pacchi-ritiro",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "pacchi-ritiro",
+    "a": "copie-ricevuta",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "copie-ricevuta",
+    "a": "rata-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "rata-legenda",
+    "a": "cliente-privato",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "cliente-privato",
+    "a": "campo-cf",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "professione-legenda",
+    "a": "interessi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "interessi-legenda",
+    "a": "convivi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "estratto",
+    "a": "movimenti",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "movimenti",
+    "a": "ricevute",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "ricevute",
+    "a": "spese",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "spese",
+    "a": "scadenza",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza",
+    "a": "scadenza-pp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza-pp",
+    "a": "scadenza-cc",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza-cc",
+    "a": "scadenza-bp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "motivo",
+    "a": "documento-nome",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "documento-nome",
+    "a": "password",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 12
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password",
+    "a": "password-ripeti",
+    "coda": "ul.requisiti+li.+div.box-rack.box-small",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password-ripeti",
+    "a": "allegati",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "allegati",
+    "a": "otp-legenda",
+    "coda": "ul.lista-allegati+li.allegato.is-errore",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "otp-legenda",
+    "a": "codice-cliente",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 0
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m1",
+    "a": "sel-m2",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m2",
+    "a": "sel-m3",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m3",
+    "a": "sel-m4",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m4",
+    "a": "sel-m5",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m5",
+    "a": "sel-o1-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "legenda",
+    "stacco": 128
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o1-legenda",
+    "a": "sel-o2-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o2-legenda",
+    "a": "sel-o3-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o3-legenda",
+    "a": "sel-pa-legenda",
+    "coda": "div.form-group.has-warning",
+    "testa": "legenda",
+    "stacco": 236
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pa-legenda",
+    "a": "sel-pb",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pb",
+    "a": "sel-pb2",
+    "coda": "div.otp-reinvio.is-attesa+p.otp-reinvio-attesa",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pb2",
+    "a": "sel-pb3",
+    "coda": "div.otp-reinvio+button.otp-reinvio-invia",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Consensi e preferenze",
+    "da": "consensi-legenda",
+    "a": "notifiche-app",
+    "coda": "input.",
+    "testa": "legenda",
+    "stacco": 14
+   }
+  ],
+  "interni": [
+   8,
+   4
+  ],
+  "altezzaForm": 29390.59375
+ },
+ "768": {
+  "coppie": [
+   {
+    "sez": "Dati personali",
+    "da": "nome",
+    "a": "codice-fiscale",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cognome",
+    "a": "cittadinanza-etichetta",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 44
+   },
+   {
+    "sez": "Dati personali",
+    "da": "codice-fiscale",
+    "a": "nascita-giorno",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cittadinanza-etichetta",
+    "a": "provincia",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 98
+   },
+   {
+    "sez": "Dati personali",
+    "da": "nascita-giorno",
+    "a": "comune",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "provincia",
+    "a": "paese-nascita",
+    "coda": "div.select-wrapper+box",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Dati personali",
+    "da": "comune",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "paese-nascita",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 44
+   },
+   {
+    "sez": "Contatti",
+    "da": "email",
+    "a": "estero-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "estero-legenda",
+    "a": "telefono-fisso",
+    "coda": "div.form-boxed-row+div.form-group.form-group-abs",
+    "testa": "box",
+    "stacco": 0
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-sito",
+    "a": "ricerca-glossario",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-glossario",
+    "a": "residenza-cerca",
+    "coda": "box",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "residenza-cerca",
+    "a": "spedizione-cerca",
+    "coda": "div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "spedizione-cerca",
+    "a": "fatturazione-campi",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-4+div.form-group.form-group-abs+div.col-sm-3",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "fatturazione-campi",
+    "a": "filtro-bonifici",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-4+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 68
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "filtro-bonifici",
+    "a": "filtri-periodo-7",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "ricarica",
+    "a": "importo-euro",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "bollettino",
+    "a": "detrazione",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 84
+   },
+   {
+    "sez": "Pagamento",
+    "da": "importo-euro",
+    "a": "iban",
+    "coda": "errore",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "detrazione",
+    "a": "codice-sconto",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Pagamento",
+    "da": "iban",
+    "a": "consegna-legenda",
+    "coda": "button.aiuto-campo",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "codice-sconto",
+    "a": "consegna-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 68
+   },
+   {
+    "sez": "Pagamento",
+    "da": "consegna-legenda",
+    "a": "pagamento-etichetta",
+    "coda": "div.box-rack+input.",
+    "testa": "box",
+    "stacco": 40
+   },
+   {
+    "sez": "Pagamento",
+    "da": "pagamento-etichetta",
+    "a": "conto-addebito-etichetta",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "conto-addebito-etichetta",
+    "a": "servizi-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "data-ritiro",
+    "a": "ufficio",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "fascia-legenda",
+    "a": "ufficio",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "box",
+    "stacco": 70
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ufficio",
+    "a": "appuntamento",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "appuntamento",
+    "a": "peso-valore",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ora-appuntamento",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 174
+   },
+   {
+    "sez": "Ritiro",
+    "da": "peso-valore",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-buste",
+    "a": "pacchi-ritiro",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 48
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-cartoline",
+    "a": "copie-ricevuta",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "pacchi-ritiro",
+    "a": "rata-legenda",
+    "coda": "nota+output.sr-only",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "copie-ricevuta",
+    "a": "rata-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 28
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "rata-legenda",
+    "a": "cliente-privato",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "professione-legenda",
+    "a": "interessi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "interessi-legenda",
+    "a": "convivi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "estratto",
+    "a": "ricevute",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "movimenti",
+    "a": "spese",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "ricevute",
+    "a": "scadenza",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "spese",
+    "a": "scadenza-pp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 48
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza",
+    "a": "scadenza-cc",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza-pp",
+    "a": "scadenza-bp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "motivo",
+    "a": "documento-nome",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "documento-nome",
+    "a": "password-ripeti",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 220
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password",
+    "a": "allegati",
+    "coda": "ul.requisiti+li.+div.box-rack.box-small",
+    "testa": "legenda",
+    "stacco": 142
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password-ripeti",
+    "a": "allegati",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "allegati",
+    "a": "otp-legenda",
+    "coda": "ul.lista-allegati+li.allegato.is-errore",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m1",
+    "a": "sel-m3",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 256
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m2",
+    "a": "sel-m4",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m3",
+    "a": "sel-m5",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 388
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m4",
+    "a": "sel-o2-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "legenda",
+    "stacco": 422
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m5",
+    "a": "sel-o1-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "legenda",
+    "stacco": 128
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o1-legenda",
+    "a": "sel-o3-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 32
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o2-legenda",
+    "a": "sel-pb",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 430
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o3-legenda",
+    "a": "sel-pa-legenda",
+    "coda": "div.form-group.has-warning",
+    "testa": "legenda",
+    "stacco": 160
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pa-legenda",
+    "a": "sel-pb2",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pb",
+    "a": "sel-pb3",
+    "coda": "div.otp-reinvio.is-attesa+p.otp-reinvio-attesa",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Consensi e preferenze",
+    "da": "consensi-legenda",
+    "a": "notifiche-app",
+    "coda": "input.",
+    "testa": "legenda",
+    "stacco": 14
+   }
+  ],
+  "interni": [
+   8,
+   4
+  ],
+  "altezzaForm": 0
+ },
+ "1024": {
+  "coppie": [
+   {
+    "sez": "Dati personali",
+    "da": "nome",
+    "a": "codice-fiscale",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cognome",
+    "a": "cittadinanza-etichetta",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 44
+   },
+   {
+    "sez": "Dati personali",
+    "da": "codice-fiscale",
+    "a": "nascita-giorno",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cittadinanza-etichetta",
+    "a": "provincia",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 98
+   },
+   {
+    "sez": "Dati personali",
+    "da": "nascita-giorno",
+    "a": "comune",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "provincia",
+    "a": "paese-nascita",
+    "coda": "div.select-wrapper+box",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Dati personali",
+    "da": "comune",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "paese-nascita",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "email",
+    "a": "estero-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "estero-legenda",
+    "a": "telefono-fisso",
+    "coda": "div.form-boxed-row+div.form-group.form-group-abs",
+    "testa": "box",
+    "stacco": 0
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-sito",
+    "a": "ricerca-glossario",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-glossario",
+    "a": "residenza-cerca",
+    "coda": "box",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "residenza-cerca",
+    "a": "spedizione-cerca",
+    "coda": "div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "spedizione-cerca",
+    "a": "fatturazione-campi",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-4+div.form-group.form-group-abs+div.col-sm-3",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "fatturazione-campi",
+    "a": "filtro-bonifici",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-4+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 68
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "filtro-bonifici",
+    "a": "filtri-periodo-7",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "ricarica",
+    "a": "importo-euro",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "bollettino",
+    "a": "detrazione",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 84
+   },
+   {
+    "sez": "Pagamento",
+    "da": "importo-euro",
+    "a": "iban",
+    "coda": "errore",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "detrazione",
+    "a": "codice-sconto",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Pagamento",
+    "da": "iban",
+    "a": "consegna-legenda",
+    "coda": "button.aiuto-campo",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "codice-sconto",
+    "a": "consegna-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 48
+   },
+   {
+    "sez": "Pagamento",
+    "da": "consegna-legenda",
+    "a": "pagamento-etichetta",
+    "coda": "div.box-rack+input.",
+    "testa": "box",
+    "stacco": 40
+   },
+   {
+    "sez": "Pagamento",
+    "da": "pagamento-etichetta",
+    "a": "conto-addebito-etichetta",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "conto-addebito-etichetta",
+    "a": "servizi-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "data-ritiro",
+    "a": "ufficio",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "fascia-legenda",
+    "a": "ufficio",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "box",
+    "stacco": 70
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ufficio",
+    "a": "appuntamento",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "appuntamento",
+    "a": "peso-valore",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ora-appuntamento",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 174
+   },
+   {
+    "sez": "Ritiro",
+    "da": "peso-valore",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-buste",
+    "a": "pacchi-ritiro",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 48
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-cartoline",
+    "a": "copie-ricevuta",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "pacchi-ritiro",
+    "a": "rata-legenda",
+    "coda": "nota+output.sr-only",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "copie-ricevuta",
+    "a": "rata-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 48
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "rata-legenda",
+    "a": "cliente-privato",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "professione-legenda",
+    "a": "interessi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "interessi-legenda",
+    "a": "convivi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "estratto",
+    "a": "ricevute",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "movimenti",
+    "a": "spese",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "ricevute",
+    "a": "scadenza",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "spese",
+    "a": "scadenza-pp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 48
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza",
+    "a": "scadenza-cc",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza-pp",
+    "a": "scadenza-bp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "motivo",
+    "a": "documento-nome",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "documento-nome",
+    "a": "password-ripeti",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 220
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password",
+    "a": "allegati",
+    "coda": "ul.requisiti+li.+div.box-rack.box-small",
+    "testa": "legenda",
+    "stacco": 142
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password-ripeti",
+    "a": "allegati",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "allegati",
+    "a": "otp-legenda",
+    "coda": "ul.lista-allegati+li.allegato.is-errore",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m1",
+    "a": "sel-m3",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 200
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m2",
+    "a": "sel-m4",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m3",
+    "a": "sel-m5",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 332
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m4",
+    "a": "sel-o2-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "legenda",
+    "stacco": 366
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m5",
+    "a": "sel-o1-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip",
+    "testa": "legenda",
+    "stacco": 128
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o1-legenda",
+    "a": "sel-pa-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 382
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o2-legenda",
+    "a": "sel-o3-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 28
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o3-legenda",
+    "a": "sel-pb",
+    "coda": "div.form-group.has-warning",
+    "testa": "box",
+    "stacco": 192
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pa-legenda",
+    "a": "sel-pb2",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 48
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pb",
+    "a": "sel-pb3",
+    "coda": "div.otp-reinvio.is-attesa+p.otp-reinvio-attesa",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Consensi e preferenze",
+    "da": "consensi-legenda",
+    "a": "notifiche-app",
+    "coda": "input.",
+    "testa": "legenda",
+    "stacco": 14
+   }
+  ],
+  "interni": [
+   8,
+   4
+  ],
+  "altezzaForm": 0
+ },
+ "1440": {
+  "coppie": [
+   {
+    "sez": "Dati personali",
+    "da": "nome",
+    "a": "codice-fiscale",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cognome",
+    "a": "cittadinanza-etichetta",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 44
+   },
+   {
+    "sez": "Dati personali",
+    "da": "codice-fiscale",
+    "a": "nascita-giorno",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "cittadinanza-etichetta",
+    "a": "provincia",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 98
+   },
+   {
+    "sez": "Dati personali",
+    "da": "nascita-giorno",
+    "a": "comune",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "provincia",
+    "a": "paese-nascita",
+    "coda": "div.select-wrapper+box",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Dati personali",
+    "da": "comune",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Dati personali",
+    "da": "paese-nascita",
+    "a": "sesso-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "email",
+    "a": "estero-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Contatti",
+    "da": "estero-legenda",
+    "a": "telefono-fisso",
+    "coda": "div.form-boxed-row+div.form-group.form-group-abs",
+    "testa": "box",
+    "stacco": 0
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-sito",
+    "a": "ricerca-glossario",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "ricerca-glossario",
+    "a": "residenza-cerca",
+    "coda": "box",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "residenza-cerca",
+    "a": "spedizione-cerca",
+    "coda": "div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "spedizione-cerca",
+    "a": "fatturazione-campi",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-4+div.form-group.form-group-abs+div.col-sm-3",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "fatturazione-campi",
+    "a": "filtro-bonifici",
+    "coda": "div.indirizzo-campi+div.row+div.col-sm-4+div.form-group.form-group-abs",
+    "testa": "legenda",
+    "stacco": 68
+   },
+   {
+    "sez": "Ricerca e indirizzo",
+    "da": "filtro-bonifici",
+    "a": "filtri-periodo-7",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "ricarica",
+    "a": "importo-euro",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "bollettino",
+    "a": "detrazione",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 84
+   },
+   {
+    "sez": "Pagamento",
+    "da": "importo-euro",
+    "a": "iban",
+    "coda": "errore",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "detrazione",
+    "a": "codice-sconto",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Pagamento",
+    "da": "iban",
+    "a": "consegna-legenda",
+    "coda": "button.aiuto-campo",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "codice-sconto",
+    "a": "consegna-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 48
+   },
+   {
+    "sez": "Pagamento",
+    "da": "consegna-legenda",
+    "a": "pagamento-etichetta",
+    "coda": "div.box-rack+input.",
+    "testa": "box",
+    "stacco": 40
+   },
+   {
+    "sez": "Pagamento",
+    "da": "pagamento-etichetta",
+    "a": "conto-addebito-etichetta",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Pagamento",
+    "da": "conto-addebito-etichetta",
+    "a": "servizi-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "data-ritiro",
+    "a": "ufficio",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "fascia-legenda",
+    "a": "ufficio",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "box",
+    "stacco": 70
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ufficio",
+    "a": "appuntamento",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "appuntamento",
+    "a": "peso-valore",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Ritiro",
+    "da": "ora-appuntamento",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 174
+   },
+   {
+    "sez": "Ritiro",
+    "da": "peso-valore",
+    "a": "note-ritiro",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-buste",
+    "a": "pacchi-ritiro",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 48
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "quantita-cartoline",
+    "a": "copie-ricevuta",
+    "coda": "nota+output.sr-only",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "pacchi-ritiro",
+    "a": "rata-legenda",
+    "coda": "nota+output.sr-only",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "copie-ricevuta",
+    "a": "rata-legenda",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 48
+   },
+   {
+    "sez": "Quantità e scelte brevi",
+    "da": "rata-legenda",
+    "a": "cliente-privato",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "professione-legenda",
+    "a": "interessi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Profilo",
+    "da": "interessi-legenda",
+    "a": "convivi-legenda",
+    "coda": "div.container-switch.switch-boxed+ul.list-inline-basic.mt-0+li.+label.relative.switch",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "estratto",
+    "a": "ricevute",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "movimenti",
+    "a": "spese",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "ricevute",
+    "a": "scadenza",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "spese",
+    "a": "scadenza-pp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 48
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza",
+    "a": "scadenza-cc",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Date: periodo e scadenza",
+    "da": "scadenza-pp",
+    "a": "scadenza-bp",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "motivo",
+    "a": "documento-nome",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "documento-nome",
+    "a": "password-ripeti",
+    "coda": "box",
+    "testa": "box",
+    "stacco": 220
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password",
+    "a": "allegati",
+    "coda": "ul.requisiti+li.+div.box-rack.box-small",
+    "testa": "legenda",
+    "stacco": 142
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "password-ripeti",
+    "a": "allegati",
+    "coda": "nota",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Documenti e accesso",
+    "da": "allegati",
+    "a": "otp-legenda",
+    "coda": "ul.lista-allegati+li.allegato.is-errore",
+    "testa": "legenda",
+    "stacco": 24
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m1",
+    "a": "sel-m3",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 200
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m2",
+    "a": "sel-m4",
+    "coda": "div.scelta-scelte+ul.scelta-chip+li.",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m3",
+    "a": "sel-m5",
+    "coda": "nota",
+    "testa": "box",
+    "stacco": 276
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m4",
+    "a": "sel-o2-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip+li.",
+    "testa": "legenda",
+    "stacco": 366
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-m5",
+    "a": "sel-o1-legenda",
+    "coda": "div.scelta-scelte+ul.scelta-chip+li.",
+    "testa": "legenda",
+    "stacco": 128
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o1-legenda",
+    "a": "sel-pa-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 160
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o2-legenda",
+    "a": "sel-pa-legenda",
+    "coda": "div.form-group",
+    "testa": "legenda",
+    "stacco": 176
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-o3-legenda",
+    "a": "sel-pb",
+    "coda": "div.form-group.has-warning",
+    "testa": "box",
+    "stacco": 208
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pa-legenda",
+    "a": "sel-pb2",
+    "coda": "div.form-group",
+    "testa": "box",
+    "stacco": 48
+   },
+   {
+    "sez": "Più scelte e codice",
+    "da": "sel-pb",
+    "a": "sel-pb3",
+    "coda": "div.otp-reinvio.is-attesa+p.otp-reinvio-attesa",
+    "testa": "box",
+    "stacco": 52
+   },
+   {
+    "sez": "Consensi e preferenze",
+    "da": "consensi-legenda",
+    "a": "notifiche-app",
+    "coda": "input.",
+    "testa": "legenda",
+    "stacco": 14
+   }
+  ],
+  "interni": [
+   8,
+   4
+  ],
+  "altezzaForm": 0
+ }
+}

@@ -712,3 +712,57 @@ c'è, si mette al posto del segnaposto.
 
 ✅ **Chiusa il 28/09 notte** (commento dell'utente, «usa quella del paesaggio»): l'anatomia usa la foto del paesaggio che il
 componente ha già nella sua main (`cards-picture-mosaic-04a`), schiarita come le altre foto delle anatomie. Il segnaposto è tolto.
+
+## §15 — Bandiere dei paesi per la tendina dei prefissi (02/10)
+
+La library illustrazioni e icone ha **una bandiera sola**, `Bandiere/Italia` (cercate per nome: Francia, Germania, Svizzera,
+Austria, Belgio non esistono). La tendina custom dei prefissi (WIP, `casistiche · C15`) le usa nell'elenco: Italia è
+l'istanza remota, le altre il segnaposto dichiarato `dettaglio/000a-placeholder-c`, col nome del nodo
+`Bandiere/<paese> → segnaposto (manca in libreria)`. Nell'HTML della prova sono disegnate a bande in SVG da `form-boxed.js`
+(solo per far vedere la resa). **Richiesta**: un set `Bandiere/*` 24 × 16 almeno per i paesi UE e i primi paesi di
+provenienza (Albania, Marocco, Romania, Ucraina, Cina, Filippine, India, Brasile, Perù, Moldavia, Tunisia), col bordo grigio
+da 1 per le bandiere chiare.
+
+## §23 — Mini illustrazioni delle carte Postepay Evolution e BancoPosta (02/10 sera)
+
+La tendina «Come vuoi pagare» della nuova UI dei moduli usa le mini illustrazioni delle carte del kit
+(`assets-da/app/generic/img/payments-*.png`, 53 × 36, @2x). In libreria il set `Carte/Circuiti` ha Mastercard, Maestro,
+Visa, Visa Electron e V Pay (48 × 32), ma **non** ha:
+
+- `payments-ppevo` — Postepay Evolution (42 × 28 nel kit);
+- `payments-bp` — carta BancoPosta (48 × 32 nel kit);
+- `payments-PagaPp` — in Figma c'è solo come componente **locale** su `toggle-boxed-group`, non in libreria.
+
+In Figma (WIP, caso C15) stanno come `dettaglio/000a-placeholder-c` 36 × 24 col nome
+`payments-<nome> (…) → segnaposto (manca in libreria)`. Si chiede di aggiungerle a `Carte/Circuiti`, stessa scatola 48 × 32.
+
+## §24 — `007b-expand-less-m`, la freccia «su» (02/10 sera)
+
+Nei campi misti e nelle tendine custom la freccia si gira quando l'elenco è aperto (HTML: rotazione di 180°). In Figma la
+rotazione non si può sovrascrivere dentro un'istanza, e la freccia «su» (`007b-expand-less-m`, che il kit ha in
+`iconset/`) in libreria non risulta: il caso C9 aperto mostra quindi la freccia «giù». Si chiede di aggiungerla.
+
+## §25 — Icone d'esito per fondo scuro (02/10 sera)
+
+Le icone di stato dei campi (`input-state-error.svg`, `-success.svg`, `-warning.svg`, e lo stato dei requisiti) sono
+pillole piene nei colori chiari del kit: sul box del tema scuro proposto (#313335) non reggono — errore #BA1B1B 1,97:1,
+valido #047B42 2,37:1, attenzione #E47701 4,19:1 ma il segno bianco sopra fa 3,03:1 (servono 3:1 per un elemento
+grafico, WCAG 1.4.11). **Si chiedono le varianti per fondo scuro**: pillola nella tinta chiara dello stato (#F2A6A6,
+#7DD9A0, #FFB95C) e segno #1A1C1E. Ripiego nel modulo di prova (`tema-scuro-proposta.css`): lo stesso disegno in data
+URI con quei colori (pillola sul box 6,51 · 7,43 · 7,46). Il kit non ha un tema scuro: la richiesta vale se la proposta
+passa.
+
+## §26 — Icona d'errore dei campi senza la × (02/10 notte) — da chiedere SOLO se il gruppo sceglie A o C
+
+Commento in Figma sul riquadro M5 · errore: la pillola d'errore del kit (`input-state-error.svg`, × bianca su rosso) nel box
+sta accanto alla × che svuota il campo (`009a-close-m`), e si legge come un comando o come «cancella». Prova nel modulo
+(«Prove da decidere · l’icona dell’errore», `consegna/nuova-ui-moduli/`), tre alternative:
+
+- **A** — la pillola del kit col segno «!» in rosso (`#BA1B1B`, segno bianco), cioè `input-state-warning.svg` ricolorata;
+  l'attenzione passa al triangolo `004a-warning-m` dell'iconset. **Asset nuovo**: `input-state-error` con «!» (e la sua
+  variante per fondo scuro, v. §25).
+- **B** — solo icone che il kit ha già (`003a-error-m`, `004a-warning-m`, `010a-check-m`): **nessuna richiesta**.
+- **C** — un ottagono pieno rosso con «!», disegnato come le pillole (16 × 16, segno 1,5 come la pillola d'attenzione).
+  **Forma nuova** da chiedere.
+
+Nel modulo le forme nuove sono SVG in linea, segnaposto della proposta. Consiglio della prova: B, quindi oggi niente da chiedere.

@@ -1275,3 +1275,73 @@ pagina `#FDFDFD`, 2,83 sull'azzurro della fedbar `#F2F8FF`, **2,65 sul blu dei b
 della navbar `#EEDC00`**; supera la soglia solo su antracite (5,65) e blu scuro (4,34). Il criterio 1.4.11 (contrasto
 dei componenti non testuali) chiede 3:1: l'anello lo raggiunge per un soffio sul bianco e lo manca altrove. Lo spessore
 (3 px) è a posto. Proposta da discutere: un arancione più scuro, o un doppio anello (arancione + bianco interno).
+
+**Ri-misurato il 02/10** (nuova UI dei moduli, `consegna/nuova-ui-moduli/README.md`, «Dimensioni e spaziature»). Sul grigio del
+campo `#F7F7F9` il contrasto è **2,78:1**; la soglia di WCAG 2.2 1.4.11 (3:1) è mancata su fondo pagina e su campo, e tenuta solo
+sul bianco (3,03). **Proposta minima per il kit: `#DA7201`**, la stessa tinta scurita di poco, che arriva a 3,03–3,30:1 su tutti
+e quattro i fondi misurati. Va cambiata in tutto il kit o in nessun posto: due colori di
+focus ring nella stessa pagina sono peggio di uno al limite. In alternativa la nuova UI propone il **blu `#0047BB` con distacco di
+2 px** e alone bianco (tecnica W3C C40): 7,88:1 sul fondo pagina, 5,68 sul giallo della navbar, e l'alone regge i fondi blu e scuri
+(`focus-ring-proposta.css`, non inclusa nel modulo). Questa voce e §50 del 24/09 descrivono lo stesso difetto: vale la più recente.
+
+### §54 · `form-01.shtml` scorre in orizzontale di 6 px a 360 e 414 (02/10)
+
+`pages/posteit-area/form-generic/form-01.shtml`, finestra di **360 e 414 px**: la pagina scorre in orizzontale di **6 px**.
+A sbordare è l'**header**, una `.row` più larga del contenitore (la struttura di pagina, non il modulo): il difetto si presenta
+identico su `form-01.shtml` così com'è e sulla pagina con la nuova UI, che ha lo stesso guscio, quindi **non viene dai campi**.
+Misurato il 02/10 con la sonda della nuova UI (`consegna/nuova-ui-moduli/verifica.mjs`, `scrollWidth` contro `clientWidth` a 360
+e 414). Conseguenza: a larghezza mobile compare uno scroll orizzontale involontario (WCAG 1.4.10 chiede di non scorrere in due
+direzioni a 320 CSS px). Rimedio nel kit: individuare la `.row` dell'header che eccede il contenitore e riportarla dentro (causa esatta da misurare).
+
+### §55 · Cursore della vetrina: due esempi su tre puntano a un `datalist` che non esiste (02/10)
+
+`includes-da/object/pills-light-genericform-otherelements.html:723` e `:739`: gli `input type="range"` hanno
+`list="marcator0"` e `list="marcator1"`, ma i `datalist` si chiamano `marcatori0` e `marcatori1` (`:726`, `:742`). Il terzo
+esempio (`:755`, `marcatori2`) è giusto. Verificato sul DOM di `ui-elements-form.shtml` il 02/10 notte: `input.list` vale
+`null` sui primi due, quindi le tacche del cursore non sono collegate. Rimedio: correggere i due `list` (o gli id).
+*Non è un difetto*, e lo scrivo perché è stato creduto tale: il blocco commentato `core.css:6377-6384` (focus del pomello
+con `orange`) è un doppione morto; il focus vero c'è a `core.css:1458-1464` (anello `#E47701` da 4 px attorno al pomello,
+provato da tastiera). Il suo contrasto ricade nel §50.
+
+### §56 · Radio disabilitate senza il motivo, e due attributi `class` sulla stessa etichetta (02/10)
+
+`includes-da/object/pills-light-genericform.html:859-878` (vetrina `ui-elements-form`): le radio spente sono `disabled` e il
+perché non c'è — l'etichetta dice «Radio di esempio 3 - Disabled». Una scelta spenta senza motivo non si capisce (WCAG
+1.4.1 se resta il solo grigio; GOV.UK e W3C APG raccomandano di dire perché, o di non mostrarla). Nella stessa riga le
+`label` hanno **due** attributi `class` (`class="control-label" … class="disabled"`): il browser tiene il primo, quindi
+`.disabled` non arriva mai. E la `legend` sta dentro un `div.form-group` invece di essere il primo figlio del `fieldset`,
+quindi non dà il nome al gruppo (lo recupera in parte l'`aria-labelledby` delle radio). Rimedio proposto nella nuova UI
+(INVENTARIO Q43): `aria-disabled` col motivo in un `.tag` collegato da `aria-describedby`.
+
+### §57 · La pillola d'attenzione `#E47701` dell'etichetta sta sotto 3:1 (02/10)
+
+`assets-da/app/generic/img/input-state-warning.svg` (usata da `core.css:7986`): pillola piena `#E47701`. Contrasto
+(formula WCAG 2.2): **3,03:1** sul bianco del pannello, **2,98:1** sul fondo pagina `#FDFDFD`, **2,83:1** sul fondo dei
+campi della nuova UI `#F7F7F9`. È un oggetto grafico che porta lo stato (WCAG 1.4.11 chiede 3:1): sul fondo pagina non ci
+arriva. È la stessa tinta del focus ring (§50) e va decisa insieme; nella nuova UI le prove A e B dell'icona d'errore usano
+il triangolo `#A85700` (4,9:1 sul box).
+
+### §58 · Filtri «Importo minimo» e «Importo massimo» di conti e carte: `type="number"`, € prima, nessuna regola fra i due (02/10)
+
+`pages/posteit-area/private/myposte/bpol/conti.shtml:676-704` e `carte.shtml:792-820`: due `input type="number"` con
+l'addon `&euro;` **prima** del numero e `value="540.00"` in tutti e quattro. Nessun `min`/`max`, nessuno script che controlli
+che il massimo non sia sotto il minimo: si invia con «Applica e cerca» qualunque coppia. `type="number"` cambia il valore con
+la rotella del mouse e mostra il punto decimale («540.00»), contro la scrittura italiana; GOV.UK lo sconsiglia per gli importi.
+Proposta nella nuova UI: INVENTARIO Q45 (testo con `inputmode="decimal"`, € dopo la cifra, errore sul solo «A»).
+
+### §59 · Filtri di `cerca-mappa`: un `radiogroup` di radio che hanno un nome ciascuna, più un bottone (02/10)
+
+`pages/posteit-area/cerca/cerca-mappa.shtml:109`: `fieldset role="radiogroup" aria-label="filtro di ricerca"` contiene il
+bottone «Filtri» e nove chip `input type="radio"` con `name` tutti diversi (`options-choose22` … `30`). Ogni radio è un
+gruppo da sola: una volta scelta **non si toglie più**, le frecce non passano dall'una all'altra, e il lettore di schermo
+annuncia un gruppo a scelta singola che si comporta come nove scelte indipendenti. Rimedio: checkbox in un `fieldset` con
+la legenda (filtri a scelta multipla) e il bottone fuori dal gruppo. Nella nuova UI: INVENTARIO Q42.
+⚠ La prima stesura in `consegna/nuova-ui-moduli/CENSIMENTO-CONTROLLI.md` §2 diceva «contiene bottoni, non radio»: le radio
+ci sono, il difetto è il nome diverso per ciascuna.
+
+### §60 · I comandi nel campo della vetrina sono link `<a href="#">`, non bottoni (02/10)
+
+`includes-da/object/pills-light-genericform.html:336` (occhio della password, `title="Visualizza il contenuto nascosto"`) e
+`:382` («Localizzami»): il comando dentro l'addon è un `<a href="#">` col solo `title`. Un link senza destinazione porta in
+cima alla pagina se lo script manca, si annuncia come link e non come comando, e non dice lo stato (mostrata / nascosta).
+Rimedio: `<button type="button">` col nome dell'azione e `aria-pressed` per l'occhio (nella nuova UI: INVENTARIO Q10).

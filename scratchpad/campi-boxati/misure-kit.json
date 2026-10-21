@@ -1,0 +1,4592 @@
+{
+ "__prova-boxed.html@360": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     12,
+     403,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     403,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     12,
+     493,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     493,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     12,
+     583,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     583,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     673,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     673,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     763,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     837,
+     336,
+     20
+    ],
+    "gruppo": [
+     12,
+     763,
+     336,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    1023,
+    48,
+    66
+   ],
+   [
+    64,
+    1023,
+    48,
+    66
+   ],
+   [
+    116,
+    1023,
+    48,
+    66
+   ],
+   [
+    168,
+    1023,
+    48,
+    66
+   ],
+   [
+    220,
+    1023,
+    48,
+    66
+   ],
+   [
+    272,
+    1023,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    360,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    336,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    336,
+    926
+   ],
+   "h2": [
+    12,
+    271,
+    336,
+    36
+   ],
+   "p": [
+    12,
+    315,
+    336,
+    72
+   ],
+   "hr": [
+    12,
+    901,
+    336,
+    16
+   ],
+   "radio": [
+    12,
+    925,
+    50,
+    38
+   ],
+   "otp": [
+    12,
+    995,
+    336,
+    146
+   ],
+   "bottoni": [
+    12,
+    1173,
+    336,
+    128
+   ],
+   "footer": [
+    0,
+    1349,
+    360,
+    285
+   ]
+  },
+  "main": [
+   12,
+   230,
+   336,
+   1079
+  ],
+  "doc": 1634
+ },
+ "__prova-boxed.html@414": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     12,
+     403,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     403,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     12,
+     493,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     493,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     12,
+     583,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     583,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     673,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     673,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     763,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     837,
+     390,
+     20
+    ],
+    "gruppo": [
+     12,
+     763,
+     390,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    1023,
+    48,
+    66
+   ],
+   [
+    64,
+    1023,
+    48,
+    66
+   ],
+   [
+    116,
+    1023,
+    48,
+    66
+   ],
+   [
+    168,
+    1023,
+    48,
+    66
+   ],
+   [
+    220,
+    1023,
+    48,
+    66
+   ],
+   [
+    272,
+    1023,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    414,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    390,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    390,
+    926
+   ],
+   "h2": [
+    12,
+    271,
+    390,
+    36
+   ],
+   "p": [
+    12,
+    315,
+    390,
+    72
+   ],
+   "hr": [
+    12,
+    901,
+    390,
+    16
+   ],
+   "radio": [
+    12,
+    925,
+    50,
+    38
+   ],
+   "otp": [
+    12,
+    995,
+    390,
+    146
+   ],
+   "bottoni": [
+    12,
+    1173,
+    390,
+    128
+   ],
+   "footer": [
+    0,
+    1349,
+    414,
+    265
+   ]
+  },
+  "main": [
+   12,
+   230,
+   390,
+   1079
+  ],
+  "doc": 1614
+ },
+ "__prova-boxed.html@767": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     12,
+     379,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     379,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     12,
+     469,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     469,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     12,
+     559,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     559,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     649,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     649,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     739,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     813,
+     743,
+     20
+    ],
+    "gruppo": [
+     12,
+     739,
+     743,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    999,
+    48,
+    66
+   ],
+   [
+    64,
+    999,
+    48,
+    66
+   ],
+   [
+    116,
+    999,
+    48,
+    66
+   ],
+   [
+    168,
+    999,
+    48,
+    66
+   ],
+   [
+    220,
+    999,
+    48,
+    66
+   ],
+   [
+    272,
+    999,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    767,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    743,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    743,
+    902
+   ],
+   "h2": [
+    12,
+    271,
+    743,
+    36
+   ],
+   "p": [
+    12,
+    315,
+    743,
+    48
+   ],
+   "hr": [
+    12,
+    877,
+    743,
+    16
+   ],
+   "radio": [
+    12,
+    901,
+    50,
+    38
+   ],
+   "otp": [
+    12,
+    971,
+    743,
+    146
+   ],
+   "bottoni": [
+    12,
+    1149,
+    743,
+    128
+   ],
+   "footer": [
+    0,
+    1325,
+    767,
+    265
+   ]
+  },
+  "main": [
+   12,
+   230,
+   743,
+   1055
+  ],
+  "doc": 1590
+ },
+ "__prova-boxed.html@768": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     49,
+     448,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     49,
+     448,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     396,
+     448,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     396,
+     448,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     49,
+     538,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     49,
+     538,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     396,
+     538,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     396,
+     538,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     49,
+     628,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": [
+     49,
+     702,
+     323,
+     20
+    ],
+    "gruppo": [
+     49,
+     628,
+     323,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    49,
+    878,
+    48,
+    66
+   ],
+   [
+    101,
+    878,
+    48,
+    66
+   ],
+   [
+    153,
+    878,
+    48,
+    66
+   ],
+   [
+    205,
+    878,
+    48,
+    66
+   ],
+   [
+    257,
+    878,
+    48,
+    66
+   ],
+   [
+    309,
+    878,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    768,
+    130
+   ],
+   "stepper": [
+    24,
+    226,
+    720,
+    48
+   ],
+   "pannello": [
+    24,
+    315,
+    720,
+    706
+   ],
+   "h2": [
+    49,
+    340,
+    670,
+    36
+   ],
+   "p": [
+    49,
+    384,
+    670,
+    48
+   ],
+   "hr": [
+    49,
+    766,
+    670,
+    16
+   ],
+   "radio": [
+    49,
+    790,
+    50,
+    28
+   ],
+   "otp": [
+    49,
+    850,
+    323,
+    146
+   ],
+   "bottoni": [
+    24,
+    1045,
+    720,
+    68
+   ],
+   "footer": [
+    0,
+    1153,
+    768,
+    177
+   ]
+  },
+  "main": [
+   24,
+   314,
+   720,
+   799
+  ],
+  "doc": 1330
+ },
+ "__prova-boxed.html@1024": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     67,
+     451,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     67,
+     451,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     524,
+     451,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     524,
+     451,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     67,
+     541,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     67,
+     541,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     524,
+     541,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     524,
+     541,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     67,
+     631,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": [
+     67,
+     705,
+     433,
+     20
+    ],
+    "gruppo": [
+     67,
+     631,
+     433,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    67,
+    881,
+    48,
+    66
+   ],
+   [
+    119,
+    881,
+    48,
+    66
+   ],
+   [
+    171,
+    881,
+    48,
+    66
+   ],
+   [
+    223,
+    881,
+    48,
+    66
+   ],
+   [
+    275,
+    881,
+    48,
+    66
+   ],
+   [
+    327,
+    881,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    1024,
+    157
+   ],
+   "stepper": [
+    42,
+    253,
+    940,
+    48
+   ],
+   "pannello": [
+    42,
+    342,
+    940,
+    682
+   ],
+   "h2": [
+    67,
+    367,
+    890,
+    36
+   ],
+   "p": [
+    67,
+    411,
+    890,
+    24
+   ],
+   "hr": [
+    67,
+    769,
+    890,
+    16
+   ],
+   "radio": [
+    67,
+    793,
+    50,
+    28
+   ],
+   "otp": [
+    67,
+    853,
+    433,
+    146
+   ],
+   "bottoni": [
+    42,
+    1056,
+    940,
+    68
+   ],
+   "footer": [
+    0,
+    1164,
+    1024,
+    177
+   ]
+  },
+  "main": [
+   42,
+   341,
+   940,
+   783
+  ],
+  "doc": 1341
+ },
+ "__prova-boxed.html@1440": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     272,
+     463,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     272,
+     463,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     732,
+     463,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     732,
+     463,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     272,
+     553,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     272,
+     553,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     732,
+     553,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     732,
+     553,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     272,
+     643,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     21
+    ],
+    "labelFont": "16px/24px rgb(93, 94, 97)",
+    "valore": "",
+    "valorePad": "32px",
+    "nota": [
+     272,
+     717,
+     436,
+     20
+    ],
+    "gruppo": [
+     272,
+     643,
+     436,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    272,
+    893,
+    48,
+    66
+   ],
+   [
+    324,
+    893,
+    48,
+    66
+   ],
+   [
+    376,
+    893,
+    48,
+    66
+   ],
+   [
+    428,
+    893,
+    48,
+    66
+   ],
+   [
+    480,
+    893,
+    48,
+    66
+   ],
+   [
+    532,
+    893,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    1440,
+    169
+   ],
+   "stepper": [
+    247,
+    265,
+    946,
+    48
+   ],
+   "pannello": [
+    247,
+    354,
+    946,
+    682
+   ],
+   "h2": [
+    272,
+    379,
+    896,
+    36
+   ],
+   "p": [
+    272,
+    423,
+    896,
+    24
+   ],
+   "hr": [
+    272,
+    781,
+    896,
+    16
+   ],
+   "radio": [
+    272,
+    805,
+    50,
+    28
+   ],
+   "otp": [
+    272,
+    865,
+    436,
+    146
+   ],
+   "bottoni": [
+    247,
+    1068,
+    946,
+    68
+   ],
+   "footer": [
+    0,
+    1176,
+    1440,
+    177
+   ]
+  },
+  "main": [
+   247,
+   353,
+   946,
+   783
+  ],
+  "doc": 1353
+ },
+ "__prova-boxed-pieno.html@360": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     12,
+     403,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     403,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     12,
+     493,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "2",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     493,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     12,
+     583,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "45,60",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     583,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     673,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "11/12/2026",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     673,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     763,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Primo invio",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     837,
+     336,
+     20
+    ],
+    "gruppo": [
+     12,
+     763,
+     336,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    1023,
+    48,
+    66
+   ],
+   [
+    64,
+    1023,
+    48,
+    66
+   ],
+   [
+    116,
+    1023,
+    48,
+    66
+   ],
+   [
+    168,
+    1023,
+    48,
+    66
+   ],
+   [
+    220,
+    1023,
+    48,
+    66
+   ],
+   [
+    272,
+    1023,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    360,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    336,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    336,
+    926
+   ],
+   "h2": [
+    12,
+    271,
+    336,
+    36
+   ],
+   "p": [
+    12,
+    315,
+    336,
+    72
+   ],
+   "hr": [
+    12,
+    901,
+    336,
+    16
+   ],
+   "radio": [
+    12,
+    925,
+    50,
+    38
+   ],
+   "otp": [
+    12,
+    995,
+    336,
+    146
+   ],
+   "bottoni": [
+    12,
+    1173,
+    336,
+    128
+   ],
+   "footer": [
+    0,
+    1349,
+    360,
+    285
+   ]
+  },
+  "main": [
+   12,
+   230,
+   336,
+   1079
+  ],
+  "doc": 1634
+ },
+ "__prova-boxed-pieno.html@414": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     12,
+     403,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     403,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     12,
+     493,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "2",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     493,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     12,
+     583,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "45,60",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     583,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     673,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "11/12/2026",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     673,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     763,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Primo invio",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     837,
+     390,
+     20
+    ],
+    "gruppo": [
+     12,
+     763,
+     390,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    1023,
+    48,
+    66
+   ],
+   [
+    64,
+    1023,
+    48,
+    66
+   ],
+   [
+    116,
+    1023,
+    48,
+    66
+   ],
+   [
+    168,
+    1023,
+    48,
+    66
+   ],
+   [
+    220,
+    1023,
+    48,
+    66
+   ],
+   [
+    272,
+    1023,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    414,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    390,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    390,
+    926
+   ],
+   "h2": [
+    12,
+    271,
+    390,
+    36
+   ],
+   "p": [
+    12,
+    315,
+    390,
+    72
+   ],
+   "hr": [
+    12,
+    901,
+    390,
+    16
+   ],
+   "radio": [
+    12,
+    925,
+    50,
+    38
+   ],
+   "otp": [
+    12,
+    995,
+    390,
+    146
+   ],
+   "bottoni": [
+    12,
+    1173,
+    390,
+    128
+   ],
+   "footer": [
+    0,
+    1349,
+    414,
+    265
+   ]
+  },
+  "main": [
+   12,
+   230,
+   390,
+   1079
+  ],
+  "doc": 1614
+ },
+ "__prova-boxed-pieno.html@767": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     12,
+     379,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     379,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     12,
+     469,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "2",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     469,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     12,
+     559,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "45,60",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     559,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     649,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "11/12/2026",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     649,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     739,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Primo invio",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     813,
+     743,
+     20
+    ],
+    "gruppo": [
+     12,
+     739,
+     743,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    999,
+    48,
+    66
+   ],
+   [
+    64,
+    999,
+    48,
+    66
+   ],
+   [
+    116,
+    999,
+    48,
+    66
+   ],
+   [
+    168,
+    999,
+    48,
+    66
+   ],
+   [
+    220,
+    999,
+    48,
+    66
+   ],
+   [
+    272,
+    999,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    767,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    743,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    743,
+    902
+   ],
+   "h2": [
+    12,
+    271,
+    743,
+    36
+   ],
+   "p": [
+    12,
+    315,
+    743,
+    48
+   ],
+   "hr": [
+    12,
+    877,
+    743,
+    16
+   ],
+   "radio": [
+    12,
+    901,
+    50,
+    38
+   ],
+   "otp": [
+    12,
+    971,
+    743,
+    146
+   ],
+   "bottoni": [
+    12,
+    1149,
+    743,
+    128
+   ],
+   "footer": [
+    0,
+    1325,
+    767,
+    265
+   ]
+  },
+  "main": [
+   12,
+   230,
+   743,
+   1055
+  ],
+  "doc": 1590
+ },
+ "__prova-boxed-pieno.html@768": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     49,
+     448,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     49,
+     448,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     396,
+     448,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "2",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     396,
+     448,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     49,
+     538,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "45,60",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     49,
+     538,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     396,
+     538,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "11/12/2026",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     396,
+     538,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     49,
+     628,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Primo invio",
+    "valorePad": "32px",
+    "nota": [
+     49,
+     702,
+     323,
+     20
+    ],
+    "gruppo": [
+     49,
+     628,
+     323,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    49,
+    878,
+    48,
+    66
+   ],
+   [
+    101,
+    878,
+    48,
+    66
+   ],
+   [
+    153,
+    878,
+    48,
+    66
+   ],
+   [
+    205,
+    878,
+    48,
+    66
+   ],
+   [
+    257,
+    878,
+    48,
+    66
+   ],
+   [
+    309,
+    878,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    768,
+    130
+   ],
+   "stepper": [
+    24,
+    226,
+    720,
+    48
+   ],
+   "pannello": [
+    24,
+    315,
+    720,
+    706
+   ],
+   "h2": [
+    49,
+    340,
+    670,
+    36
+   ],
+   "p": [
+    49,
+    384,
+    670,
+    48
+   ],
+   "hr": [
+    49,
+    766,
+    670,
+    16
+   ],
+   "radio": [
+    49,
+    790,
+    50,
+    28
+   ],
+   "otp": [
+    49,
+    850,
+    323,
+    146
+   ],
+   "bottoni": [
+    24,
+    1045,
+    720,
+    68
+   ],
+   "footer": [
+    0,
+    1153,
+    768,
+    177
+   ]
+  },
+  "main": [
+   24,
+   314,
+   720,
+   799
+  ],
+  "doc": 1330
+ },
+ "__prova-boxed-pieno.html@1024": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     67,
+     451,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     67,
+     451,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     524,
+     451,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "2",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     524,
+     451,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     67,
+     541,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "45,60",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     67,
+     541,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     524,
+     541,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "11/12/2026",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     524,
+     541,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     67,
+     631,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Primo invio",
+    "valorePad": "32px",
+    "nota": [
+     67,
+     705,
+     433,
+     20
+    ],
+    "gruppo": [
+     67,
+     631,
+     433,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    67,
+    881,
+    48,
+    66
+   ],
+   [
+    119,
+    881,
+    48,
+    66
+   ],
+   [
+    171,
+    881,
+    48,
+    66
+   ],
+   [
+    223,
+    881,
+    48,
+    66
+   ],
+   [
+    275,
+    881,
+    48,
+    66
+   ],
+   [
+    327,
+    881,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    1024,
+    157
+   ],
+   "stepper": [
+    42,
+    253,
+    940,
+    48
+   ],
+   "pannello": [
+    42,
+    342,
+    940,
+    682
+   ],
+   "h2": [
+    67,
+    367,
+    890,
+    36
+   ],
+   "p": [
+    67,
+    411,
+    890,
+    24
+   ],
+   "hr": [
+    67,
+    769,
+    890,
+    16
+   ],
+   "radio": [
+    67,
+    793,
+    50,
+    28
+   ],
+   "otp": [
+    67,
+    853,
+    433,
+    146
+   ],
+   "bottoni": [
+    42,
+    1056,
+    940,
+    68
+   ],
+   "footer": [
+    0,
+    1164,
+    1024,
+    177
+   ]
+  },
+  "main": [
+   42,
+   341,
+   940,
+   783
+  ],
+  "doc": 1341
+ },
+ "__prova-boxed-pieno.html@1440": {
+  "campi": [
+   {
+    "id": "b-tipo",
+    "box": "form-control",
+    "boxR": [
+     272,
+     463,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Tipo di prodotto",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     272,
+     463,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-qta",
+    "box": "form-control",
+    "boxR": [
+     732,
+     463,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Quantità",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "2",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     732,
+     463,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-imp",
+    "box": "input-group",
+    "boxR": [
+     272,
+     553,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Importo",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "45,60",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     272,
+     553,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-data",
+    "box": "input-group",
+    "boxR": [
+     732,
+     553,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data",
+    "labelDalBox": [
+     57,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "11/12/2026",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     732,
+     553,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "b-nome",
+    "box": "form-control",
+    "boxR": [
+     272,
+     643,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Nome",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Primo invio",
+    "valorePad": "32px",
+    "nota": [
+     272,
+     717,
+     436,
+     20
+    ],
+    "gruppo": [
+     272,
+     643,
+     436,
+     118
+    ]
+   }
+  ],
+  "otp": [
+   [
+    272,
+    893,
+    48,
+    66
+   ],
+   [
+    324,
+    893,
+    48,
+    66
+   ],
+   [
+    376,
+    893,
+    48,
+    66
+   ],
+   [
+    428,
+    893,
+    48,
+    66
+   ],
+   [
+    480,
+    893,
+    48,
+    66
+   ],
+   [
+    532,
+    893,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    1440,
+    169
+   ],
+   "stepper": [
+    247,
+    265,
+    946,
+    48
+   ],
+   "pannello": [
+    247,
+    354,
+    946,
+    682
+   ],
+   "h2": [
+    272,
+    379,
+    896,
+    36
+   ],
+   "p": [
+    272,
+    423,
+    896,
+    24
+   ],
+   "hr": [
+    272,
+    781,
+    896,
+    16
+   ],
+   "radio": [
+    272,
+    805,
+    50,
+    28
+   ],
+   "otp": [
+    272,
+    865,
+    436,
+    146
+   ],
+   "bottoni": [
+    247,
+    1068,
+    946,
+    68
+   ],
+   "footer": [
+    0,
+    1176,
+    1440,
+    177
+   ]
+  },
+  "main": [
+   247,
+   353,
+   946,
+   783
+  ],
+  "doc": 1353
+ },
+ "__prova-boxed-stati.html@360": {
+  "campi": [
+   {
+    "id": "s-cf",
+    "box": "form-control",
+    "boxR": [
+     12,
+     323,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(186, 27, 27)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Codice fiscale",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(186, 27, 27)",
+    "valore": "BNCFNC21T51F839O",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     397,
+     336,
+     20
+    ],
+    "gruppo": [
+     12,
+     323,
+     336,
+     118
+    ]
+   },
+   {
+    "id": "s-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     441,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "20/12/2021",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     515,
+     336,
+     20
+    ],
+    "gruppo": [
+     12,
+     441,
+     336,
+     118
+    ]
+   },
+   {
+    "id": "s-tel",
+    "box": "input-group",
+    "boxR": [
+     12,
+     559,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Numero cellulare",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "1234567",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     559,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "s-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     649,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Luogo di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Orvieto",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     649,
+     336,
+     90
+    ]
+   },
+   {
+    "id": "s-comune",
+    "box": "form-control",
+    "boxR": [
+     12,
+     885,
+     336,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Comune di nascita",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     885,
+     336,
+     90
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    767,
+    38.5,
+    66
+   ],
+   [
+    54.5,
+    767,
+    38.5,
+    66
+   ],
+   [
+    97,
+    767,
+    38.5,
+    66
+   ],
+   [
+    139.5,
+    767,
+    38.5,
+    66
+   ],
+   [
+    182,
+    767,
+    38.5,
+    66
+   ],
+   [
+    224.5,
+    767,
+    38.5,
+    66
+   ],
+   [
+    267,
+    767,
+    38.5,
+    66
+   ],
+   [
+    309.5,
+    767,
+    38.5,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    360,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    336,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    336,
+    760
+   ],
+   "h2": [
+    12,
+    271,
+    336,
+    36
+   ],
+   "p": null,
+   "hr": null,
+   "radio": null,
+   "otp": [
+    12,
+    739,
+    336,
+    146
+   ],
+   "bottoni": null,
+   "footer": [
+    0,
+    1047,
+    360,
+    285
+   ]
+  },
+  "main": [
+   12,
+   230,
+   336,
+   777
+  ],
+  "doc": 1332
+ },
+ "__prova-boxed-stati.html@414": {
+  "campi": [
+   {
+    "id": "s-cf",
+    "box": "form-control",
+    "boxR": [
+     12,
+     323,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(186, 27, 27)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Codice fiscale",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(186, 27, 27)",
+    "valore": "BNCFNC21T51F839O",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     397,
+     390,
+     20
+    ],
+    "gruppo": [
+     12,
+     323,
+     390,
+     118
+    ]
+   },
+   {
+    "id": "s-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     441,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "20/12/2021",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     515,
+     390,
+     20
+    ],
+    "gruppo": [
+     12,
+     441,
+     390,
+     118
+    ]
+   },
+   {
+    "id": "s-tel",
+    "box": "input-group",
+    "boxR": [
+     12,
+     559,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Numero cellulare",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "1234567",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     559,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "s-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     649,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Luogo di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Orvieto",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     649,
+     390,
+     90
+    ]
+   },
+   {
+    "id": "s-comune",
+    "box": "form-control",
+    "boxR": [
+     12,
+     885,
+     390,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Comune di nascita",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     885,
+     390,
+     90
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    767,
+    45.25,
+    66
+   ],
+   [
+    61.25,
+    767,
+    45.25,
+    66
+   ],
+   [
+    110.5,
+    767,
+    45.25,
+    66
+   ],
+   [
+    159.75,
+    767,
+    45.25,
+    66
+   ],
+   [
+    209,
+    767,
+    45.25,
+    66
+   ],
+   [
+    258.25,
+    767,
+    45.25,
+    66
+   ],
+   [
+    307.5,
+    767,
+    45.25,
+    66
+   ],
+   [
+    356.75,
+    767,
+    45.25,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    414,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    390,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    390,
+    760
+   ],
+   "h2": [
+    12,
+    271,
+    390,
+    36
+   ],
+   "p": null,
+   "hr": null,
+   "radio": null,
+   "otp": [
+    12,
+    739,
+    390,
+    146
+   ],
+   "bottoni": null,
+   "footer": [
+    0,
+    1047,
+    414,
+    265
+   ]
+  },
+  "main": [
+   12,
+   230,
+   390,
+   777
+  ],
+  "doc": 1312
+ },
+ "__prova-boxed-stati.html@767": {
+  "campi": [
+   {
+    "id": "s-cf",
+    "box": "form-control",
+    "boxR": [
+     12,
+     323,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(186, 27, 27)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Codice fiscale",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(186, 27, 27)",
+    "valore": "BNCFNC21T51F839O",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     397,
+     743,
+     20
+    ],
+    "gruppo": [
+     12,
+     323,
+     743,
+     118
+    ]
+   },
+   {
+    "id": "s-data",
+    "box": "input-group",
+    "boxR": [
+     12,
+     441,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "20/12/2021",
+    "valorePad": "32px",
+    "nota": [
+     12,
+     515,
+     743,
+     20
+    ],
+    "gruppo": [
+     12,
+     441,
+     743,
+     118
+    ]
+   },
+   {
+    "id": "s-tel",
+    "box": "input-group",
+    "boxR": [
+     12,
+     559,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Numero cellulare",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "1234567",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     559,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "s-nome",
+    "box": "form-control",
+    "boxR": [
+     12,
+     649,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Luogo di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Orvieto",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     649,
+     743,
+     90
+    ]
+   },
+   {
+    "id": "s-comune",
+    "box": "form-control",
+    "boxR": [
+     12,
+     885,
+     743,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Comune di nascita",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     12,
+     885,
+     743,
+     90
+    ]
+   }
+  ],
+  "otp": [
+   [
+    12,
+    767,
+    48,
+    66
+   ],
+   [
+    64,
+    767,
+    48,
+    66
+   ],
+   [
+    116,
+    767,
+    48,
+    66
+   ],
+   [
+    168,
+    767,
+    48,
+    66
+   ],
+   [
+    220,
+    767,
+    48,
+    66
+   ],
+   [
+    272,
+    767,
+    48,
+    66
+   ],
+   [
+    324,
+    767,
+    48,
+    66
+   ],
+   [
+    376,
+    767,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    52,
+    767,
+    90
+   ],
+   "stepper": [
+    12,
+    142,
+    743,
+    48
+   ],
+   "pannello": [
+    12,
+    231,
+    743,
+    760
+   ],
+   "h2": [
+    12,
+    271,
+    743,
+    36
+   ],
+   "p": null,
+   "hr": null,
+   "radio": null,
+   "otp": [
+    12,
+    739,
+    743,
+    146
+   ],
+   "bottoni": null,
+   "footer": [
+    0,
+    1047,
+    767,
+    265
+   ]
+  },
+  "main": [
+   12,
+   230,
+   743,
+   777
+  ],
+  "doc": 1312
+ },
+ "__prova-boxed-stati.html@768": {
+  "campi": [
+   {
+    "id": "s-cf",
+    "box": "form-control",
+    "boxR": [
+     49,
+     392,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(186, 27, 27)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Codice fiscale",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(186, 27, 27)",
+    "valore": "BNCFNC21T51F839O",
+    "valorePad": "32px",
+    "nota": [
+     49,
+     466,
+     323,
+     20
+    ],
+    "gruppo": [
+     49,
+     392,
+     323,
+     118
+    ]
+   },
+   {
+    "id": "s-data",
+    "box": "input-group",
+    "boxR": [
+     396,
+     392,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "20/12/2021",
+    "valorePad": "32px",
+    "nota": [
+     396,
+     466,
+     323,
+     20
+    ],
+    "gruppo": [
+     396,
+     392,
+     323,
+     118
+    ]
+   },
+   {
+    "id": "s-tel",
+    "box": "input-group",
+    "boxR": [
+     49,
+     510,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Numero cellulare",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "1234567",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     49,
+     510,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "s-nome",
+    "box": "form-control",
+    "boxR": [
+     396,
+     510,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Luogo di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Orvieto",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     396,
+     510,
+     323,
+     90
+    ]
+   },
+   {
+    "id": "s-comune",
+    "box": "form-control",
+    "boxR": [
+     396,
+     628,
+     323,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Comune di nascita",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     396,
+     628,
+     323,
+     90
+    ]
+   }
+  ],
+  "otp": [
+   [
+    49,
+    628,
+    36.88,
+    66
+   ],
+   [
+    89.88,
+    628,
+    36.88,
+    66
+   ],
+   [
+    130.75,
+    628,
+    36.88,
+    66
+   ],
+   [
+    171.63,
+    628,
+    36.88,
+    66
+   ],
+   [
+    212.5,
+    628,
+    36.88,
+    66
+   ],
+   [
+    253.38,
+    628,
+    36.88,
+    66
+   ],
+   [
+    294.25,
+    628,
+    36.88,
+    66
+   ],
+   [
+    335.13,
+    628,
+    36.88,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    768,
+    130
+   ],
+   "stepper": [
+    24,
+    226,
+    720,
+    48
+   ],
+   "pannello": [
+    24,
+    315,
+    720,
+    456
+   ],
+   "h2": [
+    49,
+    340,
+    670,
+    36
+   ],
+   "p": null,
+   "hr": null,
+   "radio": null,
+   "otp": [
+    49,
+    600,
+    323,
+    146
+   ],
+   "bottoni": null,
+   "footer": [
+    0,
+    835,
+    768,
+    177
+   ]
+  },
+  "main": [
+   24,
+   314,
+   720,
+   481
+  ],
+  "doc": 1012
+ },
+ "__prova-boxed-stati.html@1024": {
+  "campi": [
+   {
+    "id": "s-cf",
+    "box": "form-control",
+    "boxR": [
+     67,
+     419,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(186, 27, 27)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Codice fiscale",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(186, 27, 27)",
+    "valore": "BNCFNC21T51F839O",
+    "valorePad": "32px",
+    "nota": [
+     67,
+     493,
+     433,
+     20
+    ],
+    "gruppo": [
+     67,
+     419,
+     433,
+     118
+    ]
+   },
+   {
+    "id": "s-data",
+    "box": "input-group",
+    "boxR": [
+     524,
+     419,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "20/12/2021",
+    "valorePad": "32px",
+    "nota": [
+     524,
+     493,
+     433,
+     20
+    ],
+    "gruppo": [
+     524,
+     419,
+     433,
+     118
+    ]
+   },
+   {
+    "id": "s-tel",
+    "box": "input-group",
+    "boxR": [
+     67,
+     537,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Numero cellulare",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "1234567",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     67,
+     537,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "s-nome",
+    "box": "form-control",
+    "boxR": [
+     524,
+     537,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Luogo di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Orvieto",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     524,
+     537,
+     433,
+     90
+    ]
+   },
+   {
+    "id": "s-comune",
+    "box": "form-control",
+    "boxR": [
+     524,
+     655,
+     433,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Comune di nascita",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     524,
+     655,
+     433,
+     90
+    ]
+   }
+  ],
+  "otp": [
+   [
+    67,
+    655,
+    48,
+    66
+   ],
+   [
+    119,
+    655,
+    48,
+    66
+   ],
+   [
+    171,
+    655,
+    48,
+    66
+   ],
+   [
+    223,
+    655,
+    48,
+    66
+   ],
+   [
+    275,
+    655,
+    48,
+    66
+   ],
+   [
+    327,
+    655,
+    48,
+    66
+   ],
+   [
+    379,
+    655,
+    48,
+    66
+   ],
+   [
+    431,
+    655,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    1024,
+    157
+   ],
+   "stepper": [
+    42,
+    253,
+    940,
+    48
+   ],
+   "pannello": [
+    42,
+    342,
+    940,
+    456
+   ],
+   "h2": [
+    67,
+    367,
+    890,
+    36
+   ],
+   "p": null,
+   "hr": null,
+   "radio": null,
+   "otp": [
+    67,
+    627,
+    433,
+    146
+   ],
+   "bottoni": null,
+   "footer": [
+    0,
+    870,
+    1024,
+    177
+   ]
+  },
+  "main": [
+   42,
+   341,
+   940,
+   489
+  ],
+  "doc": 1047
+ },
+ "__prova-boxed-stati.html@1440": {
+  "campi": [
+   {
+    "id": "s-cf",
+    "box": "form-control",
+    "boxR": [
+     272,
+     431,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(186, 27, 27)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Codice fiscale",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(186, 27, 27)",
+    "valore": "BNCFNC21T51F839O",
+    "valorePad": "32px",
+    "nota": [
+     272,
+     505,
+     436,
+     20
+    ],
+    "gruppo": [
+     272,
+     431,
+     436,
+     118
+    ]
+   },
+   {
+    "id": "s-data",
+    "box": "input-group",
+    "boxR": [
+     732,
+     431,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Data di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "20/12/2021",
+    "valorePad": "32px",
+    "nota": [
+     732,
+     505,
+     436,
+     20
+    ],
+    "gruppo": [
+     732,
+     431,
+     436,
+     118
+    ]
+   },
+   {
+    "id": "s-tel",
+    "box": "input-group",
+    "boxR": [
+     272,
+     549,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(0, 109, 54)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Numero cellulare",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(0, 109, 54)",
+    "valore": "1234567",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     272,
+     549,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "s-nome",
+    "box": "form-control",
+    "boxR": [
+     732,
+     549,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Luogo di emissione",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "Orvieto",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     732,
+     549,
+     436,
+     90
+    ]
+   },
+   {
+    "id": "s-comune",
+    "box": "form-control",
+    "boxR": [
+     732,
+     667,
+     436,
+     66
+    ],
+    "bordo": "1px rgb(144, 145, 148)",
+    "raggio": "16px",
+    "fondo": "rgb(245, 245, 247)",
+    "label": "Comune di nascita",
+    "labelDalBox": [
+     17,
+     9
+    ],
+    "labelFont": "14px/20px rgb(93, 94, 97)",
+    "valore": "r",
+    "valorePad": "32px",
+    "nota": null,
+    "gruppo": [
+     732,
+     667,
+     436,
+     90
+    ]
+   }
+  ],
+  "otp": [
+   [
+    272,
+    667,
+    48,
+    66
+   ],
+   [
+    324,
+    667,
+    48,
+    66
+   ],
+   [
+    376,
+    667,
+    48,
+    66
+   ],
+   [
+    428,
+    667,
+    48,
+    66
+   ],
+   [
+    480,
+    667,
+    48,
+    66
+   ],
+   [
+    532,
+    667,
+    48,
+    66
+   ],
+   [
+    584,
+    667,
+    48,
+    66
+   ],
+   [
+    636,
+    667,
+    48,
+    66
+   ]
+  ],
+  "blocchi": {
+   "abstract": [
+    0,
+    64,
+    1440,
+    169
+   ],
+   "stepper": [
+    247,
+    265,
+    946,
+    48
+   ],
+   "pannello": [
+    247,
+    354,
+    946,
+    456
+   ],
+   "h2": [
+    272,
+    379,
+    896,
+    36
+   ],
+   "p": null,
+   "hr": null,
+   "radio": null,
+   "otp": [
+    272,
+    639,
+    436,
+    146
+   ],
+   "bottoni": null,
+   "footer": [
+    0,
+    882,
+    1440,
+    177
+   ]
+  },
+  "main": [
+   247,
+   353,
+   946,
+   489
+  ],
+  "doc": 1059
+ }
+}
