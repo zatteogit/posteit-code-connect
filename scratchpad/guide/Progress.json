@@ -743,7 +743,7 @@
     },
     {
      "fare": {
-      "testo": "Usa l’anello nella pagina del profilo: l’avatar dell’header ha un anello suo, `.progress-bar-circle`, di 64 px.",
+      "testo": "Usa l’anello nella pagina del profilo: l’avatar dell’header ha un anello suo, da 32 px, che fa parte di `.user`.",
       "fonte": "Raccomandazione",
       "esempio": {
        "pezzi": [
@@ -782,10 +782,8 @@
         {
          "pezzi": [
           {
-           "set": ".progress-bar-circle",
-           "valori": {
-            "state": "100%"
-           }
+           "set": ".user",
+           "valori": {}
           },
           {
            "titolo": "Livello del profilo: Completo (100%)",

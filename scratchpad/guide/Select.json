@@ -71,7 +71,10 @@
     "chip": [
      "has-supporting-text:on"
     ],
-    "testo": "Con `has-supporting-text` compare un helper text che spiega perché si chiede il dato o che cosa cambia con la scelta."
+    "testo": "Con `has-supporting-text` compare un helper text che spiega perché si chiede il dato o che cosa cambia con la scelta.",
+    "testi": {
+     "Label": "Provincia"
+    }
    }
   ]
  },

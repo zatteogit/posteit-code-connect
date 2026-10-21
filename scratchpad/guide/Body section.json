@@ -505,7 +505,10 @@
      "chip": [
       "wrap=multiwrap"
      ],
-     "testo": "Un blocco di un gruppo con fondo pieno: cambia la spaziatura, non la struttura. Sotto lascia 8 px, perché il blocco successivo continua lo stesso fondo."
+     "testo": "Un blocco di un gruppo con fondo pieno: cambia la spaziatura, non la struttura. Sotto lascia 8 px, perché il blocco successivo continua lo stesso fondo.",
+     "testi": {
+      "Lorem ipsum dolor": "I nostri servizi"
+     }
     }
    ]
   },

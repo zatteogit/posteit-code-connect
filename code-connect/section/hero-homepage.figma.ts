@@ -9,7 +9,7 @@ const instance = figma.selectedInstance
 // `.hero-h-scroll` con dentro `.hero-h-scroll-controls` (i controlli) e n
 // `.hero-h-scroll-element` (i pannelli), content-hero-00.html righe 1-26.
 // In Figma il componente porta lo slot `Slide` per il pannello, l'istanza
-// `.atoms/carousel-b` coi puntini e la pausa, e le due frecce: è il carosello
+// `.hero-h-scroll-controls` coi puntini e la pausa, e le due frecce: è il carosello
 // con una slide, non la slide. Vedi DIVERGENZE punto 1, che diceva il
 // contrario ed era falso.
 //
@@ -66,7 +66,7 @@ const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Questo componente **è** il carosello hero — porta lo slot `Slide` col pannello, l'istanza
-//    `.atoms/carousel-b` coi cinque puntini e la pausa, e le due frecce. Non è
+//    `.hero-h-scroll-controls` coi cinque puntini e la pausa, e le due frecce. Non è
 //    il singolo pannello. La riga diceva il contrario e nessuno l'ha
 //    ricontrollata: una divergenza scritta invecchia come qualunque altra
 //    fotografia, e va riletta prima di eseguirla.
@@ -138,7 +138,7 @@ const pannelloDelKit = figma.code`
       </div>`
 
 // I controlli del carosello sono figli di questo componente, non di un
-// contenitore esterno: i cinque puntini e la pausa (`.atoms/carousel-b`) e le
+// contenitore esterno: i cinque puntini e la pausa (`.hero-h-scroll-controls`) e le
 // due frecce. Nel kit stanno in `.hero-h-scroll-controls`, sopra i pannelli.
 export default {
   example: figma.code`

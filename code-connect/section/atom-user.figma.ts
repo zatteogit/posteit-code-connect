@@ -28,20 +28,11 @@ const positionClass = instance.getEnum('position', {
 // `undefined`: hover è una pseudo-classe e non ha classe nel kit.
 const stateClass = ''
 
-// Il cerchio di avanzamento è un figlio già mappato (`progress-bar-circle`,
-// page Feedback): lo risolvo per id Code Connect invece di riscriverlo.
-// `findConnectedInstance` torna un ErrorHandle truthy in caso di fallimento, non
-// `null`: per questo il controllo è su `type === 'INSTANCE'`.
-const circle = instance.findConnectedInstance('progress-bar-circle')
-let circleCode
-if (circle && circle.type === 'INSTANCE') {
-  circleCode = circle.executeTemplate().example
-}
-
-// Se il cerchio non è risolvibile emetto la pastiglia bianca senza anello, che è
-// la forma minima dell'oggetto profilo.
-const avatar =
-  circleCode || figma.code`<span class="icon icon-round icon-round-white"></span>`
+// Il cerchio di avanzamento: `.user` lo disegna da sé (traccia, arco e iniziale, 32 px), quindi il
+// markup si emette qui come nel kit. Il vecchio `.progress-bar-circle` (64 px, con la percentuale) è
+// deprecato dal 28/09: nessuna ancora nel kit (RESIDUI §134-ter). `--p1`/`--p2` restano i valori del
+// kit, perché il componente non ha una property per il livello — vedi DIVERGENZE punto 3.
+const avatar = figma.code`<span class="icon icon-round icon-round-white icon-circle-progress"><span class="circle-progress" style="--p1:75%;--p2:25%;"><span class="fw-semibold" aria-hidden="true">P</span></span></span>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) RISOLTO il 25/09: `progress-profile-level`, doppione di questo componente,
@@ -51,9 +42,8 @@ const avatar =
 //    `justify-content-end`: l'oggetto non sa dove si trova. La property va
 //    spostata sul componente header.
 // 3) MANCA IL LIVELLO DI PROFILO. Il cerchio ha `--p1`/`--p2`, ma qui non c'è
-//    nessuna property che li piloti: dipendono interamente dall'istanza figlia,
-//    che ha quattro valori fissi (vedi il punto 1 di
-//    progress-bar-circle.figma.ts).
+//    nessuna property che li piloti: il template emette i valori del kit
+//    (75% / 25%).
 // 4) GLI ATTRIBUTI DEL PANNELLO SONO PER-ISTANZA: `aria-controls`,
 //    `data-menu-pnl` e l'id che regge l'`aria-labelledby` non hanno property.
 //    Emetto i valori del kit come segnaposto.

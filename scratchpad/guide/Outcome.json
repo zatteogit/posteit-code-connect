@@ -26,7 +26,11 @@
     "chip": [
      "has-cta:on"
     ],
-    "testo": "È la forma del kit: un solo bottone che porta fuori dal flusso, come «Torna alla home». Chi ha finito non deve scegliere."
+    "testo": "È la forma del kit: un solo bottone che porta fuori dal flusso, come «Torna alla home». Chi ha finito non deve scegliere.",
+    "testi": {
+     "Lorem ipsum": "Operazione completata",
+     "Button": "Torna alla home"
+    }
    },
    {
     "nome": "Due azioni",
@@ -39,7 +43,14 @@
      "has-cta:on",
      "has-secondary-button:on"
     ],
-    "testo": "Con `has-secondary-button` compare un secondo bottone, per quando dopo l’esito ci sono due strade legittime, per esempio uscire o avviare un’altra operazione. Il secondo resta secondario."
+    "testo": "Con `has-secondary-button` compare un secondo bottone, per quando dopo l’esito ci sono due strade legittime, per esempio uscire o avviare un’altra operazione. Il secondo resta secondario.",
+    "testi": {
+     "Lorem ipsum": "Operazione completata",
+     "Button": [
+      "Vai all’area personale",
+      "Torna alla home"
+     ]
+    }
    },
    {
     "nome": "Con slot Body",
@@ -50,7 +61,11 @@
     "chip": [
      "has-body:on"
     ],
-    "testo": "Con `has-body` si accende lo slot `Body`, per un riepilogo o un codice da conservare quando un paragrafo non basta. Il kit HTML non lo usa: va usato con misura."
+    "testo": "Con `has-body` si accende lo slot `Body`, per un riepilogo o un codice da conservare quando un paragrafo non basta. Il kit HTML non lo usa: va usato con misura.",
+    "testi": {
+     "Lorem ipsum": "Operazione completata",
+     "Button": "Torna alla home"
+    }
    }
   ]
  },

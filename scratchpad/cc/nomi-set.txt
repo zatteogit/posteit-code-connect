@@ -172,7 +172,7 @@ Carousel	.carousel-arrow	13465:5144
 Carousel	.carousel-track	19441:4986
 Carousel	hero-homepage-slide	14384:5688
 Carousel	carousel-b-item	2885:36222
-Carousel	.carousel-b	6428:97579
+Carousel	.hero-h-scroll-controls	6428:97579
 Divider	divider-separator	10700:13707
 Media	embed-video	11302:10471
 List	list	10725:209

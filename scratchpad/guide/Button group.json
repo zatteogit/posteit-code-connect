@@ -58,7 +58,10 @@
      "align=flow",
      "has-secondary:off"
     ],
-    "testo": "Per il primo passo di un flusso, da cui non si torna indietro. Spegnendo la property `has-secondary` lo slot sparisce e il primario resta a destra."
+    "testo": "Per il primo passo di un flusso, da cui non si torna indietro. Spegnendo la property `has-secondary` lo slot sparisce e il primario resta a destra.",
+    "testi": {
+     "Button": "Spedisci online"
+    }
    },
    {
     "nome": "Allineati a sinistra",

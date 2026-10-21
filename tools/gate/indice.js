@@ -61,7 +61,7 @@ const DESC = {
   'Image assets': 'Immagini e illustrazioni di esempio usate nelle schermate.',
   'Extra': 'Pezzi fuori dal sistema principale — TG Poste, cookie banner, DEM, barre di Safari — e gli strumenti della documentazione.',
 }
-const TIER = { COMPONENT: 'public', 'BUILDING BLOCK': 'internal', ATOM: 'atom', STRUCTURE: 'structure', CONTENT: 'content', DOCUMENTATION: 'documentation' }
+const TIER = { COMPONENT: 'public', 'BUILDING BLOCK': 'internal', ATOM: 'atom', STRUCTURE: 'structure', CONTENT: 'content', COMPOSITION: 'composition', DOCUMENTATION: 'documentation' }
 
 // ---------- dati ----------
 // i gruppi sono i divisori di page: il primo sta subito dopo Cover (e Indice)
@@ -96,7 +96,7 @@ for (const p of figma.root.children) {
 const GROUPS = []
 for (const p of pages) if (!GROUPS[p.g]) { const c = pages.find(q => q.g === p.g && isCat(q.name)); GROUPS[p.g] = c ? { t: titolo(c.name), d: DESC[c.name] } : GTIT[p.g] ? { t: GTIT[p.g][0], d: GTIT[p.g][1] } : { t: RISORSE[0], d: RISORSE[1] } }
 GROUPS.forEach((G, i) => { G.n = String(i + 1).padStart(2, '0') })
-const tot = { content: 0, public: 0, internal: 0, structure: 0, atom: 0 }
+const tot = { content: 0, composition: 0, public: 0, internal: 0, structure: 0, atom: 0 }
 for (const p of pages) for (const s of p.secs) for (const i of s.items) if (i.tier in tot) tot[i.tier]++
 
 // ---------- stili e colori ----------
@@ -195,7 +195,7 @@ await T(hero, 'Indice', '.documentation/display', V['text/inverted'], 'hug')
 await T(hero, 'Dove sta ogni cosa, e che cosa si può usare. Ogni nome in questa pagina è un collegamento: portaci il cursore e segui il link.', '.documentation/title', V['text/inverted'], 880)
 const stats = F(hero, 'stats', 'HORIZONTAL', 64, { pad: [32, 0, 0, 0] })
 const nGuide = pages.reduce((a, p) => a + p.guides.length, 0)
-for (const [k, lab] of [['guide', 'guide'], ['content', 'fasce pronte'], ['public', 'componenti'], ['internal', 'building block'], ['structure', 'strutture'], ['atom', 'pezzi interni']]) {
+for (const [k, lab] of [['guide', 'guide'], ['content', 'fasce pronte'], ['composition', 'composizioni'], ['public', 'componenti'], ['internal', 'building block'], ['structure', 'strutture'], ['atom', 'pezzi interni']]) {
   const s = F(stats, 'stat · ' + lab, 'VERTICAL', 0, { hug: true })
   await T(s, String(k === 'guide' ? nGuide : tot[k]), '.documentation/page-title', V['text/inverted'], 'hug')
   await T(s, lab, '.documentation/note', V.giallo, 'hug')
@@ -211,6 +211,7 @@ const LANES = [
   { k: 'documentation', e: 'SPIEGAZIONE', t: 'Si legge', items: [['documentation', 'Una guida per famiglia, in testa alla sua sezione, a sinistra dei blocchi: anatomia, configurazioni, dove si usa nel kit HTML, che cosa fare e che cosa evitare.']] },
   { k: 'public', e: 'DA USARE', t: 'Si trascina in pagina', items: [
     ['content', 'Una fascia di pagina già composta: il punto di partenza più veloce.'],
+    ['composition', 'Una composizione pronta da mettere in uno slot: il contenuto di un drawer, già scritto.'],
     ['public', 'Un componente autonomo: si mette in pagina e si configura dalle property.'],
     ['internal', 'Un pezzo che entra negli slot di un componente: una voce, una riga, un campo.'],
     ['structure', 'Un contenitore che organizza altri pezzi: pannello, fieldset, guscio di pagina.']] },
