@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch *)",
+      "mcp__Figma__get_screenshot",
+      "mcp__Figma__get_metadata"
+    ]
+  }
+}
